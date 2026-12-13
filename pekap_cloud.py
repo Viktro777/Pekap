@@ -1,22 +1,21 @@
 import tkinter as tk
-import re, time, random, math
+import re, time, random, json
 
-DEFAULT_CODE = """"""
-DEFAULT_RULES = """"""
+DEFAULT_CODE = "Pedmir 500 300\nPed chel\nPed TikBis 300- [350 260]\nPed ChelHP H100P [250 150] dipaut (7) Pid ChelHP\nSeksha (7) Ped ChelHp H80P [250 150]\npska -ChelHP H80P- top top Ped Chel 20\nSeksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6)"
+DEFAULT_RULES = "Pedmir {w} {h} = создать окно шириной {w} и высотой {h}\nPed chel = создать игрока в [150 0]\nPed chel [{x} {y}] = создать игрока в [{x} {y}]\nPed Chel {n} = создать {n} игроков\nPed ChelHP H{hp}P [{x} {y}] = создать полоску здоровья с {hp} единицами здоровья в координатах [{x} {y}]\nPed ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target} = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление {target} через ({sec}) секунд\nPed ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid ChelHP = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление ChelHp через ({sec}) секунд\nPed ChelHP H{hp}P = создать полоску здоровья с {hp} единицами здоровья в координатах [250 150]\nDip ChelHP H{hp}P = изменить полоску здоровья на {hp} единиц\nPid {name} = удалить объект {name}\nprint {text} = вывести на экран {text}\npeknuty = Действие: Воспроизвести звук (Sound)\ngnaty = Действие: Двигать объект (Move)\npid = Действие: Удалить объект (Destroy)\nprint = Вывести текст в консоль (Print)\npekjump = Действие: Прыжок / Импульс (Jump)\npedmir = Мир: Создать игровое окно (Create Window)\ncehcha = Предмет: Яблоко (Apple)\nbulipacchua = Предмет: Банан (Banana)\ntuped = Предмет: Вишня (Cherry)\npekstand = Объект: Платформа (Platform)\npedvera = Предмет: Груша (Pear)\npedrad = Предмет: Виноград (Grape)\nglimka = Предмет: Персик (Peach)\nponeltibya = Предмет: Голубика (Blueberry)\nlekrol = Предмет: Манго (Mango)\nDb'l = Предмет: Апельсин (Orange)\ndurak = Предмет: Кокос (Coconut)\nchel = Персонаж: Игрок / Стикмен (Player)\ntusa = Тряска камеры или отдельного объекта/текста (Shake)\nlofa = Игра: Прибавить очки / здоровье (Add Stat)\nSeksha = Действие: Ждать N секунд (Wait)\nPed = Действие: Создать объект (Spawn)\nDipaut = Действие: Пауза в цепочке (Chain Pause)\nChelHP = Интерфейс: Полоска здоровья (HP Bar)\nBomkl = Скорость движения / темп (Speed)\nPektik = Событие: При нажатии клавиши (On Key)\npska = Условие: ЕСЛИ (If)\ntoptop = Условие: ТО (Then)\nzogl = Физика: Коллизия предмета (Collision)\nnezogl = Физика: Убрать коллизию (Uncollide)\nmta = Мир: Лимит объектов (Object Limit)\nmidipek = Объект: Музыкальная клавиатура / Пианино (Piano)\nom = Звук: Нота До (Note Do)\nDip = Действие: Начать / запустить событие (Start Action)\npe = Звук: Нота Ми (Note Mi)\nli = Звук: Нота Фа (Note Fa)\nmo = Звук: Нота Соль (Note Sol)\ntu = Звук: Нота Ля (Note La)\nje = Звук: Нота Си (Note Si)\nSkriped = Звук: Сыграть ноту (Note)\nReped = Логика: Повторить строку с первого Ped (Repeat Line)\nDrakaw = Мир / Персонаж: Нарисовать своего персонажа (Custom Hero)\nDipant = Размер: подмена габаритов коробки\nip = Ширина: параметр ширины (ip=1600)\nan = Высота: параметр высоты (an=700)\nkojacha = Коробка: мелодия Ёлочка (пример)\nPekbatch = Объект: Вертикальная стенка (Wall)\nKrolPec = Видеоредактор и запись экрана (Ped KrolPec)\nVamz = Оператор: Применить на все (Apply All)\nTikBis = Таймер: Обратный отсчёт (Countdown)\nkripped = Коробка: скример или картинка (Box)\nPkoaf = Объект: Фонарик за курсором (Flashlight)\nsPektr = Стиль: Изменить цвет (Color)\nKk = Модификатор: В текущей строке (Line Scope)\nPaslop = Слой: 2D-порядок отрисовки (Layer)\ndt = Поворот: угол наклона объекта в градусах\nPachka = Контейнер кода: скрывает большой блок команд внутри ярлыка Ped Pachka\nHamal = Анимация: Плавное изменение размера до [ip an] и позиции\nPektin = Добавить / Прибавить (Add)\nkrolped = Фон / Живой ИИ: Умные анимированные вороны (AI Birds)\ndipaut = Пауза в цепочке команд (Wait / Delay)\nlysina = Закругление: параметр радиуса углов (Bevel)\nRecPek = Медиа: Добавить картинку / видео (Add Media)\ndi = Звук: Нота Ре (Note Re)\nDip Dekped tusa {power} ({sec}) = тряска всего окна на экране мощностью {power} в течение ({sec}) секунд\nDip tusa {target} {power} ({sec}) = тряска объекта {target} мощностью {power} в течение ({sec}) секунд\nDip tusa {power} ({sec}) = тряска мира мощностью {power} в течение ({sec}) секунд\nPed TikBis {sec} [{x} {y}] = создать прямой секундомер от 0 до {sec} в координатах [{x} {y}]\nPed TikBis {sec}- [{x} {y}] = создать обратный отсчёт от {sec} до 0 в координатах [{x} {y}]\nSeksha (7) Ped ChelHp H{hp}P [{x} {y}] pska Ped Chel 20 top top -ChelHP H80P- Pedmir Ped Chel Dip Seksha (10) tusa 4 (5) Dekped tusa Cherknut Seksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6) Ped TikBis 60 [{x} {y}] 60- Ped Chel Dipant ip 60 an 90 dt 15 = База. координаты. создание размертряска экрана и рисование челов\nPed = создать объект\nChelHP = полоска здоровья\nH100P = значение здоровья\n[250 150] = Координаты (В данном случае ChelHP)\ndipaut = временная пауза в строке\n(7) = Когда рядом с Seksha говорит сколько времени нужно ждать\nPid = удалить объект\nseksha = Ждать (N) перед появлением\nSeksha = Ждать (N) перед появлением\nh80p = Количество здоровья 80\nH80P = Количество здоровья 80\npska = Условие (Если)\n20 = количество челов если пишеться после Chel\nchel = если пишеться после Ped то создает на карту человечка\ntop top = условие (ТО) пишеться в связке с Pska (если)\nChel = если пишеться после Ped то создает на карту человечка\n-chelhp h80p- = Условие: если внутри -...- сработало, выполнить то что после top top\npedmir = Создает мир\n-ChelHP H80P- = Условие: если внутри -...- сработало, выполнить то что после top top\nPedmir = создает мир. обычно после него пишут размер мира например Pedmir 250 150\nDip = Начинает, запускает действие (процесс)\n4 = если пишеться после tusa то означает мощность с которой трясеться экран\ntusa = Тряска экрана или определенного обьекта (обьектов)\n(5) = время действия эффекта\ndekped = тряска экрана Windows\ntikbis = добавляет таймер или обратный отсчет в игровое окно.\n60 = если после ip то обозначает какая ширина\n60- = обратный отсчет от 60 до 0 секунд\n[350 260] = в случае если Tikbis то это координаты гда будет таймер находиться в Pedmir\ndipant = размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер\nip = ширина\nan = высота\ndt = угол наклона\n15 = если после dt то знаменует угол наклона\n90 = если после an то обозначает какая высота\n[250 150] = координаты [X Y]\n(7) = сколько секунд ждать. в случае если после dipaut\nChel = Создает в Pedmir человечка\nDekped = тряска экрана Windows\nTikBis = добавляет таймер или обратный отсчет в игровое окно.\n60 = таймер от 0 до 60 секунд\nDipant = размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер\nPedmir = Создает мир\nPed ChelHP H100P [250 150] dipaut (7) Pid ChelHP Pedmir = Создание ChelHP со H100P по координатам [250 150] и удаление ChelHp через (7) секунд\nSeksha (7) Ped ChelHp H80P [250 150] pska Ped Chel 20 top top -ChelHP H80P- Pedmir Ped Chel Dip Seksha (10) tusa 4 (5) Dekped tusa Cherknut Seksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6) Ped TikBis 60 [350 260] 60- Ped Chel Dipant ip 60 an 90 dt 15 = База. координаты. создание размертряска экрана и рисование челов"
+CUSTOM_SPRITES = {}
 
-class PekapCloudWorld(tk.Toplevel):
+class PekapMiniWorld(tk.Toplevel):
     def __init__(self, master, code, rules_txt):
         super().__init__(master)
-        self.title("PEKAP — ИГРОВОЙ МИР (CLOUD)")
-        self.geometry("800x500")
+        self.title("PEKAP — МИР")
+        self.geometry("640x400")
         self.configure(bg="#000000")
-        self.cv = tk.Canvas(self, width=800, height=500, bg="#000000", highlightthickness=0)
+        self.cv = tk.Canvas(self, width=640, height=400, bg="#000000", highlightthickness=0)
         self.cv.pack(fill="both", expand=True)
         self.objs, self.vars, self.hooks, self.timeline, self.print_q, self.logs = {}, {}, [], [], [], []
         self.keys = set()
-        self.shake_end = 0.0
-        self.shake_p = 0.0
-        self.start_t = time.monotonic()
+        self.shake_end, self.shake_p, self.start_t = 0.0, 0.0, time.monotonic()
         self.rules = [[x.strip() for x in l.split("=", 1)] for l in rules_txt.splitlines() if "=" in l and not l.strip().startswith("#")]
         self.bind("<KeyPress>", lambda e: self.keys.add(e.keysym.lower()))
         self.bind("<KeyRelease>", lambda e: self.keys.discard(e.keysym.lower()))
@@ -77,6 +76,11 @@ class PekapCloudWorld(tk.Toplevel):
         for ev_c, act_c in list(self.hooks):
             if " ".join(ev_c.split()).lower() in norm: self.schedule_line(act_c)
 
+    def spawn_chel(self, x=150.0, y=0.0):
+        idx = sum(1 for k in self.objs if k.startswith("chel"))
+        key = "chel" if "chel" not in self.objs else f"chel_{idx}_{int(time.monotonic()*1000)}"
+        self.objs[key] = {"x": float(x), "y": float(y), "w": 36.0, "h": 58.0, "vy": 0.0, "kind": "Player", "bot": (idx > 0)}
+
     def run_line(self, line):
         cl = line.split("#")[0].strip()
         if not cl: return
@@ -87,7 +91,7 @@ class PekapCloudWorld(tk.Toplevel):
         if m_pr:
             txt_p = m_pr.group(1)
             px = self.calc(m_pr.group(2)) if m_pr.group(2) else 20.0
-            py = self.calc(m_pr.group(3)) if m_pr.group(3) else float(440 - len(self.print_q) * 22)
+            py = self.calc(m_pr.group(3)) if m_pr.group(3) else float(340 - len(self.print_q) * 22)
             pk = f"print_{int(time.monotonic()*100000)}_{len(self.print_q)}"
             self.print_q.append(pk)
             self.objs[pk] = {"x": px, "y": py, "w": 120, "h": 22, "vy": 0, "kind": "Print", "text": txt_p}
@@ -101,13 +105,23 @@ class PekapCloudWorld(tk.Toplevel):
             is_rev = val_s.endswith("-")
             dur = int(float(val_s.rstrip("-"))) if val_s.rstrip("-").replace(".","").isdigit() else 60
             m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", cl)
-            tx = self.calc(m_xy.group(1)) if m_xy else 360.0
-            ty = self.calc(m_xy.group(2)) if m_xy else 230.0
+            tx = self.calc(m_xy.group(1)) if m_xy else 240.0
+            ty = self.calc(m_xy.group(2)) if m_xy else 150.0
             seq = range(dur, -1, -1) if is_rev else range(0, dur + 1)
             tb = time.monotonic()
             for idx_s, v_s in enumerate(seq):
                 self.timeline.append([tb + idx_s, f'Ped print "{v_s}" [{int(tx)} {int(ty)}]'])
                 if idx_s < dur: self.timeline.append([tb + idx_s + 1.0, 'Pid print'])
+            self.fire_hooks(cl); return
+        m_ch_n = re.match(r"^Ped\s+chel\s+([0-9]+)$", cl, re.I)
+        if m_ch_n:
+            cnt = min(50, int(m_ch_n.group(1)))
+            for k_i in range(cnt):
+                self.spawn_chel(40.0 + (k_i * 22) % 420, 90.0 + (k_i // 18) * 50)
+            self.fire_hooks(cl); return
+        if re.match(r"^Ped\s+chel(?:\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\])?$", cl, re.I):
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", cl)
+            self.spawn_chel(self.calc(m_xy.group(1)) if m_xy else 150.0, self.calc(m_xy.group(2)) if m_xy else 0.0)
             self.fire_hooks(cl); return
         desc, vals = self.match_rule(cl)
         if desc:
@@ -117,18 +131,32 @@ class PekapCloudWorld(tk.Toplevel):
                 self.geometry(f"{w}x{h}"); self.cv.config(width=w, height=h); return
             if "полоск" in dl and "hp" in vals:
                 val = self.calc(vals["hp"])
-                cur = self.objs.get("ChelHP", {"x": 250.0, "y": 150.0, "w": 120.0, "h": 16.0, "vy": 0.0, "kind": "HP"})
+                cur = self.objs.get("ChelHP", {"x": 180.0, "y": 110.0, "w": 120.0, "h": 16.0, "vy": 0.0, "kind": "HP"})
                 if "x" in vals and "y" in vals: cur["x"], cur["y"] = self.calc(vals["x"]), self.calc(vals["y"])
                 cur["hp"] = val; self.objs["ChelHP"] = cur; self.fire_hooks(cl); return
             if "челов" in dl or "игрок" in dl:
-                x = self.calc(vals.get("x", 150)); y = self.calc(vals.get("y", 0))
-                self.objs["chel"] = {"x": x, "y": y, "w": 24.0, "h": 54.0, "vy": 0.0, "kind": "Player"}
+                self.spawn_chel(self.calc(vals.get("x", 150)), self.calc(vals.get("y", 0)))
                 self.fire_hooks(cl); return
             if "удалить" in dl and ("name" in vals or "target" in vals):
                 t = vals.get("name", vals.get("target", ""))
                 self.objs.pop(t, None); self.fire_hooks(cl); return
             if "вывести" in dl and "text" in vals:
                 self.logs = (self.logs + [vals["text"].strip('"')])[-5:]; return
+
+    def draw_custom_sprite(self, sx, sy, w, h, sp_name):
+        sp = None
+        for k, v in CUSTOM_SPRITES.items():
+            if k.lower() == sp_name.lower() and v:
+                sp = v; break
+        if not sp: return False
+        for seg in sp:
+            if isinstance(seg, (list, tuple)) and len(seg) >= 4:
+                self.cv.create_line(sx + (seg[0] / 100.0) * w, sy + (seg[1] / 100.0) * h,
+                                    sx + (seg[2] / 100.0) * w, sy + (seg[3] / 100.0) * h, fill="#ffffff", width=2)
+            elif isinstance(seg, dict) and "x1" in seg:
+                self.cv.create_line(sx + (seg["x1"] / 100.0) * w, sy + (seg["y1"] / 100.0) * h,
+                                    sx + (seg["x2"] / 100.0) * w, sy + (seg["y2"] / 100.0) * h, fill="#ffffff", width=2)
+        return True
 
     def tick(self):
         if not self.winfo_exists(): return
@@ -137,16 +165,24 @@ class PekapCloudWorld(tk.Toplevel):
         if due:
             self.timeline = [it for it in self.timeline if now < it[0]]
             for it in due: self.run_line(it[1])
-        w = max(400, self.cv.winfo_width())
-        h = max(300, self.cv.winfo_height())
-        gy = h - 40
-        for o in list(self.objs.values()):
-            if o["kind"] == "Player":
+        w = max(300, self.cv.winfo_width())
+        h = max(200, self.cv.winfo_height())
+        gy = h - 32
+        players = [o for o in self.objs.values() if o["kind"] == "Player"]
+        for o in players:
+            if not o.get("bot"):
                 if "a" in self.keys or "left" in self.keys: o["x"] -= 4
                 if "d" in self.keys or "right" in self.keys: o["x"] += 4
                 if "space" in self.keys and o["vy"] == 0: o["vy"] = 12
-                o["y"] += o["vy"]; o["vy"] -= 0.7
-                if o["y"] <= 0: o["y"], o["vy"] = 0, 0
+            o["y"] += o["vy"]; o["vy"] -= 0.7
+            if o["y"] <= 0: o["y"], o["vy"] = 0, 0
+            o["x"] = max(4.0, min(float(w - o["w"] - 4), o["x"]))
+        for idx1 in range(len(players)):
+            for idx2 in range(idx1 + 1, len(players)):
+                a, b = players[idx1], players[idx2]
+                if abs(a["y"] - b["y"]) < 44 and abs(a["x"] - b["x"]) < 24:
+                    push = 1.5 if a["x"] <= b["x"] else -1.5
+                    a["x"] -= push; b["x"] += push
         self.cv.delete("all")
         ox = random.uniform(-self.shake_p, self.shake_p) if now < self.shake_end else 0
         oy = random.uniform(-self.shake_p, self.shake_p) if now < self.shake_end else 0
@@ -154,12 +190,13 @@ class PekapCloudWorld(tk.Toplevel):
         for name, o in self.objs.items():
             sx = o["x"] + ox; sy = gy - o["y"] - o["h"] + oy
             if o["kind"] == "Player":
-                cx = sx + 12
-                self.cv.create_oval(cx - 5, sy, cx + 5, sy + 10, outline="#ffffff", width=2)
-                self.cv.create_line(cx, sy + 10, cx, sy + 40, fill="#ffffff", width=2)
-                self.cv.create_line(cx - 8, sy + 18, cx + 8, sy + 18, fill="#ffffff", width=2)
-                self.cv.create_line(cx, sy + 40, cx - 6, sy + 54, fill="#ffffff", width=2)
-                self.cv.create_line(cx, sy + 40, cx + 6, sy + 54, fill="#ffffff", width=2)
+                if not self.draw_custom_sprite(sx, sy, o["w"], o["h"], "Chel"):
+                    cx = sx + o["w"] / 2
+                    self.cv.create_oval(cx - 5, sy, cx + 5, sy + 10, outline="#ffffff", width=2)
+                    self.cv.create_line(cx, sy + 10, cx, sy + 40, fill="#ffffff", width=2)
+                    self.cv.create_line(cx - 8, sy + 18, cx + 8, sy + 18, fill="#ffffff", width=2)
+                    self.cv.create_line(cx, sy + 40, cx - 6, sy + 54, fill="#ffffff", width=2)
+                    self.cv.create_line(cx, sy + 40, cx + 6, sy + 54, fill="#ffffff", width=2)
             elif o["kind"] == "HP":
                 hp = max(0.0, min(100.0, o.get("hp", 100.0)))
                 self.cv.create_rectangle(sx, sy, sx + 120, sy + 16, outline="#ffffff", width=1.5)
@@ -171,20 +208,27 @@ class PekapCloudWorld(tk.Toplevel):
         self.after(16, self.tick)
 
 root = tk.Tk()
-root.title("PEKAP — ОБЛАЧНАЯ СТРОКА КОДА (ГОСПОДИН АНУНАК)")
-root.geometry("880x560")
+root.title("PEKAP")
+root.geometry("720x460")
 root.configure(bg="#000000")
 
-tk.Label(root, text="СТРОКА И ПАНЕЛЬ КОДА PEKAP (ГОТОВЫЕ ПРАВИЛА ВШИТЫ):", bg="#000000", fg="#ffffff", font=("Consolas", 12, "bold")).pack(anchor="w", padx=12, pady=(10, 4))
-code_txt = tk.Text(root, bg="#080808", fg="#ffffff", insertbackground="#ffffff", font=("Consolas", 13), relief="solid", bd=1)
-code_txt.pack(fill="both", expand=True, padx=12, pady=6)
-code_txt.insert("1.0", DEFAULT_CODE.strip() or "Pedmir 800 500\nPed Chel\nPed TikBis 10-")
+top_bar = tk.Frame(root, bg="#000000")
+top_bar.pack(fill="x", padx=10, pady=(10, 4))
+tk.Button(top_bar, text="\u25b6 \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041c\u0418\u0420", bg="#ffffff", fg="#000000", font=("Consolas", 11, "bold"), relief="flat", padx=14, pady=6,
+          command=lambda: PekapMiniWorld(root, code_txt.get("1.0", "end"), DEFAULT_RULES)).pack(side="left")
 
-btn_row = tk.Frame(root, bg="#000000")
-btn_row.pack(fill="x", padx=12, pady=10)
-tk.Button(btn_row, text="▶ ЗАПУСТИТЬ ОКОШКО МИРА PEKAP", bg="#ffffff", fg="#000000", font=("Consolas", 12, "bold"), relief="flat", padx=16, pady=8,
-          command=lambda: PekapCloudWorld(root, code_txt.get("1.0", "end"), DEFAULT_RULES)).pack(side="left")
-tk.Button(btn_row, text="Очистить", bg="#111111", fg="#ffffff", font=("Consolas", 11), relief="solid", bd=1, padx=12, pady=8,
+def open_dict():
+    w = tk.Toplevel(root); w.title("PEKAP \u2014 \u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f"); w.geometry("620x420"); w.configure(bg="#000")
+    t = tk.Text(w, bg="#080808", fg="#fff", font=("Consolas", 11)); t.pack(fill="both", expand=True, padx=10, pady=10)
+    t.insert("1.0", DEFAULT_RULES)
+
+tk.Button(top_bar, text="\u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f", bg="#111111", fg="#ffffff", font=("Consolas", 11), relief="solid", bd=1, padx=12, pady=6,
+          command=open_dict).pack(side="left", padx=8)
+tk.Button(top_bar, text="\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c", bg="#111111", fg="#ffffff", font=("Consolas", 11), relief="solid", bd=1, padx=10, pady=6,
           command=lambda: code_txt.delete("1.0", "end")).pack(side="right")
+
+code_txt = tk.Text(root, bg="#080808", fg="#ffffff", insertbackground="#ffffff", font=("Consolas", 13), relief="solid", bd=1)
+code_txt.pack(fill="both", expand=True, padx=10, pady=(4, 10))
+code_txt.insert("1.0", DEFAULT_CODE.strip())
 
 root.mainloop()

@@ -1,8 +1,137 @@
 import tkinter as tk
 import re, time, random, json
 
-DEFAULT_CODE = "Pedmir 500 300\nPed chel\nPed TikBis 300- [350 260]\nPed ChelHP H100P [250 150] dipaut (7) Pid ChelHP\nSeksha (7) Ped ChelHp H80P [250 150]\npska -ChelHP H80P- top top Ped Chel 20\nSeksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6)"
-DEFAULT_RULES = "Pedmir {w} {h} = создать окно шириной {w} и высотой {h}\nPed chel = создать игрока в [150 0]\nPed chel [{x} {y}] = создать игрока в [{x} {y}]\nPed Chel {n} = создать {n} игроков\nPed ChelHP H{hp}P [{x} {y}] = создать полоску здоровья с {hp} единицами здоровья в координатах [{x} {y}]\nPed ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target} = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление {target} через ({sec}) секунд\nPed ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid ChelHP = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление ChelHp через ({sec}) секунд\nPed ChelHP H{hp}P = создать полоску здоровья с {hp} единицами здоровья в координатах [250 150]\nDip ChelHP H{hp}P = изменить полоску здоровья на {hp} единиц\nPid {name} = удалить объект {name}\nprint {text} = вывести на экран {text}\npeknuty = Действие: Воспроизвести звук (Sound)\ngnaty = Действие: Двигать объект (Move)\npid = Действие: Удалить объект (Destroy)\nprint = Вывести текст в консоль (Print)\npekjump = Действие: Прыжок / Импульс (Jump)\npedmir = Мир: Создать игровое окно (Create Window)\ncehcha = Предмет: Яблоко (Apple)\nbulipacchua = Предмет: Банан (Banana)\ntuped = Предмет: Вишня (Cherry)\npekstand = Объект: Платформа (Platform)\npedvera = Предмет: Груша (Pear)\npedrad = Предмет: Виноград (Grape)\nglimka = Предмет: Персик (Peach)\nponeltibya = Предмет: Голубика (Blueberry)\nlekrol = Предмет: Манго (Mango)\nDb'l = Предмет: Апельсин (Orange)\ndurak = Предмет: Кокос (Coconut)\nchel = Персонаж: Игрок / Стикмен (Player)\ntusa = Тряска камеры или отдельного объекта/текста (Shake)\nlofa = Игра: Прибавить очки / здоровье (Add Stat)\nSeksha = Действие: Ждать N секунд (Wait)\nPed = Действие: Создать объект (Spawn)\nDipaut = Действие: Пауза в цепочке (Chain Pause)\nChelHP = Интерфейс: Полоска здоровья (HP Bar)\nBomkl = Скорость движения / темп (Speed)\nPektik = Событие: При нажатии клавиши (On Key)\npska = Условие: ЕСЛИ (If)\ntoptop = Условие: ТО (Then)\nzogl = Физика: Коллизия предмета (Collision)\nnezogl = Физика: Убрать коллизию (Uncollide)\nmta = Мир: Лимит объектов (Object Limit)\nmidipek = Объект: Музыкальная клавиатура / Пианино (Piano)\nom = Звук: Нота До (Note Do)\nDip = Действие: Начать / запустить событие (Start Action)\npe = Звук: Нота Ми (Note Mi)\nli = Звук: Нота Фа (Note Fa)\nmo = Звук: Нота Соль (Note Sol)\ntu = Звук: Нота Ля (Note La)\nje = Звук: Нота Си (Note Si)\nSkriped = Звук: Сыграть ноту (Note)\nReped = Логика: Повторить строку с первого Ped (Repeat Line)\nDrakaw = Мир / Персонаж: Нарисовать своего персонажа (Custom Hero)\nDipant = Размер: подмена габаритов коробки\nip = Ширина: параметр ширины (ip=1600)\nan = Высота: параметр высоты (an=700)\nkojacha = Коробка: мелодия Ёлочка (пример)\nPekbatch = Объект: Вертикальная стенка (Wall)\nKrolPec = Видеоредактор и запись экрана (Ped KrolPec)\nVamz = Оператор: Применить на все (Apply All)\nTikBis = Таймер: Обратный отсчёт (Countdown)\nkripped = Коробка: скример или картинка (Box)\nPkoaf = Объект: Фонарик за курсором (Flashlight)\nsPektr = Стиль: Изменить цвет (Color)\nKk = Модификатор: В текущей строке (Line Scope)\nPaslop = Слой: 2D-порядок отрисовки (Layer)\ndt = Поворот: угол наклона объекта в градусах\nPachka = Контейнер кода: скрывает большой блок команд внутри ярлыка Ped Pachka\nHamal = Анимация: Плавное изменение размера до [ip an] и позиции\nPektin = Добавить / Прибавить (Add)\nkrolped = Фон / Живой ИИ: Умные анимированные вороны (AI Birds)\ndipaut = Пауза в цепочке команд (Wait / Delay)\nlysina = Закругление: параметр радиуса углов (Bevel)\nRecPek = Медиа: Добавить картинку / видео (Add Media)\ndi = Звук: Нота Ре (Note Re)\nDip Dekped tusa {power} ({sec}) = тряска всего окна на экране мощностью {power} в течение ({sec}) секунд\nDip tusa {target} {power} ({sec}) = тряска объекта {target} мощностью {power} в течение ({sec}) секунд\nDip tusa {power} ({sec}) = тряска мира мощностью {power} в течение ({sec}) секунд\nPed TikBis {sec} [{x} {y}] = создать прямой секундомер от 0 до {sec} в координатах [{x} {y}]\nPed TikBis {sec}- [{x} {y}] = создать обратный отсчёт от {sec} до 0 в координатах [{x} {y}]\nSeksha (7) Ped ChelHp H{hp}P [{x} {y}] pska Ped Chel 20 top top -ChelHP H80P- Pedmir Ped Chel Dip Seksha (10) tusa 4 (5) Dekped tusa Cherknut Seksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6) Ped TikBis 60 [{x} {y}] 60- Ped Chel Dipant ip 60 an 90 dt 15 = База. координаты. создание размертряска экрана и рисование челов\nPed = создать объект\nChelHP = полоска здоровья\nH100P = значение здоровья\n[250 150] = Координаты (В данном случае ChelHP)\ndipaut = временная пауза в строке\n(7) = Когда рядом с Seksha говорит сколько времени нужно ждать\nPid = удалить объект\nseksha = Ждать (N) перед появлением\nSeksha = Ждать (N) перед появлением\nh80p = Количество здоровья 80\nH80P = Количество здоровья 80\npska = Условие (Если)\n20 = количество челов если пишеться после Chel\nchel = если пишеться после Ped то создает на карту человечка\ntop top = условие (ТО) пишеться в связке с Pska (если)\nChel = если пишеться после Ped то создает на карту человечка\n-chelhp h80p- = Условие: если внутри -...- сработало, выполнить то что после top top\npedmir = Создает мир\n-ChelHP H80P- = Условие: если внутри -...- сработало, выполнить то что после top top\nPedmir = создает мир. обычно после него пишут размер мира например Pedmir 250 150\nDip = Начинает, запускает действие (процесс)\n4 = если пишеться после tusa то означает мощность с которой трясеться экран\ntusa = Тряска экрана или определенного обьекта (обьектов)\n(5) = время действия эффекта\ndekped = тряска экрана Windows\ntikbis = добавляет таймер или обратный отсчет в игровое окно.\n60 = если после ip то обозначает какая ширина\n60- = обратный отсчет от 60 до 0 секунд\n[350 260] = в случае если Tikbis то это координаты гда будет таймер находиться в Pedmir\ndipant = размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер\nip = ширина\nan = высота\ndt = угол наклона\n15 = если после dt то знаменует угол наклона\n90 = если после an то обозначает какая высота\n[250 150] = координаты [X Y]\n(7) = сколько секунд ждать. в случае если после dipaut\nChel = Создает в Pedmir человечка\nDekped = тряска экрана Windows\nTikBis = добавляет таймер или обратный отсчет в игровое окно.\n60 = таймер от 0 до 60 секунд\nDipant = размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер\nPedmir = Создает мир\nPed ChelHP H100P [250 150] dipaut (7) Pid ChelHP Pedmir = Создание ChelHP со H100P по координатам [250 150] и удаление ChelHp через (7) секунд\nSeksha (7) Ped ChelHp H80P [250 150] pska Ped Chel 20 top top -ChelHP H80P- Pedmir Ped Chel Dip Seksha (10) tusa 4 (5) Dekped tusa Cherknut Seksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6) Ped TikBis 60 [350 260] 60- Ped Chel Dipant ip 60 an 90 dt 15 = База. координаты. создание размертряска экрана и рисование челов"
+DEFAULT_CODE = """Pedmir 500 300
+Ped pekstand zogl [0 0] ip 500 an 14
+Ped chel [150 20]
+Ped bis [260 200] jbou 0.9
+Ped TikBis 300- [350 260]
+Ped ChelHP H100P [250 150] dipaut (7) Pid ChelHP
+Seksha (7) Ped ChelHp H80P [250 150]
+pska -ChelHP H80P- top top Ped Chel 20
+Seksha (10) Dip tusa 4 (5) dipaut (3) Dip Dekped tusa 4 (6)"""
+
+DEFAULT_RULES = """Pedmir {w} {h} = создать окно шириной {w} и высотой {h}
+Ped chel = создать игрока в [150 0]
+Ped chel [{x} {y}] = создать игрока в [{x} {y}]
+Ped Chel {n} = создать {n} игроков
+Ped bis [{x} {y}] jbou {e} = создать упругий шарик в [{x} {y}] с отскоком {e}
+Ped ChelHP H{hp}P [{x} {y}] = создать полоску здоровья с {hp} единицами здоровья в координатах [{x} {y}]
+Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target} = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление {target} через ({sec}) секунд
+Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid ChelHP = Создание ChelHP со {hp} единицами здоровья по координатам [{x} {y}] и удаление ChelHp через ({sec}) секунд
+Ped ChelHP H{hp}P = создать полоску здоровья с {hp} единицами здоровья в координатах [250 150]
+Dip ChelHP H{hp}P = изменить полоску здоровья на {hp} единиц
+Pid {name} = удалить объект {name}
+print {text} = вывести на экран {text}
+Dip Dekped tusa {power} ({sec}) = тряска всего окна на экране мощностью {power} в течение ({sec}) секунд
+Dip tusa {target} {power} ({sec}) = тряска объекта {target} мощностью {power} в течение ({sec}) секунд
+Dip tusa {power} ({sec}) = тряска мира мощностью {power} в течение ({sec}) секунд
+Ped TikBis {sec} [{x} {y}] = создать прямой секундомер от 0 до {sec} в координатах [{x} {y}]
+Ped TikBis {sec}- [{x} {y}] = создать обратный отсчёт от {sec} до 0 в координатах [{x} {y}]
+Tenbis = авторский настольный теннис руками (ладонями без ракеток) с подачей подбросом шарика bis и счётом Grow/1:Grow/2
+jbou = коэффициент упругого отскока объекта (например jbou 0.9)
+pereGrand = отцепить предмет из руки персонажа
+~> = взаимодействие удара по объекту (например Chel perdia Drak ~> bis/1)
+bis = игровой теннисный шарик / шар
+peknuty = Действие: Воспроизвести звук (Sound)
+gnaty = Действие: Двигать объект (Move)
+pid = Действие: Удалить объект (Destroy)
+print = Вывести текст в консоль (Print)
+pekjump = Действие: Прыжок / Импульс (Jump)
+pedmir = Мир: Создать игровое окно (Create Window)
+cehcha = Предмет: Яблоко (Apple)
+bulipacchua = Предмет: Банан (Banana)
+tuped = Предмет: Вишня (Cherry)
+pekstand = Объект: Платформа (Platform)
+pedvera = Предмет: Груша (Pear)
+pedrad = Предмет: Виноград (Grape)
+glimka = Предмет: Персик (Peach)
+poneltibya = Предмет: Голубика (Blueberry)
+lekrol = Предмет: Манго (Mango)
+Db'l = Предмет: Апельсин (Orange)
+durak = Предмет: Кокос (Coconut)
+chel = Персонаж: Игрок / Стикмен (Player)
+tusa = Тряска камеры или отдельного объекта/текста (Shake)
+lofa = Игра: Прибавить очки / здоровье (Add Stat)
+Seksha = Действие: Ждать N секунд (Wait)
+Ped = Действие: Создать объект (Spawn)
+Dipaut = Действие: Пауза в цепочке (Chain Pause)
+ChelHP = Интерфейс: Полоска здоровья (HP Bar)
+Bomkl = Скорость движения / темп (Speed)
+Pektik = Событие: При нажатии клавиши (On Key)
+pska = Условие: ЕСЛИ (If)
+toptop = Условие: ТО (Then)
+zogl = Физика: Коллизия предмета (Collision)
+nezogl = Физика: Убрать коллизию (Uncollide)
+mta = Мир: Лимит объектов (Object Limit)
+midipek = Объект: Музыкальная клавиатура / Пианино (Piano)
+om = Звук: Нота До (Note Do)
+Dip = Действие: Начать / запустить событие (Start Action)
+pe = Звук: Нота Ми (Note Mi)
+li = Звук: Нота Фа (Note Fa)
+mo = Звук: Нота Соль (Note Sol)
+tu = Звук: Нота Ля (Note La)
+je = Звук: Нота Си (Note Si)
+Skriped = Звук: Сыграть ноту (Note)
+Reped = Логика: Повторить строку с первого Ped (Repeat Line)
+Drakaw = Мир / Персонаж: Нарисовать своего персонажа (Custom Hero)
+Dipant = Размер: подмена габаритов коробки
+ip = Ширина: параметр ширины (ip=1600)
+an = Высота: параметр высоты (an=700)
+kojacha = Коробка: мелодия Ёлочка (пример)
+Pekbatch = Объект: Вертикальная стенка (Wall)
+KrolPec = Видеоредактор и запись экрана (Ped KrolPec)
+Vamz = Оператор: Применить на все (Apply All)
+TikBis = Таймер: Обратный отсчёт (Countdown)
+kripped = Коробка: скример или картинка (Box)
+Pkoaf = Объект: Фонарик за курсором (Flashlight)
+sPektr = Стиль: Изменить цвет (Color)
+Kk = Модификатор: В текущей строке (Line Scope)
+Paslop = Слой: 2D-порядок отрисовки (Layer)
+dt = Поворот: угол наклона объекта в градусах
+Pachka = Контейнер кода: скрывает большой блок команд внутри ярлыка Ped Pachka
+Hamal = Анимация: Плавное изменение размера до [ip an] и позиции
+Pektin = Добавить / Прибавить (Add)
+krolped = Фон / Живой ИИ: Умные анимированные вороны (AI Birds)
+dipaut = Пауза в цепочке команд (Wait / Delay)
+lysina = Закругление: параметр радиуса углов (Bevel)
+RecPek = Медиа: Добавить картинку / видео (Add Media)
+di = Звук: Нота Ре (Note Re)
+Seksha = Ждать (N) перед появлением
+20 = количество челов если пишеться после Chel
+TikBis = добавляет таймер или обратный отсчет в игровое окно.
+pekstand = платформа (горизонтальная)
+Pid = удалить объект
+an = высота
+15 = если после dt то знаменует угол наклона
+Dip = Начинает, запускает действие (процесс)
+Pedmir = создает мир. обычно после него пишут размер мира например Pedmir 250 150
+pska = Условие (Если)
+dt = угол наклона
+Ped = создать объект
+Chel = Создает в Pedmir человечка
+pekbatch = платформа (вертикальная)
+[250 150] = координаты [X Y]
+60 = таймер от 0 до 60 секунд
+Dekped = тряска экрана Windows
+60- = обратный отсчет от 60 до 0 секунд
+H80P = Количество здоровья 80
+4 = если пишеться после tusa то означает мощность с которой трясеться экран
+ip = ширина
+tusa = Тряска экрана или определенного обьекта (обьектов)
+ChelHP = полоска здоровья
+dipaut = временная пауза в строке
+(5) = время действия эффекта
+-ChelHP H80P- = Условие: если внутри -...- сработало, выполнить то что после top top
+90 = если после an то обозначает какая высота
+nezogl = отключает коллизию предмета (предмет становиться прозрачным)
+[350 260] = в случае если Tikbis то это координаты гда будет таймер находиться в Pedmir
+zogl = коллизия (предмет становиться непроходимым)
+Dipant = размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер
+top top = условие (ТО) пишеться в связке с Pska (если)
+H100P = значение здоровья
+(7) = сколько секунд ждать. в случае если после dipaut"""
+
 CUSTOM_SPRITES = {}
 
 class PekapMiniWorld(tk.Toplevel):
@@ -14,15 +143,24 @@ class PekapMiniWorld(tk.Toplevel):
         self.cv = tk.Canvas(self, width=640, height=400, bg="#000000", highlightthickness=0)
         self.cv.pack(fill="both", expand=True)
         self.objs, self.vars, self.hooks, self.timeline, self.print_q, self.logs = {}, {}, [], [], [], []
-        self.keys = set()
+        self.keys = set(); self.hold_binds = {}; self.key_binds = {}
         self.shake_end, self.shake_p, self.start_t = 0.0, 0.0, time.monotonic()
         self.rules = [[x.strip() for x in l.split("=", 1)] for l in rules_txt.splitlines() if "=" in l and not l.strip().startswith("#")]
-        self.bind("<KeyPress>", lambda e: self.keys.add(e.keysym.lower()))
-        self.bind("<KeyRelease>", lambda e: self.keys.discard(e.keysym.lower()))
+        self.bind("<KeyPress>", lambda e: self.keys.add(self._norm_key(e)))
+        self.bind("<KeyRelease>", lambda e: self.keys.discard(self._norm_key(e)))
         self.focus_force()
         for line in code.splitlines():
             self.schedule_line(line)
         self.tick()
+
+    def _norm_key(self, e):
+        k = e.keysym.lower()
+        if k in ("control_l", "control_r", "control"): return "ctrl"
+        if k in ("shift_l", "shift_r", "shift"): return "shift"
+        if k in ("alt_l", "alt_r", "alt"): return "alt"
+        if k in ("return", "kp_enter"): return "enter"
+        ru = {"ф":"a","и":"b","с":"c","в":"d","у":"e","а":"f","п":"g","р":"h","ш":"i","о":"j","л":"k","д":"l","ь":"m","т":"n","щ":"o","з":"p","й":"q","к":"r","ы":"s","е":"t","г":"u","м":"v","ц":"w","ч":"x","н":"y","я":"z"}
+        return ru.get(k, k)
 
     def calc(self, expr):
         clean = re.sub(r"[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*", lambda m: str(self.vars.get(m.group(0), m.group(0))), str(expr))
@@ -87,6 +225,31 @@ class PekapMiniWorld(tk.Toplevel):
         m_ts = re.match(r"^Dip\s+(?:Dekped\s+)?tusa\s+([0-9.]+)\s*\(([0-9.]+)\)$", cl, re.I)
         if m_ts:
             self.shake_p = float(m_ts.group(1)); self.shake_end = time.monotonic() + float(m_ts.group(2)); return
+        m_pl = re.match(r"^Ped\s+(pekstand|pekbatch)(?:/\d+)?(.*)$", cl, re.I)
+        if m_pl:
+            kp = m_pl.group(1).lower()
+            rest = m_pl.group(2)
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest)
+            m_w = re.search(r"\bip\s+([0-9.]+)", rest, re.I)
+            m_h = re.search(r"\ban\s+([0-9.]+)", rest, re.I)
+            px = self.calc(m_xy.group(1)) if m_xy else 0.0
+            py = self.calc(m_xy.group(2)) if m_xy else 0.0
+            pw = float(m_w.group(1)) if m_w else (160.0 if kp == "pekstand" else 24.0)
+            ph = float(m_h.group(1)) if m_h else (20.0 if kp == "pekstand" else 160.0)
+            solid = ("nezogl" not in rest.lower())
+            self.objs[f"plat_{len(self.objs)}_{int(time.monotonic()*1000)}"] = {"x": px, "y": py, "w": pw, "h": ph, "vy": 0.0, "solid": solid, "kind": "Platform"}
+            self.fire_hooks(cl); return
+        m_bis = re.match(r"^Ped\s+(bis(?:/\d+)?)(.*)$", cl, re.I)
+        if m_bis:
+            rest_b = m_bis.group(2)
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest_b)
+            m_jb = re.search(r"\bjbou\s+([0-9.]+)", rest_b, re.I)
+            bx = self.calc(m_xy.group(1)) if m_xy else 260.0
+            by = self.calc(m_xy.group(2)) if m_xy else 180.0
+            jb = float(m_jb.group(1)) if m_jb else 0.0
+            bk = f"bis_{len(self.objs)}_{int(time.monotonic()*1000)}"
+            self.objs[bk] = {"x": bx, "y": by, "w": 16.0, "h": 16.0, "vx": 0.0, "vy": 0.0, "jbou": jb, "kind": "Ball"}
+            self.fire_hooks(cl); return
         m_pr = re.match(r'^Ped\s+print\s+"([^"]*)"(?:\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\])?$', cl, re.I)
         if m_pr:
             txt_p = m_pr.group(1)
@@ -112,6 +275,16 @@ class PekapMiniWorld(tk.Toplevel):
             for idx_s, v_s in enumerate(seq):
                 self.timeline.append([tb + idx_s, f'Ped print "{v_s}" [{int(tx)} {int(ty)}]'])
                 if idx_s < dur: self.timeline.append([tb + idx_s + 1.0, 'Pid print'])
+            self.fire_hooks(cl); return
+        m_pk = list(re.finditer(r"\b(perdia|vpekrid|pekjump)(?:\s+([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I))
+        if m_pk and cl.lower().startswith("pektin"):
+            for mb in m_pk:
+                act_w = mb.group(1).lower()
+                val_w = float(mb.group(2)) if mb.group(2) else (12.0 if act_w == "pekjump" else 4.0)
+                k_nm = mb.group(3).strip().lower()
+                if act_w == "perdia": self.hold_binds[k_nm] = ("move", abs(val_w))
+                elif act_w == "vpekrid": self.hold_binds[k_nm] = ("move", -abs(val_w))
+                elif act_w == "pekjump": self.key_binds[k_nm] = ("jump", abs(val_w) * 7.5 if abs(val_w) < 5 else abs(val_w))
             self.fire_hooks(cl); return
         m_ch_n = re.match(r"^Ped\s+chel\s+([0-9]+)$", cl, re.I)
         if m_ch_n:
@@ -167,16 +340,38 @@ class PekapMiniWorld(tk.Toplevel):
             for it in due: self.run_line(it[1])
         w = max(300, self.cv.winfo_width())
         h = max(200, self.cv.winfo_height())
-        gy = h - 32
+        gy = h
         players = [o for o in self.objs.values() if o["kind"] == "Player"]
         for o in players:
             if not o.get("bot"):
-                if "a" in self.keys or "left" in self.keys: o["x"] -= 4
-                if "d" in self.keys or "right" in self.keys: o["x"] += 4
-                if "space" in self.keys and o["vy"] == 0: o["vy"] = 12
+                for k_act, (tp_b, val_b) in getattr(self, "hold_binds", {}).items():
+                    if k_act in self.keys and tp_b == "move":
+                        o["x"] += val_b
+                for k_act, (tp_b, val_b) in getattr(self, "key_binds", {}).items():
+                    if k_act in self.keys and tp_b == "jump" and o["vy"] == 0:
+                        o["vy"] = val_b
             o["y"] += o["vy"]; o["vy"] -= 0.7
-            if o["y"] <= 0: o["y"], o["vy"] = 0, 0
+            if o["y"] < -400: o["y"], o["vy"] = -400, 0
             o["x"] = max(4.0, min(float(w - o["w"] - 4), o["x"]))
+            for pl in [x for x in self.objs.values() if x.get("kind") == "Platform" and x.get("solid", True)]:
+                if o["x"] + o["w"] > pl["x"] and o["x"] < pl["x"] + pl["w"]:
+                    top_p = pl["y"] + pl["h"]
+                    if o["vy"] <= 0 and top_p - 8 <= o["y"] <= top_p + 12:
+                        o["y"], o["vy"] = top_p, 0.0
+        for o in self.objs.values():
+            if o.get("kind") == "Ball" and o.get("jbou", 0.0) > 0:
+                jb = o["jbou"]
+                o["x"] += o.get("vx", 0.0)
+                o["y"] += o["vy"]; o["vy"] -= 0.65
+                if o["y"] < -400: o["y"], o["vy"] = -400, 0
+                for pl in [x for x in self.objs.values() if x.get("kind") == "Platform" and x.get("solid", True)]:
+                    if o["x"] + o["w"] > pl["x"] and o["x"] < pl["x"] + pl["w"]:
+                        top_p = pl["y"] + pl["h"]
+                        if o["vy"] < 0 and top_p - 8 <= o["y"] <= top_p + 14:
+                            o["y"] = top_p
+                            o["vy"] = abs(o["vy"]) * jb if abs(o["vy"]) > 1.2 else 0.0
+                if o["x"] <= 4.0 or o["x"] + o["w"] >= w - 4.0:
+                    o["vx"] = -o.get("vx", 0.0) * jb
         for idx1 in range(len(players)):
             for idx2 in range(idx1 + 1, len(players)):
                 a, b = players[idx1], players[idx2]
@@ -186,7 +381,6 @@ class PekapMiniWorld(tk.Toplevel):
         self.cv.delete("all")
         ox = random.uniform(-self.shake_p, self.shake_p) if now < self.shake_end else 0
         oy = random.uniform(-self.shake_p, self.shake_p) if now < self.shake_end else 0
-        self.cv.create_line(0, gy + oy, w, gy + oy, fill="#ffffff", width=2)
         for name, o in self.objs.items():
             sx = o["x"] + ox; sy = gy - o["y"] - o["h"] + oy
             if o["kind"] == "Player":
@@ -197,6 +391,10 @@ class PekapMiniWorld(tk.Toplevel):
                     self.cv.create_line(cx - 8, sy + 18, cx + 8, sy + 18, fill="#ffffff", width=2)
                     self.cv.create_line(cx, sy + 40, cx - 6, sy + 54, fill="#ffffff", width=2)
                     self.cv.create_line(cx, sy + 40, cx + 6, sy + 54, fill="#ffffff", width=2)
+            elif o["kind"] == "Platform":
+                self.cv.create_rectangle(sx, sy, sx + o["w"], sy + o["h"], outline="#ffffff", fill="#111111", width=2)
+            elif o["kind"] == "Ball":
+                self.cv.create_oval(sx, sy, sx + o["w"], sy + o["h"], fill="#ffffff", outline="#ffffff")
             elif o["kind"] == "HP":
                 hp = max(0.0, min(100.0, o.get("hp", 100.0)))
                 self.cv.create_rectangle(sx, sy, sx + 120, sy + 16, outline="#ffffff", width=1.5)
@@ -227,8 +425,9 @@ tk.Button(top_bar, text="\u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u041
 tk.Button(top_bar, text="\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c", bg="#111111", fg="#ffffff", font=("Consolas", 11), relief="solid", bd=1, padx=10, pady=6,
           command=lambda: code_txt.delete("1.0", "end")).pack(side="right")
 
-code_txt = tk.Text(root, bg="#080808", fg="#ffffff", insertbackground="#ffffff", font=("Consolas", 13), relief="solid", bd=1)
+code_txt = tk.Text(root, bg="#080808", fg="#ffffff", insertbackground="#ffffff", font=("Consolas", 13), relief="solid", bd=1, undo=True, autoseparators=True, maxundo=-1)
 code_txt.pack(fill="both", expand=True, padx=10, pady=(4, 10))
 code_txt.insert("1.0", DEFAULT_CODE.strip())
+code_txt.edit_reset()
 
 root.mainloop()

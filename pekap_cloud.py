@@ -6058,7 +6058,7 @@ class PekapCloudWindow(QWidget):
     def run_world(self):
         w = PekapWorld(self.code_txt.toPlainText(), self.get_rules())
         w.setAttribute(Qt.WA_DeleteOnClose)
-        w.studio_win = self
+        w.studio_win = None
         w.custom_sprites = {}
         w.photo_links = {}
         w.show()

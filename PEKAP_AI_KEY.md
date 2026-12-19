@@ -1,5 +1,5 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (7315 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (7303 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
 - **Регистр глаголов строгий:** `Ped` (создать), `Pid` (удалить), `Dip` (действие). С маленькой буквы запрещено.
@@ -15,7 +15,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`Pedmir`, `Vamz`, `all`, `alt`, `an`, `bis`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `grand`, `hamal`, `ip`, `kapa`, `koja`, `kojacha`, `kriped`, `kripek`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `magpedy`, `mmb`, `mouse`, `nezogl`, `paslop`, `ped`, `pedmir`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `rched`, `recpek`, `reped`, `ridstof`, `rmb`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`Pedmir`, `Vamz`, `all`, `alt`, `an`, `bis`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `grand`, `hamal`, `ip`, `jbou`, `kapa`, `koja`, `kojacha`, `kriped`, `kripek`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `magpedy`, `mmb`, `mouse`, `nezogl`, `paslop`, `ped`, `pedmir`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `rched`, `recpek`, `reped`, `ridstof`, `rmb`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}

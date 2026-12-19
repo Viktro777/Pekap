@@ -6040,6 +6040,7 @@ class PekapCloudWindow(QWidget):
         self.code_txt.setPlainText(DEFAULT_CODE.strip())
         lay.addWidget(self.code_txt)
         self.worlds = []
+        self.linker = None
         self.dict_win = None
     def get_rules(self):
         return [[x.strip() for x in l.split('=', 1)] for l in ACTUAL_RULES.splitlines() if '=' in l]

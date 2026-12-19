@@ -6056,7 +6056,7 @@ class PekapCloudWindow(QWidget):
     def get_rules(self):
         return [[x.strip() for x in l.split('=', 1)] for l in ACTUAL_RULES.splitlines() if '=' in l]
     def run_world(self):
-        w = PekapWorld(self.code_txt.toPlainText(), self.get_rules())
+        w = PekapWorld(self.code_txt.toPlainText(), [])
         w.show()
         self.worlds.append(w)
     def open_dict(self):

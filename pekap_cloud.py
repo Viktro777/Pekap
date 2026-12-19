@@ -2,22 +2,22 @@ from PySide6.QtCore import qInstallMessageHandler
 qInstallMessageHandler(lambda *a: None)
 from PySide6.QtGui import QTextCursor
 # ==============================================================================
-# [ИНСТРУКЦИЯ ДЛЯ ЛЮБОГО ИИ / БОТА ПО ПРОЕКТУ PEKAP — ЧИТАТЬ ПЕРЕД ПРАВКАМИ!]
-# 1. НИКОГДА не переписывай этот файл с нуля. Делай только точечные замены.
-# 2. После ЛЮБОЙ правки кода обязательно проверяй синтаксис через ast.parse().
-# 3. Главные классы:
-#    - ThreadLinker: визуальный редактор ниточек (белые, оранжевые, синие нити).
-#    - PekapWorld: игровой движок (schedule_line, run_line, tick, paintEvent).
-#    - PekapBlackWhiteStudio: главное окно, отчёт понимаемости (update_report) и сейф.
-# 4. Главные законы языка PEKAP:
-#    - Регистр глаголов строгий: Ped (создать), Pid (удалить), Dip (действие).
-#    - Слои: Paslop {N} (строго в фигурных скобках). Chel всегда на слое {100} поверх всех, если не задано ниже.
-#    - Твёрдость: zogl (твёрдый), nezogl (прозрачный для прохождения, визуально не отличаются).
-#    - Нумерация: pekstand/1, pekbatch/1, bis/1 (вплотную через слэш).
-#    - Условия: pska -Событие- top top Действие_1 varysh Действие_2 (varysh = ИНАЧЕ, принадлежит только своему pska).
-#    - Состояния клавиш: koja (зажата), kapa (отжата), prepek(КЛАВИША).
-#    - Анимации: Hamal (цель параметры (секунды)).
-#    - Картинки: kripek "путь" (для объектов и действий), Kropid Объект Chel Grand [X Y] (в руку).
+# [\u0418\u041d\u0421\u0422\u0420\u0423\u041a\u0426\u0418\u042f \u0414\u041b\u042f \u041b\u042e\u0411\u041e\u0413\u041e \u0418\u0418 / \u0411\u041e\u0422\u0410 \u041f\u041e \u041f\u0420\u041e\u0415\u041a\u0422\u0423 PEKAP \u2014 \u0427\u0418\u0422\u0410\u0422\u042c \u041f\u0415\u0420\u0415\u0414 \u041f\u0420\u0410\u0412\u041a\u0410\u041c\u0418!]
+# 1. \u041d\u0418\u041a\u041e\u0413\u0414\u0410 \u043d\u0435 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u044b\u0432\u0430\u0439 \u044d\u0442\u043e\u0442 \u0444\u0430\u0439\u043b \u0441 \u043d\u0443\u043b\u044f. \u0414\u0435\u043b\u0430\u0439 \u0442\u043e\u043b\u044c\u043a\u043e \u0442\u043e\u0447\u0435\u0447\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u043d\u044b.
+# 2. \u041f\u043e\u0441\u043b\u0435 \u041b\u042e\u0411\u041e\u0419 \u043f\u0440\u0430\u0432\u043a\u0438 \u043a\u043e\u0434\u0430 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439 \u0441\u0438\u043d\u0442\u0430\u043a\u0441\u0438\u0441 \u0447\u0435\u0440\u0435\u0437 ast.parse().
+# 3. \u0413\u043b\u0430\u0432\u043d\u044b\u0435 \u043a\u043b\u0430\u0441\u0441\u044b:
+#    - ThreadLinker: \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0439 \u0440\u0435\u0434\u0430\u043a\u0442\u043e\u0440 \u043d\u0438\u0442\u043e\u0447\u0435\u043a (\u0431\u0435\u043b\u044b\u0435, \u043e\u0440\u0430\u043d\u0436\u0435\u0432\u044b\u0435, \u0441\u0438\u043d\u0438\u0435 \u043d\u0438\u0442\u0438).
+#    - PekapWorld: \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0434\u0432\u0438\u0436\u043e\u043a (schedule_line, run_line, tick, paintEvent).
+#    - PekapBlackWhiteStudio: \u0433\u043b\u0430\u0432\u043d\u043e\u0435 \u043e\u043a\u043d\u043e, \u043e\u0442\u0447\u0451\u0442 \u043f\u043e\u043d\u0438\u043c\u0430\u0435\u043c\u043e\u0441\u0442\u0438 (update_report) \u0438 \u0441\u0435\u0439\u0444.
+# 4. \u0413\u043b\u0430\u0432\u043d\u044b\u0435 \u0437\u0430\u043a\u043e\u043d\u044b \u044f\u0437\u044b\u043a\u0430 PEKAP:
+#    - \u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0433\u043b\u0430\u0433\u043e\u043b\u043e\u0432 \u0441\u0442\u0440\u043e\u0433\u0438\u0439: Ped (\u0441\u043e\u0437\u0434\u0430\u0442\u044c), Pid (\u0443\u0434\u0430\u043b\u0438\u0442\u044c), Dip (\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435).
+#    - \u0421\u043b\u043e\u0438: Paslop {N} (\u0441\u0442\u0440\u043e\u0433\u043e \u0432 \u0444\u0438\u0433\u0443\u0440\u043d\u044b\u0445 \u0441\u043a\u043e\u0431\u043a\u0430\u0445). Chel \u0432\u0441\u0435\u0433\u0434\u0430 \u043d\u0430 \u0441\u043b\u043e\u0435 {100} \u043f\u043e\u0432\u0435\u0440\u0445 \u0432\u0441\u0435\u0445, \u0435\u0441\u043b\u0438 \u043d\u0435 \u0437\u0430\u0434\u0430\u043d\u043e \u043d\u0438\u0436\u0435.
+#    - \u0422\u0432\u0451\u0440\u0434\u043e\u0441\u0442\u044c: zogl (\u0442\u0432\u0451\u0440\u0434\u044b\u0439), nezogl (\u043f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u044b\u0439 \u0434\u043b\u044f \u043f\u0440\u043e\u0445\u043e\u0436\u0434\u0435\u043d\u0438\u044f, \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e \u043d\u0435 \u043e\u0442\u043b\u0438\u0447\u0430\u044e\u0442\u0441\u044f).
+#    - \u041d\u0443\u043c\u0435\u0440\u0430\u0446\u0438\u044f: pekstand/1, pekbatch/1, bis/1 (\u0432\u043f\u043b\u043e\u0442\u043d\u0443\u044e \u0447\u0435\u0440\u0435\u0437 \u0441\u043b\u044d\u0448).
+#    - \u0423\u0441\u043b\u043e\u0432\u0438\u044f: pska -\u0421\u043e\u0431\u044b\u0442\u0438\u0435- top top \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_1 varysh \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_2 (varysh = \u0418\u041d\u0410\u0427\u0415, \u043f\u0440\u0438\u043d\u0430\u0434\u043b\u0435\u0436\u0438\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0432\u043e\u0435\u043c\u0443 pska).
+#    - \u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f \u043a\u043b\u0430\u0432\u0438\u0448: koja (\u0437\u0430\u0436\u0430\u0442\u0430), kapa (\u043e\u0442\u0436\u0430\u0442\u0430), prepek(\u041a\u041b\u0410\u0412\u0418\u0428\u0410).
+#    - \u0410\u043d\u0438\u043c\u0430\u0446\u0438\u0438: Hamal (\u0446\u0435\u043b\u044c \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b (\u0441\u0435\u043a\u0443\u043d\u0434\u044b)).
+#    - \u041a\u0430\u0440\u0442\u0438\u043d\u043a\u0438: kripek "\u043f\u0443\u0442\u044c" (\u0434\u043b\u044f \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439), Kropid \u041e\u0431\u044a\u0435\u043a\u0442 Chel Grand [X Y] (\u0432 \u0440\u0443\u043a\u0443).
 # ==============================================================================
 def _recolor_pm_swap_rb(pm, mode="to_red"):
     if pm is None or pm.isNull():
@@ -72,7 +72,7 @@ from PySide6.QtOpenGLWidgets import QOpenGLWidget
 _GLOBAL_PM_CACHE = {}
 def _resolve_pekap_photo(src):
     s = (src or "").strip().strip('"').strip("'")
-    m_sh = re.match(r"^\[фото:\s*([^\]]+)\]$", s, re.I)
+    m_sh = re.match(r"^\[\u0444\u043e\u0442\u043e:\s*([^\]]+)\]$", s, re.I)
     if m_sh:
         fn = m_sh.group(1).strip()
         for fld in ("PEKAP_Real_Chel", "PEKAP_P2_Sprites", "PEKAP_Sprites_PNG", "PEKAP_Anim_Chel", ""):
@@ -98,27 +98,27 @@ from PySide6.QtGui import QPainter, QColor, QPen, QPainterPath, QRadialGradient
 SAVE_STATE = r"D:\PEKAP\pekap_autosave.json"
 
 DEFAULT_RULES = [
-    ("Pedmir {w} {h}", "создает мир размером {w} на {h}"),
-    ("Ped Chel", "если пишется после Ped то создает на карту человечка"),
-    ("Ped Chel [{x} {y}]", "создает на карту человечка в координатах [{x} {y}]"),
-    ("Ped Chel {n}", "Создает в Pedmir {n} человечков"),
-    ("Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target}", "Создание ChelHP со H{hp}P по координатам [{x} {y}] и удаление {target} через ({sec}) секунд"),
-    ("Ped ChelHP H{hp}P [{x} {y}]", "создать полоску здоровья со значением {hp} в координатах [{x} {y}]"),
-    ("Ped ChelHP H{hp}P", "создать полоску здоровья со значением {hp}"),
-    ("Dip ChelHP H{hp}P", "изменить полоску здоровья на {hp} единиц"),
-    ("Pid {name}", "удалить объект {name}"),
-    ("print {text}", "вывести на экран {text}"),("Dip Dekped tusa {power} ({sec})", "тряска всего окна на экране мощностью {power} в течение ({sec}) секунд"),("Dip tusa {target} {power} ({sec})", "тряска объекта {target} мощностью {power} в течение ({sec}) секунд"),("Dip tusa {power} ({sec})", "тряска мира мощностью {power} в течение ({sec}) секунд")]
+    ("Pedmir {w} {h}", "\u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043c\u0438\u0440 \u0440\u0430\u0437\u043c\u0435\u0440\u043e\u043c {w} \u043d\u0430 {h}"),
+    ("Ped Chel", "\u0435\u0441\u043b\u0438 \u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435 Ped \u0442\u043e \u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0440\u0442\u0443 \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u0430"),
+    ("Ped Chel [{x} {y}]", "\u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0440\u0442\u0443 \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u0430 \u0432 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u0445 [{x} {y}]"),
+    ("Ped Chel {n}", "\u0421\u043e\u0437\u0434\u0430\u0435\u0442 \u0432 Pedmir {n} \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u043e\u0432"),
+    ("Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target}", "\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 ChelHP \u0441\u043e H{hp}P \u043f\u043e \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u043c [{x} {y}] \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435 {target} \u0447\u0435\u0440\u0435\u0437 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),
+    ("Ped ChelHP H{hp}P [{x} {y}]", "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u0441\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\u043c {hp} \u0432 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u0445 [{x} {y}]"),
+    ("Ped ChelHP H{hp}P", "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u0441\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\u043c {hp}"),
+    ("Dip ChelHP H{hp}P", "\u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u043d\u0430 {hp} \u0435\u0434\u0438\u043d\u0438\u0446"),
+    ("Pid {name}", "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}"),
+    ("print {text}", "\u0432\u044b\u0432\u0435\u0441\u0442\u0438 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d {text}"),("Dip Dekped tusa {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u0432\u0441\u0435\u0433\u043e \u043e\u043a\u043d\u0430 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),("Dip tusa {target} {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 {target} \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),("Dip tusa {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u043c\u0438\u0440\u0430 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434")]
 
 class CherknutDialog(QDialog):
     def __init__(self, word, existing, on_done):
         super().__init__()
-        self.setWindowTitle(f"Cherknut — Нарисуй: {word}")
+        self.setWindowTitle(f"Cherknut \u2014 \u041d\u0430\u0440\u0438\u0441\u0443\u0439: {word}")
         self.setFixedSize(300, 350)
         self.setStyleSheet("background:#000;color:#fff;font-family:Consolas,monospace")
         self.strokes = [list(s) for s in existing] if existing else []
         self.cur = []
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(f"Рисуй мышкой вид для «{word}»:"))
+        lay.addWidget(QLabel(f"\u0420\u0438\u0441\u0443\u0439 \u043c\u044b\u0448\u043a\u043e\u0439 \u0432\u0438\u0434 \u0434\u043b\u044f \u00ab{word}\u00bb:"))
         self.pad = QWidget(); self.pad.setFixedSize(276, 260)
         self.pad.paintEvent = self._paint_pad
         self.pad.mousePressEvent = self._mp
@@ -126,7 +126,7 @@ class CherknutDialog(QDialog):
         self.pad.mouseReleaseEvent = self._mr
         lay.addWidget(self.pad)
         row = QHBoxLayout()
-        b_clr = QPushButton("Очистить"); b_ok = QPushButton("Сохранить вид")
+        b_clr = QPushButton("\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c"); b_ok = QPushButton("\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0432\u0438\u0434")
         b_clr.setStyleSheet("background:#fff;color:#000;font-weight:bold;padding:5px")
         b_ok.setStyleSheet("background:#0088ff;color:#fff;font-weight:bold;padding:5px")
         row.addWidget(b_clr); row.addWidget(b_ok); lay.addLayout(row)
@@ -169,7 +169,7 @@ class ThreadLinker(QWidget):
         self._init_default_bots()
 
     def _init_default_bots(self):
-        base = ["создать объект", "полоска здоровья", "значение здоровья", "координаты [X Y]", "удалить объект", "вывести текст", "ждать время", "временная пауза в строке", "сколько секунд ждать. в случае если после dipaut", "Cherknut", "Условие: писать строго в -...- и при срабатывании внутри выполнить действие после top top", "[SPAWN] создать объект {name} в [{x} {y}]", "[DELETE] удалить объект {name}", "[HP_SET] задать здоровье {hp} объекту {name}", "[HP_ADD] изменить здоровье на {hp} у {name}", "[MOVE] сдвинуть объект {name} на [{x} {y}]", "[SIZE] изменить размер {name} на {n}"]
+        base = ["\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u043f\u043e\u043b\u043e\u0441\u043a\u0430 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f", "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f", "\u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b [X Y]", "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u0432\u044b\u0432\u0435\u0441\u0442\u0438 \u0442\u0435\u043a\u0441\u0442", "\u0436\u0434\u0430\u0442\u044c \u0432\u0440\u0435\u043c\u044f", "\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f \u043f\u0430\u0443\u0437\u0430 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435", "\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0435\u043a\u0443\u043d\u0434 \u0436\u0434\u0430\u0442\u044c. \u0432 \u0441\u043b\u0443\u0447\u0430\u0435 \u0435\u0441\u043b\u0438 \u043f\u043e\u0441\u043b\u0435 dipaut", "Cherknut", "\u0423\u0441\u043b\u043e\u0432\u0438\u0435: \u043f\u0438\u0441\u0430\u0442\u044c \u0441\u0442\u0440\u043e\u0433\u043e \u0432 -...- \u0438 \u043f\u0440\u0438 \u0441\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u043d\u0438\u0438 \u0432\u043d\u0443\u0442\u0440\u0438 \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043f\u043e\u0441\u043b\u0435 top top", "[SPAWN] \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u0432 [{x} {y}]", "[DELETE] \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}", "[HP_SET] \u0437\u0430\u0434\u0430\u0442\u044c \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 {hp} \u043e\u0431\u044a\u0435\u043a\u0442\u0443 {name}", "[HP_ADD] \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u043d\u0430 {hp} \u0443 {name}", "[MOVE] \u0441\u0434\u0432\u0438\u043d\u0443\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u043d\u0430 [{x} {y}]", "[SIZE] \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0440\u0430\u0437\u043c\u0435\u0440 {name} \u043d\u0430 {n}"]
         x = 20.0
         for t in base:
             self.bot_nodes.append({"text": t, "x": x, "y": 240.0})
@@ -238,7 +238,7 @@ class ThreadLinker(QWidget):
                 _cy_p = int(round(_po_c["y"]))
                 _res_p = f"[{_cx_p} {_cy_p}]"
                 QApplication.clipboard().setText(_res_p)
-                self.logs = (self.logs + [f"F9 — Скопировано PecPek: {_res_p}"])[-3:]
+                self.logs = (self.logs + [f"F9 \u2014 \u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e PecPek: {_res_p}"])[-3:]
                 self.update()
             return
         if e.key() in (Qt.Key_K, 1051) or e.nativeScanCode() == 37:
@@ -246,7 +246,7 @@ class ThreadLinker(QWidget):
             hs = getattr(self, "hover_seq", -1)
             hl = getattr(self, "hover_link", -1)
             if (0 <= hb < len(getattr(self, "blue_links", []))) or (0 <= hs < len(self.seq_links)) or (0 <= hl < len(self.links)):
-                pwd, ok = QInputDialog.getText(self, "Защита PEKAP", "Пароль для удаления нити:", QLineEdit.Password)
+                pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c \u0434\u043b\u044f \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u044f \u043d\u0438\u0442\u0438:", QLineEdit.Password)
                 if not ok or pwd.strip() != "70010071":
                     return
                 self._push_undo()
@@ -282,12 +282,12 @@ class ThreadLinker(QWidget):
             else:
                 words_avail = [n["text"].strip() for n in self.top_nodes if n.get("text", "").strip().lower() not in ("ped", "kripek", "cherknut")]
                 if not words_avail: return
-                w_nm, ok_w = QInputDialog.getItem(self, "Синяя ниточка (kripek)", "Выбери слово для привязки фото:", words_avail, 0, False)
+                w_nm, ok_w = QInputDialog.getItem(self, "\u0421\u0438\u043d\u044f\u044f \u043d\u0438\u0442\u043e\u0447\u043a\u0430 (kripek)", "\u0412\u044b\u0431\u0435\u0440\u0438 \u0441\u043b\u043e\u0432\u043e \u0434\u043b\u044f \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u0444\u043e\u0442\u043e:", words_avail, 0, False)
                 if not ok_w or not w_nm: return
                 word_node_idx = next((i for i, n in enumerate(self.top_nodes) if n["text"].strip() == w_nm), -1)
         w_nm = self.top_nodes[word_node_idx]["text"].strip()
         def_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pekbatch_vertical.png" if "batch" in w_nm.lower() else "pekstand_horizontal.png")
-        url_p, ok_p = QInputDialog.getText(self, f"Фото для «{w_nm}»", f"Вставь ссылку на фото или путь к файлу для «{w_nm}»:", text=def_path)
+        url_p, ok_p = QInputDialog.getText(self, f"\u0424\u043e\u0442\u043e \u0434\u043b\u044f \u00ab{w_nm}\u00bb", f"\u0412\u0441\u0442\u0430\u0432\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u0444\u043e\u0442\u043e \u0438\u043b\u0438 \u043f\u0443\u0442\u044c \u043a \u0444\u0430\u0439\u043b\u0443 \u0434\u043b\u044f \u00ab{w_nm}\u00bb:", text=def_path)
         if ok_p and url_p.strip():
             if not hasattr(self, "photo_links"): self.photo_links = {}
             self.photo_links[w_nm] = url_p.strip()
@@ -302,7 +302,7 @@ class ThreadLinker(QWidget):
         if j < 0 or j >= len(self.bot_nodes):
             return
         old_txt = self.bot_nodes[j]["text"]
-        new_txt, ok = QInputDialog.getText(self, "Редактировать описание команды", "Измени текст нижнего квадратика:", text=old_txt)
+        new_txt, ok = QInputDialog.getText(self, "\u0420\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b", "\u0418\u0437\u043c\u0435\u043d\u0438 \u0442\u0435\u043a\u0441\u0442 \u043d\u0438\u0436\u043d\u0435\u0433\u043e \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u043a\u0430:", text=old_txt)
         if ok and new_txt.strip() and new_txt.strip() != old_txt:
             self._push_undo()
             nt = new_txt.strip()
@@ -357,7 +357,7 @@ class ThreadLinker(QWidget):
                 if self._node_rect(n, True).contains(wp):
                     if any(i in g["top"] for g in self.groups): return
                     if any(lk[0] == i for lk in self.links):
-                        pwd, ok = QInputDialog.getText(self, "Защита PEKAP", "Пароль:", QLineEdit.Password)
+                        pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c:", QLineEdit.Password)
                         if not ok or pwd.strip() != "70010071": return
                     self._push_undo()
                     _del_w = self.top_nodes[i]["text"].strip()
@@ -373,7 +373,7 @@ class ThreadLinker(QWidget):
                 if self._node_rect(n, False).contains(wp):
                     if any(j in g["bot"] for g in self.groups): return
                     if any(lk[1] == j for lk in self.links):
-                        pwd, ok = QInputDialog.getText(self, "Защита PEKAP", "Пароль:", QLineEdit.Password)
+                        pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c:", QLineEdit.Password)
                         if not ok or pwd.strip() != "70010071": return
                     self._push_undo(); self.bot_nodes.pop(j)
                     self.links = [(a, b - (1 if b > j else 0)) for a, b in self.links if b != j]
@@ -597,7 +597,7 @@ class ThreadLinker(QWidget):
                             p.drawPath(pth)
                     p.restore()
                     p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen); p.drawRect(QRectF(px + 66, py, 20, 20))
-                    p.setPen(QPen(QColor("#ffffff"), 1.5)); p.drawText(QRectF(px + 66, py, 20, 20), Qt.AlignCenter, "✎"); p.setBrush(Qt.NoBrush)
+                    p.setPen(QPen(QColor("#ffffff"), 1.5)); p.drawText(QRectF(px + 66, py, 20, 20), Qt.AlignCenter, "\u270e"); p.setBrush(Qt.NoBrush)
                 w_orig = self.top_nodes[ti]["text"].strip()
                 if not is_b and bi < len(self.top_nodes) and "kripek" in self.top_nodes[bi]["text"].lower():
                     same_k = [k_i for k_i, (a_i, b_i, ib_i) in enumerate(getattr(self, "blue_links", [])) if not ib_i and b_i == bi]
@@ -606,7 +606,7 @@ class ThreadLinker(QWidget):
                     p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen)
                     p.drawRect(QRectF(bx_e, by_e, 22, 22))
                     p.setPen(QPen(QColor("#ffffff"), 1.5))
-                    p.drawText(QRectF(bx_e, by_e, 22, 22), Qt.AlignCenter, "✎")
+                    p.drawText(QRectF(bx_e, by_e, 22, 22), Qt.AlignCenter, "\u270e")
                     p.setBrush(Qt.NoBrush)
                     img_u = getattr(self, "photo_links", {}).get(w_orig) or getattr(self, "photo_links", {}).get(w_orig.lower(), "")
                     if img_u:
@@ -619,7 +619,7 @@ class ThreadLinker(QWidget):
         for idx, n in enumerate(self.top_nodes):
             p.setPen(QPen(QColor("#ffffff"), 3 if (self.sel_node == ("top", idx) or ("top", idx) in self.multi_sel) else 1))
             r = self._node_rect(n, True); p.drawRect(r); p.drawText(r, Qt.AlignCenter, n["text"])
-            is_spawn_obj = n.get("blue_pin") or any(self.top_nodes[a]["text"] == "Ped" and b == idx for a, b in self.seq_links) or any(ti == idx and "создат" in self.bot_nodes[bi]["text"].lower() for ti, bi in self.links if bi < len(self.bot_nodes))
+            is_spawn_obj = n.get("blue_pin") or any(self.top_nodes[a]["text"] == "Ped" and b == idx for a, b in self.seq_links) or any(ti == idx and "\u0441\u043e\u0437\u0434\u0430\u0442" in self.bot_nodes[bi]["text"].lower() for ti, bi in self.links if bi < len(self.bot_nodes))
             if is_spawn_obj:
                 p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen); p.drawEllipse(QPointF(r.center().x(), r.top()), 4, 4); p.setBrush(Qt.NoBrush); p.setPen(QPen(QColor("#ffffff"), 1))
             if n.get("force_pin") or n["text"].startswith("(") or n["text"].startswith("[") or (not self.lookup_mem(n["text"]) and not any(lk[0] == idx for lk in self.links)):
@@ -717,7 +717,7 @@ class PekapAnimMedia:
 class PekapWorld(QWidget):
     def __init__(self, code, rules_list):
         super().__init__()
-        self.setWindowTitle("PEKAP — ИГРОВОЙ МИР")
+        self.setWindowTitle("PEKAP \u2014 \u0418\u0413\u0420\u041e\u0412\u041e\u0419 \u041c\u0418\u0420")
         self.setFixedSize(800, 500)
         self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True); self._hover_pos = QPointF(-999, -999)
         self.vars, self.objs, self.event_hooks, self.keys, self.logs, self.shake_t, self.shake_p, self.start_time, self.timeline, self.print_q = {}, {}, [], set(), [], 0, 0.0, time.monotonic(), [], []
@@ -747,7 +747,7 @@ class PekapWorld(QWidget):
                     changed = True
             if not changed:
                 break
-        # Разворачиваем многострочные циклы: Reped ... Reped N (или бесконечный Reped)
+        # \u0420\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u043c \u043c\u043d\u043e\u0433\u043e\u0441\u0442\u0440\u043e\u0447\u043d\u044b\u0435 \u0446\u0438\u043a\u043b\u044b: Reped ... Reped N (\u0438\u043b\u0438 \u0431\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 Reped)
         out_rep = []
         in_blk = False
         blk_lines = []
@@ -806,7 +806,7 @@ class PekapWorld(QWidget):
     def enter_room(self, room_name):
         rk = room_name.strip().strip("()").strip().lower()
         if rk not in self.rooms:
-            self.logs = (self.logs + [f"Комната ({room_name}) не найдена!"])[-3:]
+            self.logs = (self.logs + [f"\u041a\u043e\u043c\u043d\u0430\u0442\u0430 ({room_name}) \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u0430!"])[-3:]
             return
         orig_nm, r_lines = self.rooms[rk]
         self.current_room = orig_nm
@@ -837,7 +837,7 @@ class PekapWorld(QWidget):
                 o, p = tok.split(".", 1)
                 return str(self.objs.get(o, {}).get(p, 0))
             return str(self.vars.get(tok, tok))
-        clean = re.sub(r"[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_.]*(?:/\d+)?", repl, str(expr))
+        clean = re.sub(r"[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_.]*(?:/\d+)?", repl, str(expr))
         try: return float(eval(clean, {"__builtins__": None}, {}))
         except Exception: return 0.0
 
@@ -971,10 +971,10 @@ class PekapWorld(QWidget):
         m_tail = re.search(r"\bReped(?:\s+(\d+))?\s*$", s, re.I)
         if not m_tail:
             return False
-        # Если в строке только одно слово "Reped" без тела — не цикл
+        # \u0415\u0441\u043b\u0438 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0434\u043d\u043e \u0441\u043b\u043e\u0432\u043e "Reped" \u0431\u0435\u0437 \u0442\u0435\u043b\u0430 \u2014 \u043d\u0435 \u0446\u0438\u043a\u043b
         if m_tail.start() == 0:
             return False
-        cnt = int(m_tail.group(1)) if m_tail.group(1) is not None else -1  # -1 = бесконечный цикл
+        cnt = int(m_tail.group(1)) if m_tail.group(1) is not None else -1  # -1 = \u0431\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 \u0446\u0438\u043a\u043b
         before = s[:m_tail.start()].strip()
         prefix = ""
         m_open = re.search(r"\bReped\b", before, re.I)
@@ -993,14 +993,14 @@ class PekapWorld(QWidget):
         if prefix:
             self.schedule_line(prefix)
 
-        # Вычисляем длительность одной итерации цикла (сумма dipaut / Seksha внутри body, минимум 0.05 сек)
+        # \u0412\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u043c \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043e\u0434\u043d\u043e\u0439 \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0438 \u0446\u0438\u043a\u043b\u0430 (\u0441\u0443\u043c\u043c\u0430 dipaut / Seksha \u0432\u043d\u0443\u0442\u0440\u0438 body, \u043c\u0438\u043d\u0438\u043c\u0443\u043c 0.05 \u0441\u0435\u043a)
         step_dur = 0.0
         for m_d in re.finditer(r"\b(?:dipaut|seksha)\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)", body, re.I):
             step_dur += float(m_d.group(1).replace(",", "."))
         if step_dur <= 0.01:
             step_dur = 0.15
 
-        # Очищаем хвостовой dipaut из самого тела итерации, чтобы не плодить пустые паузы
+        # \u041e\u0447\u0438\u0449\u0430\u0435\u043c \u0445\u0432\u043e\u0441\u0442\u043e\u0432\u043e\u0439 dipaut \u0438\u0437 \u0441\u0430\u043c\u043e\u0433\u043e \u0442\u0435\u043b\u0430 \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0438, \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043f\u043b\u043e\u0434\u0438\u0442\u044c \u043f\u0443\u0441\u0442\u044b\u0435 \u043f\u0430\u0443\u0437\u044b
         body_clean = re.sub(r"\s*\b(?:dipaut|seksha)\s*\(\s*[0-9]+(?:[.,][0-9]+)?\s*\)\s*$", "", body, flags=re.I).strip()
         if not body_clean:
             return True
@@ -1014,7 +1014,7 @@ class PekapWorld(QWidget):
                 else:
                     self.timeline.append([now_t + delay_i, body_clean, delay_i])
         else:
-            # Бесконечный цикл Reped (планируем следующий виток через step_dur)
+            # \u0411\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 \u0446\u0438\u043a\u043b Reped (\u043f\u043b\u0430\u043d\u0438\u0440\u0443\u0435\u043c \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0432\u0438\u0442\u043e\u043a \u0447\u0435\u0440\u0435\u0437 step_dur)
             self.schedule_line(body_clean)
             self.timeline.append([time.monotonic() + step_dur, f"{body_clean} dipaut ({step_dur}) Reped", step_dur])
         return True
@@ -1378,7 +1378,7 @@ class PekapWorld(QWidget):
     def run_line(self, line):
         if not line.lstrip().lower().startswith("pska"):
             line = self._eval_lovilof(line)
-        _m_direct_col = re.match(r"^(?:Dip\s+)?([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?)(?:\s+\[[^\]]+\]|\s+(?:ip|an|dt|Dipant)\s+[0-9.-]+|\s+(?:zogl|nezogl))*\s+sPektr\s+(#[0-9A-Fa-f]{3,8})\s*$", line.strip(), re.I)
+        _m_direct_col = re.match(r"^(?:Dip\s+)?([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)(?:\s+\[[^\]]+\]|\s+(?:ip|an|dt|Dipant)\s+[0-9.-]+|\s+(?:zogl|nezogl))*\s+sPektr\s+(#[0-9A-Fa-f]{3,8})\s*$", line.strip(), re.I)
         if _m_direct_col:
             _t_dc = _m_direct_col.group(1).strip().lower()
             _c_dc = _m_direct_col.group(2).strip()
@@ -1599,7 +1599,7 @@ class PekapWorld(QWidget):
                     if _rimg: _obc["_rched_img"] = _rimg
                     if _rcol_m: _obc["_rched_col"] = _rcol_m
                     if _lrc <= 0: _obc.pop("_rched_pts", None)
-                    self.logs = (self.logs + [f"RChed РАБОТАЕТ: длина={_lrc}, Speklo={int(_al_rc*100)}%, цвет={_rcol_m or _obc.get('color', '#fff')}"])[-3:]
+                    self.logs = (self.logs + [f"RChed \u0420\u0410\u0411\u041e\u0422\u0410\u0415\u0422: \u0434\u043b\u0438\u043d\u0430={_lrc}, Speklo={int(_al_rc*100)}%, \u0446\u0432\u0435\u0442={_rcol_m or _obc.get('color', '#fff')}"])[-3:]
             self.fire_hooks(cl); return
         m_krw = re.match(r"^(?:Dip *)?([^ ]+) +krowa(?: *\[ *(-?[0-9.]+) +(-?[0-9.]+) *\]| +(-?[0-9.]+))?$", cl, re.I)
         if m_krw:
@@ -1645,7 +1645,7 @@ class PekapWorld(QWidget):
                     ob_b["vx"] = dir_c * spd_b
                     ob_b["vy"] = 2.5
             self.fire_hooks(cl); return
-        m_var_eq = re.match(r"^([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?)\s*=\s*(.+)$", cl)
+        m_var_eq = re.match(r"^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\s*=\s*(.+)$", cl)
         if m_var_eq and not cl.lower().startswith(("grand", "peregrand", "jbou", "tenbis", "pska", "ped", "pid", "dip")):
             v_nm = " ".join(m_var_eq.group(1).split())
             v_val = self.calc(m_var_eq.group(2))
@@ -1861,7 +1861,7 @@ class PekapWorld(QWidget):
             self.shake_p = float(m_dk.group(1)); self.shake_end = time.monotonic() + float(m_dk.group(2)); self.shake_t = 1; self.shake_win = True; return
         m_pr_add = re.match(r'^(?:Ped\s+)?print\s+"([^"]*)"(.*)$', cl, re.I)
         if m_pr_add:
-            txt_p = re.sub(r"\{?([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?)\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), m_pr_add.group(1))
+            txt_p = re.sub(r"\{?([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), m_pr_add.group(1))
             rest_pr = m_pr_add.group(2)
             m_pxy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest_pr)
             m_pdip = re.search(r"\bDipant\s+([0-9.]+)", rest_pr, re.I)
@@ -1894,7 +1894,7 @@ class PekapWorld(QWidget):
                 k_o_str = ma_o.group(3).strip().lower()
                 self._obj_binds.setdefault(k_o_str, set()).add(ob_nm_pk)
                 self._obj_actions.setdefault(ob_nm_pk, {})[k_o_str] = (act_w, val_o, bool(ma_o.group(4)))
-            for m_ms_o in re.finditer(r"(?:(perdia|vpekrid|prisel|pekjump)\s+)?prepek\s*\(\s*(?:mouse|мышь)\s*([0-9.]+)?\s*\)", rest_opk, re.I):
+            for m_ms_o in re.finditer(r"(?:(perdia|vpekrid|prisel|pekjump)\s+)?prepek\s*\(\s*(?:mouse|\u043c\u044b\u0448\u044c)\s*([0-9.]+)?\s*\)", rest_opk, re.I):
                 if not hasattr(self, "_mouse_idle_binds"): self._mouse_idle_binds = []
                 _m_act = (m_ms_o.group(1) or "all").strip().lower()
                 _m_sec = float(m_ms_o.group(2)) if m_ms_o.group(2) else 3.0
@@ -2258,7 +2258,7 @@ class PekapWorld(QWidget):
         desc, vals = self.match_user_rule(cl)
         if desc:
             dl = desc.lower()
-            if "воспроизвести звук" in dl:
+            if "\u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a" in dl:
                 import winsound
                 snd = vals.get("file", "").strip('"')
                 if snd and os.path.exists(snd):
@@ -2266,30 +2266,30 @@ class PekapWorld(QWidget):
                 else:
                     winsound.MessageBeep(winsound.MB_OK)
                 self.fire_hooks(cl); return
-            if "перетаскивать" in dl:
+            if "\u043f\u0435\u0440\u0435\u0442\u0430\u0441\u043a\u0438\u0432\u0430\u0442\u044c" in dl:
                 tgt = vals.get("target", "")
                 for k_o, obj in self.objs.items():
                     if tgt.lower() in k_o.lower(): obj["draggable"] = True
                 self.fire_hooks(cl); return
-            if "алхимия" in dl:
+            if "\u0430\u043b\u0445\u0438\u043c\u0438\u044f" in dl:
                 if not hasattr(self, "alchemy_recipes"): self.alchemy_recipes = []
                 self.alchemy_recipes.append((vals.get("a", "").lower(), vals.get("b", "").lower(), vals.get("c", "")))
                 self.fire_hooks(cl); return
 
-            if "тряск" in dl and "power" in vals:
-                self.shake_p = self.calc(vals["power"]); self.shake_end = time.monotonic() + self.calc(vals.get("sec", 1)); self.shake_t = 1; self.shake_win = ("dekped" in cl.lower() or "windows" in dl or "окна" in dl); self.shake_obj = vals.get("target", ""); return
-            if ("окно" in dl or "мир" in dl) and "w" in vals and "h" in vals:
+            if "\u0442\u0440\u044f\u0441\u043a" in dl and "power" in vals:
+                self.shake_p = self.calc(vals["power"]); self.shake_end = time.monotonic() + self.calc(vals.get("sec", 1)); self.shake_t = 1; self.shake_win = ("dekped" in cl.lower() or "windows" in dl or "\u043e\u043a\u043d\u0430" in dl); self.shake_obj = vals.get("target", ""); return
+            if ("\u043e\u043a\u043d\u043e" in dl or "\u043c\u0438\u0440" in dl) and "w" in vals and "h" in vals:
                 self.setFixedSize(int(self.calc(vals["w"])), int(self.calc(vals["h"]))); return
-            if "полоск" in dl and "hp" in vals:
+            if "\u043f\u043e\u043b\u043e\u0441\u043a" in dl and "hp" in vals:
                 val = self.calc(vals["hp"]); self.vars["hp"] = val
                 cur = self.objs.get("ChelHP", {"x": 250.0, "y": 150.0, "w": 120.0, "h": 16.0, "vy": 0.0, "kind": "HP"})
                 if "x" in vals and "y" in vals: cur["x"], cur["y"] = self.calc(vals["x"]), self.calc(vals["y"])
                 cur["hp"] = val; self.objs["ChelHP"] = cur; self.fire_hooks(cl); return
-            if ("игрок" in dl or "челов" in dl) and "n" in vals:
+            if ("\u0438\u0433\u0440\u043e\u043a" in dl or "\u0447\u0435\u043b\u043e\u0432" in dl) and "n" in vals:
                 for i in range(int(self.calc(vals["n"]))):
                     self.objs[f"chel_{i+1}"] = {"x": 40.0 + (i % 15) * 28.0, "y": (i // 15) * 60.0, "w": 28.0, "h": 56.0, "vy": 0.0, "kind": "Player", "bot": (i > 0), "dir": 1, "ai": 30 + i * 5}
                 self.fire_hooks(cl); return
-            if "игрок" in dl or "человеч" in dl:
+            if "\u0438\u0433\u0440\u043e\u043a" in dl or "\u0447\u0435\u043b\u043e\u0432\u0435\u0447" in dl:
                 if not re.search(r"\bPed\b", cl):
                     self.fire_hooks(cl); return
                 x = self.calc(vals.get("x", 150)); y = self.calc(vals.get("y", 0))
@@ -2310,7 +2310,7 @@ class PekapWorld(QWidget):
                 }
                 self._autoload_anime_60fps(k_pl)
                 self.fire_hooks(cl); return
-            if "удалить" in dl and ("name" in vals or "target" in vals):
+            if "\u0443\u0434\u0430\u043b\u0438\u0442\u044c" in dl and ("name" in vals or "target" in vals):
                 t = vals.get("name", vals.get("target", ""))
                 if t.lower() == "chelhp": self.objs.pop("ChelHP", None)
                 elif t.lower() == "chel": [self.objs.pop(k, None) for k in list(self.objs) if k.lower().startswith("chel")]
@@ -2319,7 +2319,7 @@ class PekapWorld(QWidget):
                     for _k_del, _v_del in list(self.objs.items()):
                         if _v_del.get("tag", "").lower() == t.lower(): self.objs.pop(_k_del, None)
                 self.fire_hooks(cl); return
-            if "вывести" in dl and "text" in vals:
+            if "\u0432\u044b\u0432\u0435\u0441\u0442\u0438" in dl and "text" in vals:
                 self.logs = (self.logs + [vals["text"].strip('"')])[-5:]; return
 
     def closeEvent(self, e):
@@ -2394,7 +2394,7 @@ class PekapWorld(QWidget):
         if due:
             self.timeline = [item for item in self.timeline if now < item[0]]
             for item in due: self.schedule_line(item[1])
-        # Удар ладонью (Drak) по шарикам bis и упругим объектам для ВСЕХ игроков (Chel, Chel_1...)
+        # \u0423\u0434\u0430\u0440 \u043b\u0430\u0434\u043e\u043d\u044c\u044e (Drak) \u043f\u043e \u0448\u0430\u0440\u0438\u043a\u0430\u043c bis \u0438 \u0443\u043f\u0440\u0443\u0433\u0438\u043c \u043e\u0431\u044a\u0435\u043a\u0442\u0430\u043c \u0434\u043b\u044f \u0412\u0421\u0415\u0425 \u0438\u0433\u0440\u043e\u043a\u043e\u0432 (Chel, Chel_1...)
         for _hk_pl, _ho in list(self.objs.items()):
             if _ho.get("kind") != "Player": continue
             _h_until = _ho.get("drak_until", getattr(self, "drak_until", 0.0) if _hk_pl == "chel" else 0.0)
@@ -2418,7 +2418,7 @@ class PekapWorld(QWidget):
                             if _hk_pl == "chel": self._swing_hit_done = True
                             break
 
-        # Универсальная упругость jbou (с точным потолком jbou [ip Y] и защитой от пролёта сквозь стены/полы при jbou > 1)
+        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u0443\u043f\u0440\u0443\u0433\u043e\u0441\u0442\u044c jbou (\u0441 \u0442\u043e\u0447\u043d\u044b\u043c \u043f\u043e\u0442\u043e\u043b\u043a\u043e\u043c jbou [ip Y] \u0438 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u0441\u043a\u0432\u043e\u0437\u044c \u0441\u0442\u0435\u043d\u044b/\u043f\u043e\u043b\u044b \u043f\u0440\u0438 jbou > 1)
         for _jb_k, _jbo in list(self.objs.items()):
             if _jbo.get("static"): continue
             _jb_val = float(_jbo.get("jbou", 0.0))
@@ -2445,14 +2445,14 @@ class PekapWorld(QWidget):
                         return min(38.0, (2.0 * 0.65 * _dh) ** 0.5)
                     return min(38.0, abs(float(cur_vy)) * float(eff_coef))
 
-                # Отскок от нижнего пола y=0
+                # \u041e\u0442\u0441\u043a\u043e\u043a \u043e\u0442 \u043d\u0438\u0436\u043d\u0435\u0433\u043e \u043f\u043e\u043b\u0430 y=0
                 if _jbo.get("kind") != "Player" and _jbo["y"] <= 0.0 and _jbo.get("vy", 0.0) <= 0.0:
                     _jbo["y"] = 0.0
                     _bvy = _calc_bounce_vy(0.0, _jbo.get("vy", 0.0), _jb_val, _jb_tgt_y)
                     _jbo["vy"] = _bvy if (_jb_tgt_y is not None or _bvy > 1.2) else 0.0
                     _jbo["_last_bounce_t"] = time.monotonic()
 
-                # Анти-туннельная проверка по отрезку [_prev_y -> _jbo["y"]] и боковым стенкам zogl!
+                # \u0410\u043d\u0442\u0438-\u0442\u0443\u043d\u043d\u0435\u043b\u044c\u043d\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043f\u043e \u043e\u0442\u0440\u0435\u0437\u043a\u0443 [_prev_y -> _jbo["y"]] \u0438 \u0431\u043e\u043a\u043e\u0432\u044b\u043c \u0441\u0442\u0435\u043d\u043a\u0430\u043c zogl!
                 for _pl_j in self.objs.values():
                     if _pl_j is _jbo or not _pl_j.get("solid") or _pl_j.get("kind") not in ("Platform", "Shape", "Ball"):
                         continue
@@ -2461,7 +2461,7 @@ class PekapWorld(QWidget):
                     _eff_jb = max(_jb_val, float(_pl_j.get("jbou", 0.0)))
                     _eff_tgt = _jb_tgt_y if _jb_tgt_y is not None else _pl_j.get("_jbou_target_y", None)
 
-                    # 1) Падение сверху на крышку платформы (swept-пересечение _py2)
+                    # 1) \u041f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441\u0432\u0435\u0440\u0445\u0443 \u043d\u0430 \u043a\u0440\u044b\u0448\u043a\u0443 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b (swept-\u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0435 _py2)
                     if (_jbo["x"] + _jw > _px1 + 2.0) and (_jbo["x"] < _px2 - 2.0):
                         if _jbo.get("vy", 0.0) <= 0.0 and _prev_y >= _py2 - 6.0 and _jbo["y"] <= _py2 + 4.0:
                             _jbo["y"] = _py2 + 0.5
@@ -2479,7 +2479,7 @@ class PekapWorld(QWidget):
                             else:
                                 _jbo["vy"] = 0.0
                             continue
-                        # 2) Удар снизу в потолок платформы
+                        # 2) \u0423\u0434\u0430\u0440 \u0441\u043d\u0438\u0437\u0443 \u0432 \u043f\u043e\u0442\u043e\u043b\u043e\u043a \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b
                         if _jbo.get("vy", 0.0) > 0.0 and (_prev_y + _jh) <= _py1 + 6.0 and (_jbo["y"] + _jh) >= _py1 - 2.0:
                             _jbo["y"] = _py1 - _jh - 0.5
                             _jbo["vy"] = -abs(_jbo["vy"]) * max(0.4, min(1.1, _eff_jb or 0.7))
@@ -2491,7 +2491,7 @@ class PekapWorld(QWidget):
                                 self._frame_hits.add(_pair_k)
                             continue
 
-                    # 3) Удар сбоку в стену (pekbatch / zogl) — защита от пролёта насквозь при большой скорости!
+                    # 3) \u0423\u0434\u0430\u0440 \u0441\u0431\u043e\u043a\u0443 \u0432 \u0441\u0442\u0435\u043d\u0443 (pekbatch / zogl) \u2014 \u0437\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u043d\u0430\u0441\u043a\u0432\u043e\u0437\u044c \u043f\u0440\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438!
                     if (_jbo["y"] + _jh > _py1 + 3.0) and (_jbo["y"] < _py2 - 3.0):
                         if _jbo.get("vx", 0.0) > 0.0 and (_prev_x + _jw) <= _px1 + 8.0 and (_jbo["x"] + _jw) >= _px1:
                             _jbo["x"] = _px1 - _jw - 0.5
@@ -2658,7 +2658,7 @@ class PekapWorld(QWidget):
                                 o["x"] = bx2 - pad_b
                             o["vx"] = 0.0
 
-        # Обновляем мировые координаты предметов в руке (grand_items) для честных коллизий ~>
+        # \u041e\u0431\u043d\u043e\u0432\u043b\u044f\u0435\u043c \u043c\u0438\u0440\u043e\u0432\u044b\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u043e\u0432 \u0432 \u0440\u0443\u043a\u0435 (grand_items) \u0434\u043b\u044f \u0447\u0435\u0441\u0442\u043d\u044b\u0445 \u043a\u043e\u043b\u043b\u0438\u0437\u0438\u0439 ~>
         if getattr(self, "grand_items", None) and "chel" in self.objs:
             _pl_g = self.objs["chel"]
             _dh_g = -1.0 if getattr(self, "_last_move_key", "d") == "a" else 1.0
@@ -2671,7 +2671,7 @@ class PekapWorld(QWidget):
                 _cy_i = _pl_g["y"] + _pl_g["h"] * (1.0 - _py_g) - _gi_v.get("oy", _def_oy)
                 _gi_v["_wx"] = _cx_i - _gw_i * 0.5
                 _gi_v["_wy"] = _cy_i - _gh_i * 0.5
-        # Универсальная обработка стрелочки ~> (действие при соприкосновении любых двух объектов A ~> B или игрока с объектом)
+        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u0441\u0442\u0440\u0435\u043b\u043e\u0447\u043a\u0438 ~> (\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043f\u0440\u0438 \u0441\u043e\u043f\u0440\u0438\u043a\u043e\u0441\u043d\u043e\u0432\u0435\u043d\u0438\u0438 \u043b\u044e\u0431\u044b\u0445 \u0434\u0432\u0443\u0445 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 A ~> B \u0438\u043b\u0438 \u0438\u0433\u0440\u043e\u043a\u0430 \u0441 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u043c)
         for ev_c, act_c in list(getattr(self, "event_hooks", [])):
             if "~>" not in ev_c or "prepek(" in ev_c.lower():
                 continue
@@ -2711,7 +2711,7 @@ class PekapWorld(QWidget):
             pl_a = self.objs.get(who_k)
             if not pl_a:
                 continue
-            # Проверка направления, если указано vpekrid или perdia
+            # \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f, \u0435\u0441\u043b\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043e vpekrid \u0438\u043b\u0438 perdia
             if "dipma" in ll:
                 if pl_a.get("move_dir", 0) != 0:
                     continue
@@ -2720,7 +2720,7 @@ class PekapWorld(QWidget):
                     continue
                 if "perdia" in ll and (pl_a.get("move_dir", 0) < 0 or pl_a.get("_last_dir", "d") == "a"):
                     continue
-            # Проверка состояния/действия (Prisel, Drak, pekjump)
+            # \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f/\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f (Prisel, Drak, pekjump)
             act_ok = True
             if "prisel" in ll:
                 act_ok = bool(pl_a.get("crouching", False))
@@ -2731,7 +2731,7 @@ class PekapWorld(QWidget):
                 act_ok = (abs(float(pl_a.get("vy", 0.0))) > 0.25 or float(pl_a.get("y", 0.0)) > 45.0)
             if not act_ok:
                 continue
-            # Если слева от ~> указан конкретный объект (например bis/2), проверяем пересечение его квадрата с целью:
+            # \u0415\u0441\u043b\u0438 \u0441\u043b\u0435\u0432\u0430 \u043e\u0442 ~> \u0443\u043a\u0430\u0437\u0430\u043d \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u043e\u0431\u044a\u0435\u043a\u0442 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 bis/2), \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0435 \u0435\u0433\u043e \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0430 \u0441 \u0446\u0435\u043b\u044c\u044e:
             m_src_tag = re.search(r"\b((?:bis|pekstand|pekbatch)/\d+)\b", ll)
             src_tag = m_src_tag.group(1) if m_src_tag else ""
             if src_tag:
@@ -2816,7 +2816,7 @@ class PekapWorld(QWidget):
                 if not _in_gr_z:
                     self._xy_cd[ev_c] = False
                 continue
-            m_ev_var = re.match(r"^([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?)\s*(==|=|!=|>=|<=|>|<)\s*(.+)$", ev_c.strip())
+            m_ev_var = re.match(r"^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\s*(==|=|!=|>=|<=|>|<)\s*(.+)$", ev_c.strip())
             if m_ev_var and "~>" not in ev_c and "[" not in ev_c:
                 _vn_e = " ".join(m_ev_var.group(1).split())
                 _op_e = m_ev_var.group(2)
@@ -2873,7 +2873,7 @@ class PekapWorld(QWidget):
                     if _elapsed_m >= _mb["sec"]:
                         if not _mb["active"]:
                             _mb["active"] = True
-                            self.logs = (self.logs + [f"Мышь ({_mb['sec']:.0f}с): управление {_mb['target']} курсором!"])[-3:]
+                            self.logs = (self.logs + [f"\u041c\u044b\u0448\u044c ({_mb['sec']:.0f}\u0441): \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 {_mb['target']} \u043a\u0443\u0440\u0441\u043e\u0440\u043e\u043c!"])[-3:]
                         _t_nm = _mb["target"]
                         _md = _mb["mode"]
                         for _ok_m, _ob_m in self.objs.items():
@@ -3045,7 +3045,7 @@ class PekapWorld(QWidget):
         if e.nativeScanCode() == 29 or e.key() == Qt.Key_Control: kn = "ctrl"
         elif e.nativeScanCode() == 30: kn = "a"
 
-        # Игнорируем любые неназначенные в коде клавиши!
+        # \u0418\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u0435\u043c \u043b\u044e\u0431\u044b\u0435 \u043d\u0435\u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044b\u0435 \u0432 \u043a\u043e\u0434\u0435 \u043a\u043b\u0430\u0432\u0438\u0448\u0438!
         if not self._is_bound_key(kn, e.nativeScanCode()):
             return
 
@@ -3316,7 +3316,7 @@ class PekapWorld(QWidget):
                 p.setOpacity(1.0)
                 p.setRenderHint(QPainter.Antialiasing, True)
                 p.setPen(QPen(QColor("#38bdf8"), 1.2))
-                p.drawText(14, 24, f"RChed АКТИВЕН: точек={len(_rpts)}, цвет={_rcol.name()}")
+                p.drawText(14, 24, f"RChed \u0410\u041a\u0422\u0418\u0412\u0415\u041d: \u0442\u043e\u0447\u0435\u043a={len(_rpts)}, \u0446\u0432\u0435\u0442={_rcol.name()}")
                 _base_sz = max(3.0, min(float(_rpts[-1][2] if len(_rpts[-1]) > 2 else w), float(_rpts[-1][3] if len(_rpts[-1]) > 3 else h)))
                 if _r_pm is not None and not _r_pm.isNull():
                     p.setPen(Qt.NoPen)
@@ -3350,7 +3350,7 @@ class PekapWorld(QWidget):
                         p.setPen(QPen(QColor("#38bdf8"), 2.0))
                         p.setBrush(QColor(56, 189, 248, 55))
                         p.drawRoundedRect(box_r, 4, 4)
-                        p.drawText(int(_bsx - 10), int(_bsy - 8), f"[{o.get('pickup_key', 'LMB')}] ПОДОБРАТЬ")
+                        p.drawText(int(_bsx - 10), int(_bsy - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                 _b_tag = o.get("tag", "").lower()
                 _pm_b = getattr(self, "obj_pixmaps", {}).get(name) or getattr(self, "obj_pixmaps", {}).get(_b_tag)
                 _al_b = max(0.0, min(1.0, float(o.get("alpha", 1.0))))
@@ -3417,7 +3417,7 @@ class PekapWorld(QWidget):
                             p.setPen(QPen(QColor("#38bdf8"), 2.0))
                             p.setBrush(QColor(56, 189, 248, 40))
                             p.drawRoundedRect(box_r, 4, 4)
-                            p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] ПОДОБРАТЬ")
+                            p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                     p.restore()
                     continue
                 if o.get("pkind") == "pecpek" and pw_d <= 60 and ph_d <= 60:
@@ -3440,7 +3440,7 @@ class PekapWorld(QWidget):
                         p.setPen(QPen(QColor("#38bdf8"), 1.8))
                         p.setBrush(QColor(56, 189, 248, 35))
                         p.drawRoundedRect(box_r, 4, 4)
-                        p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] ПОДОБРАТЬ")
+                        p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                 p.restore()
                 continue
             ang = o.get("dt", 0.0)
@@ -3820,7 +3820,7 @@ class PekapWorld(QWidget):
                 p.restore(); continue
             elif o["kind"] == "Timer":
                 t_val = max(0.0, time.monotonic() - getattr(self, "start_time", time.monotonic()))
-                p.drawText(sx, sy + 16, f"{t_val:.1f} сек")
+                p.drawText(sx, sy + 16, f"{t_val:.1f} \u0441\u0435\u043a")
                 p.restore(); continue
             elif o["kind"] == "HP":
                 hp = max(0.0, min(100.0, o.get("hp", 100.0)))
@@ -3849,7 +3849,7 @@ class PekapWorld(QWidget):
                     p.setBrush(QColor(56, 189, 248, 35))
                     p.drawRoundedRect(box_r, 4, 4)
                     p.restore()
-            lbl_top = f"[{o.get('pickup_key', 'E')}] ПОДОБРАТЬ" if o.get("pickup") else ("" if o.get("kind") in ("Platform", "Ball", "Player") else name)
+            lbl_top = f"[{o.get('pickup_key', 'E')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c" if o.get("pickup") else ("" if o.get("kind") in ("Platform", "Ball", "Player") else name)
             if is_hov:
                 p.setPen(QPen(QColor("#38bdf8"), 1.5))
             p.drawText(sx - 10 if o.get("pickup") else sx, sy - 8, lbl_top)
@@ -3857,7 +3857,7 @@ class PekapWorld(QWidget):
                 import math
                 _dir_h = -1.0 if getattr(self, "_last_move_key", "d") == "a" else 1.0
                 _cx_p = sx + o["w"] * 0.5
-                # Точная фиксация ладони под спрайты без паразитного полёта:
+                # \u0422\u043e\u0447\u043d\u0430\u044f \u0444\u0438\u043a\u0441\u0430\u0446\u0438\u044f \u043b\u0430\u0434\u043e\u043d\u0438 \u043f\u043e\u0434 \u0441\u043f\u0440\u0430\u0439\u0442\u044b \u0431\u0435\u0437 \u043f\u0430\u0440\u0430\u0437\u0438\u0442\u043d\u043e\u0433\u043e \u043f\u043e\u043b\u0451\u0442\u0430:
                 if o.get("crouching"):
                     _px_rel, _py_rel = 0.14 * _dir_h, 0.76
                 elif bool(getattr(self, "_drak_in_jump", False)) or o.get("_in_air", False):
@@ -3994,25 +3994,25 @@ class PekapWorld(QWidget):
 
 class PekapVoyage(QWidget):
     BASES = [
-        {"name": "БАЗА БОЛЬШИХ РУК (СЕКТОР 1)", "x": 0.0, "y": 0.0, "zone": 0},
-        {"name": "БАЗА ПЕЩЕРНОГО ЛАБИРИНТА", "x": 26000.0, "y": 0.0, "zone": 1},
-        {"name": "БЕЛАЯ ЦИТАДЕЛЬ (СЕКТОР 3)", "x": 45000.0, "y": 0.0, "zone": 2},
-        {"name": "СТАНЦИЯ БЕЗДНЫ (СЕКТОР 4)", "x": 63000.0, "y": 0.0, "zone": 3}
+        {"name": "\u0411\u0410\u0417\u0410 \u0411\u041e\u041b\u042c\u0428\u0418\u0425 \u0420\u0423\u041a (\u0421\u0415\u041a\u0422\u041e\u0420 1)", "x": 0.0, "y": 0.0, "zone": 0},
+        {"name": "\u0411\u0410\u0417\u0410 \u041f\u0415\u0429\u0415\u0420\u041d\u041e\u0413\u041e \u041b\u0410\u0411\u0418\u0420\u0418\u041d\u0422\u0410", "x": 26000.0, "y": 0.0, "zone": 1},
+        {"name": "\u0411\u0415\u041b\u0410\u042f \u0426\u0418\u0422\u0410\u0414\u0415\u041b\u042c (\u0421\u0415\u041a\u0422\u041e\u0420 3)", "x": 45000.0, "y": 0.0, "zone": 2},
+        {"name": "\u0421\u0422\u0410\u041d\u0426\u0418\u042f \u0411\u0415\u0417\u0414\u041d\u042b (\u0421\u0415\u041a\u0422\u041e\u0420 4)", "x": 63000.0, "y": 0.0, "zone": 3}
     ]
 
     def __init__(self, studio):
         super().__init__()
         self.studio = studio
-        self.setWindowTitle("PEKAP — ПУТЕШЕСТВИЕ: ПРОЛОГ, ПЕЩЕРЫ И БЕЗДНА")
+        self.setWindowTitle("PEKAP \u2014 \u041f\u0423\u0422\u0415\u0428\u0415\u0421\u0422\u0412\u0418\u0415: \u041f\u0420\u041e\u041b\u041e\u0413, \u041f\u0415\u0429\u0415\u0420\u042b \u0418 \u0411\u0415\u0417\u0414\u041d\u0410")
         self.setFixedSize(1080, 720)
         self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True); self._hover_pos = QPointF(-999, -999)
         self.keys = set()
         self.phase = "menu"
         self.saved_phase = "prologue"
         self.menu_idx = 0
-        self.my_nick = "Виктор-_-BesSi"
+        self.my_nick = "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"
         self.coop_url = "http://26.51.215.167:8765"
-        self.coop_guest = {"connected": False, "x": 0.0, "y": 0.0, "facing": 1, "name": "Напарник"}
+        self.coop_guest = {"connected": False, "x": 0.0, "y": 0.0, "facing": 1, "name": "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"}
         self._net_tick = 0
         try:
             import sys
@@ -4051,46 +4051,46 @@ class PekapVoyage(QWidget):
         self.ship_mods = {"gun_count": 1, "hyper_tp": False, "dmg_bonus": 0, "pkoaf": False}
         self.leviathan = {"active": False, "x": 0.0, "y": 0.0, "hp": 140}
         self.bp_catalog = [
-            {"id": "build_ship", "name": "Чертёж: Космолодка (Пролог)", "reqs": ["Создать объект", "Космолодка", "Винт", "Реактор"], "reward": "Собирает многопалубную космолодку и пересаживает тебя за штурвал!"},
+            {"id": "build_ship", "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430 (\u041f\u0440\u043e\u043b\u043e\u0433)", "reqs": ["\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u0412\u0438\u043d\u0442", "\u0420\u0435\u0430\u043a\u0442\u043e\u0440"], "reward": "\u0421\u043e\u0431\u0438\u0440\u0430\u0435\u0442 \u043c\u043d\u043e\u0433\u043e\u043f\u0430\u043b\u0443\u0431\u043d\u0443\u044e \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0443 \u0438 \u043f\u0435\u0440\u0435\u0441\u0430\u0436\u0438\u0432\u0430\u0435\u0442 \u0442\u0435\u0431\u044f \u0437\u0430 \u0448\u0442\u0443\u0440\u0432\u0430\u043b!"},
             {
                 "id": "twin_gun",
-                "name": "Чертёж: Дополнительная Пушка (до 5 шт.)",
-                "reqs": ["Создать объект", "Пушка", "Добавить", "Космолодка"],
-                "reward": "Добавляет +1 бортовую пушку на субмарину (максимум 5 пушек!)"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u041f\u0443\u0448\u043a\u0430 (\u0434\u043e 5 \u0448\u0442.)",
+                "reqs": ["\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041f\u0443\u0448\u043a\u0430", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430"],
+                "reward": "\u0414\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 +1 \u0431\u043e\u0440\u0442\u043e\u0432\u0443\u044e \u043f\u0443\u0448\u043a\u0443 \u043d\u0430 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u0443 (\u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c 5 \u043f\u0443\u0448\u0435\u043a!)"
             },
             {
                 "id": "dmg_up",
-                "name": "Чертёж: Фокусировщик Урона",
-                "reqs": ["Усилить", "Урон", "Пушка", "Мощь"],
-                "reward": "Навсегда увеличивает урон всех орудий лодки"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0424\u043e\u043a\u0443\u0441\u0438\u0440\u043e\u0432\u0449\u0438\u043a \u0423\u0440\u043e\u043d\u0430",
+                "reqs": ["\u0423\u0441\u0438\u043b\u0438\u0442\u044c", "\u0423\u0440\u043e\u043d", "\u041f\u0443\u0448\u043a\u0430", "\u041c\u043e\u0449\u044c"],
+                "reward": "\u041d\u0430\u0432\u0441\u0435\u0433\u0434\u0430 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0443\u0440\u043e\u043d \u0432\u0441\u0435\u0445 \u043e\u0440\u0443\u0434\u0438\u0439 \u043b\u043e\u0434\u043a\u0438"
             },
             {
                 "id": "hyper_tp",
-                "name": "Чертёж: Гиперпрыжок Субмарины",
-                "reqs": ["Телепортироваться", "Космолодка", "Координаты", "Мгновенно"],
-                "reward": "Открывает команду телепортации лодки в любую точку [X Y]"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0413\u0438\u043f\u0435\u0440\u043f\u0440\u044b\u0436\u043e\u043a \u0421\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b",
+                "reqs": ["\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b", "\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e"],
+                "reward": "\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0430\u0446\u0438\u0438 \u043b\u043e\u0434\u043a\u0438 \u0432 \u043b\u044e\u0431\u0443\u044e \u0442\u043e\u0447\u043a\u0443 [X Y]"
             }
         ]
         self.tier1_pool = [
-            ("Создать объект", "{word} {name} [{x} {y}] = создать объект {name} в [{x} {y}]"),
-            ("Пушка", "{word} = модуль бортового орудия"),
-            ("Добавить", "{word} {part} = присоединить модуль к корпусу"),
-            ("Космолодка", "{word} = корпус космической субмарины"),
-            ("Винт", "{word} = маршевый двигатель и винт"),
-            ("Реактор", "{word} = энергетическое ядро лодки"),
-            ("Усилить", "{word} {stat} = усилить характеристику"),
-            ("Урон", "{word} = параметр боевой мощи"),
-            ("Мощь", "{word} = прибавка +15 к параметру")
+            ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "{word} {name} [{x} {y}] = \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u0432 [{x} {y}]"),
+            ("\u041f\u0443\u0448\u043a\u0430", "{word} = \u043c\u043e\u0434\u0443\u043b\u044c \u0431\u043e\u0440\u0442\u043e\u0432\u043e\u0433\u043e \u043e\u0440\u0443\u0434\u0438\u044f"),
+            ("\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c", "{word} {part} = \u043f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c \u043c\u043e\u0434\u0443\u043b\u044c \u043a \u043a\u043e\u0440\u043f\u0443\u0441\u0443"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438"),
+            ("\u0423\u0441\u0438\u043b\u0438\u0442\u044c", "{word} {stat} = \u0443\u0441\u0438\u043b\u0438\u0442\u044c \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0443"),
+            ("\u0423\u0440\u043e\u043d", "{word} = \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440 \u0431\u043e\u0435\u0432\u043e\u0439 \u043c\u043e\u0449\u0438"),
+            ("\u041c\u043e\u0449\u044c", "{word} = \u043f\u0440\u0438\u0431\u0430\u0432\u043a\u0430 +15 \u043a \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0443")
         ]
         self.tier2_pool = [
-            ("Телепортироваться", "{word} [{x} {y}] = телепорт субмарины в [{x} {y}]"),
-            ("Космолодка", "{word} = корпус космической субмарины"),
-            ("Винт", "{word} = маршевый двигатель и винт"),
-            ("Реактор", "{word} = энергетическое ядро лодки"),
-            ("Координаты", "{word} [{x} {y}] = вектор пространственных координат"),
-            ("Мгновенно", "{word} = исполнение без задержки"),
-            ("Воспроизвести звук", "{word} = акустический импульс субмарины"),
-            ("Алхимия: соединить A + B", "{word} {a} + {b} -> {c} = слияние {a} и {b} в {c}")
+            ("\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f", "{word} [{x} {y}] = \u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b \u0432 [{x} {y}]"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438"),
+            ("\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b", "{word} [{x} {y}] = \u0432\u0435\u043a\u0442\u043e\u0440 \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442"),
+            ("\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e", "{word} = \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u0437\u0430\u0434\u0435\u0440\u0436\u043a\u0438"),
+            ("\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a", "{word} = \u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0410\u043b\u0445\u0438\u043c\u0438\u044f: \u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c A + B", "{word} {a} + {b} -> {c} = \u0441\u043b\u0438\u044f\u043d\u0438\u0435 {a} \u0438 {b} \u0432 {c}")
         ]
         self.stars = [(random.uniform(-5000, 5000), random.uniform(-5000, 5000), random.uniform(-100, 100), random.choice([1, 2])) for _ in range(360)]
         self._build_cave_walls()
@@ -4098,13 +4098,13 @@ class PekapVoyage(QWidget):
         self.wild_nodes = []
         for _ in range(4): self._spawn_wild(initial=True)
 
-        self.btn_wb = QPushButton("ВЕРСТАК [F]", self)
+        self.btn_wb = QPushButton("\u0412\u0415\u0420\u0421\u0422\u0410\u041a [F]", self)
         self.btn_wb.setGeometry(16, 86, 110, 26)
         self.btn_wb.setStyleSheet("background:#fff;color:#000;font-weight:bold;border:1px solid #fff")
         self.btn_wb.setFocusPolicy(Qt.NoFocus)
         self.btn_wb.clicked.connect(self._toggle_wb_btn)
 
-        self.btn_sv = QPushButton("МЕНЮ / СЛОТ [ESC]", self)
+        self.btn_sv = QPushButton("\u041c\u0415\u041d\u042e / \u0421\u041b\u041e\u0422 [ESC]", self)
         self.btn_sv.setGeometry(134, 86, 145, 26)
         self.btn_sv.setStyleSheet("background:#fff;color:#000;font-weight:bold;border:1px solid #fff")
         self.btn_sv.setFocusPolicy(Qt.NoFocus)
@@ -4126,12 +4126,12 @@ class PekapVoyage(QWidget):
         rng = random.Random()
         self.pro_debris = []
         pro_pool = [
-            ("Создать объект", "{word} {name} [{x} {y}] = создать объект {name}"),
-            ("Космолодка", "{word} = корпус космической субмарины"),
-            ("Винт", "{word} = маршевый двигатель и винт"),
-            ("Реактор", "{word} = энергетическое ядро лодки")
+            ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "{word} {name} [{x} {y}] = \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438")
         ]
-        # Сначала гарантированный чертёж космолодки неподалёку (360м) + 14 кусков космического мусора
+        # \u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u0447\u0435\u0440\u0442\u0451\u0436 \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0438 \u043d\u0435\u043f\u043e\u0434\u0430\u043b\u0451\u043a\u0443 (360\u043c) + 14 \u043a\u0443\u0441\u043a\u043e\u0432 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u043c\u0443\u0441\u043e\u0440\u0430
         bp_ship = self.bp_catalog[0]
         self.pro_debris.append({"x": 340.0, "y": 170.0, "rot": 15.0, "rot_spd": 0.5, "is_bp": True, "bp": bp_ship, "pts": [(-20,-14),(20,-14),(20,14),(-20,14)]})
         for idx_d in range(14):
@@ -4214,9 +4214,9 @@ class PekapVoyage(QWidget):
                     pass
             if show_banner:
                 self.save_banner_t = 180
-                self.ship_log = "МИР И ПРОГРЕСС СОХРАНЕНЫ В СЛОТ #1!"
+                self.ship_log = "\u041c\u0418\u0420 \u0418 \u041f\u0420\u041e\u0413\u0420\u0415\u0421\u0421 \u0421\u041e\u0425\u0420\u0410\u041d\u0415\u041d\u042b \u0412 \u0421\u041b\u041e\u0422 #1!"
         except Exception as ex:
-            self.ship_log = f"Ошибка сейва: {ex}"
+            self.ship_log = f"\u041e\u0448\u0438\u0431\u043a\u0430 \u0441\u0435\u0439\u0432\u0430: {ex}"
 
     def _load_voyage_save(self):
         fp = self._voyage_save_path()
@@ -4263,7 +4263,7 @@ class PekapVoyage(QWidget):
             if self.wb_open and (not self.wb_my_word or self.wb_my_word not in words) and words:
                 self.wb_my_word = words[0]
         else:
-            self.ship_log = "Подплыви к Базе Больших Рук (до 360м, глубина Z=0), чтобы открыть Верстак!"
+            self.ship_log = "\u041f\u043e\u0434\u043f\u043b\u044b\u0432\u0438 \u043a \u0411\u0430\u0437\u0435 \u0411\u043e\u043b\u044c\u0448\u0438\u0445 \u0420\u0443\u043a (\u0434\u043e 360\u043c, \u0433\u043b\u0443\u0431\u0438\u043d\u0430 Z=0), \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0412\u0435\u0440\u0441\u0442\u0430\u043a!"
 
     def _get_zone(self):
         d = (self.sx**2 + self.sy**2)**0.5
@@ -4370,24 +4370,24 @@ class PekapVoyage(QWidget):
 
     def _known_studio_word(self, func_name):
         fl = func_name.lower()
-        # Сначала проверяем уже вплавленные слова в путешествии
+        # \u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0443\u0436\u0435 \u0432\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 \u0432 \u043f\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0438\u0438
         for wk, fv in getattr(self, "voyage_words", {}).items():
             if fv.lower() == fl:
                 return wk
-        # Ищем в памяти связей ниточками (word_memory)
+        # \u0418\u0449\u0435\u043c \u0432 \u043f\u0430\u043c\u044f\u0442\u0438 \u0441\u0432\u044f\u0437\u0435\u0439 \u043d\u0438\u0442\u043e\u0447\u043a\u0430\u043c\u0438 (word_memory)
         mem = getattr(getattr(self.studio, "linker", None), "word_memory", {})
         for wk, desc in mem.items():
             dl = str(desc).lower()
             if (fl in dl or dl in fl) and len(wk) > 1:
                 return wk
-        # Ищем в правилах словаря (_full_dict)
+        # \u0418\u0449\u0435\u043c \u0432 \u043f\u0440\u0430\u0432\u0438\u043b\u0430\u0445 \u0441\u043b\u043e\u0432\u0430\u0440\u044f (_full_dict)
         kw_map = {
-            "создать объект": "созда",
-            "удалить объект": "удал",
-            "фонарик": "фонар",
-            "воспроизвести звук": "звук",
-            "телепортироваться": "телепорт",
-            "алхимия: соединить a + b": "алхим"
+            "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "\u0441\u043e\u0437\u0434\u0430",
+            "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "\u0443\u0434\u0430\u043b",
+            "\u0444\u043e\u043d\u0430\u0440\u0438\u043a": "\u0444\u043e\u043d\u0430\u0440",
+            "\u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "\u0437\u0432\u0443\u043a",
+            "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f": "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442",
+            "\u0430\u043b\u0445\u0438\u043c\u0438\u044f: \u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c a + b": "\u0430\u043b\u0445\u0438\u043c"
         }
         needle = kw_map.get(fl, fl[:6])
         for line in getattr(self.studio, "_full_dict", "").splitlines():
@@ -4397,12 +4397,12 @@ class PekapVoyage(QWidget):
                 w0 = left.split()[0]
                 if w0 and not w0.startswith("{") and not w0.startswith("["):
                     return w0
-        if "фонарик" in fl: return "Pkoaf"
-        if "добавить" in fl: return "Pektin"
+        if "\u0444\u043e\u043d\u0430\u0440\u0438\u043a" in fl: return "Pkoaf"
+        if "\u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c" in fl: return "Pektin"
         return ""
 
     def _get_wb_words(self):
-        base = [n["text"] for n in self.studio.linker.top_nodes if re.match(r"^[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*$", n["text"])]
+        base = [n["text"] for n in self.studio.linker.top_nodes if re.match(r"^[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*$", n["text"])]
         custom = self._load_my_words_vault()
         return list(dict.fromkeys(custom + base))
 
@@ -4411,9 +4411,9 @@ class PekapVoyage(QWidget):
         if getattr(self, "coop_url", "") and not getattr(self, "_url_copied", False):
             self._url_copied = True
             QApplication.clipboard().setText(self.coop_url)
-            self.ship_log = f"ССЫЛКА СКОПИРОВАНА В БУФЕР! Пароль: 2222 | {self.coop_url}"
+            self.ship_log = f"\u0421\u0421\u042b\u041b\u041a\u0410 \u0421\u041a\u041e\u041f\u0418\u0420\u041e\u0412\u0410\u041d\u0410 \u0412 \u0411\u0423\u0424\u0415\u0420! \u041f\u0430\u0440\u043e\u043b\u044c: 2222 | {self.coop_url}"
         if self.phase == "menu":
-            if e.key() == Qt.Key_N or chl in ("n", "т") or sc == 49:
+            if e.key() == Qt.Key_N or chl in ("n", "\u0442") or sc == 49:
                 self._change_my_nick(); return
             if ch == "1":
                 self._load_voyage_save(); self.phase = self.saved_phase or "prologue"; self._sfx("levelup"); return
@@ -4425,9 +4425,9 @@ class PekapVoyage(QWidget):
                 self._host_coop_lobby(); return
             if ch == "5":
                 self._join_coop_lobby(); return
-            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "ц"):
+            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                 self.menu_idx = (self.menu_idx - 1) % 5; self._sfx("click")
-            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "ы"):
+            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                 self.menu_idx = (self.menu_idx + 1) % 5; self._sfx("click")
             elif e.key() in (Qt.Key_Return, Qt.Key_Enter) or sc == 28:
                 if self.menu_idx == 0: self._load_voyage_save(); self.phase = self.saved_phase or "prologue"; self._sfx("levelup")
@@ -4450,28 +4450,28 @@ class PekapVoyage(QWidget):
                     ang_r = rng_r.uniform(0, 6.283)
                     dist_r = rng_r.uniform(290.0, 560.0)
                     pts_r = [(math.cos(6.283/7*v)*rng_r.uniform(14, 24), math.sin(6.283/7*v)*rng_r.uniform(14, 24)) for v in range(7)]
-                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "Винт", "tmpl": "{word} = маршевый двигатель и винт", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
+                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\u0412\u0438\u043d\u0442", "tmpl": "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
             if getattr(self, "wb_new_mode", False) or self.wb_open:
                 pass
             else:
                 self.keys.add(e.key()); self.keys.add(sc)
                 if e.key() == Qt.Key_Escape: self._open_main_menu(); return
-                if e.key() == Qt.Key_E or chl in ("e", "у") or sc == 18:
+                if e.key() == Qt.Key_E or chl in ("e", "\u0443") or sc == 18:
                     for db in list(self.pro_debris):
                         if ((self.astro_x - db["x"])**2 + (self.astro_y - db["y"])**2)**0.5 < 85:
                             if db.get("is_bp"):
                                 self.pro_debris.remove(db)
                                 if not any(x["id"] == db["bp"]["id"] for x in self.blueprints):
                                     self.blueprints.append(db["bp"])
-                                self._sfx("levelup"); self.ship_log = "НАЙДЕН ЧЕРТЁЖ КОСМОЛОДКИ! Лети к Полевому Верстаку у Белой Дыры [F]!"
+                                self._sfx("levelup"); self.ship_log = "\u041d\u0410\u0419\u0414\u0415\u041d \u0427\u0415\u0420\u0422\u0401\u0416 \u041a\u041e\u0421\u041c\u041e\u041b\u041e\u0414\u041a\u0418! \u041b\u0435\u0442\u0438 \u043a \u041f\u043e\u043b\u0435\u0432\u043e\u043c\u0443 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0443 \u0443 \u0411\u0435\u043b\u043e\u0439 \u0414\u044b\u0440\u044b [F]!"
                             else:
                                 if len(self.cargo) >= 4:
-                                    self.ship_log = "Рюкзак скафандра полон (4/4)! Сдай мусор в Полевой Верстак [F]!"; break
+                                    self.ship_log = "\u0420\u044e\u043a\u0437\u0430\u043a \u0441\u043a\u0430\u0444\u0430\u043d\u0434\u0440\u0430 \u043f\u043e\u043b\u043e\u043d (4/4)! \u0421\u0434\u0430\u0439 \u043c\u0443\u0441\u043e\u0440 \u0432 \u041f\u043e\u043b\u0435\u0432\u043e\u0439 \u0412\u0435\u0440\u0441\u0442\u0430\u043a [F]!"; break
                                 self.pro_debris.remove(db); self.cargo.append(db); self._sfx("absorb")
-                                self.ship_log = f"Подобран обломок мусора ({len(self.cargo)}/4). Очисти его на Полевом Верстаке [F]!"
+                                self.ship_log = f"\u041f\u043e\u0434\u043e\u0431\u0440\u0430\u043d \u043e\u0431\u043b\u043e\u043c\u043e\u043a \u043c\u0443\u0441\u043e\u0440\u0430 ({len(self.cargo)}/4). \u041e\u0447\u0438\u0441\u0442\u0438 \u0435\u0433\u043e \u043d\u0430 \u041f\u043e\u043b\u0435\u0432\u043e\u043c \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0435 [F]!"
                             break
                     return
-                if e.key() == Qt.Key_F or chl in ("f", "а") or sc == 33:
+                if e.key() == Qt.Key_F or chl in ("f", "\u0430") or sc == 33:
                     wx_p, wy_p = getattr(self, "pro_wb_pos", (165.0, -95.0))
                     if ((self.astro_x - wx_p)**2 + (self.astro_y - wy_p)**2)**0.5 < 140:
                         if self.cargo:
@@ -4480,11 +4480,11 @@ class PekapVoyage(QWidget):
                         words = self._get_wb_words()
                         if (not self.wb_my_word or self.wb_my_word not in words) and words: self.wb_my_word = words[0]
                     else:
-                        self.ship_log = "Подлети ближе к Полевому Верстаку у Белой Дыры, чтобы открыть его [F]!"
+                        self.ship_log = "\u041f\u043e\u0434\u043b\u0435\u0442\u0438 \u0431\u043b\u0438\u0436\u0435 \u043a \u041f\u043e\u043b\u0435\u0432\u043e\u043c\u0443 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0443 \u0443 \u0411\u0435\u043b\u043e\u0439 \u0414\u044b\u0440\u044b, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0435\u0433\u043e [F]!"
                     return
-        if e.key() == Qt.Key_L or chl in ("l", "д") or sc == 38:
+        if e.key() == Qt.Key_L or chl in ("l", "\u0434") or sc == 38:
             if not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode):
-                if not self.ship_mods.get("pkoaf", False): self.ship_log = "Прожектор Pkoaf ещё не установлен! Найди артефакт Pkoaf и собери чертёж на Базе [F]."; return
+                if not self.ship_mods.get("pkoaf", False): self.ship_log = "\u041f\u0440\u043e\u0436\u0435\u043a\u0442\u043e\u0440 Pkoaf \u0435\u0449\u0451 \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d! \u041d\u0430\u0439\u0434\u0438 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442 Pkoaf \u0438 \u0441\u043e\u0431\u0435\u0440\u0438 \u0447\u0435\u0440\u0442\u0451\u0436 \u043d\u0430 \u0411\u0430\u0437\u0435 [F]."; return
                 self.light_on = not getattr(self, "light_on", False); self._sfx("click"); return
         if getattr(self, "wb_new_mode", False):
             if e.key() == Qt.Key_Escape: self.wb_new_mode = False; self.wb_new_buf = ""
@@ -4495,7 +4495,7 @@ class PekapVoyage(QWidget):
                     if nw not in self.custom_wb_words: self.custom_wb_words.append(nw)
                     self._save_my_words_vault()
                     self.wb_my_word = nw
-                    self.wb_msg = f"Создано новое слово: «{nw}»!"
+                    self.wb_msg = f"\u0421\u043e\u0437\u0434\u0430\u043d\u043e \u043d\u043e\u0432\u043e\u0435 \u0441\u043b\u043e\u0432\u043e: \u00ab{nw}\u00bb!"
                     self._sfx("levelup")
                 self.wb_new_mode = False; self.wb_new_buf = ""
             elif e.key() == Qt.Key_Backspace: self.wb_new_buf = self.wb_new_buf[:-1]
@@ -4517,19 +4517,19 @@ class PekapVoyage(QWidget):
             else:
                 self._open_main_menu()
             return
-        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_O or chl in ("o", "щ") or sc == 24):
+        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_O or chl in ("o", "\u0449") or sc == 24):
             self.rep_open = not getattr(self, "rep_open", False); self.bp_open = False; self.art_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "art_open", False)) and (e.key() == Qt.Key_B or chl in ("b", "и") or sc == 48):
+        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "art_open", False)) and (e.key() == Qt.Key_B or chl in ("b", "\u0438") or sc == 48):
             self.bp_open = not getattr(self, "bp_open", False); self.rep_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "bp_open", False)) and (e.key() == Qt.Key_K or chl in ("k", "л") or sc == 37):
+        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "bp_open", False)) and (e.key() == Qt.Key_K or chl in ("k", "\u043b") or sc == 37):
             self.art_open = not getattr(self, "art_open", False); self.rep_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open) and (e.key() == Qt.Key_I or chl in ("i", "ш") or sc == 23):
+        if not (self.wb_open or self.upg_open) and (e.key() == Qt.Key_I or chl in ("i", "\u0448") or sc == 23):
             self.inv_open = not self.inv_open; self._sfx("click"); return
-        if not (self.wb_open or self.inv_open) and (e.key() == Qt.Key_U or chl in ("u", "г") or sc == 22):
+        if not (self.wb_open or self.inv_open) and (e.key() == Qt.Key_U or chl in ("u", "\u0433") or sc == 22):
             self.upg_open = not self.upg_open; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_G or chl in ("g", "п") or sc == 34):
+        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_G or chl in ("g", "\u043f") or sc == 34):
             self.ship_cmd_mode = True; self.ship_cmd_buf = ""; return
-        if e.key() == Qt.Key_E or chl in ("e", "у") or sc == 18:
+        if e.key() == Qt.Key_E or chl in ("e", "\u0443") or sc == 18:
             if not (self.wb_open or self.upg_open):
                 self.gateway_open = not self.gateway_open; self._sfx("gate")
         if (e.key() == Qt.Key_Space or sc == 57) and not e.isAutoRepeat() and not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode):
@@ -4542,7 +4542,7 @@ class PekapVoyage(QWidget):
                     self.projectiles.append({"x": self.sx + self.facing * 162, "y": self.sy + off_y, "vx": self.vx + self.facing * 19.5, "life": 55, "dmg": dmg})
                 self._sfx("shot")
             return
-        if e.key() == Qt.Key_F or chl in ("f", "а") or sc == 33:
+        if e.key() == Qt.Key_F or chl in ("f", "\u0430") or sc == 33:
             self._toggle_wb_btn(); return
         if self.upg_open and ch in ("1", "2", "3", "4", "5"):
             keys_map = {"1": "speed", "2": "cargo", "3": "oxygen", "4": "armor_pierce", "5": "attack"}
@@ -4552,10 +4552,10 @@ class PekapVoyage(QWidget):
                 if sk == "oxygen": self.o2 = self._max_o2()
                 self._sfx("levelup"); self._save_voyage_progress(False)
             return
-        if getattr(self, "rep_open", False) and (e.key() == Qt.Key_C or chl in ("c", "с")):
+        if getattr(self, "rep_open", False) and (e.key() == Qt.Key_C or chl in ("c", "\u0441")):
             rep_txt = self._build_research_report()
             QApplication.clipboard().setText(rep_txt)
-            self.ship_log = "Отчёт скопирован в буфер и сохранён в research_report.txt!"
+            self.ship_log = "\u041e\u0442\u0447\u0451\u0442 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d \u0432 \u0431\u0443\u0444\u0435\u0440 \u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d \u0432 research_report.txt!"
             self._sfx("levelup"); return
         if self.wb_open:
             if not hasattr(self, "scrap_storage"): self.scrap_storage = []
@@ -4567,13 +4567,13 @@ class PekapVoyage(QWidget):
                 if not hasattr(self, "bp_idx"): self.bp_idx = 0
                 if not hasattr(self, "bp_w_pick"): self.bp_w_pick = 0
                 if not hasattr(self, "bp_code_line"): self.bp_code_line = []
-                if e.key() == Qt.Key_Q or chl in ("q", "й"):
+                if e.key() == Qt.Key_Q or chl in ("q", "\u0439"):
                     if self.blueprints: self.bp_idx = (self.bp_idx - 1) % len(self.blueprints); self.bp_code_line = []; self._sfx("click")
-                elif e.key() == Qt.Key_E or chl in ("e", "у"):
+                elif e.key() == Qt.Key_E or chl in ("e", "\u0443"):
                     if self.blueprints: self.bp_idx = (self.bp_idx + 1) % len(self.blueprints); self.bp_code_line = []; self._sfx("click")
-                elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "ф"):
+                elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\u0444"):
                     if charged: self.bp_w_pick = (self.bp_w_pick - 1) % len(charged); self._sfx("click")
-                elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "в"):
+                elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\u0432"):
                     if charged: self.bp_w_pick = (self.bp_w_pick + 1) % len(charged); self._sfx("click")
                 elif e.key() == Qt.Key_Space or sc == 57:
                     if charged:
@@ -4585,37 +4585,37 @@ class PekapVoyage(QWidget):
                 return
             if self.wb_tab == 3: return
             if self.wb_tab == 0:
-                if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "ц"):
+                if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                     if self.scrap_storage: self.wb_sel_idx = (self.wb_sel_idx - 1) % len(self.scrap_storage); self._sfx("click")
-                elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "ы"):
+                elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                     if self.scrap_storage: self.wb_sel_idx = (self.wb_sel_idx + 1) % len(self.scrap_storage); self._sfx("click")
                 elif e.key() in (Qt.Key_Return, Qt.Key_Enter):
                     self._do_clean_scrap()
                 return
             words = self._get_wb_words()
-            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "ц"):
+            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                 if self.base_storage:
                     self.wb_sel_idx = (self.wb_sel_idx - 1) % len(self.base_storage); self._sfx("click")
                     kw_auto = self._known_studio_word(self.base_storage[self.wb_sel_idx]["func"])
                     if kw_auto: self.wb_my_word = kw_auto
-            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "ы"):
+            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                 if self.base_storage:
                     self.wb_sel_idx = (self.wb_sel_idx + 1) % len(self.base_storage); self._sfx("click")
                     kw_auto = self._known_studio_word(self.base_storage[self.wb_sel_idx]["func"])
                     if kw_auto: self.wb_my_word = kw_auto
-            elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "в"):
+            elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\u0432"):
                 if words:
                     cur_i = words.index(self.wb_my_word) if self.wb_my_word in words else -1
                     self.wb_my_word = words[(cur_i + 1) % len(words)]; self._sfx("click")
-            elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "ф"):
+            elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\u0444"):
                 if words:
                     cur_i = words.index(self.wb_my_word) if self.wb_my_word in words else 0
                     self.wb_my_word = words[(cur_i - 1) % len(words)]; self._sfx("click")
-            elif e.key() == Qt.Key_N or chl in ("n", "т") or sc == 49:
+            elif e.key() == Qt.Key_N or chl in ("n", "\u0442") or sc == 49:
                 self.wb_new_mode = True; self.wb_new_buf = ""; self._sfx("click")
             elif e.key() in (Qt.Key_Return, Qt.Key_Enter) or sc == 28: self._do_in_game_absorb()
-            elif e.key() == Qt.Key_X or chl in ("x", "ч") or sc == 45: self._do_in_game_melt()
-            elif e.key() == Qt.Key_M or chl in ("m", "ь") or sc == 50: self._do_recycle_10_to_sp()
+            elif e.key() == Qt.Key_X or chl in ("x", "\u0447") or sc == 45: self._do_in_game_melt()
+            elif e.key() == Qt.Key_M or chl in ("m", "\u044c") or sc == 50: self._do_recycle_10_to_sp()
             return
 
     def mousePressEvent(self, e):
@@ -4669,25 +4669,25 @@ class PekapVoyage(QWidget):
     def _build_research_report(self):
         g_cnt = max(1, min(5, getattr(self, "ship_mods", {}).get("gun_count", 1)))
         lines = [
-            "=== ЭКСПЕДИЦИОННЫЙ ОТЧЁТ ПО ИССЛЕДОВАНИЮ КОСМОСА PEKAP ===",
-            f"Открыто артефактов: {self.collected_total}  |  Чертежей: {len(self.blueprints)}  |  Пушек на лодке: {g_cnt}/5  |  Бонус урона: +{self.ship_mods.get('dmg_bonus',0)}",
+            "=== \u042d\u041a\u0421\u041f\u0415\u0414\u0418\u0426\u0418\u041e\u041d\u041d\u042b\u0419 \u041e\u0422\u0427\u0401\u0422 \u041f\u041e \u0418\u0421\u0421\u041b\u0415\u0414\u041e\u0412\u0410\u041d\u0418\u042e \u041a\u041e\u0421\u041c\u041e\u0421\u0410 PEKAP ===",
+            f"\u041e\u0442\u043a\u0440\u044b\u0442\u043e \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432: {self.collected_total}  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439: {len(self.blueprints)}  |  \u041f\u0443\u0448\u0435\u043a \u043d\u0430 \u043b\u043e\u0434\u043a\u0435: {g_cnt}/5  |  \u0411\u043e\u043d\u0443\u0441 \u0443\u0440\u043e\u043d\u0430: +{self.ship_mods.get('dmg_bonus',0)}",
             "",
-            "--- ВЫПЛАВЛЕННЫЕ СЛОВА (ГОТОВЫЕ ПРАВИЛА ДЛЯ СЛОВАРЯ PEKAP) ---"
+            "--- \u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 (\u0413\u041e\u0422\u041e\u0412\u042b\u0415 \u041f\u0420\u0410\u0412\u0418\u041b\u0410 \u0414\u041b\u042f \u0421\u041b\u041e\u0412\u0410\u0420\u042f PEKAP) ---"
         ]
         if not self.voyage_words:
-            lines.append("(Пока нет выплавленных слов)")
+            lines.append("(\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432)")
         else:
             for w_k, fn_v in self.voyage_words.items():
                 lines.append(f"{w_k} = {fn_v}")
         lines.append("")
-        lines.append("--- ОЧИЩЕННЫЕ КРИСТАЛЛЫ НА СКЛАДЕ БАЗЫ ---")
+        lines.append("--- \u041e\u0427\u0418\u0429\u0415\u041d\u041d\u042b\u0415 \u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b \u041d\u0410 \u0421\u041a\u041b\u0410\u0414\u0415 \u0411\u0410\u0417\u042b ---")
         for it in self.base_storage:
-            lines.append(f"• {it['func']}   (шаблон: {it.get('tmpl', '')})")
+            lines.append(f"\u2022 {it['func']}   (\u0448\u0430\u0431\u043b\u043e\u043d: {it.get('tmpl', '')})")
         lines.append("")
-        lines.append("--- ИЗУЧЕННЫЕ ЧЕРТЕЖИ ---")
+        lines.append("--- \u0418\u0417\u0423\u0427\u0415\u041d\u041d\u042b\u0415 \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ---")
         for bp in self.blueprints:
             reqs = " -> ".join(bp.get("reqs", []))
-            lines.append(f"• {bp['name']}: [{reqs}] => {bp['reward']}")
+            lines.append(f"\u2022 {bp['name']}: [{reqs}] => {bp['reward']}")
         txt = "\n".join(lines)
         try:
             d = "D:/PEKAP_SAFE" if os.path.exists("D:/") else os.path.expanduser("~/PEKAP_SAFE")
@@ -4703,54 +4703,54 @@ class PekapVoyage(QWidget):
         w0 = cmd.split()[0]
         fn = self.voyage_words.get(w0, "")
         if not fn:
-            self.ship_log = f"Слово «{w0}» ещё не выплавлено в Верстаке!"; return
+            self.ship_log = f"\u0421\u043b\u043e\u0432\u043e \u00ab{w0}\u00bb \u0435\u0449\u0451 \u043d\u0435 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043e \u0432 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0435!"; return
         fl = fn.lower()
-        if "телепорт" in fl:
+        if "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442" in fl:
             m_xy = re.search(r"\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]", cmd)
             tx = float(m_xy.group(1)) if m_xy else 0.0
             ty = float(m_xy.group(2)) if m_xy else 0.0
             self.sx, self.sy, self.sz = tx, ty, 0.0; self.vx = self.vy = self.vz = 0.0
-            self._sfx("absorb"); self.ship_log = f"ТЕЛЕПОРТ СУБМАРИНЫ В [{int(tx)} {int(ty)}]!"
-        elif "звук" in fl:
-            self._sfx("sonar"); self.ship_log = "АКУСТИЧЕСКИЙ ИМПУЛЬС СУБМАРИНЫ!"
+            self._sfx("absorb"); self.ship_log = f"\u0422\u0415\u041b\u0415\u041f\u041e\u0420\u0422 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b \u0412 [{int(tx)} {int(ty)}]!"
+        elif "\u0437\u0432\u0443\u043a" in fl:
+            self._sfx("sonar"); self.ship_log = "\u0410\u041a\u0423\u0421\u0422\u0418\u0427\u0415\u0421\u041a\u0418\u0419 \u0418\u041c\u041f\u0423\u041b\u042c\u0421 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b!"
         else:
-            self.ship_log = f"Активировано на борту: {w0} ({fn})"
+            self.ship_log = f"\u0410\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u043d\u0430 \u0431\u043e\u0440\u0442\u0443: {w0} ({fn})"
 
     def _do_craft_blueprint(self):
         if not self.blueprints:
-            self.wb_msg = "Нет найденных чертежей! Ищи контейнеры чертежей в космосе."; return
+            self.wb_msg = "\u041d\u0435\u0442 \u043d\u0430\u0439\u0434\u0435\u043d\u043d\u044b\u0445 \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439! \u0418\u0449\u0438 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435."; return
         bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
         reqs = bp.get("reqs", [bp.get("req1", ""), bp.get("req2", "")])
         line_words = getattr(self, "bp_code_line", [])
         if len(line_words) != len(reqs):
-            self.wb_msg = f"В строке кода должно быть {len(reqs)} слов(а) по чертежу (сейчас: {len(line_words)})!"; return
+            self.wb_msg = f"\u0412 \u0441\u0442\u0440\u043e\u043a\u0435 \u043a\u043e\u0434\u0430 \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c {len(reqs)} \u0441\u043b\u043e\u0432(\u0430) \u043f\u043e \u0447\u0435\u0440\u0442\u0435\u0436\u0443 (\u0441\u0435\u0439\u0447\u0430\u0441: {len(line_words)})!"; return
         for idx_r, req_fn in enumerate(reqs):
             w_cand = line_words[idx_r]
             got_fn = self.voyage_words.get(w_cand, "")
             if got_fn != req_fn:
-                self.wb_msg = f"Слово «{w_cand}» имеет силу [{got_fn or 'пусто'}], а по чертежу на {idx_r+1}-м месте нужно [{req_fn}]!"; return
+                self.wb_msg = f"\u0421\u043b\u043e\u0432\u043e \u00ab{w_cand}\u00bb \u0438\u043c\u0435\u0435\u0442 \u0441\u0438\u043b\u0443 [{got_fn or '\u043f\u0443\u0441\u0442\u043e'}], \u0430 \u043f\u043e \u0447\u0435\u0440\u0442\u0435\u0436\u0443 \u043d\u0430 {idx_r+1}-\u043c \u043c\u0435\u0441\u0442\u0435 \u043d\u0443\u0436\u043d\u043e [{req_fn}]!"; return
         slots = list(line_words)
         self.bp_code_line = []
         if bp["id"] == "build_ship":
             self.phase = "voyage"; self.saved_phase = "prologue"; self.wb_open = False
             self.sx = self.sy = self.sz = 0.0; self.o2 = self._max_o2(); self.hull_hp = 100.0
             self._save_voyage_progress(True); self._sfx("levelup")
-            self.ship_log = "КОД ИСПОЛНЕН: КОСМОЛОДКА ПОСТРОЕНА! ДОБРО ПОЖАЛОВАТЬ НА БОРТ!"; return
+            self.ship_log = "\u041a\u041e\u0414 \u0418\u0421\u041f\u041e\u041b\u041d\u0415\u041d: \u041a\u041e\u0421\u041c\u041e\u041b\u041e\u0414\u041a\u0410 \u041f\u041e\u0421\u0422\u0420\u041e\u0415\u041d\u0410! \u0414\u041e\u0411\u0420\u041e \u041f\u041e\u0416\u0410\u041b\u041e\u0412\u0410\u0422\u042c \u041d\u0410 \u0411\u041e\u0420\u0422!"; return
         if bp["id"] == "twin_gun":
             cur_g = self.ship_mods.get("gun_count", 2 if self.ship_mods.get("twin_gun") else 1)
             if cur_g >= 5:
-                self.wb_msg = "На субмарине уже установлено максимум (5 из 5 пушек)!"; return
+                self.wb_msg = "\u041d\u0430 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u0435 \u0443\u0436\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c (5 \u0438\u0437 5 \u043f\u0443\u0448\u0435\u043a)!"; return
             self.ship_mods["gun_count"] = cur_g + 1
         elif bp["id"] == "dmg_up": self.ship_mods["dmg_bonus"] = self.ship_mods.get("dmg_bonus", 0) + 15
         elif bp["id"] == "hyper_tp": self.ship_mods["hyper_tp"] = True
         elif bp["id"] == "pkoaf": self.ship_mods["pkoaf"] = True
         self.wb_flash = 55
-        self.wb_msg = f"СИНТЕЗ ЗАВЕРШЁН! Цепочка «{' '.join(slots)}» собрана! {bp['reward']}"
+        self.wb_msg = f"\u0421\u0418\u041d\u0422\u0415\u0417 \u0417\u0410\u0412\u0415\u0420\u0428\u0401\u041d! \u0426\u0435\u043f\u043e\u0447\u043a\u0430 \u00ab{' '.join(slots)}\u00bb \u0441\u043e\u0431\u0440\u0430\u043d\u0430! {bp['reward']}"
         self._sfx("levelup"); self._save_voyage_progress(True)
 
     def _do_clean_scrap(self):
         if not getattr(self, "scrap_storage", []):
-            self.wb_msg = "Нет металлолома для очистки! Собери обломки в космосе."; return
+            self.wb_msg = "\u041d\u0435\u0442 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430 \u0434\u043b\u044f \u043e\u0447\u0438\u0441\u0442\u043a\u0438! \u0421\u043e\u0431\u0435\u0440\u0438 \u043e\u0431\u043b\u043e\u043c\u043a\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435."; return
         idx = min(self.wb_sel_idx, len(self.scrap_storage) - 1)
         scrap = self.scrap_storage.pop(idx)
         self.wb_sel_idx = max(0, idx - 1)
@@ -4759,16 +4759,16 @@ class PekapVoyage(QWidget):
         roll = random.random()
         if zlvl == 2 and roll < 0.02:
             scrap["is_scrap"] = False
-            scrap["func"] = random.choice(["Ядро Абсолюта (Всесильный модификатор)", "Сингулярность PEKAP (Мгновенный синтез)", "Код Демиурга (x5 Урон и Скорость)"])
+            scrap["func"] = random.choice(["\u042f\u0434\u0440\u043e \u0410\u0431\u0441\u043e\u043b\u044e\u0442\u0430 (\u0412\u0441\u0435\u0441\u0438\u043b\u044c\u043d\u044b\u0439 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440)", "\u0421\u0438\u043d\u0433\u0443\u043b\u044f\u0440\u043d\u043e\u0441\u0442\u044c PEKAP (\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u044b\u0439 \u0441\u0438\u043d\u0442\u0435\u0437)", "\u041a\u043e\u0434 \u0414\u0435\u043c\u0438\u0443\u0440\u0433\u0430 (x5 \u0423\u0440\u043e\u043d \u0438 \u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c)"])
             self.base_storage.append(scrap)
             self.collected_total += 1
             self.wb_flash = 85
-            self.wb_msg = f"ЛЕГЕНДАРНАЯ НАХОДКА БЕЗДНЫ (2%)!\nВЫ НАШЛИ АРТЕФАКТ: «{scrap['func']}»! ПОЗДРАВЛЯЕМ!"
+            self.wb_msg = f"\u041b\u0415\u0413\u0415\u041d\u0414\u0410\u0420\u041d\u0410\u042f \u041d\u0410\u0425\u041e\u0414\u041a\u0410 \u0411\u0415\u0417\u0414\u041d\u042b (2%)!\n\u0412\u042b \u041d\u0410\u0428\u041b\u0418 \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422: \u00ab{scrap['func']}\u00bb! \u041f\u041e\u0417\u0414\u0420\u0410\u0412\u041b\u042f\u0415\u041c!"
             self._sfx("levelup")
             if self.collected_total >= self.quest_goal:
                 self.sp += 1; self.quest_goal += 10
-                self.ship_log = f"ЗАДАНИЕ ВЫПОЛНЕНО! +1 ОЧКО ПРОКАЧКИ [U]!"
-        elif roll < chance or (zlvl == 0 and any(m not in (set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}) for m in ("Создать объект", "Космолодка", "Винт", "Реактор"))):
+                self.ship_log = f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415 \u0412\u042b\u041f\u041e\u041b\u041d\u0415\u041d\u041e! +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
+        elif roll < chance or (zlvl == 0 and any(m not in (set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}) for m in ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u0412\u0438\u043d\u0442", "\u0420\u0435\u0430\u043a\u0442\u043e\u0440"))):
             owned = set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}
             pool_cur = self.tier2_pool if zlvl >= 1 else self.tier1_pool
             missing = [it for it in pool_cur if it[0] not in owned]
@@ -4781,33 +4781,33 @@ class PekapVoyage(QWidget):
             self.base_storage.append(scrap)
             self.collected_total += 1
             self.wb_flash = 45
-            art_name = random.choice(["Кристалл Эха", "Сфера Импульса", "Ядро Пустоты", "Осколок Разума", "Модуль Бездны", "Артефакт Синтеза"])
-            self.wb_msg = f"ВЫ НАШЛИ НОВЫЙ ИНОРОДНЫЙ ОБЪЕКТ: «{art_name}»!\nСкрытая способность: [{scrap['func']}]. ПОЗДРАВЛЯЕМ!"
+            art_name = random.choice(["\u041a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u042d\u0445\u0430", "\u0421\u0444\u0435\u0440\u0430 \u0418\u043c\u043f\u0443\u043b\u044c\u0441\u0430", "\u042f\u0434\u0440\u043e \u041f\u0443\u0441\u0442\u043e\u0442\u044b", "\u041e\u0441\u043a\u043e\u043b\u043e\u043a \u0420\u0430\u0437\u0443\u043c\u0430", "\u041c\u043e\u0434\u0443\u043b\u044c \u0411\u0435\u0437\u0434\u043d\u044b", "\u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442 \u0421\u0438\u043d\u0442\u0435\u0437\u0430"])
+            self.wb_msg = f"\u0412\u042b \u041d\u0410\u0428\u041b\u0418 \u041d\u041e\u0412\u042b\u0419 \u0418\u041d\u041e\u0420\u041e\u0414\u041d\u042b\u0419 \u041e\u0411\u042a\u0415\u041a\u0422: \u00ab{art_name}\u00bb!\n\u0421\u043a\u0440\u044b\u0442\u0430\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c: [{scrap['func']}]. \u041f\u041e\u0417\u0414\u0420\u0410\u0412\u041b\u042f\u0415\u041c!"
             self._sfx("levelup")
             if self.collected_total >= self.quest_goal:
                 self.sp += 1; self.quest_goal += 10
-                self.ship_log = f"ЗАДАНИЕ ВЫПОЛНЕНО! +1 ОЧКО ПРОКАЧКИ [U]!"
+                self.ship_log = f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415 \u0412\u042b\u041f\u041e\u041b\u041d\u0415\u041d\u041e! +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
         else:
             self.wb_flash = 0
-            self.wb_msg = "ОЧИСТКА ЗАВЕРШЕНА: внутри оказался только пустой космический хлам."
+            self.wb_msg = "\u041e\u0427\u0418\u0421\u0422\u041a\u0410 \u0417\u0410\u0412\u0415\u0420\u0428\u0415\u041d\u0410: \u0432\u043d\u0443\u0442\u0440\u0438 \u043e\u043a\u0430\u0437\u0430\u043b\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0443\u0441\u0442\u043e\u0439 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0445\u043b\u0430\u043c."
             self._sfx("melt")
         self._save_voyage_progress(False)
 
     def _do_in_game_absorb(self):
         if not self.wb_my_word or not self.base_storage:
-            self.wb_msg = "Выбери слово [A/D] и кристалл [W/S]!"; return
+            self.wb_msg = "\u0412\u044b\u0431\u0435\u0440\u0438 \u0441\u043b\u043e\u0432\u043e [A/D] \u0438 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b [W/S]!"; return
         if self.wb_my_word in self.voyage_words:
-            self.wb_msg = f"«{self.wb_my_word}» уже заряжено — нажми [X], чтобы сначала расплавить!"; return
+            self.wb_msg = f"\u00ab{self.wb_my_word}\u00bb \u0443\u0436\u0435 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043e \u2014 \u043d\u0430\u0436\u043c\u0438 [X], \u0447\u0442\u043e\u0431\u044b \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0440\u0430\u0441\u043f\u043b\u0430\u0432\u0438\u0442\u044c!"; return
         idx = min(self.wb_sel_idx, len(self.base_storage) - 1)
         stolen = self.base_storage.pop(idx)
         self.wb_sel_idx = max(0, idx - 1)
         self.voyage_words[self.wb_my_word] = stolen["func"]
         self._sfx("absorb"); self._save_voyage_progress(True)
-        self.wb_msg = f"ГОТОВО: «{self.wb_my_word}» = [{stolen['func']}]"
+        self.wb_msg = f"\u0413\u041e\u0422\u041e\u0412\u041e: \u00ab{self.wb_my_word}\u00bb = [{stolen['func']}]"
 
     def _do_recycle_10_to_sp(self):
         if len(self.base_storage) < 10:
-            self.wb_msg = f"Для переплавки в Очко Прокачки нужно 10 кристаллов на складе (сейчас: {len(self.base_storage)}/10)!"; return
+            self.wb_msg = f"\u0414\u043b\u044f \u043f\u0435\u0440\u0435\u043f\u043b\u0430\u0432\u043a\u0438 \u0432 \u041e\u0447\u043a\u043e \u041f\u0440\u043e\u043a\u0430\u0447\u043a\u0438 \u043d\u0443\u0436\u043d\u043e 10 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u043e\u0432 \u043d\u0430 \u0441\u043a\u043b\u0430\u0434\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {len(self.base_storage)}/10)!"; return
         seen = set()
         dups, uniq = [], []
         for it in self.base_storage:
@@ -4819,30 +4819,30 @@ class PekapVoyage(QWidget):
         self.wb_sel_idx = 0
         self.sp += 1
         self.wb_flash = 50
-        self.wb_msg = f"ПЕРЕПЛАВКА ЗАВЕРШЕНА! 10 кристаллов-дубликатов переплавлены в +1 ОЧКО ПРОКАЧКИ (SP: {self.sp})!"
+        self.wb_msg = f"\u041f\u0415\u0420\u0415\u041f\u041b\u0410\u0412\u041a\u0410 \u0417\u0410\u0412\u0415\u0420\u0428\u0415\u041d\u0410! 10 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u043e\u0432-\u0434\u0443\u0431\u043b\u0438\u043a\u0430\u0442\u043e\u0432 \u043f\u0435\u0440\u0435\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u044b \u0432 +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 (SP: {self.sp})!"
         self._sfx("levelup"); self._save_voyage_progress(True)
 
     def _do_in_game_melt(self):
         if not self.wb_my_word or self.wb_my_word not in self.voyage_words:
-            self.wb_msg = "Слово чистое — нечего расплавлять!"; return
+            self.wb_msg = "\u0421\u043b\u043e\u0432\u043e \u0447\u0438\u0441\u0442\u043e\u0435 \u2014 \u043d\u0435\u0447\u0435\u0433\u043e \u0440\u0430\u0441\u043f\u043b\u0430\u0432\u043b\u044f\u0442\u044c!"; return
         fn = self.voyage_words.pop(self.wb_my_word)
         self.base_storage.append({"func": fn, "tmpl": f"{{word}} = {fn}", "rare": False})
         self._sfx("melt"); self._save_voyage_progress(True)
-        self.wb_msg = f"РАСПЛАВЛЕНО: [{fn}] возвращено в кристалл!"
+        self.wb_msg = f"\u0420\u0410\u0421\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041e: [{fn}] \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0435\u043d\u043e \u0432 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b!"
 
     def _change_my_nick(self):
-        nm, ok = QInputDialog.getText(self, "Позывной игрока", "Впиши своё имя (чтобы не путать игроков):", text=getattr(self, "my_nick", "Господин Анунак"))
+        nm, ok = QInputDialog.getText(self, "\u041f\u043e\u0437\u044b\u0432\u043d\u043e\u0439 \u0438\u0433\u0440\u043e\u043a\u0430", "\u0412\u043f\u0438\u0448\u0438 \u0441\u0432\u043e\u0451 \u0438\u043c\u044f (\u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043f\u0443\u0442\u0430\u0442\u044c \u0438\u0433\u0440\u043e\u043a\u043e\u0432):", text=getattr(self, "my_nick", "\u0413\u043e\u0441\u043f\u043e\u0434\u0438\u043d \u0410\u043d\u0443\u043d\u0430\u043a"))
         if ok and nm.strip():
             self.my_nick = nm.strip()[:22]
-            self.ship_log = f"Твой позывной: {self.my_nick}"
+            self.ship_log = f"\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439: {self.my_nick}"
             self._sfx("click")
 
     def _join_coop_lobby(self):
-        nm, ok0 = QInputDialog.getText(self, "Твой позывной", "Впиши своё имя:", text=getattr(self, "my_nick", "Напарник"))
+        nm, ok0 = QInputDialog.getText(self, "\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439", "\u0412\u043f\u0438\u0448\u0438 \u0441\u0432\u043e\u0451 \u0438\u043c\u044f:", text=getattr(self, "my_nick", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
         if ok0 and nm.strip(): self.my_nick = nm.strip()[:22]
-        url, ok1 = QInputDialog.getText(self, "Присоединиться к лобби", "Вставь ссылку друга (https://...trycloudflare.com):")
+        url, ok1 = QInputDialog.getText(self, "\u041f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c\u0441\u044f \u043a \u043b\u043e\u0431\u0431\u0438", "\u0412\u0441\u0442\u0430\u0432\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u0440\u0443\u0433\u0430 (https://...trycloudflare.com):")
         if not ok1 or not url.strip(): return
-        pwd, ok2 = QInputDialog.getText(self, "Пароль лобби", "Введи пароль лобби друга:", QLineEdit.Password)
+        pwd, ok2 = QInputDialog.getText(self, "\u041f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438", "\u0412\u0432\u0435\u0434\u0438 \u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438 \u0434\u0440\u0443\u0433\u0430:", QLineEdit.Password)
         if not ok2: return
         u = url.strip().rstrip("/")
         import urllib.request
@@ -4854,11 +4854,11 @@ class PekapVoyage(QWidget):
                     self.coop_join_url = u
                     self.phase = res.get("host", {}).get("phase", "prologue")
                     self._sfx("levelup")
-                    self.ship_log = f"ПОДКЛЮЧЕНО К ЛОББИ ДРУГА: {u}"
+                    self.ship_log = f"\u041f\u041e\u0414\u041a\u041b\u042e\u0427\u0415\u041d\u041e \u041a \u041b\u041e\u0411\u0411\u0418 \u0414\u0420\u0423\u0413\u0410: {u}"
                 else:
-                    self.ship_log = "Неверный пароль лобби!"
+                    self.ship_log = "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438!"
         except Exception as ex:
-            self.ship_log = f"Ошибка подключения: {ex}"
+            self.ship_log = f"\u041e\u0448\u0438\u0431\u043a\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f: {ex}"
 
     def _host_coop_lobby(self):
         import threading, urllib.request, subprocess, re, sys
@@ -4869,46 +4869,46 @@ class PekapVoyage(QWidget):
                 pekap_coop_server.start_bg_server(8765)
                 self._srv_started = True
             except Exception as ex_s:
-                self.ship_log = f"Порт 8765: {ex_s}"
+                self.ship_log = f"\u041f\u043e\u0440\u0442 8765: {ex_s}"
 
         self.phase = "menu"
-        self.coop_guest = {"connected": False, "name": "Напарник"}
+        self.coop_guest = {"connected": False, "name": "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"}
         pekap_coop_server.GUEST_STATE["connected"] = False
         self._sync_coop_step()
         dlg = QDialog(self)
-        dlg.setWindowTitle("PEKAP — Настройка лобби и ожидание напарника")
+        dlg.setWindowTitle("PEKAP \u2014 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u043b\u043e\u0431\u0431\u0438 \u0438 \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u043d\u0430\u043f\u0430\u0440\u043d\u0438\u043a\u0430")
         dlg.setFixedSize(660, 390)
         dlg.setStyleSheet("QWidget{background:#050505;color:#fff;font-family:Consolas,monospace;font-size:13px}QLineEdit{background:#000;color:#fff;border:1px solid #fff;padding:7px}QPushButton{background:#fff;color:#000;font-weight:bold;padding:8px 12px}")
         lay = QVBoxLayout(dlg)
-        lay.addWidget(QLabel("ПАРАМЕТРЫ СЕТЕВОГО ЛОББИ (Локальный сервер 8765 ЗАПУЩЕН):"))
-        r1 = QHBoxLayout(); r1.addWidget(QLabel("Твой позывной:")); nick_e = QLineEdit(getattr(self, "my_nick", "Виктор-_-BesSi")); r1.addWidget(nick_e); lay.addLayout(r1)
-        r2 = QHBoxLayout(); r2.addWidget(QLabel("Пароль лобби:")); pwd_e = QLineEdit("2222"); r2.addWidget(pwd_e); lay.addLayout(r2)
-        url_e = QLineEdit(getattr(self, "coop_url", "")); url_e.setReadOnly(True); url_e.setPlaceholderText("Нажми кнопку 1 ниже, чтобы получить публичную ссылку для друга...")
-        lay.addWidget(QLabel("Публичная ссылка для друга (пароль лобби: 2222):"))
+        lay.addWidget(QLabel("\u041f\u0410\u0420\u0410\u041c\u0415\u0422\u0420\u042b \u0421\u0415\u0422\u0415\u0412\u041e\u0413\u041e \u041b\u041e\u0411\u0411\u0418 (\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 8765 \u0417\u0410\u041f\u0423\u0429\u0415\u041d):"))
+        r1 = QHBoxLayout(); r1.addWidget(QLabel("\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439:")); nick_e = QLineEdit(getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi")); r1.addWidget(nick_e); lay.addLayout(r1)
+        r2 = QHBoxLayout(); r2.addWidget(QLabel("\u041f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438:")); pwd_e = QLineEdit("2222"); r2.addWidget(pwd_e); lay.addLayout(r2)
+        url_e = QLineEdit(getattr(self, "coop_url", "")); url_e.setReadOnly(True); url_e.setPlaceholderText("\u041d\u0430\u0436\u043c\u0438 \u043a\u043d\u043e\u043f\u043a\u0443 1 \u043d\u0438\u0436\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430...")
+        lay.addWidget(QLabel("\u041f\u0443\u0431\u043b\u0438\u0447\u043d\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430 (\u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438: 2222):"))
         lay.addWidget(url_e)
-        self._lobby_status = "Статус: сервер 8765 активен! Нажми «1. Создать ссылку для друга»"
+        self._lobby_status = "\u0421\u0442\u0430\u0442\u0443\u0441: \u0441\u0435\u0440\u0432\u0435\u0440 8765 \u0430\u043a\u0442\u0438\u0432\u0435\u043d! \u041d\u0430\u0436\u043c\u0438 \u00ab1. \u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430\u00bb"
         st_lbl = QLabel(self._lobby_status)
         st_lbl.setWordWrap(True)
         lay.addWidget(st_lbl)
         row_b1 = QHBoxLayout()
-        b_run = QPushButton("1. Создать ссылку для друга")
-        b_copy = QPushButton("2. Скопировать ссылку")
+        b_run = QPushButton("1. \u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430")
+        b_copy = QPushButton("2. \u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443")
         row_b1.addWidget(b_run); row_b1.addWidget(b_copy)
         row_b2 = QHBoxLayout()
-        b_test_br = QPushButton("3. Тест (открыть окно друга)")
-        b_go_new = QPushButton("4. НАЧАТЬ С НАЧАЛА (ПРОЛОГ)")
-        b_go_cont = QPushButton("5. ПРОДОЛЖИТЬ СЛОТ #1")
+        b_test_br = QPushButton("3. \u0422\u0435\u0441\u0442 (\u043e\u0442\u043a\u0440\u044b\u0442\u044c \u043e\u043a\u043d\u043e \u0434\u0440\u0443\u0433\u0430)")
+        b_go_new = QPushButton("4. \u041d\u0410\u0427\u0410\u0422\u042c \u0421 \u041d\u0410\u0427\u0410\u041b\u0410 (\u041f\u0420\u041e\u041b\u041e\u0413)")
+        b_go_cont = QPushButton("5. \u041f\u0420\u041e\u0414\u041e\u041b\u0416\u0418\u0422\u042c \u0421\u041b\u041e\u0422 #1")
         row_b2.addWidget(b_test_br); row_b2.addWidget(b_go_new); row_b2.addWidget(b_go_cont)
         lay.addLayout(row_b1); lay.addLayout(row_b2)
 
         def start_srv():
-            self.my_nick = nick_e.text().strip() or "Виктор-_-BesSi"
+            self.my_nick = nick_e.text().strip() or "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"
             pw = pwd_e.text().strip() or "2222"
             pekap_coop_server.ROOM_PASS = pw
             self.coop_url = "http://26.51.215.167:8765"
             url_e.setText(self.coop_url)
             QApplication.clipboard().setText(self.coop_url)
-            self._lobby_status = "ГОТОВО! Ссылка Radmin VPN скопирована в буфер! Пароль: " + pw + " — Ожидание друга..."
+            self._lobby_status = "\u0413\u041e\u0422\u041e\u0412\u041e! \u0421\u0441\u044b\u043b\u043a\u0430 Radmin VPN \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430 \u0432 \u0431\u0443\u0444\u0435\u0440! \u041f\u0430\u0440\u043e\u043b\u044c: " + pw + " \u2014 \u041e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u0434\u0440\u0443\u0433\u0430..."
             st_lbl.setText(self._lobby_status)
             self._sfx("levelup")
 
@@ -4921,17 +4921,17 @@ class PekapVoyage(QWidget):
                 url_e.setText(self.coop_url)
                 QApplication.clipboard().setText(self.coop_url)
             if getattr(self, "coop_guest", {}).get("connected") and (time.monotonic() - self.coop_guest.get("ts", time.monotonic()) < 3.5):
-                g_nm = self.coop_guest.get("name", "Напарник")
+                g_nm = self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a")
                 if not getattr(dlg, "_g_notified", False):
                     dlg._g_notified = True
                     self._sfx("levelup")
-                self._lobby_status = f"ПОДКЛЮЧЁН НАПАРНИК: «{g_nm}»  |  Лобби: {self.my_nick} + {g_nm}"
+                self._lobby_status = f"\u041f\u041e\u0414\u041a\u041b\u042e\u0427\u0401\u041d \u041d\u0410\u041f\u0410\u0420\u041d\u0418\u041a: \u00ab{g_nm}\u00bb  |  \u041b\u043e\u0431\u0431\u0438: {self.my_nick} + {g_nm}"
                 st_lbl.setText(self._lobby_status)
         poll_t.timeout.connect(check_net)
         poll_t.start(350)
 
         b_run.clicked.connect(start_srv)
-        b_copy.clicked.connect(lambda: (QApplication.clipboard().setText(url_e.text()), setattr(self, "_lobby_status", "Ссылка скопирована в буфер обмена!")) if url_e.text() else None)
+        b_copy.clicked.connect(lambda: (QApplication.clipboard().setText(url_e.text()), setattr(self, "_lobby_status", "\u0421\u0441\u044b\u043b\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430 \u0432 \u0431\u0443\u0444\u0435\u0440 \u043e\u0431\u043c\u0435\u043d\u0430!")) if url_e.text() else None)
         b_test_br.clicked.connect(lambda: __import__("webbrowser").open("http://127.0.0.1:8765"))
         b_go_new.clicked.connect(lambda: (dlg.accept(), self._start_new_game(), self._sync_coop_step()))
         b_go_cont.clicked.connect(lambda: (dlg.accept(), self._load_voyage_save(), setattr(self, "phase", self.saved_phase or "prologue"), self._sync_coop_step()))
@@ -4949,7 +4949,7 @@ class PekapVoyage(QWidget):
                     "y": float(self.astro_y if self.phase == "prologue" else self.sy),
                     "facing": int(self.facing), "thrust": bool(spd_now > 0.45),
                     "light": bool(getattr(self, "light_on", False)),
-                    "nick": getattr(self, "my_nick", "Напарник")
+                    "nick": getattr(self, "my_nick", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a")
                 }
                 req = urllib.request.Request(self.coop_join_url + "/api/sync", data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), headers={"Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=0.2) as resp:
@@ -4958,7 +4958,7 @@ class PekapVoyage(QWidget):
                     if h:
                         if h.get("phase") in ("prologue", "voyage"): self.phase = h["phase"]
                         self.coop_guest = {
-                            "connected": True, "name": h.get("host_name", "Хост"),
+                            "connected": True, "name": h.get("host_name", "\u0425\u043e\u0441\u0442"),
                             "x": float(h.get("x", 0.0)), "y": float(h.get("y", 0.0)),
                             "facing": int(h.get("facing", 1)), "thrust": bool(h.get("thrust", False)),
                             "light": bool(h.get("light", False))
@@ -4983,7 +4983,7 @@ class PekapVoyage(QWidget):
             with srv.LOCK:
                 srv.HOST_STATE.update({
                     "ver": "4", "phase": self.phase, "started": (self.phase != "menu"),
-                    "host_name": getattr(self, "my_nick", "Виктор-_-BesSi"),
+                    "host_name": getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"),
                     "x": float(self.astro_x if self.phase == "prologue" else self.sx),
                     "y": float(self.astro_y if self.phase == "prologue" else self.sy),
                     "facing": int(self.facing), "thrust": bool(spd_now > 0.45),
@@ -5009,7 +5009,7 @@ class PekapVoyage(QWidget):
                 if at == "deposit" and self.cargo:
                     self.scrap_storage.extend(self.cargo)
                     self.cargo.clear()
-                    self.ship_log = "Напарник сдал мусор на Полевой Верстак!"
+                    self.ship_log = "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u0441\u0434\u0430\u043b \u043c\u0443\u0441\u043e\u0440 \u043d\u0430 \u041f\u043e\u043b\u0435\u0432\u043e\u0439 \u0412\u0435\u0440\u0441\u0442\u0430\u043a!"
                 elif at == "clean" and self.scrap_storage:
                     self.wb_sel_idx = int(act_d.get("idx", 0)) % len(self.scrap_storage)
                     self._do_clean_scrap()
@@ -5037,11 +5037,11 @@ class PekapVoyage(QWidget):
                             if item_n.get("is_bp") and item_n.get("bp"):
                                 if not any(x["id"] == item_n["bp"]["id"] for x in self.blueprints):
                                     self.blueprints.append(item_n["bp"])
-                                self.ship_log = f"Напарник подобрал чертёж: {item_n['bp']['name']}!"
+                                self.ship_log = f"\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u043b \u0447\u0435\u0440\u0442\u0451\u0436: {item_n['bp']['name']}!"
                             else:
                                 item_n["is_scrap"] = True
                                 self.cargo.append(item_n)
-                                self.ship_log = f"Напарник подобрал мусор в общий инвентарь ({len(self.cargo)})!"
+                                self.ship_log = f"\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u043b \u043c\u0443\u0441\u043e\u0440 \u0432 \u043e\u0431\u0449\u0438\u0439 \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c ({len(self.cargo)})!"
                             break
         except Exception:
             pass
@@ -5062,7 +5062,7 @@ class PekapVoyage(QWidget):
             if self.cut_t == 85: self._sfx("absorb")
             if self.cut_t >= 260:
                 self.phase = "prologue"; self.o2 = 100.0
-                self.ship_log = "Белая дыра дарует кислород! Собери 5 модулей [E], чтобы построить космолодку!"
+                self.ship_log = "\u0411\u0435\u043b\u0430\u044f \u0434\u044b\u0440\u0430 \u0434\u0430\u0440\u0443\u0435\u0442 \u043a\u0438\u0441\u043b\u043e\u0440\u043e\u0434! \u0421\u043e\u0431\u0435\u0440\u0438 5 \u043c\u043e\u0434\u0443\u043b\u0435\u0439 [E], \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0443!"
             self.update(); return
         if self.phase == "prologue":
             self._sync_coop_step()
@@ -5073,7 +5073,7 @@ class PekapVoyage(QWidget):
                     ang_r = rng_r.uniform(0, 6.283)
                     dist_r = rng_r.uniform(290.0, 560.0)
                     pts_r = [(math.cos(6.283/7*v)*rng_r.uniform(14, 24), math.sin(6.283/7*v)*rng_r.uniform(14, 24)) for v in range(7)]
-                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "Винт", "tmpl": "{word} = маршевый двигатель и винт", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
+                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\u0412\u0438\u043d\u0442", "tmpl": "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
             for db in self.pro_debris: db["rot"] = (db.get("rot", 0.0) + db.get("rot_spd", 0.4)) % 360.0
             if self.wb_open or getattr(self, "wb_new_mode", False):
                 self.update(); return
@@ -5092,7 +5092,7 @@ class PekapVoyage(QWidget):
                 self.o2 = max(0.0, self.o2 - 0.28)
                 if self.o2 <= 0.0:
                     self.astro_x, self.astro_y = 0.0, 0.0; self.astro_vx = self.astro_vy = 0.0
-                    self.o2 = 100.0; self.ship_log = "Кислород кончился — Белая дыра притянула тебя обратно в купол!"
+                    self.o2 = 100.0; self.ship_log = "\u041a\u0438\u0441\u043b\u043e\u0440\u043e\u0434 \u043a\u043e\u043d\u0447\u0438\u043b\u0441\u044f \u2014 \u0411\u0435\u043b\u0430\u044f \u0434\u044b\u0440\u0430 \u043f\u0440\u0438\u0442\u044f\u043d\u0443\u043b\u0430 \u0442\u0435\u0431\u044f \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u043a\u0443\u043f\u043e\u043b!"
             self.update(); return
 
         if time.monotonic() - self.last_save_ts >= 300.0:
@@ -5109,7 +5109,7 @@ class PekapVoyage(QWidget):
             self.o2 = max(0.0, self.o2 - 0.018)
             if self.o2 <= 0.0:
                 self.sx, self.sy, self.sz = nb["x"], nb["y"], 0.0; self.vx = self.vy = self.vz = 0.0
-                self.o2 = self._max_o2(); self.ship_log = f"КИСЛОРОД ИСЧЕРПАН — БУКСИРОВКА НА {nb['name']}!"
+                self.o2 = self._max_o2(); self.ship_log = f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 \u0418\u0421\u0427\u0415\u0420\u041f\u0410\u041d \u2014 \u0411\u0423\u041a\u0421\u0418\u0420\u041e\u0412\u041a\u0410 \u041d\u0410 {nb['name']}!"
 
         if not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode or getattr(self, "wb_new_mode", False)):
             pwr = 0.14 + self.stats["speed"] * 0.055
@@ -5126,7 +5126,7 @@ class PekapVoyage(QWidget):
             self.vx = (self.vx + ax) * 0.965; self.vy = (self.vy + ay) * 0.965; self.vz = (self.vz + az) * 0.95
             self.sx += self.vx; self.sy += self.vy; self.sz += self.vz
 
-        # Столкновения со стенами лабиринта в секторе Пещер (18 000 .. 36 000 м)
+        # \u0421\u0442\u043e\u043b\u043a\u043d\u043e\u0432\u0435\u043d\u0438\u044f \u0441\u043e \u0441\u0442\u0435\u043d\u0430\u043c\u0438 \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u0430 \u0432 \u0441\u0435\u043a\u0442\u043e\u0440\u0435 \u041f\u0435\u0449\u0435\u0440 (18 000 .. 36 000 \u043c)
         d0 = (self.sx**2 + self.sy**2)**0.5
         if 18000.0 <= d0 < 36000.0:
             for rk in getattr(self, "cave_rocks", []):
@@ -5143,18 +5143,18 @@ class PekapVoyage(QWidget):
                     dmg_wall = max(2.0, (12.0 - self.stats["armor_pierce"] * 1.5))
                     self.hull_hp = max(0.0, self.hull_hp - dmg_wall)
                     self._sfx("melt")
-                    self.ship_log = f"УДАР О СКАЛУ ПЕЩЕРЫ! Включи фонарик [L]! Корпус: {int(self.hull_hp)}%"
+                    self.ship_log = f"\u0423\u0414\u0410\u0420 \u041e \u0421\u041a\u0410\u041b\u0423 \u041f\u0415\u0429\u0415\u0420\u042b! \u0412\u043a\u043b\u044e\u0447\u0438 \u0444\u043e\u043d\u0430\u0440\u0438\u043a [L]! \u041a\u043e\u0440\u043f\u0443\u0441: {int(self.hull_hp)}%"
                     if self.hull_hp <= 0.0:
                         self.sx, self.sy, self.sz = nb["x"], nb["y"], 0.0; self.vx = self.vy = self.vz = 0.0
-                        self.hull_hp = 100.0; self.ship_log = f"КОРПУС ПРОБИТ — АВАРИЙНЫЙ РЕМОНТ НА {nb['name']}!"
+                        self.hull_hp = 100.0; self.ship_log = f"\u041a\u041e\u0420\u041f\u0423\u0421 \u041f\u0420\u041e\u0411\u0418\u0422 \u2014 \u0410\u0412\u0410\u0420\u0418\u0419\u041d\u042b\u0419 \u0420\u0415\u041c\u041e\u041d\u0422 \u041d\u0410 {nb['name']}!"
                     break
 
-        # Мёртвая Зона (> 72 000 м): атака Левиафана
+        # \u041c\u0451\u0440\u0442\u0432\u0430\u044f \u0417\u043e\u043d\u0430 (> 72 000 \u043c): \u0430\u0442\u0430\u043a\u0430 \u041b\u0435\u0432\u0438\u0430\u0444\u0430\u043d\u0430
         if d0 >= 72000.0:
             if not self.leviathan["active"]:
                 self.leviathan = {"active": True, "x": self.sx + self.facing * 560.0, "y": self.sy - 80.0, "hp": 140}
                 self._sfx("gate")
-                self.ship_log = "ВНИМАНИЕ: МЁРТВАЯ ЗОНА! ИЗ ТЕМНОТЫ ВЫПЛЫВАЕТ ТВАРЬ!"
+                self.ship_log = "\u0412\u041d\u0418\u041c\u0410\u041d\u0418\u0415: \u041c\u0401\u0420\u0422\u0412\u0410\u042f \u0417\u041e\u041d\u0410! \u0418\u0417 \u0422\u0415\u041c\u041d\u041e\u0422\u042b \u0412\u042b\u041f\u041b\u042b\u0412\u0410\u0415\u0422 \u0422\u0412\u0410\u0420\u042c!"
             lx, ly = self.leviathan["x"], self.leviathan["y"]
             ang_l = __import__("math").atan2(self.sy - ly, self.sx - lx)
             self.leviathan["x"] += __import__("math").cos(ang_l) * 5.2
@@ -5163,7 +5163,7 @@ class PekapVoyage(QWidget):
                 self.leviathan["active"] = False
                 self.sx, self.sy, self.sz = 63000.0, 0.0, 0.0; self.vx = self.vy = self.vz = 0.0
                 self.hull_hp = 100.0; self._sfx("melt")
-                self.ship_log = "ТВАРЬ СОЖРАЛА СУБМАРИНУ В МЁРТВОЙ ЗОНЕ! ВОЗВРАТ НА СТАНЦИЮ БЕЗДНЫ!"
+                self.ship_log = "\u0422\u0412\u0410\u0420\u042c \u0421\u041e\u0416\u0420\u0410\u041b\u0410 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u0423 \u0412 \u041c\u0401\u0420\u0422\u0412\u041e\u0419 \u0417\u041e\u041d\u0415! \u0412\u041e\u0417\u0412\u0420\u0410\u0422 \u041d\u0410 \u0421\u0422\u0410\u041d\u0426\u0418\u042e \u0411\u0415\u0417\u0414\u041d\u042b!"
         else:
             self.leviathan["active"] = False
 
@@ -5178,7 +5178,7 @@ class PekapVoyage(QWidget):
                 pr["life"] = 0; self._sfx("absorb")
                 if self.leviathan["hp"] <= 0:
                     self.leviathan["active"] = False; self.sp += 2; self._sfx("levelup")
-                    self.ship_log = "ТВАРЬ МЁРТВОЙ ЗОНЫ ПОВЕРЖЕНА! ПОЛУЧЕНО +2 ОЧКА ПРОКАЧКИ [U]!"
+                    self.ship_log = "\u0422\u0412\u0410\u0420\u042c \u041c\u0401\u0420\u0422\u0412\u041e\u0419 \u0417\u041e\u041d\u042b \u041f\u041e\u0412\u0415\u0420\u0416\u0415\u041d\u0410! \u041f\u041e\u041b\u0423\u0427\u0415\u041d\u041e +2 \u041e\u0427\u041a\u0410 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
             if pr["life"] <= 0: self.projectiles.remove(pr)
 
         self.wild_nodes = [w for w in self.wild_nodes if ((w["x"]-self.sx)**2 + (w["y"]-self.sy)**2)**0.5 < 7500]
@@ -5200,14 +5200,14 @@ class PekapVoyage(QWidget):
                             if not any(x["id"] == bp["id"] for x in self.blueprints):
                                 self.blueprints.append(bp)
                             self._sfx("levelup")
-                            self.ship_log = f"НАЙДЕН ЧЕРТЁЖ: {bp['name']}! Открой [B] или Верстак [F]!"
+                            self.ship_log = f"\u041d\u0410\u0419\u0414\u0415\u041d \u0427\u0415\u0420\u0422\u0401\u0416: {bp['name']}! \u041e\u0442\u043a\u0440\u043e\u0439 [B] \u0438\u043b\u0438 \u0412\u0435\u0440\u0441\u0442\u0430\u043a [F]!"
                             self._save_voyage_progress(False)
                         else:
                             wn["is_scrap"] = True
                             self.cargo.append(wn)
                             self._save_voyage_progress(False)
                             self._sfx("absorb")
-                            self.ship_log = "В шлюз затянут кусок металлолома! Отвези на ближайшую Базу [F]."
+                            self.ship_log = "\u0412 \u0448\u043b\u044e\u0437 \u0437\u0430\u0442\u044f\u043d\u0443\u0442 \u043a\u0443\u0441\u043e\u043a \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430! \u041e\u0442\u0432\u0435\u0437\u0438 \u043d\u0430 \u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0443\u044e \u0411\u0430\u0437\u0443 [F]."
         self.update()
 
     def paintEvent(self, e):
@@ -5226,16 +5226,16 @@ class PekapVoyage(QWidget):
                 p.drawEllipse(QPointF(stx % self.width(), sty % self.height()), sr, sr)
             p.setPen(QPen(QColor("#ffffff"), 2)); p.setBrush(Qt.NoBrush)
             p.drawRect(220, 75, 640, 600)
-            p.drawText(QRectF(220, 92, 640, 34), Qt.AlignCenter, "PEKAP — КОСМИЧЕСКАЯ ЭКСПЕДИЦИЯ")
-            p.drawText(QRectF(220, 124, 640, 24), Qt.AlignCenter, "Чёрно-белая вселенная • Кооператив [Пароль: 2222] • Бездна")
+            p.drawText(QRectF(220, 92, 640, 34), Qt.AlignCenter, "PEKAP \u2014 \u041a\u041e\u0421\u041c\u0418\u0427\u0415\u0421\u041a\u0410\u042f \u042d\u041a\u0421\u041f\u0415\u0414\u0418\u0426\u0418\u042f")
+            p.drawText(QRectF(220, 124, 640, 24), Qt.AlignCenter, "\u0427\u0451\u0440\u043d\u043e-\u0431\u0435\u043b\u0430\u044f \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u0430\u044f \u2022 \u041a\u043e\u043e\u043f\u0435\u0440\u0430\u0442\u0438\u0432 [\u041f\u0430\u0440\u043e\u043b\u044c: 2222] \u2022 \u0411\u0435\u0437\u0434\u043d\u0430")
             p.drawRect(340, 158, 400, 36)
-            p.drawText(QRectF(340, 158, 400, 36), Qt.AlignCenter, f"ТВОЙ ПОЗЫВНОЙ: «{getattr(self, 'my_nick', 'Виктор-_-BesSi')}»  [N / КЛИК]")
+            p.drawText(QRectF(340, 158, 400, 36), Qt.AlignCenter, f"\u0422\u0412\u041e\u0419 \u041f\u041e\u0417\u042b\u0412\u041d\u041e\u0419: \u00ab{getattr(self, 'my_nick', '\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi')}\u00bb  [N / \u041a\u041b\u0418\u041a]")
             opts = [
-                "1. ПРОДОЛЖИТЬ ИГРУ (ЗАГРУЗИТЬ СЛОТ)",
-                "2. НОВАЯ ИГРА (КАТ-СЦЕНА И ПРОЛОГ)",
-                "3. СОХРАНИТЬ ТЕКУЩУЮ ИГРУ В СЛОТ",
-                "4. СОЗДАТЬ ЛОББИ И ССЫЛКУ ДРУГУ [2222]",
-                "5. ПРИСОЕДИНИТЬСЯ К ЛОББИ ПО ССЫЛКЕ"
+                "1. \u041f\u0420\u041e\u0414\u041e\u041b\u0416\u0418\u0422\u042c \u0418\u0413\u0420\u0423 (\u0417\u0410\u0413\u0420\u0423\u0417\u0418\u0422\u042c \u0421\u041b\u041e\u0422)",
+                "2. \u041d\u041e\u0412\u0410\u042f \u0418\u0413\u0420\u0410 (\u041a\u0410\u0422-\u0421\u0426\u0415\u041d\u0410 \u0418 \u041f\u0420\u041e\u041b\u041e\u0413)",
+                "3. \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0422\u0415\u041a\u0423\u0429\u0423\u042e \u0418\u0413\u0420\u0423 \u0412 \u0421\u041b\u041e\u0422",
+                "4. \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u041b\u041e\u0411\u0411\u0418 \u0418 \u0421\u0421\u042b\u041b\u041a\u0423 \u0414\u0420\u0423\u0413\u0423 [2222]",
+                "5. \u041f\u0420\u0418\u0421\u041e\u0415\u0414\u0418\u041d\u0418\u0422\u042c\u0421\u042f \u041a \u041b\u041e\u0411\u0411\u0418 \u041f\u041e \u0421\u0421\u042b\u041b\u041a\u0415"
             ]
             for bi, opt_t in enumerate(opts):
                 by = 215 + bi * 54
@@ -5250,7 +5250,7 @@ class PekapVoyage(QWidget):
             if getattr(self, "coop_url", ""):
                 p.fillRect(250, 495, 580, 42, QColor("#ffffff"))
                 p.setPen(QPen(QColor("#000000"), 1.5))
-                p.drawText(QRectF(255, 495, 570, 42), Qt.AlignCenter, f"ССЫЛКА ДЛЯ ДРУГА: {self.coop_url}  |  ПАРОЛЬ: 2222")
+                p.drawText(QRectF(255, 495, 570, 42), Qt.AlignCenter, f"\u0421\u0421\u042b\u041b\u041a\u0410 \u0414\u041b\u042f \u0414\u0420\u0423\u0413\u0410: {self.coop_url}  |  \u041f\u0410\u0420\u041e\u041b\u042c: 2222")
                 p.setPen(QPen(QColor("#ffffff"), 1.5))
             elif self.ship_log:
                 p.drawText(QRectF(240, 500, 600, 32), Qt.AlignCenter, self.ship_log)
@@ -5261,9 +5261,9 @@ class PekapVoyage(QWidget):
                 z_cur = self._get_zone() + 1
                 g_cnt = self.ship_mods.get("gun_count", 1)
                 nl = chr(10)
-                slot_info = f"СЛОТ #1 [СОХРАНЁН]  |  Режим: {'ПРОЛОГ' if self.saved_phase == 'prologue' else f'СЕКТОР {z_cur}'}  |  Корпус: {int(self.hull_hp)}%{nl}Слов: {len(self.voyage_words)}  |  Артефактов: {self.collected_total}  |  Чертежей: {len(self.blueprints)}  |  Пушек: {g_cnt}/5  |  SP: {self.sp}"
+                slot_info = f"\u0421\u041b\u041e\u0422 #1 [\u0421\u041e\u0425\u0420\u0410\u041d\u0401\u041d]  |  \u0420\u0435\u0436\u0438\u043c: {'\u041f\u0420\u041e\u041b\u041e\u0413' if self.saved_phase == 'prologue' else f'\u0421\u0415\u041a\u0422\u041e\u0420 {z_cur}'}  |  \u041a\u043e\u0440\u043f\u0443\u0441: {int(self.hull_hp)}%{nl}\u0421\u043b\u043e\u0432: {len(self.voyage_words)}  |  \u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432: {self.collected_total}  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439: {len(self.blueprints)}  |  \u041f\u0443\u0448\u0435\u043a: {g_cnt}/5  |  SP: {self.sp}"
             else:
-                slot_info = "СЛОТ #1 [ПУСТО]  —  Нажми «3. СОХРАНИТЬ ТЕКУЩУЮ ИГРУ В СЛОТ», чтобы записать прогресс"
+                slot_info = "\u0421\u041b\u041e\u0422 #1 [\u041f\u0423\u0421\u0422\u041e]  \u2014  \u041d\u0430\u0436\u043c\u0438 \u00ab3. \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0422\u0415\u041a\u0423\u0429\u0423\u042e \u0418\u0413\u0420\u0423 \u0412 \u0421\u041b\u041e\u0422\u00bb, \u0447\u0442\u043e\u0431\u044b \u0437\u0430\u043f\u0438\u0441\u0430\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441"
             p.drawText(QRectF(280, 588, 520, 64), Qt.AlignCenter | Qt.TextWordWrap, slot_info)
             return
 
@@ -5280,7 +5280,7 @@ class PekapVoyage(QWidget):
                 shk = random.uniform(-6, 6) if t > 50 else 0
                 p.setPen(QPen(QColor("#ffffff"), 2.5)); p.setBrush(QColor("#050505"))
                 p.drawPolygon([QPointF(rx+50, cy+shk), QPointF(rx-40, cy-22+shk), QPointF(rx-40, cy+22+shk)])
-                p.drawText(QRectF(140, 90, 800, 40), Qt.AlignCenter, "ТРЕВОГА! АВАРИЯ РЕАКТОРА РАКЕТЫ В ГЛУБОКОМ КОСМОСЕ...")
+                p.drawText(QRectF(140, 90, 800, 40), Qt.AlignCenter, "\u0422\u0420\u0415\u0412\u041e\u0413\u0410! \u0410\u0412\u0410\u0420\u0418\u042f \u0420\u0415\u0410\u041a\u0422\u041e\u0420\u0410 \u0420\u0410\u041a\u0415\u0422\u042b \u0412 \u0413\u041b\u0423\u0411\u041e\u041a\u041e\u041c \u041a\u041e\u0421\u041c\u041e\u0421\u0415...")
             else:
                 wh_r = min(130.0, (t - 95) * 1.4)
                 p.setPen(QPen(QColor("#ffffff"), 3)); p.setBrush(QColor("#ffffff"))
@@ -5316,12 +5316,12 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(QColor("#000000"), 1.3)); p.drawLine(QPointF(6, -24), QPointF(8, -20))
                     p.restore()
                     p.setPen(QPen(QColor("#ffffff"), 1))
-                    p.drawText(QRectF(ax_c2 - 70, cy2 - 48, 140, 20), Qt.AlignCenter, self.coop_guest.get("name", "Напарник"))
+                    p.drawText(QRectF(ax_c2 - 70, cy2 - 48, 140, 20), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
                 p.setPen(QPen(QColor("#ffffff"), 1))
-                p.drawText(QRectF(ax_c - 70, cy - 48, 140, 20), Qt.AlignCenter, getattr(self, "my_nick", "Виктор-_-BesSi"))
-                p.drawText(QRectF(120, 90, 840, 50), Qt.AlignCenter, "ВАС ВЫБРОСИЛО В ВАКУУМ... НО БЕЛАЯ ДЫРА ДАРОВАЛА ВАМ КУПОЛ КИСЛОРОДА!")
+                p.drawText(QRectF(ax_c - 70, cy - 48, 140, 20), Qt.AlignCenter, getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"))
+                p.drawText(QRectF(120, 90, 840, 50), Qt.AlignCenter, "\u0412\u0410\u0421 \u0412\u042b\u0411\u0420\u041e\u0421\u0418\u041b\u041e \u0412 \u0412\u0410\u041a\u0423\u0423\u041c... \u041d\u041e \u0411\u0415\u041b\u0410\u042f \u0414\u042b\u0420\u0410 \u0414\u0410\u0420\u041e\u0412\u0410\u041b\u0410 \u0412\u0410\u041c \u041a\u0423\u041f\u041e\u041b \u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414\u0410!")
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(240, 640, 600, 30), Qt.AlignCenter, "[ПРОБЕЛ / ENTER] — ПРОПУСТИТЬ КАТ-СЦЕНУ")
+            p.drawText(QRectF(240, 640, 600, 30), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b / ENTER] \u2014 \u041f\u0420\u041e\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u0410\u0422-\u0421\u0426\u0415\u041d\u0423")
             return
 
         if self.phase == "prologue":
@@ -5339,7 +5339,7 @@ class PekapVoyage(QWidget):
             p.setPen(Qt.NoPen); p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(wx, wy), 46 + math.sin(anim * 3) * 4, 46 + math.sin(anim * 3) * 4)
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(wx - 130, wy + 55, 260, 26), Qt.AlignCenter, "БЕЛАЯ ДЫРА (КУПОЛ O2)")
+            p.drawText(QRectF(wx - 130, wy + 55, 260, 26), Qt.AlignCenter, "\u0411\u0415\u041b\u0410\u042f \u0414\u042b\u0420\u0410 (\u041a\u0423\u041f\u041e\u041b O2)")
             wx_p, wy_p = getattr(self, "pro_wb_pos", (165.0, -95.0))
             swx, swy = cx + (wx_p - self.astro_x), cy + (wy_p - self.astro_y) + math.sin(anim * 1.4) * 3.0
             p.save(); p.translate(swx, swy)
@@ -5353,7 +5353,7 @@ class PekapVoyage(QWidget):
             p.drawLine(QPointF(-10, 5), QPointF(10, 5))
             p.drawEllipse(QPointF(-12, 5), 3, 3)
             p.drawEllipse(QPointF(12, 5), 3, 3)
-            p.drawText(QRectF(-40, 18, 80, 18), Qt.AlignCenter, "ВЕРСТАК [F]")
+            p.drawText(QRectF(-40, 18, 80, 18), Qt.AlignCenter, "\u0412\u0415\u0420\u0421\u0422\u0410\u041a [F]")
             p.restore()
 
             for db in getattr(self, "pro_debris", []):
@@ -5397,8 +5397,8 @@ class PekapVoyage(QWidget):
                 p.setPen(QPen(QColor("#000000"), 1.3)); p.drawLine(QPointF(6, -24), QPointF(8, -20))
                 p.restore()
                 p.setPen(QPen(QColor("#ffffff"), 1))
-                p.drawText(QRectF(gx_p - 85, gy_p - 52, 170, 20), Qt.AlignCenter, self.coop_guest.get("name", "Напарник"))
-            # Реалистичный анимированный космонавт с реактивным ранцем и плазмой
+                p.drawText(QRectF(gx_p - 85, gy_p - 52, 170, 20), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
+            # \u0420\u0435\u0430\u043b\u0438\u0441\u0442\u0438\u0447\u043d\u044b\u0439 \u0430\u043d\u0438\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u043a\u043e\u0441\u043c\u043e\u043d\u0430\u0432\u0442 \u0441 \u0440\u0435\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u043c \u0440\u0430\u043d\u0446\u0435\u043c \u0438 \u043f\u043b\u0430\u0437\u043c\u043e\u0439
             spd_a = math.hypot(self.astro_vx, self.astro_vy)
             tilt = max(-26.0, min(26.0, self.astro_vx * 4.2))
             limb_sw = math.sin(anim * (3.2 if spd_a > 0.6 else 1.3)) * (7.0 if spd_a > 0.6 else 2.5)
@@ -5409,22 +5409,22 @@ class PekapVoyage(QWidget):
                 p.setPen(QPen(QColor("#ffffff"), 1.6)); p.setBrush(QColor(255, 255, 255, 190))
                 p.drawPolygon([QPointF(-15, -4), QPointF(-15 - jet_len, -10), QPointF(-15 - jet_len * 0.7, 0), QPointF(-15 - jet_len, 10), QPointF(-15, 6)])
             p.setPen(QPen(QColor("#ffffff"), 2.0)); p.setBrush(QColor("#080808"))
-            # Реактивный ранец с соплами
+            # \u0420\u0435\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0439 \u0440\u0430\u043d\u0435\u0446 \u0441 \u0441\u043e\u043f\u043b\u0430\u043c\u0438
             p.drawRoundedRect(QRectF(-16, -13, 9, 25), 2, 2)
             p.drawLine(-16, -5, -7, -5); p.drawLine(-16, 4, -7, 4)
-            # Ноги в невесомости (бедро + голень + ботинок)
+            # \u041d\u043e\u0433\u0438 \u0432 \u043d\u0435\u0432\u0435\u0441\u043e\u043c\u043e\u0441\u0442\u0438 (\u0431\u0435\u0434\u0440\u043e + \u0433\u043e\u043b\u0435\u043d\u044c + \u0431\u043e\u0442\u0438\u043d\u043e\u043a)
             p.drawLine(QPointF(-2, 13), QPointF(-6 - limb_sw * 0.5, 24))
             p.drawLine(QPointF(-6 - limb_sw * 0.5, 24), QPointF(-9 - limb_sw * 0.8, 34))
             p.drawLine(QPointF(4, 13), QPointF(6 + limb_sw * 0.6, 23))
             p.drawLine(QPointF(6 + limb_sw * 0.6, 23), QPointF(4 + limb_sw * 0.9, 34))
-            # Торс скафандра и нагрудный блок
+            # \u0422\u043e\u0440\u0441 \u0441\u043a\u0430\u0444\u0430\u043d\u0434\u0440\u0430 \u0438 \u043d\u0430\u0433\u0440\u0443\u0434\u043d\u044b\u0439 \u0431\u043b\u043e\u043a
             p.drawRoundedRect(QRectF(-7, -12, 16, 26), 4, 4)
             p.drawRect(QRectF(-1, -7, 7, 9))
             p.drawLine(-7, 6, 9, 6)
-            # Руки (плечо + предплечье)
+            # \u0420\u0443\u043a\u0438 (\u043f\u043b\u0435\u0447\u043e + \u043f\u0440\u0435\u0434\u043f\u043b\u0435\u0447\u044c\u0435)
             p.drawLine(QPointF(2, -8), QPointF(10 + limb_sw * 0.4, 1))
             p.drawLine(QPointF(10 + limb_sw * 0.4, 1), QPointF(16 + limb_sw * 0.5, -4))
-            # Гермошлем с панорамным визором и бликом
+            # \u0413\u0435\u0440\u043c\u043e\u0448\u043b\u0435\u043c \u0441 \u043f\u0430\u043d\u043e\u0440\u0430\u043c\u043d\u044b\u043c \u0432\u0438\u0437\u043e\u0440\u043e\u043c \u0438 \u0431\u043b\u0438\u043a\u043e\u043c
             p.drawEllipse(QPointF(1, -21), 10, 10)
             p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(5, -21), 5, 6)
@@ -5432,14 +5432,14 @@ class PekapVoyage(QWidget):
             p.drawLine(QPointF(6, -24), QPointF(8, -20))
             p.restore()
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(cx - 80, cy - 52, 160, 20), Qt.AlignCenter, getattr(self, "my_nick", "Господин Анунак"))
-            p.drawText(16, 26, f"ПРОЛОГ ВЫЖИВАНИЯ У БЕЛОЙ ДЫРЫ  |  Мусор в рюкзаке: {len(self.cargo)}/4  |  Чертежи: {len(self.blueprints)}")
-            p.drawText(16, 48, "WASD: ранец | [E]: подобрать мусор/чертёж | [F] у Полевого Верстака: очистить мусор и написать код лодки!")
+            p.drawText(QRectF(cx - 80, cy - 52, 160, 20), Qt.AlignCenter, getattr(self, "my_nick", "\u0413\u043e\u0441\u043f\u043e\u0434\u0438\u043d \u0410\u043d\u0443\u043d\u0430\u043a"))
+            p.drawText(16, 26, f"\u041f\u0420\u041e\u041b\u041e\u0413 \u0412\u042b\u0416\u0418\u0412\u0410\u041d\u0418\u042f \u0423 \u0411\u0415\u041b\u041e\u0419 \u0414\u042b\u0420\u042b  |  \u041c\u0443\u0441\u043e\u0440 \u0432 \u0440\u044e\u043a\u0437\u0430\u043a\u0435: {len(self.cargo)}/4  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0438: {len(self.blueprints)}")
+            p.drawText(16, 48, "WASD: \u0440\u0430\u043d\u0435\u0446 | [E]: \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u0442\u044c \u043c\u0443\u0441\u043e\u0440/\u0447\u0435\u0440\u0442\u0451\u0436 | [F] \u0443 \u041f\u043e\u043b\u0435\u0432\u043e\u0433\u043e \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0430: \u043e\u0447\u0438\u0441\u0442\u0438\u0442\u044c \u043c\u0443\u0441\u043e\u0440 \u0438 \u043d\u0430\u043f\u0438\u0441\u0430\u0442\u044c \u043a\u043e\u0434 \u043b\u043e\u0434\u043a\u0438!")
             p.setBrush(Qt.NoBrush)
             p.drawRect(16, 60, 220, 16)
             p.fillRect(18, 62, int(216.0 * max(0.0, min(1.0, float(self.o2) / 100.0))), 12, QColor("#ffffff"))
-            p.drawText(246, 73, f"КИСЛОРОД СКАФАНДРА: {int(self.o2)}%")
-            if self.ship_log: p.drawText(16, self.height() - 16, f"[БОРТОВОЙ ЖУРНАЛ]: {self.ship_log}")
+            p.drawText(246, 73, f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 \u0421\u041a\u0410\u0424\u0410\u041d\u0414\u0420\u0410: {int(self.o2)}%")
+            if self.ship_log: p.drawText(16, self.height() - 16, f"[\u0411\u041e\u0420\u0422\u041e\u0412\u041e\u0419 \u0416\u0423\u0420\u041d\u0410\u041b]: {self.ship_log}")
             if not self.wb_open:
                 return
             bg, fg, panel_bg = QColor("#050505"), QColor("#ffffff"), QColor("#080808")
@@ -5449,7 +5449,7 @@ class PekapVoyage(QWidget):
             w_tab = getattr(self, "wb_tab", 0)
             scrap_lst = getattr(self, "scrap_storage", [])
             t_w = ww / 4.0
-            for ti_i, t_lbl in enumerate([f"1. ОЧИСТКА ({len(scrap_lst)})", f"2. ПЛАВКА ({len(self.base_storage)})", f"3. ЧЕРТЕЖИ ({len(self.blueprints)})", f"4. АРТЕФАКТЫ ({len(self.voyage_words)})"]):
+            for ti_i, t_lbl in enumerate([f"1. \u041e\u0427\u0418\u0421\u0422\u041a\u0410 ({len(scrap_lst)})", f"2. \u041f\u041b\u0410\u0412\u041a\u0410 ({len(self.base_storage)})", f"3. \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ({len(self.blueprints)})", f"4. \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u042b ({len(self.voyage_words)})"]):
                 tr = QRectF(wx0 + ti_i * t_w, wy0, t_w, 38)
                 if w_tab == ti_i:
                     p.fillRect(tr, fg); p.setPen(QPen(bg, 1.5)); p.drawText(tr, Qt.AlignCenter, t_lbl)
@@ -5457,35 +5457,35 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(fg, 1.5)); p.drawRect(tr); p.drawText(tr, Qt.AlignCenter, t_lbl)
             p.setPen(QPen(fg, 1))
             if w_tab == 0:
-                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "ВЫБЕРИ ОБЛОМОК МУСОРА [W/S] И ОЧИСТИ ЕГО НА СТАНКЕ [ENTER]")
+                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\u0412\u042b\u0411\u0415\u0420\u0418 \u041e\u0411\u041b\u041e\u041c\u041e\u041a \u041c\u0423\u0421\u041e\u0420\u0410 [W/S] \u0418 \u041e\u0427\u0418\u0421\u0422\u0418 \u0415\u0413\u041e \u041d\u0410 \u0421\u0422\u0410\u041d\u041a\u0415 [ENTER]")
                 p.drawRect(QRectF(wx0 + 90, wy0 + 88, ww - 180, 185))
                 if not scrap_lst:
-                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "Рюкзак пуст — вылети в космос за мусором [E]!")
+                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\u0420\u044e\u043a\u0437\u0430\u043a \u043f\u0443\u0441\u0442 \u2014 \u0432\u044b\u043b\u0435\u0442\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441 \u0437\u0430 \u043c\u0443\u0441\u043e\u0440\u043e\u043c [E]!")
                 else:
                     for i_s, sc_it in enumerate(scrap_lst[:5]):
                         yy = wy0 + 116 + i_s * 28
                         if i_s == self.wb_sel_idx:
                             p.fillRect(QRectF(wx0 + 104, yy - 17, ww - 208, 24), fg)
-                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> Космический мусор #{i_s + 1}"); p.setPen(QPen(fg, 1))
+                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0443\u0441\u043e\u0440 #{i_s + 1}"); p.setPen(QPen(fg, 1))
                         else:
-                            p.drawText(wx0 + 116, yy, f"  Космический мусор #{i_s + 1}")
+                            p.drawText(wx0 + 116, yy, f"  \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0443\u0441\u043e\u0440 #{i_s + 1}")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] ОЧИСТИТЬ МУСОР   |   [TAB] ВКЛАДКА   |   [F / ESC] ЗАКРЫТЬ")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u041e\u0427\u0418\u0421\u0422\u0418\u0422\u042c \u041c\u0423\u0421\u041e\u0420   |   [TAB] \u0412\u041a\u041b\u0410\u0414\u041a\u0410   |   [F / ESC] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             elif w_tab == 2:
-                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "НАЖИМАЙ НА СВОИ ЗАРЯЖЕННЫЕ СЛОВА [A/D + ПРОБЕЛ] И СОБЕРИ СТРОКУ КОДА СНИЗУ")
+                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\u041d\u0410\u0416\u0418\u041c\u0410\u0419 \u041d\u0410 \u0421\u0412\u041e\u0418 \u0417\u0410\u0420\u042f\u0416\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 [A/D + \u041f\u0420\u041e\u0411\u0415\u041b] \u0418 \u0421\u041e\u0411\u0415\u0420\u0418 \u0421\u0422\u0420\u041e\u041a\u0423 \u041a\u041e\u0414\u0410 \u0421\u041d\u0418\u0417\u0423")
                 if not self.blueprints:
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "ЧЕРТЁЖ НЕ НАЙДЕН — Подбери прямоугольный контейнер с чертежом в космосе [E]!")
+                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\u0427\u0415\u0420\u0422\u0401\u0416 \u041d\u0415 \u041d\u0410\u0419\u0414\u0415\u041d \u2014 \u041f\u043e\u0434\u0431\u0435\u0440\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0441 \u0447\u0435\u0440\u0442\u0435\u0436\u043e\u043c \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 [E]!")
                 else:
                     bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
                     reqs = bp.get("reqs", [])
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   —   {bp['reward']}")
-                    p.drawText(wx0 + 36, wy0 + 108, "Рецепт чертежа:   " + "   +   ".join(f"[{r}]" for r in reqs))
+                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \u2014   {bp['reward']}")
+                    p.drawText(wx0 + 36, wy0 + 108, "\u0420\u0435\u0446\u0435\u043f\u0442 \u0447\u0435\u0440\u0442\u0435\u0436\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
                 charged = list(self.voyage_words.items())
-                p.drawText(wx0 + 28, wy0 + 136, f"Твои заряженные слова ({len(charged)}):")
+                p.drawText(wx0 + 28, wy0 + 136, f"\u0422\u0432\u043e\u0438 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 ({len(charged)}):")
                 if not charged:
-                    p.drawText(wx0 + 28, wy0 + 162, "Сначала вплавь кристаллы в свои слова во вкладке «2. ПЛАВКА»!")
+                    p.drawText(wx0 + 28, wy0 + 162, "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u044b \u0432 \u0441\u0432\u043e\u0438 \u0441\u043b\u043e\u0432\u0430 \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \u00ab2. \u041f\u041b\u0410\u0412\u041a\u0410\u00bb!")
                 else:
                     pk = getattr(self, "bp_w_pick", 0) % len(charged)
                     for idx_c, (wk_c, fn_c) in enumerate(charged[:6]):
@@ -5499,19 +5499,19 @@ class PekapVoyage(QWidget):
                             p.drawText(QRectF(cx_b + 4, cy_b, 208, 32), Qt.AlignCenter, f"{wk_c} [{fn_c[:13]}]")
                 code_str = " ".join(getattr(self, "bp_code_line", []))
                 p.drawRect(QRectF(wx0 + 24, wy0 + 228, ww - 48, 48))
-                p.drawText(wx0 + 36, wy0 + 246, "ЖИВАЯ СТРОКА КОДА PEKAP:")
+                p.drawText(wx0 + 36, wy0 + 246, "\u0416\u0418\u0412\u0410\u042f \u0421\u0422\u0420\u041e\u041a\u0410 \u041a\u041e\u0414\u0410 PEKAP:")
                 p.drawText(wx0 + 36, wy0 + 266, f"> {code_str}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ПРОБЕЛ] ДОБАВИТЬ СЛОВО   |   [BACKSPACE] СТЕРЕТЬ   |   [ENTER] ЗАПУСТИТЬ КОД")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b] \u0414\u041e\u0411\u0410\u0412\u0418\u0422\u042c \u0421\u041b\u041e\u0412\u041e   |   [BACKSPACE] \u0421\u0422\u0415\u0420\u0415\u0422\u042c   |   [ENTER] \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u041e\u0414")
             else:
                 p.drawRect(QRectF(wx0 + 28, wy0 + 58, 250, 150))
-                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "ТВОЁ СЛОВО [A / D]")
+                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\u0422\u0412\u041e\u0401 \u0421\u041b\u041e\u0412\u041e [A / D]")
                 p.drawText(QRectF(wx0 + 28, wy0 + 96, 250, 32), Qt.AlignCenter, f"<  {self.wb_my_word or '---'}  >")
-                p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, self.voyage_words.get(self.wb_my_word, "чистое (пусто)"))
-                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] — СОЗДАТЬ СЛОВО")
+                p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, self.voyage_words.get(self.wb_my_word, "\u0447\u0438\u0441\u0442\u043e\u0435 (\u043f\u0443\u0441\u0442\u043e)"))
+                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \u2014 \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u0421\u041b\u041e\u0412\u041e")
                 p.drawText(QRectF(wx0 + 285, wy0 + 115, 70, 30), Qt.AlignCenter, "<<<")
                 p.drawRect(QRectF(wx0 + 362, wy0 + 58, 290, 195))
-                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"КРИСТАЛЛЫ ({len(self.base_storage)}) [W/S]")
+                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b ({len(self.base_storage)}) [W/S]")
                 for i_b, item in enumerate(self.base_storage[:5]):
                     yy = wy0 + 105 + i_b * 26
                     if i_b == self.wb_sel_idx:
@@ -5522,9 +5522,9 @@ class PekapVoyage(QWidget):
                 if getattr(self, "wb_new_mode", False):
                     p.fillRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44), bg)
                     p.drawRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44))
-                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"ВПИШИ СЛОВО [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
+                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\u0412\u041f\u0418\u0428\u0418 \u0421\u041b\u041e\u0412\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] ВПЛАВИТЬ | [X] РАСПЛАВИТЬ | [F / ESC] ЗАКРЫТЬ")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u0412\u041f\u041b\u0410\u0412\u0418\u0422\u042c | [X] \u0420\u0410\u0421\u041f\u041b\u0410\u0412\u0418\u0422\u042c | [F / ESC] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             if self.wb_msg:
                 p.drawText(QRectF(wx0 + 20, wy0 + 342, ww - 40, 65), Qt.AlignCenter | Qt.TextWordWrap, self.wb_msg)
             return
@@ -5571,7 +5571,7 @@ class PekapVoyage(QWidget):
                 p.save(); p.rotate(ang_h + math.sin(anim * 1.4) * 3); p.translate(160, -22)
                 p.drawRect(0, 0, 50, 12); p.drawRect(46, -8, 18, 28); p.restore()
             p.drawRect(-125, -155, 250, 36)
-            p.drawText(QRectF(-125, -155, 250, 36), Qt.AlignCenter, "БАЗА БОЛЬШИХ РУК [O2: 100%]\n[F] — ВЕРСТАК  |  [U] — ПРОКАЧКА")
+            p.drawText(QRectF(-125, -155, 250, 36), Qt.AlignCenter, "\u0411\u0410\u0417\u0410 \u0411\u041e\u041b\u042c\u0428\u0418\u0425 \u0420\u0423\u041a [O2: 100%]\n[F] \u2014 \u0412\u0415\u0420\u0421\u0422\u0410\u041a  |  [U] \u2014 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0410")
             p.restore()
         for wk in getattr(self, "_wake", []):
             wx, wy = cx + (wk["x"] - self.sx), cy + (wk["y"] - self.sy)
@@ -5617,7 +5617,7 @@ class PekapVoyage(QWidget):
             p.drawEllipse(QPointF(112, -18), 8, 8)
             p.restore()
             p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(gx_s - 90, gy_s - 92, 180, 22), Qt.AlignCenter, self.coop_guest.get("name", "Напарник"))
+            p.drawText(QRectF(gx_s - 90, gy_s - 92, 180, 22), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
         bob_y = math.sin(anim * 1.6) * 2.5
         p.save(); p.translate(cx, cy + bob_y); p.scale(self.facing, 1.0)
         p.setPen(QPen(fg, 2.5)); p.setBrush(bg)
@@ -5635,7 +5635,7 @@ class PekapVoyage(QWidget):
             p.drawRect(gx, gy_g, 38, 9); p.drawLine(gx + 38, gy_g + 4, gx + 60, gy_g + 4)
         if self.gateway_open:
             p.setPen(QPen(fg, 1.8, Qt.DashLine)); p.drawLine(-45, 44, -85, 165); p.drawLine(35, 44, 75, 165)
-            p.scale(self.facing, 1.0); p.drawText(QRectF(-90, 68, 180, 26), Qt.AlignCenter, "ГРАВИ-ЛУЧ ШЛЮЗА [E]")
+            p.scale(self.facing, 1.0); p.drawText(QRectF(-90, 68, 180, 26), Qt.AlignCenter, "\u0413\u0420\u0410\u0412\u0418-\u041b\u0423\u0427 \u0428\u041b\u042e\u0417\u0410 [E]")
         p.restore()
         rx, ry, rrad = self.width() - 105, 105, 82
         p.setPen(QPen(fg, 2)); p.setBrush(panel_bg); p.drawEllipse(QPointF(rx, ry), rrad, rrad)
@@ -5647,8 +5647,8 @@ class PekapVoyage(QWidget):
             dx, dy, dz = near["x"] - self.sx, near["y"] - self.sy, near["z"] - self.sz
             dist = math.hypot(dx, dy); ang = math.atan2(dy, dx); pr = min(rrad - 10, (dist / 6500.0) * (rrad - 10))
             p.setBrush(QColor("#ff2222")); p.setPen(Qt.NoPen); p.drawEllipse(QPointF(rx + math.cos(ang) * pr, ry + math.sin(ang) * pr), 5, 5)
-            h_hint = "ВЫШЕ [R]" if dz > 6 else ("НИЖЕ [C]" if dz < -6 else "НА УРОВНЕ")
-            p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 18, f"Цель: {int(dist)}м | {h_hint}")
+            h_hint = "\u0412\u042b\u0428\u0415 [R]" if dz > 6 else ("\u041d\u0418\u0416\u0415 [C]" if dz < -6 else "\u041d\u0410 \u0423\u0420\u041e\u0412\u041d\u0415")
+            p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 18, f"\u0426\u0435\u043b\u044c: {int(dist)}\u043c | {h_hint}")
         b_dist = math.hypot(-self.sx, -self.sy)
         if b_dist > 140:
             b_ang = math.atan2(-self.sy, -self.sx)
@@ -5656,16 +5656,16 @@ class PekapVoyage(QWidget):
             p.setPen(QPen(fg, 1.5)); p.setBrush(fg)
             p.drawPolygon([QPointF(8, 0), QPointF(-6, -5), QPointF(-3, 0), QPointF(-6, 5)])
             p.restore()
-        bh_hint = "ВЫШЕ [R]" if self.sz < -8 else ("НИЖЕ [C]" if self.sz > 8 else "Z=0")
-        p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 35, f"Стрелка Базы: {int(b_dist)}м | {bh_hint}")
+        bh_hint = "\u0412\u042b\u0428\u0415 [R]" if self.sz < -8 else ("\u041d\u0418\u0416\u0415 [C]" if self.sz > 8 else "Z=0")
+        p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 35, f"\u0421\u0442\u0440\u0435\u043b\u043a\u0430 \u0411\u0430\u0437\u044b: {int(b_dist)}\u043c | {bh_hint}")
         p.setPen(QPen(fg, 1)); p.setBrush(Qt.NoBrush)
-        zone_lbl = "ЧЁРНЫЙ МИР БЕЗ ЗВЁЗД (3 УРОВЕНЬ)" if zone == 2 else ("ИНВЕРСИВНЫЙ БЕЛЫЙ КОСМОС (2 УРОВЕНЬ)" if zone == 1 else "ТЁМНЫЙ КОСМОС (1 УРОВЕНЬ)")
-        p.drawText(16, 22, f"{zone_lbl}  |  Глубина Z: {self.sz:+.1f}  |  До Базы: {int(math.hypot(self.sx, self.sy))}м")
-        p.drawText(16, 42, f"ЗАДАНИЕ: Собери {self.quest_goal} слов ({self.collected_total}/{self.quest_goal})   |   ОЧКИ ПРОКАЧКИ (SP): {self.sp} [U]")
+        zone_lbl = "\u0427\u0401\u0420\u041d\u042b\u0419 \u041c\u0418\u0420 \u0411\u0415\u0417 \u0417\u0412\u0401\u0417\u0414 (3 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)" if zone == 2 else ("\u0418\u041d\u0412\u0415\u0420\u0421\u0418\u0412\u041d\u042b\u0419 \u0411\u0415\u041b\u042b\u0419 \u041a\u041e\u0421\u041c\u041e\u0421 (2 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)" if zone == 1 else "\u0422\u0401\u041c\u041d\u042b\u0419 \u041a\u041e\u0421\u041c\u041e\u0421 (1 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)")
+        p.drawText(16, 22, f"{zone_lbl}  |  \u0413\u043b\u0443\u0431\u0438\u043d\u0430 Z: {self.sz:+.1f}  |  \u0414\u043e \u0411\u0430\u0437\u044b: {int(math.hypot(self.sx, self.sy))}\u043c")
+        p.drawText(16, 42, f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415: \u0421\u043e\u0431\u0435\u0440\u0438 {self.quest_goal} \u0441\u043b\u043e\u0432 ({self.collected_total}/{self.quest_goal})   |   \u041e\u0427\u041a\u0418 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 (SP): {self.sp} [U]")
         p.drawRect(16, 52, 220, 16)
         o2_ratio = max(0.0, min(1.0, self.o2 / max(1.0, self._max_o2())))
         p.fillRect(18, 54, int(216 * o2_ratio), 12, fg)
-        p.drawText(246, 65, f"КИСЛОРОД O2: {int(self.o2)} / {int(self._max_o2())}")
+        p.drawText(246, 65, f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 O2: {int(self.o2)} / {int(self._max_o2())}")
 
         max_c = self._max_cargo(); slot_w = 54; hb_w = max_c * (slot_w + 6) + 12
         hb_x = (self.width() - hb_w) / 2.0; hb_y = self.height() - 108
@@ -5674,88 +5674,88 @@ class PekapVoyage(QWidget):
             sx_i = hb_x + 8 + si * (slot_w + 6); p.drawRect(QRectF(sx_i, hb_y + 6, slot_w, 52))
             if si < len(self.cargo):
                 it = self.cargo[si]; p.drawRect(QRectF(sx_i + 17, hb_y + 12, 20, 16))
-                raw_lbl = "Лом" if it.get("is_scrap") else it["func"]
+                raw_lbl = "\u041b\u043e\u043c" if it.get("is_scrap") else it["func"]
                 lbl_s = raw_lbl[:7] + "." if len(raw_lbl) > 7 else raw_lbl
                 p.drawText(QRectF(sx_i + 2, hb_y + 32, slot_w - 4, 24), Qt.AlignCenter, lbl_s)
-        p.drawText(16, self.height() - 28, "WASD: ход | E: шлюз | ПРОБЕЛ: огонь | I: Отсек | K: Артефакты | B: Чертежи | O: Отчёт | U: Прокачка | F: Верстак | G: Команда")
-        if self.ship_log: p.drawText(16, self.height() - 10, f"[БОРТОВОЙ ЖУРНАЛ]: {self.ship_log}")
+        p.drawText(16, self.height() - 28, "WASD: \u0445\u043e\u0434 | E: \u0448\u043b\u044e\u0437 | \u041f\u0420\u041e\u0411\u0415\u041b: \u043e\u0433\u043e\u043d\u044c | I: \u041e\u0442\u0441\u0435\u043a | K: \u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b | B: \u0427\u0435\u0440\u0442\u0435\u0436\u0438 | O: \u041e\u0442\u0447\u0451\u0442 | U: \u041f\u0440\u043e\u043a\u0430\u0447\u043a\u0430 | F: \u0412\u0435\u0440\u0441\u0442\u0430\u043a | G: \u041a\u043e\u043c\u0430\u043d\u0434\u0430")
+        if self.ship_log: p.drawText(16, self.height() - 10, f"[\u0411\u041e\u0420\u0422\u041e\u0412\u041e\u0419 \u0416\u0423\u0420\u041d\u0410\u041b]: {self.ship_log}")
         if self.ship_cmd_mode:
             p.fillRect(QRectF(220, self.height() - 165, self.width() - 440, 44), panel_bg)
             p.drawRect(QRectF(220, self.height() - 165, self.width() - 440, 44))
-            p.drawText(232, self.height() - 138, f"КОМАНДА ЛОДКЕ [ENTER]: {self.ship_cmd_buf}_")
+            p.drawText(232, self.height() - 138, f"\u041a\u041e\u041c\u0410\u041d\u0414\u0410 \u041b\u041e\u0414\u041a\u0415 [ENTER]: {self.ship_cmd_buf}_")
         if self.save_banner_t > 0:
             p.fillRect(QRectF(self.width()/2 - 140, 16, 280, 32), fg); p.setPen(QPen(bg, 1.5))
-            p.drawText(QRectF(self.width()/2 - 140, 16, 280, 32), Qt.AlignCenter, "СОХРАНЕНИЕ ПРОГРЕССА"); p.setPen(QPen(fg, 1))
+            p.drawText(QRectF(self.width()/2 - 140, 16, 280, 32), Qt.AlignCenter, "\u0421\u041e\u0425\u0420\u0410\u041d\u0415\u041d\u0418\u0415 \u041f\u0420\u041e\u0413\u0420\u0415\u0421\u0421\u0410"); p.setPen(QPen(fg, 1))
         if self.inv_open:
             p.fillRect(QRectF(170, 95, self.width() - 340, self.height() - 220), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(170, 95, self.width() - 340, self.height() - 220)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(180, 108, self.width() - 360, 26), Qt.AlignCenter, f"ГРУЗОВОЙ ОТСЕК СУБМАРИНЫ ({len(self.cargo)} / {max_c} СЛОТОВ)  [I / ESC]")
+            p.drawText(QRectF(180, 108, self.width() - 360, 26), Qt.AlignCenter, f"\u0413\u0420\u0423\u0417\u041e\u0412\u041e\u0419 \u041e\u0422\u0421\u0415\u041a \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b ({len(self.cargo)} / {max_c} \u0421\u041b\u041e\u0422\u041e\u0412)  [I / ESC]")
             for idx_s in range(max_c):
                 r_i, c_i = idx_s // 6, idx_s % 6; bx_s = 205 + c_i * 112; by_s = 150 + r_i * 88
                 p.drawRect(QRectF(bx_s, by_s, 102, 78))
                 if idx_s < len(self.cargo):
                     item = self.cargo[idx_s]; p.drawRect(QRectF(bx_s + 38, by_s + 10, 26, 20))
-                    p.drawText(QRectF(bx_s + 4, by_s + 34, 94, 40), Qt.AlignCenter | Qt.TextWordWrap, "Металлолом" if item.get("is_scrap") else item["func"])
-                else: p.drawText(QRectF(bx_s, by_s, 102, 78), Qt.AlignCenter, "ПУСТО")
+                    p.drawText(QRectF(bx_s + 4, by_s + 34, 94, 40), Qt.AlignCenter | Qt.TextWordWrap, "\u041c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c" if item.get("is_scrap") else item["func"])
+                else: p.drawText(QRectF(bx_s, by_s, 102, 78), Qt.AlignCenter, "\u041f\u0423\u0421\u0422\u041e")
         if self.upg_open:
             p.fillRect(QRectF(190, 105, self.width() - 380, self.height() - 230), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(190, 105, self.width() - 380, self.height() - 230)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(200, 118, self.width() - 400, 28), Qt.AlignCenter, f"ИНЖЕНЕРНЫЙ ОТСЕК: ПРОКАЧКА СУБМАРИНЫ  |  ОЧКИ (SP): {self.sp}")
+            p.drawText(QRectF(200, 118, self.width() - 400, 28), Qt.AlignCenter, f"\u0418\u041d\u0416\u0415\u041d\u0415\u0420\u041d\u042b\u0419 \u041e\u0422\u0421\u0415\u041a: \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0410 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b  |  \u041e\u0427\u041a\u0418 (SP): {self.sp}")
             rows_u = [
-                ("[1] СКОРОСТЬ ДВИГАТЕЛЯ", self.stats["speed"], "Увеличивает тягу и крейсерскую скорость"),
-                ("[2] ПЕРЕНОСИМЫЙ ГРУЗ", self.stats["cargo"], f"+2 слота в инвентаре (сейчас: {self._max_cargo()})"),
-                ("[3] КИСЛОРОДНЫЙ БАК (O2)", self.stats["oxygen"], f"Запас воздуха в космосе (сейчас: {int(self._max_o2())})"),
-                ("[4] БРОНЕБОЙНОСТЬ", self.stats["armor_pierce"], "Пробитие бронированных слоёв и целей"),
-                ("[5] АТАКА (ОРУДИЯ)", self.stats["attack"], f"Урон импульсной пушки [ПРОБЕЛ]: {self.stats['attack']*10 + self.stats['armor_pierce']*5}")
+                ("[1] \u0421\u041a\u041e\u0420\u041e\u0421\u0422\u042c \u0414\u0412\u0418\u0413\u0410\u0422\u0415\u041b\u042f", self.stats["speed"], "\u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0442\u044f\u0433\u0443 \u0438 \u043a\u0440\u0435\u0439\u0441\u0435\u0440\u0441\u043a\u0443\u044e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c"),
+                ("[2] \u041f\u0415\u0420\u0415\u041d\u041e\u0421\u0418\u041c\u042b\u0419 \u0413\u0420\u0423\u0417", self.stats["cargo"], f"+2 \u0441\u043b\u043e\u0442\u0430 \u0432 \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {self._max_cargo()})"),
+                ("[3] \u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414\u041d\u042b\u0419 \u0411\u0410\u041a (O2)", self.stats["oxygen"], f"\u0417\u0430\u043f\u0430\u0441 \u0432\u043e\u0437\u0434\u0443\u0445\u0430 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {int(self._max_o2())})"),
+                ("[4] \u0411\u0420\u041e\u041d\u0415\u0411\u041e\u0419\u041d\u041e\u0421\u0422\u042c", self.stats["armor_pierce"], "\u041f\u0440\u043e\u0431\u0438\u0442\u0438\u0435 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0451\u0432 \u0438 \u0446\u0435\u043b\u0435\u0439"),
+                ("[5] \u0410\u0422\u0410\u041a\u0410 (\u041e\u0420\u0423\u0414\u0418\u042f)", self.stats["attack"], f"\u0423\u0440\u043e\u043d \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u043e\u0439 \u043f\u0443\u0448\u043a\u0438 [\u041f\u0420\u041e\u0411\u0415\u041b]: {self.stats['attack']*10 + self.stats['armor_pierce']*5}")
             ]
             for i_u, (nm, lv, dsc) in enumerate(rows_u):
                 yy = 168 + i_u * 54; p.drawRect(QRectF(215, yy - 18, self.width() - 430, 44))
-                p.drawText(228, yy + 2, f"{nm}  [УР. {lv}]   —   {dsc}")
-            p.drawText(QRectF(200, self.height() - 165, self.width() - 400, 26), Qt.AlignCenter, "Нажми клавишу [1]..[5] чтобы вложить очко прокачки  |  [U / ESC] — закрыть")
+                p.drawText(228, yy + 2, f"{nm}  [\u0423\u0420. {lv}]   \u2014   {dsc}")
+            p.drawText(QRectF(200, self.height() - 165, self.width() - 400, 26), Qt.AlignCenter, "\u041d\u0430\u0436\u043c\u0438 \u043a\u043b\u0430\u0432\u0438\u0448\u0443 [1]..[5] \u0447\u0442\u043e\u0431\u044b \u0432\u043b\u043e\u0436\u0438\u0442\u044c \u043e\u0447\u043a\u043e \u043f\u0440\u043e\u043a\u0430\u0447\u043a\u0438  |  [U / ESC] \u2014 \u0437\u0430\u043a\u0440\u044b\u0442\u044c")
         if getattr(self, "rep_open", False):
             p.fillRect(QRectF(120, 80, self.width() - 240, self.height() - 175), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(120, 80, self.width() - 240, self.height() - 175)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(130, 92, self.width() - 260, 26), Qt.AlignCenter, "ОТЧЁТ ПО ИССЛЕДОВАНИЮ КОСМОСА (ДЛЯ ПЕРЕНОСА В ОСНОВНОЙ КОД)  [O / ESC]")
+            p.drawText(QRectF(130, 92, self.width() - 260, 26), Qt.AlignCenter, "\u041e\u0422\u0427\u0401\u0422 \u041f\u041e \u0418\u0421\u0421\u041b\u0415\u0414\u041e\u0412\u0410\u041d\u0418\u042e \u041a\u041e\u0421\u041c\u041e\u0421\u0410 (\u0414\u041b\u042f \u041f\u0415\u0420\u0415\u041d\u041e\u0421\u0410 \u0412 \u041e\u0421\u041d\u041e\u0412\u041d\u041e\u0419 \u041a\u041e\u0414)  [O / ESC]")
             rep_lines = self._build_research_report().splitlines()
             for idx_r, rl in enumerate(rep_lines[1:18]):
                 p.drawText(142, 132 + idx_r * 22, rl[:96])
             p.drawLine(135, self.height() - 135, self.width() - 135, self.height() - 135)
-            p.drawText(QRectF(130, self.height() - 128, self.width() - 260, 26), Qt.AlignCenter, "Нажми [C] — СКОПИРОВАТЬ ВСЁ В БУФЕР И СОХРАНИТЬ В D:/PEKAP_SAFE/research_report.txt")
+            p.drawText(QRectF(130, self.height() - 128, self.width() - 260, 26), Qt.AlignCenter, "\u041d\u0430\u0436\u043c\u0438 [C] \u2014 \u0421\u041a\u041e\u041f\u0418\u0420\u041e\u0412\u0410\u0422\u042c \u0412\u0421\u0401 \u0412 \u0411\u0423\u0424\u0415\u0420 \u0418 \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0412 D:/PEKAP_SAFE/research_report.txt")
 
         if getattr(self, "art_open", False):
             p.fillRect(QRectF(140, 90, self.width() - 280, self.height() - 190), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(140, 90, self.width() - 280, self.height() - 190)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, "ИНВЕНТАРЬ АРТЕФАКТОВ И ВЫПЛАВЛЕННЫХ СЛОВ  [K / ESC]")
+            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, "\u0418\u041d\u0412\u0415\u041d\u0422\u0410\u0420\u042c \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u041e\u0412 \u0418 \u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0425 \u0421\u041b\u041e\u0412  [K / ESC]")
             if not self.voyage_words:
-                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "Пока нет выплавленных слов. Очисти металлолом на Базе [F] и вплавь кристалл в слово!")
+                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432. \u041e\u0447\u0438\u0441\u0442\u0438 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c \u043d\u0430 \u0411\u0430\u0437\u0435 [F] \u0438 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0432 \u0441\u043b\u043e\u0432\u043e!")
             else:
                 ex_map = {
-                    "Создать объект": "G -> Chel Kamen [200 100]",
-                    "Удалить объект": "G -> Chel Kamen",
-                    "Вывести текст": "G -> Chel \"Привет космос\" [150 80]",
-                    "Телепортироваться в [X Y]": "G -> Chel [0 0] (возврат на Базу)",
-                    "Воспроизвести звук": "G -> Chel (акустический импульс)",
-                    "Таймер отсчёта": "G -> Chel 30 [300 200]"
+                    "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen [200 100]",
+                    "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen",
+                    "\u0412\u044b\u0432\u0435\u0441\u0442\u0438 \u0442\u0435\u043a\u0441\u0442": "G -> Chel \"\u041f\u0440\u0438\u0432\u0435\u0442 \u043a\u043e\u0441\u043c\u043e\u0441\" [150 80]",
+                    "\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f \u0432 [X Y]": "G -> Chel [0 0] (\u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043d\u0430 \u0411\u0430\u0437\u0443)",
+                    "\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "G -> Chel (\u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441)",
+                    "\u0422\u0430\u0439\u043c\u0435\u0440 \u043e\u0442\u0441\u0447\u0451\u0442\u0430": "G -> Chel 30 [300 200]"
                 }
                 for idx_w, (w_k, fn_v) in enumerate(list(self.voyage_words.items())[:8]):
                     yy = 148 + idx_w * 44
                     p.drawRect(QRectF(165, yy - 16, self.width() - 330, 36))
-                    ex_s = ex_map.get(fn_v, f"G -> {w_k} (активация способности)")
-                    p.drawText(178, yy + 6, f"Слово «{w_k}»  =  [{fn_v}]    |    Пример: {ex_s}")
+                    ex_s = ex_map.get(fn_v, f"G -> {w_k} (\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u0438)")
+                    p.drawText(178, yy + 6, f"\u0421\u043b\u043e\u0432\u043e \u00ab{w_k}\u00bb  =  [{fn_v}]    |    \u041f\u0440\u0438\u043c\u0435\u0440: {ex_s}")
 
         if getattr(self, "bp_open", False):
             p.fillRect(QRectF(140, 90, self.width() - 280, self.height() - 190), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(140, 90, self.width() - 280, self.height() - 190)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, f"НАЙДЕННЫЕ ЧЕРТЕЖИ СИНТЕЗА ({len(self.blueprints)})  [B / ESC]")
+            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, f"\u041d\u0410\u0419\u0414\u0415\u041d\u041d\u042b\u0415 \u0427\u0415\u0420\u0422\u0415\u0416\u0418 \u0421\u0418\u041d\u0422\u0415\u0417\u0410 ({len(self.blueprints)})  [B / ESC]")
             if not self.blueprints:
-                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "Чертежей пока нет. Ищи прямоугольные контейнеры чертежей в космосе!")
+                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442. \u0418\u0449\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0435 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435!")
             else:
                 for idx_bp, bp_it in enumerate(self.blueprints[:5]):
                     yy = 148 + idx_bp * 68
                     p.drawRect(QRectF(165, yy - 14, self.width() - 330, 58))
-                    p.drawText(178, yy + 6, f"{bp_it['name']}   —   {bp_it['reward']}")
+                    p.drawText(178, yy + 6, f"{bp_it['name']}   \u2014   {bp_it['reward']}")
                     reqs_str = "  ->  ".join(f"[{r}]" for r in bp_it.get("reqs", [bp_it.get("req1",""), bp_it.get("req2","")]))
-                    p.drawText(178, yy + 28, f"Логическая цепь слов:  {reqs_str}")
+                    p.drawText(178, yy + 28, f"\u041b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0446\u0435\u043f\u044c \u0441\u043b\u043e\u0432:  {reqs_str}")
 
         if self.wb_open:
             wx0, wy0, ww, wh = 180, 115, self.width() - 360, 445
@@ -5764,7 +5764,7 @@ class PekapVoyage(QWidget):
             w_tab = getattr(self, "wb_tab", 0)
             scrap_lst = getattr(self, "scrap_storage", [])
             t_w = ww / 4.0
-            for ti_i, t_lbl in enumerate([f"1. ОЧИСТКА ({len(scrap_lst)})", f"2. ПЛАВКА ({len(self.base_storage)})", f"3. ЧЕРТЕЖИ ({len(self.blueprints)})", f"4. АРТЕФАКТЫ ({len(self.voyage_words)})"]):
+            for ti_i, t_lbl in enumerate([f"1. \u041e\u0427\u0418\u0421\u0422\u041a\u0410 ({len(scrap_lst)})", f"2. \u041f\u041b\u0410\u0412\u041a\u0410 ({len(self.base_storage)})", f"3. \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ({len(self.blueprints)})", f"4. \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u042b ({len(self.voyage_words)})"]):
                 tr = QRectF(wx0 + ti_i * t_w, wy0, t_w, 38)
                 if w_tab == ti_i:
                     p.fillRect(tr, fg); p.setPen(QPen(bg, 1.5)); p.drawText(tr, Qt.AlignCenter, t_lbl)
@@ -5772,53 +5772,53 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(fg, 1.5)); p.drawRect(tr); p.drawText(tr, Qt.AlignCenter, t_lbl)
             p.setPen(QPen(fg, 1))
             if w_tab == 0:
-                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "ВЫБЕРИ ОБЛОМОК МЕТАЛЛОЛОМА [W/S] И ОЧИСТИ ЕГО НА СТАНКЕ [ENTER]")
+                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\u0412\u042b\u0411\u0415\u0420\u0418 \u041e\u0411\u041b\u041e\u041c\u041e\u041a \u041c\u0415\u0422\u0410\u041b\u041b\u041e\u041b\u041e\u041c\u0410 [W/S] \u0418 \u041e\u0427\u0418\u0421\u0422\u0418 \u0415\u0413\u041e \u041d\u0410 \u0421\u0422\u0410\u041d\u041a\u0415 [ENTER]")
                 p.drawRect(QRectF(wx0 + 90, wy0 + 88, ww - 180, 185))
                 if not scrap_lst:
-                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "Металлолома нет — собери обломки в космосе шлюзом [E]!")
+                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\u041c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430 \u043d\u0435\u0442 \u2014 \u0441\u043e\u0431\u0435\u0440\u0438 \u043e\u0431\u043b\u043e\u043c\u043a\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 \u0448\u043b\u044e\u0437\u043e\u043c [E]!")
                 else:
                     for i_s, sc_it in enumerate(scrap_lst[:5]):
                         yy = wy0 + 116 + i_s * 28
                         if i_s == self.wb_sel_idx:
                             p.fillRect(QRectF(wx0 + 104, yy - 17, ww - 208, 24), fg)
-                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> Космический металлолом #{i_s + 1} (Неизучено)"); p.setPen(QPen(fg, 1))
-                        else: p.drawText(wx0 + 116, yy, f"  Космический металлолом #{i_s + 1} (Неизучено)")
+                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c #{i_s + 1} (\u041d\u0435\u0438\u0437\u0443\u0447\u0435\u043d\u043e)"); p.setPen(QPen(fg, 1))
+                        else: p.drawText(wx0 + 116, yy, f"  \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c #{i_s + 1} (\u041d\u0435\u0438\u0437\u0443\u0447\u0435\u043d\u043e)")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] ОЧИСТИТЬ ОТ МЕТАЛЛА (50% НАХОДКА)     |     [TAB] В СЛИЯНИЕ     |     [F] ЗАКРЫТЬ")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u041e\u0427\u0418\u0421\u0422\u0418\u0422\u042c \u041e\u0422 \u041c\u0415\u0422\u0410\u041b\u041b\u0410 (50% \u041d\u0410\u0425\u041e\u0414\u041a\u0410)     |     [TAB] \u0412 \u0421\u041b\u0418\u042f\u041d\u0418\u0415     |     [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             elif w_tab == 3:
-                p.drawText(QRectF(wx0 + 20, wy0 + 46, ww - 40, 22), Qt.AlignCenter, "ВЫПЛАВЛЕННЫЕ СЛОВА, ИХ СИЛЫ И ПРИМЕРЫ ИСПОЛЬЗОВАНИЯ В PEKAP")
+                p.drawText(QRectF(wx0 + 20, wy0 + 46, ww - 40, 22), Qt.AlignCenter, "\u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410, \u0418\u0425 \u0421\u0418\u041b\u042b \u0418 \u041f\u0420\u0418\u041c\u0415\u0420\u042b \u0418\u0421\u041f\u041e\u041b\u042c\u0417\u041e\u0412\u0410\u041d\u0418\u042f \u0412 PEKAP")
                 if not self.voyage_words:
-                    p.drawText(QRectF(wx0 + 40, wy0 + 145, ww - 80, 34), Qt.AlignCenter, "Пока нет выплавленных слов. Вплавь кристалл в слово во вкладке «2. ПЛАВКА»!")
+                    p.drawText(QRectF(wx0 + 40, wy0 + 145, ww - 80, 34), Qt.AlignCenter, "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432. \u0412\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0432 \u0441\u043b\u043e\u0432\u043e \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \u00ab2. \u041f\u041b\u0410\u0412\u041a\u0410\u00bb!")
                 else:
                     ex_map = {
-                        "Создать объект": "G -> Chel Kamen [200 100]",
-                        "Фонарик": "L -> включить прожектор Pkoaf",
-                        "Пушка": "Пробел -> залп бортовых орудий",
-                        "Телепортироваться": "G -> Chel [0 0] (прыжок на Базу)",
-                        "Воспроизвести звук": "G -> Chel (акустический импульс)"
+                        "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen [200 100]",
+                        "\u0424\u043e\u043d\u0430\u0440\u0438\u043a": "L -> \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043f\u0440\u043e\u0436\u0435\u043a\u0442\u043e\u0440 Pkoaf",
+                        "\u041f\u0443\u0448\u043a\u0430": "\u041f\u0440\u043e\u0431\u0435\u043b -> \u0437\u0430\u043b\u043f \u0431\u043e\u0440\u0442\u043e\u0432\u044b\u0445 \u043e\u0440\u0443\u0434\u0438\u0439",
+                        "\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f": "G -> Chel [0 0] (\u043f\u0440\u044b\u0436\u043e\u043a \u043d\u0430 \u0411\u0430\u0437\u0443)",
+                        "\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "G -> Chel (\u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441)"
                     }
                     for idx_w, (w_k, fn_v) in enumerate(list(self.voyage_words.items())[:6]):
                         yy = wy0 + 78 + idx_w * 33
                         p.drawRect(QRectF(wx0 + 26, yy, ww - 52, 27))
-                        ex_s = ex_map.get(fn_v, f"G -> {w_k} (активация силы)")
-                        p.drawText(wx0 + 36, yy + 18, f"«{w_k}»  =  [{fn_v}]    |    Пример: {ex_s}")
+                        ex_s = ex_map.get(fn_v, f"G -> {w_k} (\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f \u0441\u0438\u043b\u044b)")
+                        p.drawText(wx0 + 36, yy + 18, f"\u00ab{w_k}\u00bb  =  [{fn_v}]    |    \u041f\u0440\u0438\u043c\u0435\u0440: {ex_s}")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[TAB] СЛЕДУЮЩАЯ ВКЛАДКА     |     [F] ЗАКРЫТЬ ВЕРСТАК")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[TAB] \u0421\u041b\u0415\u0414\u0423\u042e\u0429\u0410\u042f \u0412\u041a\u041b\u0410\u0414\u041a\u0410     |     [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c \u0412\u0415\u0420\u0421\u0422\u0410\u041a")
             elif w_tab == 2:
-                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "НАЖИМАЙ НА СВОИ ЗАРЯЖЕННЫЕ СЛОВА [A/D + ПРОБЕЛ] И СОБЕРИ СТРОКУ КОДА СНИЗУ")
+                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\u041d\u0410\u0416\u0418\u041c\u0410\u0419 \u041d\u0410 \u0421\u0412\u041e\u0418 \u0417\u0410\u0420\u042f\u0416\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 [A/D + \u041f\u0420\u041e\u0411\u0415\u041b] \u0418 \u0421\u041e\u0411\u0415\u0420\u0418 \u0421\u0422\u0420\u041e\u041a\u0423 \u041a\u041e\u0414\u0410 \u0421\u041d\u0418\u0417\u0423")
                 if not self.blueprints:
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "ЧЕРТЁЖ НЕ НАЙДЕН — Подбери прямоугольный контейнер с чертежом в космосе [E]!")
+                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\u0427\u0415\u0420\u0422\u0401\u0416 \u041d\u0415 \u041d\u0410\u0419\u0414\u0415\u041d \u2014 \u041f\u043e\u0434\u0431\u0435\u0440\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0441 \u0447\u0435\u0440\u0442\u0435\u0436\u043e\u043c \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 [E]!")
                 else:
                     bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
                     reqs = bp.get("reqs", [])
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   —   {bp['reward']}")
-                    p.drawText(wx0 + 36, wy0 + 108, "Рецепт чертежа:   " + "   +   ".join(f"[{r}]" for r in reqs))
+                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \u2014   {bp['reward']}")
+                    p.drawText(wx0 + 36, wy0 + 108, "\u0420\u0435\u0446\u0435\u043f\u0442 \u0447\u0435\u0440\u0442\u0435\u0436\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
                 charged = list(self.voyage_words.items())
-                p.drawText(wx0 + 28, wy0 + 136, f"Твои заряженные слова ({len(charged)}):")
+                p.drawText(wx0 + 28, wy0 + 136, f"\u0422\u0432\u043e\u0438 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 ({len(charged)}):")
                 if not charged:
-                    p.drawText(wx0 + 28, wy0 + 162, "Сначала вплавь кристаллы в свои слова во вкладке «2. ПЛАВКА»!")
+                    p.drawText(wx0 + 28, wy0 + 162, "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u044b \u0432 \u0441\u0432\u043e\u0438 \u0441\u043b\u043e\u0432\u0430 \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \u00ab2. \u041f\u041b\u0410\u0412\u041a\u0410\u00bb!")
                 else:
                     pk = getattr(self, "bp_w_pick", 0) % len(charged)
                     for idx_c, (wk_c, fn_c) in enumerate(charged[:6]):
@@ -5832,22 +5832,22 @@ class PekapVoyage(QWidget):
                             p.drawText(QRectF(cx_b + 4, cy_b, 208, 32), Qt.AlignCenter, f"{wk_c} [{fn_c[:13]}]")
                 code_str = " ".join(getattr(self, "bp_code_line", []))
                 p.drawRect(QRectF(wx0 + 24, wy0 + 228, ww - 48, 48))
-                p.drawText(wx0 + 36, wy0 + 246, "ЖИВАЯ СТРОКА КОДА PEKAP:")
+                p.drawText(wx0 + 36, wy0 + 246, "\u0416\u0418\u0412\u0410\u042f \u0421\u0422\u0420\u041e\u041a\u0410 \u041a\u041e\u0414\u0410 PEKAP:")
                 p.drawText(wx0 + 36, wy0 + 266, f"> {code_str}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ПРОБЕЛ] ДОБАВИТЬ СЛОВО   |   [BACKSPACE] СТЕРЕТЬ   |   [ENTER] ЗАПУСТИТЬ КОД")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b] \u0414\u041e\u0411\u0410\u0412\u0418\u0422\u042c \u0421\u041b\u041e\u0412\u041e   |   [BACKSPACE] \u0421\u0422\u0415\u0420\u0415\u0422\u042c   |   [ENTER] \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u041e\u0414")
             else:
                 p.drawRect(QRectF(wx0 + 28, wy0 + 58, 250, 150))
-                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "ТВОЁ СЛОВО [A / D]")
+                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\u0422\u0412\u041e\u0401 \u0421\u041b\u041e\u0412\u041e [A / D]")
                 p.drawText(QRectF(wx0 + 28, wy0 + 96, 250, 32), Qt.AlignCenter, f"<  {self.wb_my_word or '---'}  >")
-                cur_fn = self.voyage_words.get(self.wb_my_word, "чистое (пусто)")
+                cur_fn = self.voyage_words.get(self.wb_my_word, "\u0447\u0438\u0441\u0442\u043e\u0435 (\u043f\u0443\u0441\u0442\u043e)")
                 p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, cur_fn)
-                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] — СОЗДАТЬ НОВОЕ СЛОВО")
+                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \u2014 \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u041d\u041e\u0412\u041e\u0415 \u0421\u041b\u041e\u0412\u041e")
                 p.drawText(QRectF(wx0 + 285, wy0 + 115, 70, 30), Qt.AlignCenter, "<<<")
                 p.drawRect(QRectF(wx0 + 362, wy0 + 58, 290, 195))
-                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"ОЧИЩЕННЫЕ КРИСТАЛЛЫ ({len(self.base_storage)}) [W/S]")
+                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\u041e\u0427\u0418\u0429\u0415\u041d\u041d\u042b\u0415 \u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b ({len(self.base_storage)}) [W/S]")
                 if not self.base_storage:
-                    p.drawText(QRectF(wx0 + 362, wy0 + 135, 290, 30), Qt.AlignCenter, "Очисти металлолом во вкладке 1!")
+                    p.drawText(QRectF(wx0 + 362, wy0 + 135, 290, 30), Qt.AlignCenter, "\u041e\u0447\u0438\u0441\u0442\u0438 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 1!")
                 else:
                     for i_b, item in enumerate(self.base_storage[:5]):
                         yy = wy0 + 105 + i_b * 26
@@ -5857,9 +5857,9 @@ class PekapVoyage(QWidget):
                         else: p.drawText(wx0 + 380, yy, f"  {item['func']}")
                 if getattr(self, "wb_new_mode", False):
                     p.fillRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44), bg); p.drawRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44))
-                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"ВПИШИ НОВОЕ СЛОВО [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
+                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\u0412\u041f\u0418\u0428\u0418 \u041d\u041e\u0412\u041e\u0415 \u0421\u041b\u041e\u0412\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] ВПЛАВИТЬ   |   [X] РАСПЛАВИТЬ   |   [M] 10 ПОВТОРОК -> +1 SP   |   [F] ЗАКРЫТЬ")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u0412\u041f\u041b\u0410\u0412\u0418\u0422\u042c   |   [X] \u0420\u0410\u0421\u041f\u041b\u0410\u0412\u0418\u0422\u042c   |   [M] 10 \u041f\u041e\u0412\u0422\u041e\u0420\u041e\u041a -> +1 SP   |   [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             wfl = getattr(self, "wb_flash", 0)
             if wfl > 0:
                 p.fillRect(QRectF(wx0 + 4, wy0 + 4, ww - 8, wh - 8), QColor(fg.red(), fg.green(), fg.blue(), min(210, wfl * 4)))
@@ -5879,7 +5879,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
         "an", "dt", "paslop", "bomkl", "pektin", "prepek", "perdia", "vpekrid",
         "prisel", "pekjump", "prizem", "dipma", "drak", "lofa", "magpedy",
         "kripek", "kriped", "kropid", "grand", "recpek", "speklo", "psianuna", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof",
-        "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "мышь",
+        "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "\u043c\u044b\u0448\u044c",
         "space", "shift", "ctrl", "alt", "enter", "esc", "tab"
     }
 
@@ -5915,7 +5915,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
     def _valid(self):
         words = set(self.KNOWN_WORDS)
         for pat, _ in self.studio.get_rules():
-            for w in re.findall(r"[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*", pat):
+            for w in re.findall(r"[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*", pat):
                 words.add(w.lower())
         for w in getattr(getattr(self.studio, "linker", None), "word_memory", {}).keys():
             words.add(w.lower())
@@ -5923,21 +5923,21 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
 
     def highlightBlock(self, text):
         s = text.strip()
-        if s.startswith("═══"):
+        if s.startswith("\u2550\u2550\u2550"):
             self.setFormat(0, len(text), self.sec_fmt)
             return
         if s.startswith("//"):
             self.setFormat(0, len(text), self.sec_fmt)
             return
-        if re.match(r"^_[A-Za-zА-Яа-я0-9_]+_\s*=", s):
+        if re.match(r"^_[A-Za-z\u0410-\u042f\u0430-\u044f0-9_]+_\s*=", s):
             self.setFormat(0, len(text), self.macro_fmt)
             return
         if re.match(r"^Psianuna\b", s, re.I):
             self.setFormat(0, len(text), self.room_fmt)
             return
-        if not s or re.match(r"^Dip\s+Psianuna\b", s, re.I) or re.match(r"^[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?\s*=", s):
+        if not s or re.match(r"^Dip\s+Psianuna\b", s, re.I) or re.match(r"^[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?\s*=", s):
             return
-        # Маскируем всё в кавычках и цвета #HEX без регулярных выражений со слешами
+        # \u041c\u0430\u0441\u043a\u0438\u0440\u0443\u0435\u043c \u0432\u0441\u0451 \u0432 \u043a\u0430\u0432\u044b\u0447\u043a\u0430\u0445 \u0438 \u0446\u0432\u0435\u0442\u0430 #HEX \u0431\u0435\u0437 \u0440\u0435\u0433\u0443\u043b\u044f\u0440\u043d\u044b\u0445 \u0432\u044b\u0440\u0430\u0436\u0435\u043d\u0438\u0439 \u0441\u043e \u0441\u043b\u0435\u0448\u0430\u043c\u0438
         chars = list(text)
         in_q = None
         for idx, ch in enumerate(chars):
@@ -5951,14 +5951,14 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
         masked = re.sub(r"\([^()]*\)", lambda m: " " * len(m.group(0)), masked)
         masked = re.sub(r"#[0-9A-Fa-f]+", lambda m: " " * len(m.group(0)), masked)
 
-        # Строгое правило запятых: запятая ставится только вплотную перед оператором (,Ped ,Pid ,Dip ,Pektin и т.д.)
+        # \u0421\u0442\u0440\u043e\u0433\u043e\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u043e \u0437\u0430\u043f\u044f\u0442\u044b\u0445: \u0437\u0430\u043f\u044f\u0442\u0430\u044f \u0441\u0442\u0430\u0432\u0438\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u0432\u043f\u043b\u043e\u0442\u043d\u0443\u044e \u043f\u0435\u0440\u0435\u0434 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u043e\u043c (,Ped ,Pid ,Dip ,Pektin \u0438 \u0442.\u0434.)
         for m_cm in re.finditer(r",", masked):
             after_cm = masked[m_cm.end():]
             if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Vamz|Seksha|Kropid|pska|Reped)\b", after_cm):
                 self.setFormat(0, len(text), self.err_fmt)
                 return
 
-        # Запрет повторного Ped или Pid в одной строке без запятой (,Ped / ,Pid)
+        # \u0417\u0430\u043f\u0440\u0435\u0442 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u043e\u0433\u043e Ped \u0438\u043b\u0438 Pid \u0432 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0435 \u0431\u0435\u0437 \u0437\u0430\u043f\u044f\u0442\u043e\u0439 (,Ped / ,Pid)
         ped_pid_hits = list(re.finditer(r"\b(Ped|Pid)\b", masked))
         if len(ped_pid_hits) > 1:
             for m_pp in ped_pid_hits[1:]:
@@ -6006,7 +6006,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
                 i += 1
         for _m_or in re.finditer(r"-[^-]+-", masked):
             self.setFormat(_m_or.start() + 1, max(0, _m_or.end() - _m_or.start() - 2), self.orange_fmt)
-        for _m_mc in re.finditer(r"_[A-Za-zА-Яа-я0-9_]+_", masked):
+        for _m_mc in re.finditer(r"_[A-Za-z\u0410-\u042f\u0430-\u044f0-9_]+_", masked):
             self.setFormat(_m_mc.start(), _m_mc.end() - _m_mc.start(), self.macro_fmt)
 
 
@@ -6024,11 +6024,11 @@ class PekapCloudWindow(QWidget):
         self.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
-        b_run = QPushButton('▶ ЗАПУСТИТЬ МИР')
+        b_run = QPushButton('\u25b6 \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041c\u0418\u0420')
         b_run.setStyleSheet('background:#ffffff;color:#000000;font-weight:bold;font-size:13px;padding:7px 14px;border:none;')
-        b_dict = QPushButton('СЛОВА И СОЗВЕЗДИЯ')
+        b_dict = QPushButton('\u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f')
         b_dict.setStyleSheet('background:#111111;color:#ffffff;font-size:13px;padding:7px 12px;border:1px solid #ffffff;')
-        b_clr = QPushButton('Очистить')
+        b_clr = QPushButton('\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c')
         b_clr.setStyleSheet('background:#111111;color:#ffffff;font-size:13px;padding:7px 10px;border:1px solid #ffffff;')
         b_run.clicked.connect(self.run_world)
         b_dict.clicked.connect(self.open_dict)
@@ -6050,7 +6050,7 @@ class PekapCloudWindow(QWidget):
         self.worlds.append(w)
     def open_dict(self):
         self.dict_win = QWidget()
-        self.dict_win.setWindowTitle('PEKAP — СЛОВА И СОЗВЕЗДИЯ')
+        self.dict_win.setWindowTitle('PEKAP \u2014 \u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f')
         self.dict_win.resize(680, 460)
         self.dict_win.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         dl = QVBoxLayout(self.dict_win)

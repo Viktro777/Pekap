@@ -6018,6 +6018,7 @@ DEFAULT_CODE = 'Pedmir 900 600\nPed Chel [100 60]\nPed bis/1 [450 400] jbou [ip 
 class PekapCloudWindow(QWidget):
     def __init__(self):
         super().__init__()
+        self.linker = None
         self.setWindowTitle('PEKAP')
         self.resize(720, 480)
         self.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')

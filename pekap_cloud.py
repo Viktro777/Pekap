@@ -6036,7 +6036,7 @@ class PekapCloudWindow(QWidget):
         lay.addLayout(top)
         self.code_txt = QPlainTextEdit()
         self.code_txt.setStyleSheet('background:#080808;color:#ffffff;font-size:14px;border:1px solid #333333;padding:8px;')
-        self.hl = PekapSyntaxHighlighter(self.code_txt.document())
+        self.hl = PekapSyntaxHighlighter(self.code_txt.document(), self)
         self.code_txt.setPlainText(DEFAULT_CODE.strip())
         lay.addWidget(self.code_txt)
         self.worlds = []

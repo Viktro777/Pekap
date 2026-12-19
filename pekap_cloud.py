@@ -6020,7 +6020,7 @@ class PekapCloudWindow(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('PEKAP')
-        self.resize(720, 480)
+        self.resize(760, 500)
         self.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
@@ -6051,7 +6051,7 @@ class PekapCloudWindow(QWidget):
     def open_dict(self):
         self.dict_win = QWidget()
         self.dict_win.setWindowTitle('PEKAP — СЛОВА И СОЗВЕЗДИЯ')
-        self.dict_win.resize(640, 440)
+        self.dict_win.resize(680, 460)
         self.dict_win.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         dl = QVBoxLayout(self.dict_win)
         dt = QPlainTextEdit(); dt.setReadOnly(True)

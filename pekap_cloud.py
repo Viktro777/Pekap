@@ -4375,7 +4375,7 @@ class PekapVoyage(QWidget):
             if fv.lower() == fl:
                 return wk
         # Ищем в памяти связей ниточками (word_memory)
-        mem = getattr(self.studio.linker, "word_memory", {})
+        mem = getattr(getattr(self.studio, "linker", None), "word_memory", {})
         for wk, desc in mem.items():
             dl = str(desc).lower()
             if (fl in dl or dl in fl) and len(wk) > 1:
@@ -5917,7 +5917,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
         for pat, _ in self.studio.get_rules():
             for w in re.findall(r"[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*", pat):
                 words.add(w.lower())
-        for w in getattr(self.studio.linker, "word_memory", {}).keys():
+        for w in getattr(getattr(self.studio, "linker", None), "word_memory", {}).keys():
             words.add(w.lower())
         return words
 
@@ -6016,6 +6016,7 @@ ACTUAL_RULES = _b64_mod.b64decode('UGVkbWlyIHt3fSB7aH0gPSDRgdC+0LfQtNCw0YLRjCDQv
 DEFAULT_CODE = 'Pedmir 900 600\nPed Chel [100 60]\nPed bis/1 [450 400] jbou [ip 550] RChed 14 (sPektr #f97316)\n'
 
 class PekapCloudWindow(QWidget):
+    linker = None
     def __init__(self):
         super().__init__()
         self.linker = None

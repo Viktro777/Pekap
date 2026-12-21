@@ -1,5 +1,5 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (7428 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (10074 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
 - **Регистр глаголов строгий:** `Ped` (создать), `Pid` (удалить), `Dip` (действие). С маленькой буквы запрещено.
@@ -15,7 +15,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`Pedmir`, `Vamz`, `all`, `alt`, `an`, `bis`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `grand`, `hamal`, `ip`, `jbou`, `kapa`, `koja`, `kojacha`, `kriped`, `kripek`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `magpedy`, `mmb`, `mouse`, `nezogl`, `paslop`, `ped`, `pedmir`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `rched`, `recpek`, `reped`, `ridstof`, `rmb`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`Pedmir`, `Vamz`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `rched`, `recpek`, `reped`, `ridstof`, `rmb`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}
@@ -188,6 +188,8 @@
 - `-Chel magpedy pkoaf [200 10]-` = персонаж подобрал фонарик на этих координатах
 - `Kropid` = крепит к чему либо
 - `Grand` = рука (правая)
+- `Pektin lofa +20 -45 Vamz pekstand sPektr #FFA500 pekstand zogl Vamz Bomkl Bomkl Chel 5 Hamal Hamal Chel Bomkl 5 (Chel Bomkl 15 (5)) Pekbatch Dipant ip 100 an 200 Hamal Ped (Pekbatch Dipant 2 ip 200 an 300 (10)) pska -perdia Pektin(D)- Chel [{x} {y}] Bomkl 5 Hamal (Chel Bomkl 15 (2) ) top top Grow Grow/1` = 0 pska -bis/1 [1400 49]- Grow/1 = Grow/1 + 1 dipaut (0.1) Pid print dipaut (0.1) Ped print "Grow/1:Grow/2" [{x} {y}] Dipant 15 Paslop {4} dipaut (0.5) Ped bis/1 zogl [{x} {y}] Dipant ip 25 an 25 Paslop {2} top top pska -Chel perdia Drak ~> bis/1- Dip bis/1 perdia Bomkl 5 top top ~> jbou [{x} {y}] Vamz print Dipant 4 sPektr #FF0000 Speklo Hamal (Recpek [650 373] Speklo 100% (2) ) Psianuna (Menu) pska -Kojacha "ИГРАТЬ"- Dip Psianuna (Загрузка) top top Kojacha krowa RChed RChed Speklo 50% RChed 15 Lovilof pska -pekstand/1 ~> bis/1- bis/1 jbou Lovilof [{x} {y}] top top 1 2 ^ Lovilof = Физика. Начало положено
+- `pska -perdia Pektin(D) koja- seksha (2) vamz chel Bomkl 15 varysh vamz chel Bomkl 5 top top pska -perdia Pektin(D) koja- Hamal (vamz chel Bomkl 15 (2) ) varysh vamz chel Bomkl 5 top top Bomkl 5 Pektin Chel magpedy Pektin(LMB) pekstand/4 pska -Pektin(LMB) pekstand/4- Pid pekstand/4 pska -Pektin(LMB) pekstand/4- Dipma kripek top top top top pska -Pektin(LMB) pekstand/4- perdia kripek pska -Pektin(LMB) pekstand/4- vpekrid top top top top` = Добавление и условия
 
 ## 4. КОРОБКА СВЯЗЕЙ НИТОЧКАМИ (`word_memory`)
 - `"......."` => обычно сюда ссылка на фото вставляется
@@ -224,7 +226,9 @@
 - `60` => таймер от 0 до 60 секунд
 - `60-` => обратный отсчет от 60 до 0 секунд
 - `90` => если после an то обозначает какая высота
+- `<` => Меньше
 - `=` => присвоение
+- `>` => больше
 - `Chel` => Создает в Pedmir человечка
 - `ChelHP` => полоска здоровья
 - `ChelHp` => полоска здоровья
@@ -252,6 +256,7 @@
 - `bamklo` => включить/ON
 - `bis` => шар. круг
 - `bis/1` => Первый bis
+- `blog` => камера
 - `bomkl` => Скорость. задает скорость
 - `chel` => крепит к чему либо
 - `chel_1` => В данном случае дает возможность именно Chel_1 подбирать предмет. а не просто Chel
@@ -272,14 +277,18 @@
 - `koja` => включить/ON
 - `kojacha` => Кнопка. кликабельный текст или блок
 - `kripek` => крепиться к предмету и деат возможность прикрепить фото того как должен выглядеть этот предмет в окне мира
+- `kripped` => добавить звук - музыку
+- `krippped` => добавить звук - музыку
 - `kropid` => крепит к чему либо
 - `krowa` => создает тень у обьекта
 - `lofa` => Здоровье игрока. здоровье чего то еще
 - `lovilof` => Рандомайзер события
 - `magpedy` => дает возможность подобрать. например предмет с пола
+- `nemig` => расстояние
 - `nezogl` => отключает коллизию предмета (предмет становиться прозрачным)
 - `paslop` => слой на карте
 - `pedmir` => Создает мир
+- `pedmirgitik` => Создает мир с возможностями 3д
 - `pekbatch` => платформа (вертикальная)
 - `pekjump` => прыжек. можно поставить на кнопку например пробел. либо просто подбрасывает персонажа вверх
 - `pekstand` => платформа (горизонтальная)

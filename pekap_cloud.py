@@ -80,16 +80,589 @@ def _resolve_pekap_photo(src):
                 return cand
     return s
 
-def _play_pekap_sound_pooled(path, vol=0.85):
+def _load_fbx_3d_anim(path):
     path = _resolve_pekap_photo(path)
     if not path or not os.path.exists(path):
+        return None
+    global _PEKAP_FBX_ANIM_CACHE
+    if "_PEKAP_FBX_ANIM_CACHE" not in globals():
+        _PEKAP_FBX_ANIM_CACHE = {}
+    key = os.path.normpath(path).lower()
+    if key in _PEKAP_FBX_ANIM_CACHE:
+        return _PEKAP_FBX_ANIM_CACHE[key]
+    try:
+        import zlib, struct, math
+        data = open(path, "rb").read()
+        if not data.startswith(b"Kaydara FBX Binary"):
+            return None
+        fbx_ver = struct.unpack_from("<I", data, 23)[0]
+        is_64 = (fbx_ver >= 7500)
+        hdr_sz = 25 if is_64 else 13
+        hdr_fmt = "<QQQb" if is_64 else "<IIIb"
+        n_bytes = len(data)
+
+        def _read_prop(p):
+            tc = chr(data[p]); p += 1
+            if tc == "Y": return struct.unpack_from("<h", data, p)[0], p + 2
+            if tc == "C": return bool(data[p]), p + 1
+            if tc == "I": return struct.unpack_from("<i", data, p)[0], p + 4
+            if tc == "F": return struct.unpack_from("<f", data, p)[0], p + 4
+            if tc == "D": return struct.unpack_from("<d", data, p)[0], p + 8
+            if tc == "L": return struct.unpack_from("<q", data, p)[0], p + 8
+            if tc in ("S", "R"):
+                ln = struct.unpack_from("<I", data, p)[0]; p += 4
+                val = data[p:p+ln]
+                if tc == "S":
+                    try: val = val.decode("utf-8", errors="ignore")
+                    except Exception: pass
+                return val, p + ln
+            if tc in ("f", "d", "l", "i", "b"):
+                arr_len, enc, comp_len = struct.unpack_from("<III", data, p); p += 12
+                raw = data[p:p+comp_len]; p += comp_len
+                if enc == 1:
+                    raw = zlib.decompress(raw)
+                fmt_c = {"f": "f", "d": "d", "l": "q", "i": "i", "b": "B"}[tc]
+                return list(struct.unpack(f"<{arr_len}{fmt_c}", raw)), p
+            return None, p
+
+        models = {}
+        curves = {}
+        cnodes = {}
+        conns = []
+
+        def _walk(p, end_p, cur_id=0, cur_type=""):
+            while p <= end_p - hdr_sz:
+                end_off, num_props, prop_len, name_len = struct.unpack_from(hdr_fmt, data, p)
+                if end_off == 0 or end_off > end_p:
+                    break
+                name = data[p+hdr_sz:p+hdr_sz+name_len].decode("utf-8", errors="ignore")
+                cp = p + hdr_sz + name_len
+                props = []
+                for _ in range(num_props):
+                    v, cp = _read_prop(cp)
+                    props.append(v)
+                nid = cur_id
+                ntype = cur_type
+                if name == "Model" and len(props) >= 2 and isinstance(props[0], int):
+                    nid = props[0]; ntype = "Model"
+                    _raw_bn = props[1].decode("utf-8", errors="ignore") if isinstance(props[1], (bytes, bytearray)) else str(props[1])
+                    bname = _raw_bn.split(chr(0))[0].split(":")[-1].strip()
+                    models[nid] = {"name": bname, "parent": 0, "t": [0.0, 0.0, 0.0], "pre": [0.0, 0.0, 0.0], "r": [0.0, 0.0, 0.0]}
+                elif name == "AnimationCurve" and len(props) >= 1 and isinstance(props[0], int):
+                    nid = props[0]; ntype = "Curve"
+                    curves[nid] = {"times": [], "vals": []}
+                elif name == "AnimationCurveNode" and len(props) >= 1 and isinstance(props[0], int):
+                    nid = props[0]; ntype = "CNode"
+                    cnodes[nid] = {"dx": 0.0, "dy": 0.0, "dz": 0.0}
+                elif name == "KeyTime" and ntype == "Curve" and props and isinstance(props[0], list):
+                    curves[nid]["times"] = [t / 46186158000.0 for t in props[0]]
+                elif name == "KeyValueFloat" and ntype == "Curve" and props and isinstance(props[0], list):
+                    curves[nid]["vals"] = [float(v) for v in props[0]]
+                elif name == "P" and len(props) >= 7 and isinstance(props[0], str):
+                    pnm = props[0]
+                    if ntype == "Model" and nid in models:
+                        if pnm == "Lcl Translation":
+                            models[nid]["t"] = [float(props[4]), float(props[5]), float(props[6])]
+                        elif pnm == "Lcl Rotation":
+                            models[nid]["r"] = [float(props[4]), float(props[5]), float(props[6])]
+                        elif pnm == "PreRotation":
+                            models[nid]["pre"] = [float(props[4]), float(props[5]), float(props[6])]
+                    elif ntype == "CNode" and nid in cnodes and pnm in ("d|X", "d|Y", "d|Z"):
+                        cnodes[nid][pnm.lower().replace("|", "")] = float(props[4])
+                elif name == "C" and len(props) >= 3:
+                    conns.append((str(props[0]), props[1], props[2], str(props[3]) if len(props) >= 4 else ""))
+                if cp < end_off:
+                    _walk(cp, end_off, nid, ntype)
+                p = end_off
+
+        _walk(27, n_bytes)
+
+        # \u0421\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u043c \u043a\u043e\u0441\u0442\u0438 -> AnimationCurveNode -> AnimationCurve
+        bone_tracks = {}
+        cnode_to_bone = {}
+        for ctype, src, dst, prop_lbl in conns:
+            s_id = int(src) if isinstance(src, (int, float)) else 0
+            d_id = int(dst) if isinstance(dst, (int, float)) else 0
+            pl_s = prop_lbl.decode("utf-8", errors="ignore") if isinstance(prop_lbl, (bytes, bytearray)) else str(prop_lbl)
+            pl_s = pl_s.split(chr(0))[0].strip()
+            if ctype == "OO" and s_id in models and d_id in models:
+                models[s_id]["parent"] = d_id
+            elif ctype == "OP" and s_id in cnodes and d_id in models:
+                cnode_to_bone[s_id] = (models[d_id]["name"], pl_s)
+        for ctype, src, dst, prop_lbl in conns:
+            s_id = int(src) if isinstance(src, (int, float)) else 0
+            d_id = int(dst) if isinstance(dst, (int, float)) else 0
+            pl_s = prop_lbl.decode("utf-8", errors="ignore") if isinstance(prop_lbl, (bytes, bytearray)) else str(prop_lbl)
+            pl_s = pl_s.split(chr(0))[0].strip()
+            if ctype == "OP" and s_id in curves and d_id in cnode_to_bone:
+                bname, bprop = cnode_to_bone[d_id]
+                ax = pl_s.lower().replace("d|", "")
+                bone_tracks.setdefault(bname, {}).setdefault(bprop, {})[ax] = curves[s_id]
+
+        dur = 0.0
+        for bt in bone_tracks.values():
+            for bp in bt.values():
+                for cv in bp.values():
+                    if cv["times"]:
+                        dur = max(dur, cv["times"][-1])
+        res = {"dur": max(0.1, dur), "models": models, "tracks": bone_tracks}
+        _PEKAP_FBX_ANIM_CACHE[key] = res
+        return res
+    except Exception:
+        _PEKAP_FBX_ANIM_CACHE[key] = None
+        return None
+
+def _eval_fbx_anim_pose(anim_data, t_sec):
+    if not anim_data or not anim_data.get("tracks"):
+        return {}
+    dur = anim_data["dur"]
+    t = t_sec % dur
+    pose = {}
+    for bname, props in anim_data["tracks"].items():
+        b_out = {}
+        for pnm, axes in props.items():
+            vec = [0.0, 0.0, 0.0]
+            for idx_a, ax in enumerate(("x", "y", "z")):
+                cv = axes.get(ax)
+                if not cv or not cv["times"]:
+                    continue
+                ts, vs = cv["times"], cv["vals"]
+                if t <= ts[0]:
+                    vec[idx_a] = vs[0]
+                elif t >= ts[-1]:
+                    vec[idx_a] = vs[-1]
+                else:
+                    lo, hi = 0, len(ts) - 1
+                    while lo + 1 < hi:
+                        mid = (lo + hi) // 2
+                        if ts[mid] <= t: lo = mid
+                        else: hi = mid
+                    dt_s = max(1e-6, ts[hi] - ts[lo])
+                    f = (t - ts[lo]) / dt_s
+                    vec[idx_a] = vs[lo] + (vs[hi] - vs[lo]) * f
+            b_out[pnm] = vec
+        pose[bname] = b_out
+    return pose
+
+def _euler_xyz_to_mat3(rx_d, ry_d, rz_d, math_mod):
+    rx, ry, rz = math_mod.radians(rx_d), math_mod.radians(ry_d), math_mod.radians(rz_d)
+    cx, sx = math_mod.cos(rx), math_mod.sin(rx)
+    cy, sy = math_mod.cos(ry), math_mod.sin(ry)
+    cz, sz = math_mod.cos(rz), math_mod.sin(rz)
+    # Rz * Ry * Rx (\u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u044b\u0439 \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u0432\u0440\u0430\u0449\u0435\u043d\u0438\u044f FBX Euler XYZ)
+    return (
+        (cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx),
+        (sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx),
+        (-sy,     cy * sx,                cy * cx)
+    )
+
+def _mat3_mul(A, B):
+    return (
+        (A[0][0]*B[0][0] + A[0][1]*B[1][0] + A[0][2]*B[2][0], A[0][0]*B[0][1] + A[0][1]*B[1][1] + A[0][2]*B[2][1], A[0][0]*B[0][2] + A[0][1]*B[1][2] + A[0][2]*B[2][2]),
+        (A[1][0]*B[0][0] + A[1][1]*B[1][0] + A[1][2]*B[2][0], A[1][0]*B[0][1] + A[1][1]*B[1][1] + A[1][2]*B[2][1], A[1][0]*B[0][2] + A[1][1]*B[1][2] + A[1][2]*B[2][2]),
+        (A[2][0]*B[0][0] + A[2][1]*B[1][0] + A[2][2]*B[2][0], A[2][0]*B[0][1] + A[2][1]*B[1][1] + A[2][2]*B[2][1], A[2][0]*B[0][2] + A[2][1]*B[1][2] + A[2][2]*B[2][2])
+    )
+
+def _mat3_transpose(M):
+    return ((M[0][0], M[1][0], M[2][0]), (M[0][1], M[1][1], M[2][1]), (M[0][2], M[1][2], M[2][2]))
+
+def _mat3_to_shader_euler(M, math_mod):
+    # \u0418\u0437\u0432\u043b\u0435\u043a\u0430\u0435\u043c \u0443\u0433\u043b\u044b (rx, ry, rz) \u0434\u043b\u044f \u0444\u0443\u043d\u043a\u0446\u0438\u0438 rot3 \u0448\u0435\u0439\u0434\u0435\u0440\u0430 (Rz * Ry * Rx)
+    sy = max(-1.0, min(1.0, -M[2][0]))
+    ry = math_mod.asin(sy)
+    if abs(sy) < 0.9999:
+        rx = math_mod.atan2(M[2][1], M[2][2])
+        rz = math_mod.atan2(M[1][0], M[0][0])
+    else:
+        rx = math_mod.atan2(-M[1][2], M[1][1])
+        rz = 0.0
+    return (rx, ry, rz)
+
+def _compute_real_fbx_bone_rots(anim_clip, pose_now, math_mod):
+    # \u0412\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u043c \u0442\u043e\u0447\u043d\u044b\u0435 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043c\u0430\u0442\u0440\u0438\u0446\u044b M = R_pre * R_lcl(t) * R_bind_inv \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u043e\u0441\u0442\u0438 \u0441\u043a\u0435\u043b\u0435\u0442\u0430 Mixamo!
+    b_rots = [(0.0, 0.0, 0.0)] * 7
+    if not anim_clip or not pose_now:
+        return b_rots
+    models_by_name = {}
+    for m_inf in anim_clip.get("models", {}).values():
+        models_by_name[m_inf["name"]] = m_inf
+
+    def _bone_delta_rot(bname, scale_w=1.0):
+        m_inf = models_by_name.get(bname)
+        r_cur = pose_now.get(bname, {}).get("Lcl Rotation")
+        if not m_inf or not r_cur:
+            return (0.0, 0.0, 0.0)
+        pre = m_inf.get("pre", [0.0, 0.0, 0.0])
+        r0 = m_inf.get("r", [0.0, 0.0, 0.0])
+        R_pre = _euler_xyz_to_mat3(pre[0], pre[1], pre[2], math_mod)
+        R_bind = _mat3_mul(R_pre, _euler_xyz_to_mat3(r0[0], r0[1], r0[2], math_mod))
+        R_anim = _mat3_mul(R_pre, _euler_xyz_to_mat3(r_cur[0], r_cur[1], r_cur[2], math_mod))
+        # \u0414\u0435\u043b\u044c\u0442\u0430-\u043c\u0430\u0442\u0440\u0438\u0446\u0430 \u0432 \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430: R_anim * R_bind^T
+        M_delta = _mat3_mul(R_anim, _mat3_transpose(R_bind))
+        rx, ry, rz = _mat3_to_shader_euler(M_delta, math_mod)
+        return (rx * scale_w, ry * scale_w, rz * scale_w)
+
+    b_rots[1] = _bone_delta_rot("LeftUpLeg", 0.90)
+    b_rots[2] = _bone_delta_rot("RightUpLeg", 0.90)
+    b_rots[3] = _bone_delta_rot("LeftArm", 0.85)
+    b_rots[4] = _bone_delta_rot("RightArm", 0.85)
+    b_rots[5] = _bone_delta_rot("Head", 0.85)
+    b_rots[6] = _bone_delta_rot("Spine", 0.75)
+    return b_rots
+
+def _blend_fbx_poses(p_from, p_to, alpha):
+    if not p_from or alpha >= 0.999:
+        return p_to
+    if not p_to or alpha <= 0.001:
+        return p_from
+    out = {}
+    all_bones = set(p_from.keys()) | set(p_to.keys())
+    for bn in all_bones:
+        b1 = p_from.get(bn, {})
+        b2 = p_to.get(bn, {})
+        b_res = {}
+        for prop in set(b1.keys()) | set(b2.keys()):
+            v1 = b1.get(prop, [0.0, 0.0, 0.0])
+            v2 = b2.get(prop, [0.0, 0.0, 0.0])
+            b_res[prop] = [v1[i] + (v2[i] - v1[i]) * alpha for i in range(3)]
+        out[bn] = b_res
+    return out
+
+def _apply_fbx_bone_skinning(fbx_m, pose_now, math_mod, cut_head=False):
+    import array
+    base_arr = fbx_m.get("_arr_base")
+    if base_arr is None:
+        base_arr = array.array("f", fbx_m["floats"])
+        fbx_m["_arr_base"] = base_arr
+        groups = fbx_m.get("groups", [])
+        is_head_list = fbx_m.get("is_head", [])
+        n_v = len(base_arr) // 8
+        la_idx, ra_idx, head_only_idxs = [], [], []
+        for i in range(n_v):
+            k = i * 8
+            g = groups[i] if i < len(groups) else "Spine"
+            if g in ("LeftArm", "LeftForeArm"): la_idx.append(k)
+            elif g in ("RightArm", "RightForeArm"): ra_idx.append(k)
+            if i < len(is_head_list) and is_head_list[i]:
+                head_only_idxs.append(k)
+
+        def _arm_piv(idxs, is_left):
+            if not idxs: return (0.0, 0.65, 0.0)
+            xs = [base_arr[k] for k in idxs]
+            ys = [base_arr[k + 1] for k in idxs]
+            zs = [base_arr[k + 2] for k in idxs]
+            px0 = min(xs) if abs(min(xs)) < abs(max(xs)) else max(xs)
+            return (px0, sum(ys) / len(ys), sum(zs) / len(zs))
+
+        # \u041e\u0434\u0438\u043d \u0440\u0430\u0437 \u043f\u0440\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0435 \u0430\u043a\u043a\u0443\u0440\u0430\u0442\u043d\u043e \u043e\u043f\u0443\u0441\u043a\u0430\u0435\u043c \u0440\u0443\u043a\u0438 \u0438\u0437 T-\u043f\u043e\u0437\u044b \u0432\u0434\u043e\u043b\u044c \u0448\u0442\u0430\u043d\u0438\u043d
+        def _drop_arm(idxs, piv):
+            if not idxs: return
+            ax = sum(base_arr[k] for k in idxs) / len(idxs) - piv[0]
+            az = sum(base_arr[k + 2] for k in idxs) / len(idxs) - piv[2]
+            if abs(ax) >= abs(az):
+                ang = math_mod.radians(-64.0 if ax > 0 else 64.0)
+                ca, sa = math_mod.cos(ang), math_mod.sin(ang)
+                for k in idxs:
+                    x, y = base_arr[k] - piv[0], base_arr[k + 1] - piv[1]
+                    base_arr[k] = x * ca - y * sa + piv[0]
+                    base_arr[k + 1] = x * sa + y * ca + piv[1]
+            else:
+                ang = math_mod.radians(64.0 if az > 0 else -64.0)
+                ca, sa = math_mod.cos(ang), math_mod.sin(ang)
+                for k in idxs:
+                    y, z = base_arr[k + 1] - piv[1], base_arr[k + 2] - piv[2]
+                    base_arr[k + 1] = y * ca - z * sa + piv[1]
+                    base_arr[k + 2] = y * sa + z * ca + piv[2]
+
+        _drop_arm(la_idx, _arm_piv(la_idx, True))
+        _drop_arm(ra_idx, _arm_piv(ra_idx, False))
+        fbx_m["_head_only_idx"] = head_only_idxs
+
+    if not cut_head:
+        return base_arr.tobytes()
+    out = array.array("f", base_arr)
+    for k in fbx_m.get("_head_only_idx", []):
+        out[k] = 0.0
+        out[k + 1] = 0.72
+        out[k + 2] = 0.0
+    return out.tobytes()
+
+
+def _load_fbx_3d_mesh(path):
+    path = _resolve_pekap_photo(path)
+    if not path or not os.path.exists(path):
+        return {"err": "\u0444\u0430\u0439\u043b \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d"}
+    global _PEKAP_FBX_CACHE
+    if "_PEKAP_FBX_CACHE" not in globals():
+        _PEKAP_FBX_CACHE = {}
+    key = os.path.normpath(path).lower()
+    if key in _PEKAP_FBX_CACHE:
+        return _PEKAP_FBX_CACHE[key]
+    try:
+        import zlib, struct, math, re, hashlib
+        data = open(path, "rb").read()
+        verts_raw = []
+        poly_idx = []
+        norms_raw = []
+        uvs_raw = []
+        uv_indices = []
+        tex_blobs = []
+        models = {}
+        deformers = {}
+        conns = []
+
+        if data.startswith(b"Kaydara FBX Binary"):
+            fbx_ver = struct.unpack_from("<I", data, 23)[0]
+            is_64 = (fbx_ver >= 7500)
+            hdr_sz = 25 if is_64 else 13
+            hdr_fmt = "<QQQb" if is_64 else "<IIIb"
+            n_bytes = len(data)
+
+            def _read_prop(p):
+                tc = chr(data[p]); p += 1
+                if tc == "Y": return struct.unpack_from("<h", data, p)[0], p + 2
+                if tc == "C": return bool(data[p]), p + 1
+                if tc == "I": return struct.unpack_from("<i", data, p)[0], p + 4
+                if tc == "F": return struct.unpack_from("<f", data, p)[0], p + 4
+                if tc == "D": return struct.unpack_from("<d", data, p)[0], p + 8
+                if tc == "L": return struct.unpack_from("<q", data, p)[0], p + 8
+                if tc in ("S", "R"):
+                    ln = struct.unpack_from("<I", data, p)[0]; p += 4
+                    val = data[p:p+ln]
+                    if tc == "S":
+                        try: val = val.decode("utf-8", errors="ignore")
+                        except Exception: pass
+                    return val, p + ln
+                if tc in ("f", "d", "l", "i", "b"):
+                    arr_len, enc, comp_len = struct.unpack_from("<III", data, p); p += 12
+                    raw = data[p:p+comp_len]; p += comp_len
+                    if enc == 1:
+                        raw = zlib.decompress(raw)
+                    fmt_c = {"f": "f", "d": "d", "l": "q", "i": "i", "b": "B"}[tc]
+                    return list(struct.unpack(f"<{arr_len}{fmt_c}", raw)), p
+                return None, p
+
+            def _walk_nodes(p, end_p, cur_id=0, cur_type=""):
+                while p <= end_p - hdr_sz:
+                    end_off, num_props, prop_len, name_len = struct.unpack_from(hdr_fmt, data, p)
+                    if end_off == 0 or end_off > end_p:
+                        break
+                    name = data[p+hdr_sz:p+hdr_sz+name_len].decode("utf-8", errors="ignore")
+                    cp = p + hdr_sz + name_len
+                    props = []
+                    for _ in range(num_props):
+                        v, cp = _read_prop(cp)
+                        props.append(v)
+                    nid = cur_id
+                    ntype = cur_type
+                    if name == "Model" and len(props) >= 2 and isinstance(props[0], int):
+                        nid = int(props[0]); ntype = "Model"
+                        raw_n = props[1].decode("utf-8", errors="ignore") if isinstance(props[1], (bytes, bytearray)) else str(props[1])
+                        models[nid] = raw_n.split(chr(0))[0].split(":")[-1].strip()
+                    elif name == "Deformer" and len(props) >= 3 and isinstance(props[0], int):
+                        nid = int(props[0]); ntype = "Deformer"
+                        deformers[nid] = {"idxs": [], "wts": [], "bone": ""}
+                    elif name == "Indexes" and ntype == "Deformer" and props and isinstance(props[0], list):
+                        deformers[nid]["idxs"] = props[0]
+                    elif name == "Weights" and ntype == "Deformer" and props and isinstance(props[0], list):
+                        deformers[nid]["wts"] = props[0]
+                    elif name == "C" and len(props) >= 3:
+                        conns.append((str(props[0]), props[1], props[2]))
+                    elif name == "Vertices" and props and isinstance(props[0], list) and len(props[0]) >= 9:
+                        verts_raw.extend(props[0])
+                    elif name == "PolygonVertexIndex" and props and isinstance(props[0], list) and len(props[0]) >= 3:
+                        poly_idx.extend(props[0])
+                    elif name == "Normals" and props and isinstance(props[0], list) and len(props[0]) >= 9:
+                        norms_raw.extend(props[0])
+                    elif name == "UV" and props and isinstance(props[0], list) and len(props[0]) >= 2 and not uvs_raw:
+                        uvs_raw.extend(props[0])
+                    elif name == "UVIndex" and props and isinstance(props[0], list) and len(props[0]) >= 3 and not uv_indices:
+                        uv_indices.extend(props[0])
+                    elif name == "Content" and props and isinstance(props[0], (bytes, bytearray)) and len(props[0]) > 256:
+                        tex_blobs.append(bytes(props[0]))
+                    if cp < end_off:
+                        _walk_nodes(cp, end_off, nid, ntype)
+                    p = end_off
+
+            _walk_nodes(27, n_bytes)
+
+        if len(verts_raw) < 9 or len(poly_idx) < 3:
+            res_err = {"err": "\u0432 FBX \u043d\u0435\u0442 3D-\u043c\u0435\u0448\u0430"}
+            _PEKAP_FBX_CACHE[key] = res_err
+            return res_err
+
+        # \u0421\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u043c Deformer Cluster -> Bone Model \u0438 \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u043c \u043a\u0430\u0440\u0442\u0443 \u0432\u0435\u0441\u043e\u0432 \u043a\u0430\u0436\u0434\u043e\u0439 \u0432\u0435\u0440\u0448\u0438\u043d\u044b!
+        for ctype, src, dst in conns:
+            s_id = int(src) if isinstance(src, (int, float)) else 0
+            d_id = int(dst) if isinstance(dst, (int, float)) else 0
+            if ctype == "OO" and s_id in models and d_id in deformers:
+                deformers[d_id]["bone"] = models[s_id]
+
+        n_pts = len(verts_raw) // 3
+        vert_bone_groups = ["Spine"] * n_pts
+        vert_best_w = [0.0] * n_pts
+        head_vert_set = set()
+
+        def _map_bone_group(bn):
+            bl = bn.lower()
+            if "head" in bl: return "Head"
+            if "neck" in bl: return "Neck"
+            if "leftarm" in bl or "leftshoulder" in bl: return "LeftArm"
+            if "leftforearm" in bl or "lefthand" in bl or "leftfinger" in bl or "leftthumb" in bl or "leftindex" in bl or "leftmiddle" in bl or "leftring" in bl or "leftpinky" in bl: return "LeftForeArm"
+            if "rightarm" in bl or "rightshoulder" in bl: return "RightArm"
+            if "rightforearm" in bl or "righthand" in bl or "rightfinger" in bl or "rightthumb" in bl or "rightindex" in bl or "rightmiddle" in bl or "rightring" in bl or "rightpinky" in bl: return "RightForeArm"
+            if "leftupleg" in bl: return "LeftUpLeg"
+            if "leftleg" in bl or "leftfoot" in bl or "lefttoe" in bl: return "LeftLeg"
+            if "rightupleg" in bl: return "RightUpLeg"
+            if "rightleg" in bl or "rightfoot" in bl or "righttoe" in bl: return "RightLeg"
+            return "Spine"
+
+        for df in deformers.values():
+            bn = df.get("bone", "")
+            if not bn or not df["idxs"]: continue
+            grp = _map_bone_group(bn)
+            is_head_b = ("head" in bn.lower())
+            for vi, wt in zip(df["idxs"], df["wts"]):
+                if 0 <= vi < n_pts:
+                    if is_head_b and wt > 0.30:
+                        head_vert_set.add(vi)
+                    if wt > vert_best_w[vi]:
+                        vert_best_w[vi] = wt
+                        vert_bone_groups[vi] = grp
+
+        emb_tex_path = ""
+        if tex_blobs:
+            def _pick_albedo_blob(blobs):
+                from PySide6.QtGui import QImage
+                best_b, best_score = blobs[0], -1.0
+                for b_it in blobs:
+                    im = QImage.fromData(b_it)
+                    if im.isNull(): continue
+                    sm = im.scaled(32, 32)
+                    r_sum = g_sum = b_sum = diff_rg = 0.0
+                    for yy in range(sm.height()):
+                        for xx in range(sm.width()):
+                            col = sm.pixelColor(xx, yy)
+                            r_sum += col.red(); g_sum += col.green(); b_sum += col.blue()
+                            diff_rg += abs(col.red() - col.green()) + abs(col.red() - col.blue())
+                    cnt_p = max(1, sm.width() * sm.height())
+                    avg_b = b_sum / cnt_p
+                    avg_r = r_sum / cnt_p
+                    is_norm = (avg_b > 190 and 105 < avg_r < 155)
+                    score = (diff_rg / cnt_p) * (0.05 if is_norm else 1.0) + (len(b_it) / 1e7)
+                    if score > best_score:
+                        best_score = score
+                        best_b = b_it
+                return best_b
+            best_blob = _pick_albedo_blob(tex_blobs)
+            ext_t = ".jpg" if best_blob[:3] == bytes([0xFF, 0xD8, 0xFF]) else ".png"
+            h_nm = hashlib.md5(key.encode("utf-8")).hexdigest()[:10]
+            cache_dir = os.path.join(os.path.expanduser("~"), ".pekap_fbx_tex")
+            os.makedirs(cache_dir, exist_ok=True)
+            emb_tex_path = os.path.join(cache_dir, f"fbx_tex_{h_nm}{ext_t}")
+            if not os.path.exists(emb_tex_path):
+                from PySide6.QtGui import QImage
+                im_s = QImage.fromData(best_blob)
+                if not im_s.isNull() and max(im_s.width(), im_s.height()) > 1024:
+                    im_s = im_s.scaled(1024, 1024, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                    im_s.save(emb_tex_path, "PNG")
+                else:
+                    open(emb_tex_path, "wb").write(best_blob)
+
+        pts = [(verts_raw[i], verts_raw[i+1], verts_raw[i+2]) for i in range(0, len(verts_raw) - 2, 3)]
+        min_x = min(p[0] for p in pts); max_x = max(p[0] for p in pts)
+        min_y = min(p[1] for p in pts); max_y = max(p[1] for p in pts)
+        min_z = min(p[2] for p in pts); max_z = max(p[2] for p in pts)
+        cx, cz = (min_x + max_x) * 0.5, (min_z + max_z) * 0.5
+        span_y = max(1e-4, max_y - min_y)
+        span_xz = max(1e-4, max(max_x - min_x, max_z - min_z))
+        norm_pts = [((p[0] - cx) / span_y, (p[1] - min_y) / span_y, (p[2] - cz) / span_y) for p in pts]
+
+        # \u041a\u043e\u0434\u0438\u0440\u0443\u0435\u043c ID \u043a\u043e\u0441\u0442\u0438 \u0432 v_val \u0441\u043e \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u0435\u043c +10.0 * bone_id (0=\u0442\u0435\u043b\u043e/\u043d\u0438\u0437, 1=\u043b\u0435\u0432.\u043d\u043e\u0433\u0430, 2=\u043f\u0440\u0430\u0432.\u043d\u043e\u0433\u0430, 3=\u043b\u0435\u0432.\u0440\u0443\u043a\u0430, 4=\u043f\u0440\u0430\u0432.\u0440\u0443\u043a\u0430, 5=\u0433\u043e\u043b\u043e\u0432\u0430, 6=\u0441\u043f\u0438\u043d\u0430),
+        # \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043c\u0435\u043d\u044f\u0442\u044c stride=32 \u0438 \u0441\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043a\u043e\u0441\u0442\u0435\u0439 \u043f\u0440\u044f\u043c\u043e \u043d\u0430 \u0432\u0438\u0434\u0435\u043e\u043a\u0430\u0440\u0442\u0435 (GPU) \u0437\u0430 0.01 \u043c\u0441!
+        bone_id_map = {
+            "LeftUpLeg": 1, "LeftLeg": 1,
+            "RightUpLeg": 2, "RightLeg": 2,
+            "LeftArm": 3, "LeftForeArm": 3,
+            "RightArm": 4, "RightForeArm": 4,
+            "Head": 5, "Neck": 5,
+            "Spine": 6,
+        }
+        piv_sums = [[0.0, 0.0, 0.0, 0] for _ in range(7)]
+        piv_min_y = [999.0] * 7
+        piv_max_y = [-999.0] * 7
+        for vi_p, (px_p, py_p, pz_p) in enumerate(norm_pts):
+            bid = bone_id_map.get(vert_bone_groups[vi_p] if vi_p < len(vert_bone_groups) else "Spine", 0)
+            piv_sums[bid][0] += px_p; piv_sums[bid][1] += py_p; piv_sums[bid][2] += pz_p; piv_sums[bid][3] += 1
+            if py_p < piv_min_y[bid]: piv_min_y[bid] = py_p
+            if py_p > piv_max_y[bid]: piv_max_y[bid] = py_p
+        bone_pivots = [(0.0, 0.5, 0.0)] * 7
+        for b_i in range(7):
+            cnt_b = max(1, piv_sums[b_i][3])
+            cx_b, cy_b, cz_b = piv_sums[b_i][0]/cnt_b, piv_sums[b_i][1]/cnt_b, piv_sums[b_i][2]/cnt_b
+            if b_i in (1, 2): cy_b = piv_max_y[b_i] if piv_max_y[b_i] > -900 else 0.46
+            elif b_i in (3, 4): cy_b = (piv_max_y[b_i] - (piv_max_y[b_i] - piv_min_y[b_i]) * 0.15) if piv_max_y[b_i] > -900 else 0.65
+            elif b_i in (5, 6): cy_b = piv_min_y[b_i] if piv_min_y[b_i] < 900 else 0.50
+            bone_pivots[b_i] = (cx_b, cy_b, cz_b)
+        tri_buf, tri_groups, tri_is_head = [], [], []
+        poly, pvi_cursor = [], 0
+        for raw_idx in poly_idx:
+            is_end = (raw_idx < 0)
+            v_idx = (~raw_idx) if is_end else raw_idx
+            poly.append((v_idx, pvi_cursor)); pvi_cursor += 1
+            if is_end:
+                if len(poly) >= 3:
+                    for t_i in range(1, len(poly) - 1):
+                        tri = (poly[0], poly[t_i], poly[t_i + 1])
+                        p0, p1, p2 = norm_pts[tri[0][0]], norm_pts[tri[1][0]], norm_pts[tri[2][0]]
+                        ux, uy, uz = p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]
+                        vx, vy, vz = p2[0] - p0[0], p2[1] - p0[1], p2[2] - p0[2]
+                        fnx, fny, fnz = uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx
+                        fl = math.hypot(fnx, fny, fnz) or 1.0
+                        fn = (fnx / fl, fny / fl, fnz / fl)
+                        for v_i, c_i in tri:
+                            px, py, pz = norm_pts[v_i]
+                            if len(norms_raw) >= (c_i + 1) * 3:
+                                nx, ny, nz = norms_raw[c_i*3], norms_raw[c_i*3+1], norms_raw[c_i*3+2]
+                                nl = math.hypot(nx, ny, nz) or 1.0
+                                nx, ny, nz = nx / nl, ny / nl, nz / nl
+                            else:
+                                nx, ny, nz = fn
+                            u_val, v_val = 0.0, 0.0
+                            if uvs_raw:
+                                ui = uv_indices[c_i] if c_i < len(uv_indices) else (v_i if (v_i + 1) * 2 <= len(uvs_raw) else c_i)
+                                if 0 <= ui and (ui * 2 + 1) < len(uvs_raw):
+                                    u_val = float(uvs_raw[ui * 2])
+                                    v_val = 1.0 - float(uvs_raw[ui * 2 + 1])
+                            bid_v = bone_id_map.get(vert_bone_groups[v_i] if v_i < len(vert_bone_groups) else "Spine", 0)
+                            v_packed = (v_val % 1.0) + float(bid_v) * 10.0
+                            tri_buf.extend((px, py, pz, nx, ny, nz, u_val, v_packed))
+                            tri_groups.append(vert_bone_groups[v_i] if v_i < len(vert_bone_groups) else "Spine")
+                            tri_is_head.append(v_i in head_vert_set)
+                poly.clear()
+        if not tri_buf:
+            res_err = {"err": "\u043f\u0443\u0441\u0442\u0430\u044f \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f FBX"}
+            _PEKAP_FBX_CACHE[key] = res_err
+            return res_err
+        res = {"floats": tri_buf, "groups": tri_groups, "is_head": tri_is_head, "pivots": bone_pivots, "count": len(tri_buf) // 8, "stride": 32, "tex_path": emb_tex_path, "vbo": None}
+        _PEKAP_FBX_CACHE[key] = res
+        return res
+    except Exception as ex:
+        res_err = {"err": f"\u043e\u0448\u0438\u0431\u043a\u0430 FBX: {ex}"}
+        _PEKAP_FBX_CACHE[key] = res_err
+        return res_err
+
+
+def _play_pekap_sound_pooled(path, vol=0.85):
+    path = _resolve_pekap_photo(path)
+    if not path or not os.path.exists(path) or float(vol) <= 0.0:
         return
     try:
-        import wave
+        import wave, struct
         from PySide6.QtMultimedia import QAudioSink, QAudioFormat, QMediaDevices
         dev = QMediaDevices.defaultAudioOutput()
         if dev.isNull():
-            raise RuntimeError("No audio output")
+            return
         global _PEKAP_WAV_PCM, _PEKAP_AUDIO_SINKS
         if "_PEKAP_WAV_PCM" not in globals():
             _PEKAP_WAV_PCM = {}
@@ -101,7 +674,21 @@ def _play_pekap_sound_pooled(path, vol=0.85):
             with wave.open(path, "rb") as wf:
                 ch = wf.getnchannels()
                 sr = wf.getframerate()
-                pcm = wf.readframes(wf.getnframes())
+                sw = wf.getsampwidth()
+                raw = wf.readframes(wf.getnframes())
+            if sw == 2:
+                pcm = raw
+            elif sw == 1:
+                arr = [(b - 128) << 8 for b in raw]
+                pcm = struct.pack(f"<{len(arr)}h", *arr)
+            elif sw == 3:
+                arr = [int.from_bytes(raw[i:i+3], "little", signed=True) >> 8 for i in range(0, len(raw), 3)]
+                pcm = struct.pack(f"<{len(arr)}h", *arr)
+            elif sw == 4:
+                arr = [int.from_bytes(raw[i:i+4], "little", signed=True) >> 16 for i in range(0, len(raw), 4)]
+                pcm = struct.pack(f"<{len(arr)}h", *arr)
+            else:
+                pcm = raw
             info = (ch, sr, pcm)
             _PEKAP_WAV_PCM[key] = info
         ch, sr, pcm = info
@@ -111,19 +698,17 @@ def _play_pekap_sound_pooled(path, vol=0.85):
         fmt.setSampleFormat(QAudioFormat.SampleFormat.Int16)
         sink = QAudioSink(dev, fmt)
         sink.setBufferSize(len(pcm) + 4096)
-        if float(vol) <= 0.0: return
         sink.setVolume(max(0.01, min(1.0, float(vol))))
         io_dev = sink.start()
         if io_dev:
             io_dev.write(pcm)
         _PEKAP_AUDIO_SINKS.append(sink)
-        if len(_PEKAP_AUDIO_SINKS) > 12:
+        if len(_PEKAP_AUDIO_SINKS) > 16:
             old_s = _PEKAP_AUDIO_SINKS.pop(0)
             old_s.stop()
             old_s.deleteLater()
     except Exception:
-        import winsound
-        winsound.PlaySound(path, winsound.SND_FILENAME | winsound.SND_ASYNC)
+        pass
 
 def _fast_load_pm(path):
     path = _resolve_pekap_photo(path)
@@ -1670,6 +2255,21 @@ class PekapWorld(QWidget):
                         if "_ball" in raw_src.lower(): self._has_ball_mode = True
             return
         if not cl: return
+        m_fbx3 = re.match(r"^(?:Pektin\\s+)?(\\S+)\\s*(?:=\\s*)?(?:fbx\\s*:?\\s*)?(?:\"([^\"]+\\.fbx)\"|'([^']+\\.fbx)'|(\\S+\\.fbx))\\s*$", cl, re.I)
+        if m_fbx3:
+            tgt_f = m_fbx3.group(1).strip().lower()
+            fpath = (m_fbx3.group(2) or m_fbx3.group(3) or m_fbx3.group(4) or "").strip()
+            st_fbx = _load_fbx_3d_mesh(fpath)
+            if isinstance(st_fbx, dict) and "floats" in st_fbx:
+                self.setWindowTitle(f"PEKAP 3D \u2014 FBX \u0417\u0410\u0413\u0420\u0423\u0416\u0415\u041d: {os.path.basename(fpath)} ({st_fbx['count']//3} \u0442\u0440\u0435\u0443\u0433.)")
+            else:
+                err_t = st_fbx.get("err", "\u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d") if isinstance(st_fbx, dict) else "\u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d"
+                self.setWindowTitle(f"PEKAP 3D \u2014 FBX: {err_t}")
+            for ob_f in self._find_3d_objs(tgt_f):
+                ob_f["fbx_path"] = fpath
+                ob_f.pop("_fbx_vbo", None)
+            self.update()
+            return
         if cl.startswith("Ped ") and re.search(r"\\\\s+Dip\\\\b[\\\\s\\\\S]*?\\\\bHamal\\\\b", cl, re.I):
             _m_split2 = re.search(r"\\\\s+(Dip\\\\b[\\\\s\\\\S]*?\\\\bHamal\\\\b.*)$", cl, re.I)
             if _m_split2:
@@ -6275,11 +6875,14 @@ class PekapWorld3D(QOpenGLWidget):
         self.cam_z = -380.0
         self.cam_yaw = 0.0
         self.cam_pitch = -0.20
-        self.cam_speed = 9.5
+        self.cam_speed = 14.0
         self.cam_dist = 240.0
+        self._blog_wheel_zoom = False
         self.follow_chel = False
         self.chel = None
         self.selected_3d_obj = None
+        self.keys.clear()
+        self.scan_keys.clear()
         self._last_mvp = None
         self.blogs = {}
         self.active_blog = None
@@ -6348,6 +6951,7 @@ class PekapWorld3D(QOpenGLWidget):
         self.event_hooks.clear()
         self.else_hooks_3d = []
         self._cd_3d = {}
+        self._blog_wheel_zoom = False
         self.hamal_anims.clear()
         self.hud_prints.clear()
         self.collision_sounds.clear()
@@ -6432,6 +7036,57 @@ class PekapWorld3D(QOpenGLWidget):
             self.objs[:] = new_objs
 
 
+    def _clip_camera_ray_3d(self, tx, ty, tz, ex, ey, ez):
+        dx, dy, dz = ex - tx, ey - ty, ez - tz
+        dist = self.math.hypot(dx, dy, dz)
+        if dist < 1e-3:
+            return ex, ey, ez
+        rd_x, rd_y, rd_z = dx / dist, dy / dist, dz / dist
+        best_t = dist
+        math = self.math
+        for ob in self.objs:
+            if not ob.get("solid", True) or ob.get("invisible", False) or ob["kind"] in ("chel", "bis", "lusjura", "raoba", "kovirnez"):
+                continue
+            pw, ph, pd = float(ob["w"]) * 0.5, float(ob["h"]) * 0.5, float(ob["d"]) * 0.5
+            pcx, pcy, pcz = float(ob["x"]), float(ob["y"]) + ph, float(ob["z"])
+            rx = math.radians(float(ob.get("rx", 0.0)))
+            ry = math.radians(float(ob.get("ry", 0.0)))
+            rz = math.radians(float(ob.get("rz", 0.0)))
+            def _inv_r(vx, vy, vz):
+                if abs(rz) > 1e-4:
+                    cz, sz = math.cos(-rz), math.sin(-rz)
+                    vx, vy = vx * cz - vy * sz, vx * sz + vy * cz
+                if abs(ry) > 1e-4:
+                    cy, sy = math.cos(-ry), math.sin(-ry)
+                    vx, vz = vx * cy + vz * sy, -vx * sy + vz * cy
+                if abs(rx) > 1e-4:
+                    cx, sx = math.cos(-rx), math.sin(-rx)
+                    vy, vz = vy * cx - vz * sx, vy * sx + vz * cx
+                return (vx, vy, vz)
+            ro_l = _inv_r(tx - pcx, ty - pcy, tz - pcz)
+            rd_l = _inv_r(rd_x, rd_y, rd_z)
+            bmin, bmax = (-pw, -ph, -pd), (pw, ph, pd)
+            tmin, tmax = 0.0, best_t
+            hit_b = True
+            for i_ax in range(3):
+                if abs(rd_l[i_ax]) < 1e-6:
+                    if ro_l[i_ax] < bmin[i_ax] or ro_l[i_ax] > bmax[i_ax]:
+                        hit_b = False; break
+                else:
+                    t1 = (bmin[i_ax] - ro_l[i_ax]) / rd_l[i_ax]
+                    t2 = (bmax[i_ax] - ro_l[i_ax]) / rd_l[i_ax]
+                    if t1 > t2: t1, t2 = t2, t1
+                    tmin = max(tmin, t1)
+                    tmax = min(tmax, t2)
+                    if tmin > tmax:
+                        hit_b = False; break
+            if hit_b and 4.0 < tmin < best_t:
+                best_t = tmin
+        if best_t < dist:
+            safe_t = max(16.0, best_t - 14.0)
+            return tx + rd_x * safe_t, max(10.0, ty + rd_y * safe_t), tz + rd_z * safe_t
+        return ex, ey, ez
+
     def _parse_3d_code(self, code):
         self.objs.clear()
         self._xray_zones_3d = []
@@ -6446,6 +7101,7 @@ class PekapWorld3D(QOpenGLWidget):
         self.event_hooks.clear()
         self.else_hooks_3d = []
         self._cd_3d = {}
+        self._blog_wheel_zoom = False
         self.timeline.clear()
         self.hamal_anims.clear()
         self.hud_prints.clear()
@@ -6527,6 +7183,35 @@ class PekapWorld3D(QOpenGLWidget):
 
     def _exec_3d_line(self, cl, is_rep_spawn=False):
         if not cl: return
+        m_fbx_act3 = re.match(r"^(?:Pektin\\s+)?(chel(?:_\\d+)?)\\s+(Dipma|perdia|vpekrid|pekjump|prisel)\\s+(?:kripek|kriped)\\s*:?\\s*(?:\"([^\"]+\\.fbx)\"|'([^']+\\.fbx)'|(\\S+\\.fbx))(.*)$", cl, re.I)
+        if m_fbx_act3:
+            act_f3 = m_fbx_act3.group(2).strip().lower()
+            fpath_a3 = (m_fbx_act3.group(3) or m_fbx_act3.group(4) or m_fbx_act3.group(5) or "").strip()
+            tail_a3 = (m_fbx_act3.group(6) or "").strip()
+            anim_obj = _load_fbx_3d_anim(fpath_a3)
+            if self.chel is not None:
+                self.chel.setdefault("fbx_anims", {})[act_f3] = anim_obj
+                self._fbx_status_3d = f"\u0410\u041d\u0418\u041c {act_f3}: {len(anim_obj['tracks'])} \u043a\u043e\u0441\u0442\u0435\u0439" if anim_obj else f"\u0410\u041d\u0418\u041c {act_f3}: \u043e\u0448\u0438\u0431\u043a\u0430"
+            if tail_a3 and "prepek" in tail_a3.lower():
+                self._exec_3d_line(f"Pektin {m_fbx_act3.group(1)} {act_f3} {tail_a3}")
+            self.update()
+            return
+        if ".fbx" in cl.lower():
+            m_q = re.search(r'["\']([^"\']+\\.fbx)["\']', cl, re.I)
+            fpath = m_q.group(1).strip() if m_q else ""
+            if not fpath:
+                for tok in cl.split():
+                    if tok.lower().endswith(".fbx"):
+                        fpath = tok.strip("\"'"); break
+            tgt_f = cl.split()[0].lower()
+            if tgt_f in ("pektin", "dip", "vamz") and len(cl.split()) > 1:
+                tgt_f = cl.split()[1].lower()
+            st_fbx = _load_fbx_3d_mesh(fpath)
+            self._fbx_status_3d = (f"\u041e\u041a ({st_fbx['count']//3} \u0442\u0440\u0435\u0443\u0433.)" if isinstance(st_fbx, dict) and "floats" in st_fbx else (st_fbx.get("err", "\u043e\u0448\u0438\u0431\u043a\u0430") if isinstance(st_fbx, dict) else "\u043e\u0448\u0438\u0431\u043a\u0430"))
+            for ob_f in self._find_3d_objs(tgt_f):
+                ob_f["fbx_path"] = fpath
+            self.update()
+            return
         m_ako_direct3 = re.match(r"^(?:Dip\\s+)?Ako(?:\\s+(\\S+))?$", cl, re.I)
         if m_ako_direct3:
             t_ako = (m_ako_direct3.group(1) or "").strip().lower()
@@ -6545,12 +7230,149 @@ class PekapWorld3D(QOpenGLWidget):
                 if not rk_from or ob_rk.get("_kropid_to") == rk_from:
                     ob_rk.pop("_kropid_to", None)
             return
+        m_kov_head = re.match(r"^(?:Ped\\s+)?(Kovirnez(?:/\\d+)?)\\s*(?:\\[([^\\]]+)\\])?\\s+Kropid\\s+(chel(?:_\\d+)?)\\s*$", cl, re.I)
+        if m_kov_head:
+            br_k = m_kov_head.group(2) or ""
+            mk_h = re.search(r"(?:^|\\s)k\\s+(-?[0-9.]+)", br_k, re.I)
+            k_depth = float(mk_h.group(1)) if mk_h else 30.0
+            # \u041f\u043e \u0443\u043c\u043e\u043b\u0447\u0430\u043d\u0438\u044e [K 30] \u043e\u0442\u0440\u0435\u0437\u0430\u0435\u0442 \u0433\u043e\u043b\u043e\u0432\u0443 \u0434\u043e \u0448\u0435\u0438 (y > 0.615); \u0447\u0435\u043c \u0431\u043e\u043b\u044c\u0448\u0435 K, \u0442\u0435\u043c \u0433\u043b\u0443\u0431\u0436\u0435 \u0441\u0440\u0435\u0437!
+            cut_y_norm = max(0.35, min(0.95, 1.0 - (k_depth / 78.0)))
+            self._pending_kovirnez_head_cut = cut_y_norm
+            if self.chel is not None:
+                self.chel["_kovirnez_head_cut_y"] = cut_y_norm
+            self.update()
+            return
+        m_rekov_head = re.match(r"^(?:Dip\\s+)?ReKropid\\s+(Kovirnez(?:/\\d+)?)\\s+(chel(?:_\\d+)?)\\s*$", cl, re.I)
+        if m_rekov_head:
+            if self.chel is not None:
+                self.chel.pop("_kovirnez_head_cut_y", None)
+            self.update()
+            return
+                # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u043a\u043e\u043c\u0430\u043d\u0434\u0430 \u043e\u0442\u043c\u0435\u043d\u044b \u0447\u0435\u0440\u0435\u0437 \u043f\u0440\u043e\u0431\u0435\u043b: <\u041e\u0431\u044a\u0435\u043a\u0442> <\u0441\u0432\u043e\u0439\u0441\u0442\u0432\u043e/\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435> Re [\u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440]
+        m_re_any = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+(pekati|kropid|jbou|spektr|kripek|kriped|krippped|zogl)\\s+Re(?:\\s+(\\S+))?\\s*$", cl, re.I)
+        if m_re_any:
+            t_re = m_re_any.group(1).strip().lower()
+            what_re = m_re_any.group(2).strip().lower()
+            sub_re = (m_re_any.group(3) or "").strip().lower()
+            for ob_r in self._find_3d_objs(t_re):
+                if what_re == "pekati":
+                    if sub_re == "pekjump" and ob_r.get("_pekati_cfg"):
+                        ob_r["_pekati_cfg"]["allow_jump"] = False
+                    else:
+                        ob_r.pop("_pekati_cfg", None)
+                elif what_re == "kropid":
+                    ob_r.pop("_kropid_to", None)
+                elif what_re == "jbou":
+                    ob_r["jbou"] = 0.0
+                    ob_r["vx"] = ob_r["vy"] = ob_r["vz"] = 0.0
+                elif what_re == "spektr":
+                    ob_r["color"] = "#94a3b8"
+                elif what_re in ("kripek", "kriped"):
+                    ob_r["tex_path"] = ""
+                    ob_r.pop("fbx_path", None)
+                elif what_re == "zogl":
+                    ob_r["solid"] = False
+            if what_re == "krippped" and getattr(self, "collision_sounds", None):
+                self.collision_sounds = [cs for cs in self.collision_sounds if t_re not in (cs[0], cs[1])]
+            return
+        m_repk3 = re.match(r"^__UNUSED__$", cl)
+        if m_repk3:
+            for ob_rp in self._find_3d_objs(m_repk3.group(1)):
+                ob_rp.pop("_pekati_cfg", None)
+            return
+        m_pid_pk = re.match(r"^__UNUSED2__$", cl)
+        if m_pid_pk:
+            for ob_rp in self._find_3d_objs(m_pid_pk.group(1)):
+                ob_rp.pop("_pekati_cfg", None)
+            return
+        m_pk_follow = re.match(r"^(?:(?:Dip|Pektin|Ped)\\s+)?(\\S+)\\s+pekati\\s+(.+)$", cl, re.I)
+        if m_pk_follow:
+            sub_tag = m_pk_follow.group(1).strip().lower()
+            rest_pk = m_pk_follow.group(2).strip()
+            m_spd_p = re.search(r"(?:^|\\s)(?:Bomkl|S)\\s+([0-9.]+)", rest_pk, re.I)
+            spd_val = float(m_spd_p.group(1)) if m_spd_p else 6.5
+            has_re_jmp = bool(re.search(r"\\bRe\\s+pekjump\\b", rest_pk, re.I))
+            allow_jump_pk = (not has_re_jmp)
+            rigid_zogl_pk = bool(re.search(r"\\bzogl\\b", rest_pk, re.I) and not re.search(r"\\bnezogl\\b", rest_pk, re.I))
+            rest_clean = re.sub(r"(?:^|\\s)(?:(?:Bomkl|S)\\s+[0-9.]+|Re\\s+pekjump|pekjump|zogl|nezogl)\\b", "", rest_pk, flags=re.I).strip()
+            has_br = ("[" in rest_clean)
+            if rest_clean.startswith("["):
+                pt_xyz = self._parse_3d_xyz(rest_clean, 0.0, 40.0, 0.0)
+                cfg = {"mode": "point", "offset": pt_xyz, "speed": spd_val, "has_custom_off": True}
+            elif re.match(r"^chel(?:_\\d+)?\\s+blog\\b", rest_clean, re.I):
+                off_b = self._parse_3d_xyz(rest_clean, 0.0, -35.0, 185.0)
+                cfg = {"mode": "chel_blog", "offset": off_b, "speed": spd_val, "has_custom_off": has_br}
+            elif re.match(r"^chel(?:_\\d+)?\\s+grand\\b", rest_clean, re.I):
+                off_g = self._parse_3d_xyz(rest_clean, 24.0, -14.0, 42.0)
+                cfg = {"mode": "chel_grand", "offset": off_g, "speed": spd_val, "has_custom_off": has_br}
+            else:
+                tgt_nm = rest_clean.split()[0].strip().lower() if rest_clean else "chel"
+                off_o = self._parse_3d_xyz(rest_clean, 0.0, 0.0, 0.0)
+                cfg = {"mode": "obj", "target": tgt_nm, "offset": off_o, "speed": spd_val, "has_custom_off": has_br}
+            for ob_sub in self._find_3d_objs(sub_tag):
+                ob_sub.pop("_kropid_to", None)
+                new_c = dict(cfg)
+                t_targets = self._find_3d_objs(new_c.get("target", "")) if new_c.get("mode") == "obj" else []
+                if t_targets and not new_c.get("has_custom_off"):
+                    t0 = t_targets[0]
+                    new_c["_init_rel_off"] = (ob_sub["x"] - t0["x"], ob_sub["y"] - t0["y"], ob_sub["z"] - t0["z"])
+                new_c["allow_jump"] = allow_jump_pk
+                new_c["rigid_zogl"] = rigid_zogl_pk
+                ob_sub["_pekati_cfg"] = new_c
+            return
+        m_negr3 = re.match(r"^(?:Dip\\s+)?(?:Chel\\s+)?pereGrand(?:\\s+(\\S+))?(?:\\s+(?:S|Bomkl)\\s+([+-]?[0-9.]+))?\\s*$", cl, re.I)
+        if m_negr3:
+            t_ng3 = (m_negr3.group(1) or "").strip().lower()
+            if t_ng3 in ("s", "bomkl") and m_negr3.group(2) is None:
+                t_ng3 = ""
+            m_s_val = re.search(r"(?:^|\\s)(?:S|Bomkl)\\s+([+-]?[0-9.]+)", cl, re.I)
+            seitura_p = float(m_s_val.group(1)) if m_s_val else 8.5
+            for ob_ng in self.objs:
+                is_held_or_follow = (ob_ng.get("_kropid_to") == "chel_grand" or ob_ng.get("_pekati_cfg") is not None)
+                if is_held_or_follow and (not t_ng3 or ob_ng["tag"].lower() == t_ng3 or ob_ng["tag"].lower().split("/")[0] == t_ng3):
+                    ob_ng.pop("_kropid_to", None)
+                    ob_ng.pop("_pekati_cfg", None)
+                    ob_ng["solid"] = ob_ng.get("_orig_solid", True)
+                    is_fpv_th = (getattr(self, "cam_dist", 240.0) < 42.0)
+                    yaw_th = self.cam_yaw if is_fpv_th else (self.chel.get("yaw", 0.0) if self.chel else 0.0)
+                    pitch_th = self.cam_pitch if is_fpv_th else 0.15
+                    cp_th = self.math.cos(pitch_th)
+                    sp_th = self.math.sin(pitch_th)
+                    ob_ng["y"] = float(ob_ng["y"]) + 4.0
+                    ob_ng["vx"] = -self.math.sin(yaw_th) * cp_th * seitura_p
+                    ob_ng["vz"] = self.math.cos(yaw_th) * cp_th * seitura_p
+                    ob_ng["vy"] = max(2.5, sp_th * seitura_p + seitura_p * 0.42)
+                    if float(ob_ng.get("jbou", 0.0)) <= 0.0:
+                        ob_ng["jbou"] = 0.35
+            return
         m_kr3 = re.match(r"^(?:Dip\\s+)?Kropid\\s+(\\S+)\\s+(\\S+)(.*)$", cl, re.I)
         if m_kr3 and not m_kr3.group(1).lower().startswith("blog"):
             ch_t = m_kr3.group(1).strip().lower()
             pr_t = m_kr3.group(2).strip().rstrip(",").split()[0].lower()
+            rest_kr3 = m_kr3.group(3) or ""
+            is_grand3 = ("grand" in rest_kr3.lower())
             for ob_ch in self._find_3d_objs(ch_t):
-                ob_ch["_kropid_to"] = pr_t
+                if is_grand3 and pr_t.startswith("chel"):
+                    ob_ch["_kropid_to"] = "chel_grand"
+                    ob_ch["_orig_solid"] = ob_ch.get("solid", True)
+                    ob_ch["solid"] = False
+                    if "[" in rest_kr3:
+                        ob_ch["_grand_off"] = self._parse_3d_xyz(rest_kr3, 0.0, -42.0, 165.0)
+                    else:
+                        ob_ch.setdefault("_grand_off", (0.0, -35.0, 185.0))
+                else:
+                    ob_ch["_kropid_to"] = pr_t
+                    if "[" in rest_kr3:
+                        ob_ch["_kropid_off"] = self._parse_3d_xyz(rest_kr3, 0.0, 40.0, 0.0)
+            return
+        m_snd_vol3 = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+krippped\\s*:?\\s*(\\d+(?:\\.\\d+)?)\\s*%\\s*$", cl, re.I)
+        if m_snd_vol3:
+            t_sv = m_snd_vol3.group(1).strip().lower()
+            v_sv = max(0.0, min(1.0, float(m_snd_vol3.group(2)) / 100.0))
+            for idx_cs, cs_it in enumerate(getattr(self, "collision_sounds", [])):
+                if t_sv in (cs_it[0], cs_it[1]) or ("/" not in t_sv and (cs_it[0].split("/")[0] == t_sv or cs_it[1].split("/")[0] == t_sv)):
+                    self.collision_sounds[idx_cs] = (cs_it[0], cs_it[1], cs_it[2], v_sv)
+
             return
         m_snd_direct3 = re.match(r"^(?:(?:Dip|Pektin|Ped)\\s+)?(?:\\S+\\s+)?krippped\\s*:?\\s*(?:\"([^\"]+)\"|'([^']+)'|(\\S+))(?:\\s+(\\d+(?:\\.\\d+)?)\\s*%)?\\s*$", cl, re.I)
         if m_snd_direct3:
@@ -6582,18 +7404,22 @@ class PekapWorld3D(QOpenGLWidget):
             self.setWindowTitle(f"PEKAP 3D \u2014 \u0417\u0412\u0423\u041a: {a_t} ~> {b_t} ({int(vm_t*100)}%)")
             return
         # 1) \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u0438 nemig \u0438 \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u044f \u043e\u0442\u043d\u043e\u0441\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u0446\u0435\u043b\u0438: Blog = nemig -15 [ip -100 an 20 K 10]
+        m_blog_wh = re.match(r"^(?:(?:Pektin|Dip|Vamz)\\s+)?(Blog(?:/\\d+)?)(?:\\s+nemig)?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)$", cl, re.I)
+        if m_blog_wh and any(k in m_blog_wh.group(2).lower() for k in ("\u043a\u043e\u043b\u0435\u0441", "\u043a\u043e\u043b\u0451\u0441", "wheel", "scroll")):
+            self._blog_wheel_zoom = True
+            return
         m_nemig = re.match(r"^(Blog(?:/\\d+)?)\\s*=\\s*nemig(?:\\s*([+-]?\\s*[0-9.]+))?(.*)$", cl, re.I)
         if m_nemig:
             btag = m_nemig.group(1).lower()
             n_val = float(m_nemig.group(2).replace(" ", "")) if m_nemig.group(2) else 0.0
             rest_nm = m_nemig.group(3) or ""
-            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0)})
+            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": True})
             b_ob["nemig"] = n_val
             if "[" in rest_nm:
                 ox, oy, oz = self._parse_3d_xyz(rest_nm, 0.0, 0.0, 0.0)
                 b_ob["offset"] = (ox, oy, oz)
             if self.active_blog is b_ob:
-                self.cam_dist = max(45.0, min(900.0, 240.0 - n_val * 10.0))
+                self.cam_dist = max(0.0, min(900.0, 240.0 - n_val * 10.0))
             return
 
         # 2) \u041f\u0440\u0438\u0432\u044f\u0437\u043a\u0430 \u043a\u0430\u043c\u0435\u0440\u044b Blog \u043a \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0443/\u043e\u0431\u044a\u0435\u043a\u0442\u0443: Kropid Blog Chel (\u0438\u043b\u0438 Kropid Blog/1 Chel [ip X an Y K Z])
@@ -6602,13 +7428,24 @@ class PekapWorld3D(QOpenGLWidget):
             btag = m_krop_blog.group(1).lower()
             tgt_nm = m_krop_blog.group(2).lower()
             rest_kb = m_krop_blog.group(3) or ""
-            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0)})
+            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": True})
             b_ob["target"] = tgt_nm
+            m_after_ch = re.search(r"\\bchel\\b(.*)$", cl, re.I)
+            tail_ch = m_after_ch.group(1).lower() if m_after_ch else ""
+            if "zogl" in tail_ch and "nezogl" not in tail_ch:
+                b_ob["show_body"] = True
+            elif "nezogl" in tail_ch:
+                b_ob["show_body"] = False
+            before_ch = cl[:m_after_ch.start()].lower() if m_after_ch else cl.lower()
+            if re.search(r"\\bzogl\\b", before_ch) and not re.search(r"\\bnezogl\\b", before_ch):
+                b_ob["solid"] = True
+            elif re.search(r"\\bnezogl\\b", before_ch):
+                b_ob["solid"] = False
             if "[" in rest_kb:
                 ox, oy, oz = self._parse_3d_xyz(rest_kb, 0.0, 0.0, 0.0)
                 b_ob["offset"] = (ox, oy, oz)
             self.active_blog = b_ob
-            self.cam_dist = max(45.0, min(900.0, 240.0 - float(b_ob.get("nemig", 0.0)) * 10.0))
+            self.cam_dist = max(0.0, min(900.0, 240.0 - float(b_ob.get("nemig", 0.0)) * 10.0))
             if tgt_nm == "chel" and self.chel is not None:
                 self.follow_chel = True
             return
@@ -6623,8 +7460,9 @@ class PekapWorld3D(QOpenGLWidget):
             m_dt_p = re.search(r"(?:^|\\s)ip\\s+dt\\s+(-?[0-9.]+)", rest_pb, re.I)
             byaw = self.math.radians(float(m_dt_y.group(1))) if m_dt_y else 0.0
             bpitch = self.math.radians(float(m_dt_p.group(1))) if m_dt_p else -0.18
-            b_ob = self.blogs.setdefault(btag, {"tag": btag, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0)})
-            b_ob.update({"x": bx, "y": by, "z": bz, "yaw": byaw, "pitch": bpitch})
+            b_ob = self.blogs.setdefault(btag, {"tag": btag, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": True})
+            b_solid = bool(re.search(r"\\bzogl\\b", rest_pb, re.I) and not re.search(r"\\bnezogl\\b", rest_pb, re.I))
+            b_ob.update({"x": bx, "y": by, "z": bz, "yaw": byaw, "pitch": bpitch, "solid": b_solid})
             self.active_blog = b_ob
             self.cam_x, self.cam_y, self.cam_z = bx, by, bz
             self.cam_yaw, self.cam_pitch = byaw, bpitch
@@ -6632,13 +7470,36 @@ class PekapWorld3D(QOpenGLWidget):
             return
 
         # 4) \u041f\u0435\u0440\u0435\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u0435 \u043d\u0430 \u043a\u0430\u043c\u0435\u0440\u0443 Dip Blog \u0438\u043b\u0438 Dip Blog/2
+        m_blog_z_krop = re.match(r"^(?:(?:Dip|Vamz|Pektin)\\s+)?(Blog(?:/\\d+)?)\\s+(zogl|nezogl)\\s+(Kropid\\s+\\S+.*)$", cl, re.I)
+        if m_blog_z_krop:
+            self._exec_3d_line(f"{m_blog_z_krop.group(1)} {m_blog_z_krop.group(2)}")
+            self._exec_3d_line(f"Kropid {m_blog_z_krop.group(1)} {m_blog_z_krop.group(3).split(None, 1)[1]}")
+            if re.search(r"\\bchel\\s+zogl\\b", cl, re.I) and self.active_blog is not None:
+                self.active_blog["show_body"] = True
+            return
+        m_blog_body = re.match(r"^(?:(?:Dip|Vamz|Pektin)\\s+)?(Blog(?:/\\d+)?)\\s+chel\\s+(zogl|nezogl)$", cl, re.I)
+        if m_blog_body:
+            btag = m_blog_body.group(1).lower()
+            sb_on = (m_blog_body.group(2).lower() == "zogl")
+            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": "chel", "nemig": 24.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": sb_on})
+            b_ob["show_body"] = sb_on
+            self.active_blog = b_ob
+            return
+        m_blog_z = re.match(r"^(?:(?:Dip|Vamz|Pektin)\\s+)?(Blog(?:/\\d+)?)\\s+(zogl|nezogl)$", cl, re.I)
+        if m_blog_z:
+            btag = m_blog_z.group(1).lower()
+            is_z = (m_blog_z.group(2).lower() == "zogl")
+            b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": "chel" if self.follow_chel else None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": is_z})
+            b_ob["solid"] = is_z
+            self.active_blog = b_ob
+            return
         m_sw_blog = re.match(r"^(?:Dip|Vamz)\\s+(Blog(?:/\\d+)?)$", cl, re.I)
         if m_sw_blog:
             btag = m_sw_blog.group(1).lower()
             if btag in self.blogs:
                 b_ob = self.blogs[btag]
                 self.active_blog = b_ob
-                self.cam_dist = max(45.0, min(900.0, 240.0 - float(b_ob.get("nemig", 0.0)) * 10.0))
+                self.cam_dist = max(0.0, min(900.0, 240.0 - float(b_ob.get("nemig", 0.0)) * 10.0))
                 if b_ob.get("target") == "chel" and self.chel is not None:
                     self.follow_chel = True
                 else:
@@ -6685,15 +7546,9 @@ class PekapWorld3D(QOpenGLWidget):
                     "ry0": float(ob_h3.get("ry", 0.0)), "ry1": ry1
                 })
             return
-        # 5) \u041f\u043b\u0430\u0432\u043d\u044b\u0439 \u043f\u0440\u043e\u043b\u0451\u0442 \u043a\u0430\u043c\u0435\u0440\u044b: Dip Hamal (Blog [ip 200 an 250 K -100] (2.5))
-        m_ham_blog = re.match(r"^(?:Dip\\s+)?Hamal\\s*\\(\\s*(Blog(?:/\\d+)?)\\s+(\\[[^\\]]+\\])\\s*\\(\\s*([0-9.]+)\\s*\\)\\s*\\)$", cl, re.I)
-        if m_ham_blog:
-            btag = m_ham_blog.group(1).lower()
-            tx, ty, tz = self._parse_3d_xyz(m_ham_blog.group(2), self.cam_x, self.cam_y, self.cam_z)
-            dur = max(0.05, float(m_ham_blog.group(3)))
-            b_ob = self.blogs.get(btag)
-            sx0, sy0, sz0 = (b_ob["x"], b_ob["y"], b_ob["z"]) if b_ob else (self.cam_x, self.cam_y, self.cam_z)
-            self.hamal_anims.append({"kind": "blog_move", "tag": btag, "t0": time.monotonic(), "dur": dur, "x0": sx0, "y0": sy0, "z0": sz0, "x1": tx, "y1": ty, "z1": tz})
+        m_prz_req = re.match(r"^(?:Pektin\\s+)?chel(?:_\\d+)?\\s+Bomkl\\s*(?:>=|>|=)?\\s*([0-9.]+)\\s+Prizem\\s+S\\s*$", cl, re.I)
+        if m_prz_req:
+            self._prizem_min_bomkl = float(m_prz_req.group(1))
             return
         m_pk3 = re.match(r"^(?:Pektin\\s+)?(chel(?:_\\d+)?)(?:\\s+(.*))?$", cl, re.I)
         if m_pk3 and ("prepek" in (m_pk3.group(2) or "").lower() or "defolt" in (m_pk3.group(2) or "").lower() or "bomkl" in (m_pk3.group(2) or "").lower()):
@@ -6911,7 +7766,7 @@ class PekapWorld3D(QOpenGLWidget):
             m_col = re.search(r"(?:^|\\s)sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})", rest, re.I)
             def_c3 = "#fff3b0" if kind == "raoba" else ("#ffdd88" if kind == "lusjura" else ("#f8fafc" if kind == "chel" else ("#cbd5e1" if kind == "bis" else "#94a3b8")))
             col = m_col.group(1) if m_col else (self.vamz_col.get(tag) or self.vamz_col.get(kind, def_c3))
-            m_br_p = re.search(r"(?:^|\\s)(\\d+(?:\\.\\d+)?)\\s*%", rest_no_xyz)
+            m_br_p = re.search(r"(?:^|\\s|sPektr\\s+)(\\d+(?:\\.\\d+)?)\\s*%", rest_no_xyz, re.I)
             br_val = (float(m_br_p.group(1)) / 100.0) if m_br_p else 1.0
             m_spk = re.search(r"(?:^|\\s)Speklo\\s+([0-9.]+)%?", rest, re.I)
             alpha = max(0.08, min(1.0, float(m_spk.group(1)) / 100.0)) if m_spk else 1.0
@@ -6953,23 +7808,39 @@ class PekapWorld3D(QOpenGLWidget):
             self.objs.append(obj)
             if kind == "chel":
                 self.chel = obj
+                if getattr(self, "_pending_kovirnez_head_cut", None) is not None:
+                    obj["_kovirnez_head_cut_y"] = self._pending_kovirnez_head_cut
                 m_b_c = re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest_no_xyz, re.I)
                 if m_b_c: self.vars["Bomkl"] = float(m_b_c.group(1))
 
     def wheelEvent(self, e):
-        dy = e.angleDelta().y()
-        if dy != 0:
-            self.cam_dist = max(45.0, min(900.0, self.cam_dist - (dy / 120.0) * 28.0))
-            self.update()
+        if getattr(self, "_blog_wheel_zoom", False):
+            dy = e.angleDelta().y()
+            if dy != 0:
+                self.cam_dist = max(0.0, min(900.0, self.cam_dist - (dy / 120.0) * 28.0))
+                self.update()
         e.accept()
 
     def keyPressEvent(self, e):
         if e.key() == Qt.Key_F1 or e.nativeScanCode() == 59:
             self._lock_mouse(not self.cursor_locked); self.update(); return
         if e.key() == Qt.Key_F2 or e.nativeScanCode() == 60:
+            if self.active_blog is not None:
+                self._last_active_blog = self.active_blog
             self.active_blog = None
-            if self.chel is not None: self.follow_chel = not self.follow_chel
-            else: self.follow_chel = False
+            if self.chel is not None:
+                self.follow_chel = not self.follow_chel
+                if self.follow_chel and getattr(self, "_last_active_blog", None) is not None:
+                    self.active_blog = self._last_active_blog
+                if not self.follow_chel:
+                    fx_out = -self.math.sin(self.cam_yaw)
+                    fz_out = self.math.cos(self.cam_yaw)
+                    self.cam_x = float(self.chel["x"]) - fx_out * 180.0
+                    self.cam_y = float(self.chel["y"]) + float(self.chel["h"]) + 75.0
+                    self.cam_z = float(self.chel["z"]) - fz_out * 180.0
+                    self.cam_pitch = -0.25
+            else:
+                self.follow_chel = False
             self.update()
             return
         if e.key() == Qt.Key_Escape:
@@ -6996,7 +7867,13 @@ class PekapWorld3D(QOpenGLWidget):
         self.keys.discard(e.key())
         self.scan_keys.discard(e.nativeScanCode())
 
+    def focusOutEvent(self, e):
+        self.keys.clear()
+        self.scan_keys.clear()
+        super().focusOutEvent(e)
+
     def mousePressEvent(self, e):
+        self.setFocus()
         if e.button() == Qt.MiddleButton:
             self._mmb_drag_pos = e.position()
             e.accept()
@@ -7032,6 +7909,9 @@ class PekapWorld3D(QOpenGLWidget):
         if not self.cursor_locked:
             self.update()
             return
+        if getattr(self, "_ignore_warp_mv", False):
+            self._ignore_warp_mv = False
+            return
         from PySide6.QtGui import QCursor
         center = self.rect().center()
         pos = e.position().toPoint()
@@ -7039,8 +7919,9 @@ class PekapWorld3D(QOpenGLWidget):
         dy = pos.y() - center.y()
         if dx == 0 and dy == 0:
             return
-        self.cam_yaw += dx * 0.0028
-        self.cam_pitch = max(-1.42, min(1.42, self.cam_pitch - dy * 0.0028))
+        self.cam_yaw += dx * 0.0032
+        self.cam_pitch = max(-1.48, min(1.48, self.cam_pitch - dy * 0.0032))
+        self._ignore_warp_mv = True
         QCursor.setPos(self.mapToGlobal(center))
 
     def showEvent(self, e):
@@ -7051,19 +7932,6 @@ class PekapWorld3D(QOpenGLWidget):
         super().enterEvent(e)
         if self.cursor_locked:
             self._lock_mouse(True)
-
-    def nativeEvent(self, eventType, message):
-        if self.cursor_locked and eventType in (b"windows_generic_MSG", "windows_generic_MSG"):
-            try:
-                import ctypes
-                from ctypes import wintypes
-                msg = wintypes.MSG.from_address(int(message))
-                if msg.message == 0x0020:
-                    ctypes.windll.user32.SetCursor(0)
-                    return True, 1
-            except Exception:
-                pass
-        return super().nativeEvent(eventType, message)
 
     def closeEvent(self, e):
         self._lock_mouse(False); self.timer.stop(); e.accept()
@@ -7106,8 +7974,8 @@ class PekapWorld3D(QOpenGLWidget):
 
     def _move_with_3d_collisions(self, ob, dx, dy, dz):
         math = self.math
-        hw = max(21.0, ob["w"] * 0.52) if ob["kind"] == "chel" else ob["w"] * 0.5
-        hd = max(21.0, ob["d"] * 0.52) if ob["kind"] == "chel" else ob["d"] * 0.5
+        hw = max(14.0, min(22.0, ob["w"] * 0.24)) if ob["kind"] == "chel" else ob["w"] * 0.5
+        hd = max(14.0, min(22.0, ob["d"] * 0.24)) if ob["kind"] == "chel" else ob["d"] * 0.5
         hh = ob["h"]
 
         def _rot_vec(vx, vy, vz, rx, ry, rz):
@@ -7138,7 +8006,7 @@ class PekapWorld3D(QOpenGLWidget):
             ob["y"] = 0.0
             if ob["kind"] == "bis" and ob.get("jbou_cap_y") is not None:
                 ob["vy"] = (2.0 * 0.35 * max(4.0, float(ob["jbou_cap_y"]) - ob["y"])) ** 0.5
-            elif ob["kind"] == "bis" and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
+            elif ob["kind"] in ("bis", "pekstand", "pekbatch") and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
                 ob["vy"] = abs(ob["vy"]) * ob["jbou"]
             else:
                 ob["vy"] = 0.0
@@ -7212,11 +8080,14 @@ class PekapWorld3D(QOpenGLWidget):
             pw, ph, pd = pl["w"] * 0.5, pl["h"] * 0.5, pl["d"] * 0.5
             pcx, pcy, pcz = pl["x"], pl["y"] + ph, pl["z"]
 
-            if abs(rx) < 1e-4 and abs(ry) < 1e-4 and abs(rz) < 1e-4:
-                # \u041e\u0431\u044b\u0447\u043d\u044b\u0439 \u043d\u0435\u043f\u043e\u0432\u0451\u0440\u043d\u0443\u0442\u044b\u0439 \u0431\u043b\u043e\u043a
+            if abs(rx) < 1e-4 and abs(ry) < 1e-4 and abs(rz) < 1e-4 and pl["kind"] == "pekbatch":
                 top_y = pl["y"] + pl["h"]
-                if abs(ob["x"] - pl["x"]) < (hw + pw - 0.5) and abs(ob["z"] - pl["z"]) < (hd + pd - 0.5):
-                    if dy <= 0 and prev_y >= top_y - 5.0 and ob["y"] <= top_y:
+                rad_x, rad_z = max(1.0, pw), max(1.0, pd)
+                dx_c = ob["x"] - pl["x"]
+                dz_c = ob["z"] - pl["z"]
+                norm_d = math.hypot(dx_c / (rad_x + hw), dz_c / (rad_z + hd))
+                if norm_d < 1.0:
+                    if dy <= 0 and prev_y >= top_y - 8.5 and ob["y"] <= top_y + 2.0:
                         ob["y"] = top_y
                         if ob["kind"] == "bis" and ob.get("_jbou_land_target") is not None:
                             ob.pop("_jbou_land_target", None)
@@ -7225,7 +8096,7 @@ class PekapWorld3D(QOpenGLWidget):
                             continue
                         if ob["kind"] == "bis" and ob.get("jbou_cap_y") is not None:
                             ob["vy"] = (2.0 * 0.35 * max(4.0, float(ob["jbou_cap_y"]) - ob["y"])) ** 0.5
-                        elif ob["kind"] == "bis" and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
+                        elif ob["kind"] in ("bis", "pekstand", "pekbatch") and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
                             ob["vy"] = abs(ob["vy"]) * ob["jbou"]
                         else:
                             ob["vy"] = 0.0
@@ -7235,16 +8106,60 @@ class PekapWorld3D(QOpenGLWidget):
                         ob["y"] = pl["y"] - hh
                         ob["vy"] = -abs(ob["vy"]) * 0.5
                         continue
-                if (ob["y"] + hh > pl["y"] + 3.0) and (ob["y"] < top_y - 3.0):
+                    elif (ob["y"] + hh > pl["y"] + 4.0) and (ob["y"] < top_y - 9.5):
+                        if norm_d < 1e-4:
+                            dx_c, norm_d = 1.0, 1.0 / (rad_x + hw)
+                        scale_out = 1.0 / norm_d
+                        ob["x"] = pl["x"] + dx_c * scale_out
+                        ob["z"] = pl["z"] + dz_c * scale_out
+                        if ob["kind"] == "bis":
+                            ob["vx"] = -ob["vx"] * ob.get("jbou", 0.3)
+                            ob["vz"] = -ob["vz"] * ob.get("jbou", 0.3)
+                continue
+            if abs(rx) < 1e-4 and abs(ry) < 1e-4 and abs(rz) < 1e-4:
+                # \u041e\u0431\u044b\u0447\u043d\u044b\u0439 \u043d\u0435\u043f\u043e\u0432\u0451\u0440\u043d\u0443\u0442\u044b\u0439 \u0431\u043b\u043e\u043a
+                top_y = pl["y"] + pl["h"]
+                if abs(ob["x"] - pl["x"]) < (hw + pw - 0.5) and abs(ob["z"] - pl["z"]) < (hd + pd - 0.5):
+                    if dy <= 0 and prev_y >= top_y - 14.0 and ob["y"] <= top_y + 2.0:
+                        ob["y"] = top_y
+                        if ob["kind"] == "bis" and ob.get("_jbou_land_target") is not None:
+                            ob.pop("_jbou_land_target", None)
+                            ob["vx"] = ob["vy"] = ob["vz"] = 0.0
+                            grounded = True
+                            continue
+                        if ob["kind"] == "bis" and ob.get("jbou_cap_y") is not None:
+                            ob["vy"] = (2.0 * 0.35 * max(4.0, float(ob["jbou_cap_y"]) - ob["y"])) ** 0.5
+                        elif ob["kind"] in ("bis", "pekstand", "pekbatch") and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
+                            ob["vy"] = abs(ob["vy"]) * ob["jbou"]
+                        else:
+                            ob["vy"] = 0.0
+                            grounded = True
+                        continue
+                    elif dy > 0 and (prev_y + hh) <= pl["y"] + 6.0 and (ob["y"] + hh) >= pl["y"]:
+                        ob["y"] = pl["y"] - hh
+                        ob["vy"] = -abs(ob["vy"]) * 0.5
+                        continue
+                if (ob["y"] + hh > pl["y"] + 2.0) and (ob["y"] < top_y - 2.0):
                     ov_x = (hw + pw) - abs(ob["x"] - pl["x"])
                     ov_z = (hd + pd) - abs(ob["z"] - pl["z"])
                     if ov_x > 0 and ov_z > 0:
-                        if ov_x < ov_z:
+                        jb_pl = float(pl.get("jbou", 0.0))
+                        if ob["kind"] == "chel" and jb_pl > 0.0 and not pl.get("_kropid_to") and not pl.get("_pekati_cfg"):
+                            push_f = max(1.6, min(6.5, 4.5 * max(0.35, jb_pl)))
+                            if ov_x < ov_z:
+                                dir_p = 1.0 if ob["x"] < pl["x"] else -1.0
+                                pl["vx"] = dir_p * push_f
+                                ob["x"] += (-ov_x * 0.45 if dir_p > 0 else ov_x * 0.45)
+                            else:
+                                dir_p = 1.0 if ob["z"] < pl["z"] else -1.0
+                                pl["vz"] = dir_p * push_f
+                                ob["z"] += (-ov_z * 0.45 if dir_p > 0 else ov_z * 0.45)
+                        elif ov_x < ov_z:
                             ob["x"] += (-ov_x if ob["x"] < pl["x"] else ov_x)
-                            ob["vx"] = -ob["vx"] * ob.get("jbou", 0.0) if ob["kind"] == "bis" else 0.0
+                            ob["vx"] = -ob["vx"] * ob.get("jbou", 0.3) if float(ob.get("jbou", 0.0)) > 0.0 else 0.0
                         else:
                             ob["z"] += (-ov_z if ob["z"] < pl["z"] else ov_z)
-                            ob["vz"] = -ob["vz"] * ob.get("jbou", 0.0) if ob["kind"] == "bis" else 0.0
+                            ob["vz"] = -ob["vz"] * ob.get("jbou", 0.3) if float(ob.get("jbou", 0.0)) > 0.0 else 0.0
             else:
                 # \u041f\u043e\u0432\u0451\u0440\u043d\u0443\u0442\u044b\u0439 \u0431\u043b\u043e\u043a (OBB): \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0438\u043c \u0446\u0435\u043d\u0442\u0440 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u0432 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043e\u0441\u0438 \u0431\u043b\u043e\u043a\u0430
                 ocx, ocy, ocz = ob["x"], ob["y"] + hh * 0.5, ob["z"]
@@ -7274,7 +8189,7 @@ class PekapWorld3D(QOpenGLWidget):
                             grounded = True
                         elif ob["kind"] == "bis" and ob.get("jbou_cap_y") is not None:
                             ob["vy"] = (2.0 * 0.35 * max(4.0, float(ob["jbou_cap_y"]) - ob["y"])) ** 0.5
-                        elif ob["kind"] == "bis" and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
+                        elif ob["kind"] in ("bis", "pekstand", "pekbatch") and ob["jbou"] > 0 and abs(ob["vy"]) * ob["jbou"] > 1.4:
                             ob["vy"] = abs(ob["vy"]) * ob["jbou"]
                         else:
                             ob["vy"] = 0.0
@@ -7543,12 +8458,14 @@ class PekapWorld3D(QOpenGLWidget):
             if backpedal:
                 cf -= 1.0
 
+            vpek_key = binds3.get("vpekrid", ("", 0))[0]
             for idx_p, (pk_key, pk_val) in enumerate(binds3.get("perdia_list", [])):
                 if pk_key in held_3d:
                     if pk_key in ("w", "up"):
                         cf += 1.0
                     elif pk_key in ("s", "down"):
-                        cf -= 1.0
+                        if not (backpedal and pk_key == vpek_key):
+                            cf -= 1.0
                     elif pk_key in ("a", "left"):
                         cr -= 1.0
                     elif pk_key in ("d", "right"):
@@ -7584,6 +8501,8 @@ class PekapWorld3D(QOpenGLWidget):
                 if abs(dx) > 0.01 or abs(dz) > 0.01:
                     ch["walk_phase"] += 0.24 * max(0.45, bmk_3d / 5.0)
                     ch["yaw"] = _smooth_yaw(ch.get("yaw", 0.0), math.atan2(dx, dz), 0.42)
+            if getattr(self, "cam_dist", 240.0) < 42.0:
+                ch["yaw"] = math.atan2(fwd_x, fwd_z)
             ch["_body_yaw"] = ch.get("yaw", 0.0)
             is_crouch = _act_pressed("prisel")
             ch["_crouching"] = is_crouch
@@ -7601,7 +8520,24 @@ class PekapWorld3D(QOpenGLWidget):
                 ch["_grounded"] = False
             ch["vy"] -= 0.55
             ch["_grounded"] = self._move_with_3d_collisions(ch, dx, ch["vy"], dz)
+            # \u041e\u0442\u0441\u043b\u0435\u0436\u0438\u0432\u0430\u0435\u043c \u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0438 \u0443\u0434\u0430\u0440 \u043f\u0440\u0438\u0437\u0435\u043c\u043b\u0435\u043d\u0438\u044f (Prizem S) \u0434\u043b\u044f \u0440\u0430\u0437\u0440\u0443\u0448\u0435\u043d\u0438\u044f \u0431\u043b\u043e\u043a\u043e\u0432 \u043f\u0440\u0438 \u0432\u044b\u0441\u043e\u043a\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 Bomkl!
+            prev_vy_c = float(ch.get("_prev_vy_3d", 0.0))
+            was_gnd_c = bool(ch.get("_was_grounded_3d", True))
+            now_gnd_c = bool(ch.get("_grounded", False))
+            if not was_gnd_c and now_gnd_c and prev_vy_c < -1.0:
+                fall_force = abs(prev_vy_c) * (max(1.0, bmk_3d) / 5.0)
+                min_bmk_req = float(getattr(self, "_prizem_min_bomkl", 0.0))
+                if bmk_3d >= min_bmk_req:
+                    ch["_last_prizem_s"] = fall_force
+                    ch["_prizem_s_until"] = now_t3 + 0.35
+                else:
+                    ch["_last_prizem_s"] = 0.0
+            ch["_prev_vy_3d"] = float(ch.get("vy", 0.0))
+            ch["_was_grounded_3d"] = now_gnd_c
+
         if not self.follow_chel:
+            move_f = (1.0 if (Qt.Key_W in self.keys or 17 in self.scan_keys) else 0.0) - (1.0 if (Qt.Key_S in self.keys or 31 in self.scan_keys) else 0.0)
+            move_r = (1.0 if (Qt.Key_D in self.keys or 32 in self.scan_keys) else 0.0) - (1.0 if (Qt.Key_A in self.keys or 30 in self.scan_keys) else 0.0)
             if self.active_blog is not None and self.active_blog.get("target") and self.active_blog.get("target") != "chel":
                 tg_obs = self._find_3d_objs(self.active_blog["target"])
                 if tg_obs:
@@ -7610,16 +8546,235 @@ class PekapWorld3D(QOpenGLWidget):
                     self.cam_x = tg_o["x"] + ox
                     self.cam_y = tg_o["y"] + oy
                     self.cam_z = tg_o["z"] + oz
-            elif self.active_blog is None:
+            else:
                 cp = math.cos(self.cam_pitch); sp = math.sin(self.cam_pitch)
                 self.cam_x += (fwd_x * cp * move_f + right_x * move_r) * spd
                 self.cam_z += (fwd_z * cp * move_f + right_z * move_r) * spd
                 self.cam_y += (sp * move_f + move_u) * spd
 
         self._step_balls_physics_fast()
+        # \u0424\u0438\u0437\u0438\u043a\u0430 \u0434\u0438\u043d\u0430\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043a\u0443\u0431\u043e\u0432/\u0431\u043e\u0447\u0435\u043a (pekstand / pekbatch \u0441 jbou > 0) \u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u043e\u0432 \u0432 \u0440\u0443\u043a\u0435 (Kropid ... Chel Grand / _kropid_to)
+        for ob_dyn in self.objs:
+            if ob_dyn["kind"] in ("pekstand", "pekbatch") and float(ob_dyn.get("jbou", 0.0)) > 0.0 and not ob_dyn.get("_kropid_to") and not ob_dyn.get("_pekati_cfg"):
+                ob_dyn["vy"] = max(-14.0, min(24.0, float(ob_dyn.get("vy", 0.0)) - 0.35))
+                on_gnd_d = self._move_with_3d_collisions(ob_dyn, float(ob_dyn.get("vx", 0.0)), ob_dyn["vy"], float(ob_dyn.get("vz", 0.0)))
+                fric_d = 0.86 if on_gnd_d else 0.985
+                ob_dyn["vx"] = float(ob_dyn.get("vx", 0.0)) * fric_d
+                ob_dyn["vz"] = float(ob_dyn.get("vz", 0.0)) * fric_d
+                if abs(ob_dyn["vx"]) < 0.04: ob_dyn["vx"] = 0.0
+                if abs(ob_dyn["vz"]) < 0.04: ob_dyn["vz"] = 0.0
+                if ob_dyn["y"] < 0.0:
+                    ob_dyn["y"] = 20.5
+                    ob_dyn["vy"] = 0.0
+
+        # \u0421\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u043e\u0435 \u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 pekati: \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442 \u0448\u0430\u0433 \u0438 \u043f\u0440\u044b\u0436\u043e\u043a \u0446\u0435\u043b\u0438 (Chel / Chel blog / Chel Grand / \u043e\u0431\u044a\u0435\u043a\u0442 / \u0442\u043e\u0447\u043a\u0430)
+        for ob_pk in self.objs:
+            pk_cfg = ob_pk.get("_pekati_cfg")
+            if not pk_cfg: continue
+            mode_pk = pk_cfg.get("mode", "obj")
+            spd_pk = float(pk_cfg.get("speed", 6.5))
+            ox_p, oy_p, oz_p = pk_cfg.get("offset", (0.0, 0.0, 0.0))
+            tx_p = ob_pk["x"]; ty_p = ob_pk["y"]; tz_p = ob_pk["z"]
+            tgt_yaw_p = None
+            lead_dx = lead_dy = lead_dz = 0.0
+
+            if mode_pk == "point":
+                tx_p, ty_p, tz_p = ox_p, oy_p, oz_p
+            elif mode_pk == "chel_blog" and self.chel is not None:
+                ch_p = self.chel
+                is_fpv_p = (getattr(self, "cam_dist", 240.0) < 42.0)
+                yaw_p = self.cam_yaw
+                pitch_p = self.cam_pitch if is_fpv_p else (self.cam_pitch * 0.65)
+                fx_p, fz_p = -math.sin(yaw_p), math.cos(yaw_p)
+                rx_p, rz_p = -math.cos(yaw_p), -math.sin(yaw_p)
+                cp_p, sp_p = math.cos(pitch_p), math.sin(pitch_p)
+                bx_p = self.cam_x if is_fpv_p else ch_p["x"]
+                by_p = self.cam_y if is_fpv_p else (ch_p["y"] + ch_p["h"] * 0.72)
+                bz_p = self.cam_z if is_fpv_p else ch_p["z"]
+                tx_p = bx_p + rx_p * ox_p + fx_p * cp_p * oz_p
+                ty_p = max(10.0, by_p + oy_p + sp_p * oz_p)
+                tz_p = bz_p + rz_p * ox_p + fz_p * cp_p * oz_p
+                tgt_yaw_p = math.degrees(yaw_p)
+            elif mode_pk == "chel_grand" and self.chel is not None:
+                ch_p = self.chel
+                yaw_p = self.cam_yaw if getattr(self, "cam_dist", 240.0) < 42.0 else ch_p.get("yaw", 0.0)
+                fx_p, fz_p = -math.sin(yaw_p), math.cos(yaw_p)
+                rx_p, rz_p = -math.cos(yaw_p), -math.sin(yaw_p)
+                tx_p = ch_p["x"] + rx_p * ox_p + fx_p * oz_p
+                ty_p = ch_p["y"] + ch_p["h"] * 0.55 + oy_p
+                tz_p = ch_p["z"] + rz_p * ox_p + fz_p * oz_p
+                tgt_yaw_p = math.degrees(yaw_p)
+            else:
+                t_list_p = self._find_3d_objs(pk_cfg.get("target", "chel"))
+                if not t_list_p: continue
+                t_ob = t_list_p[0]
+                if t_ob is ob_pk: continue
+                prev_pos = pk_cfg.get("_prev_t_pos")
+                if prev_pos is not None:
+                    lead_dx = t_ob["x"] - prev_pos[0]
+                    lead_dy = t_ob["y"] - prev_pos[1]
+                    lead_dz = t_ob["z"] - prev_pos[2]
+                pk_cfg["_prev_t_pos"] = (t_ob["x"], t_ob["y"], t_ob["z"])
+
+                if pk_cfg.get("has_custom_off", False):
+                    tx_p = t_ob["x"] + ox_p
+                    ty_p = (t_ob["y"] + oy_p) if abs(oy_p) > 0.1 else ob_pk["y"]
+                    tz_p = t_ob["z"] + oz_p
+                else:
+                    init_rel = pk_cfg.get("_init_rel_off")
+                    if init_rel is None:
+                        init_rel = (ob_pk["x"] - t_ob["x"], ob_pk["y"] - t_ob["y"], ob_pk["z"] - t_ob["z"])
+                        pk_cfg["_init_rel_off"] = init_rel
+                    tx_p = t_ob["x"] + init_rel[0]
+                    ty_p = (t_ob["y"] + init_rel[1]) if pk_cfg.get("allow_jump", True) else ob_pk["y"]
+                    tz_p = t_ob["z"] + init_rel[2]
+
+            blend_k = min(0.32, max(0.14, spd_pk * 0.032))
+            vx_p = lead_dx + (tx_p - (ob_pk["x"] + lead_dx)) * blend_k
+            vy_p = (lead_dy + (ty_p - (ob_pk["y"] + lead_dy)) * blend_k) if (mode_pk in ("chel_blog", "chel_grand", "point") or pk_cfg.get("allow_jump", True)) else 0.0
+            vz_p = lead_dz + (tz_p - (ob_pk["z"] + lead_dz)) * blend_k
+
+            if abs(vx_p) > 0.02 or abs(vy_p) > 0.02 or abs(vz_p) > 0.02:
+                if ob_pk.get("solid", True) and ob_pk["kind"] in ("pekstand", "pekbatch", "bis", "chel"):
+                    ox_prev, oy_prev, oz_prev = ob_pk["x"], ob_pk["y"], ob_pk["z"]
+                    if abs(vx_p) > 1e-4:
+                        self._move_with_3d_collisions(ob_pk, vx_p, 0.0, 0.0)
+                    if abs(vz_p) > 1e-4:
+                        self._move_with_3d_collisions(ob_pk, 0.0, 0.0, vz_p)
+                    if math.hypot(ob_pk["x"] - ox_prev, ob_pk["z"] - oz_prev) > 45.0:
+                        ob_pk["x"], ob_pk["z"] = ox_prev, oz_prev
+                    if (mode_pk in ("chel_blog", "chel_grand", "point") or pk_cfg.get("allow_jump", True)) and abs(vy_p) > 1e-4:
+                        self._move_with_3d_collisions(ob_pk, 0.0, vy_p, 0.0)
+                    else:
+                        ob_pk["vy"] = max(-12.0, float(ob_pk.get("vy", 0.0)) - 0.35)
+                        self._move_with_3d_collisions(ob_pk, 0.0, ob_pk["vy"], 0.0)
+                    if ob_pk["y"] < 0.0:
+                        ob_pk["y"] = 20.5
+                        ob_pk["vy"] = 0.0
+                    # \u0415\u0441\u043b\u0438 \u0437\u0430\u0434\u0430\u043d\u043e "pekati zogl Chel" \u2014 \u0443\u043f\u043e\u0440 \u0431\u043b\u043e\u043a\u0430 \u0432 \u0441\u0442\u0435\u043d\u0443 \u0438\u043b\u0438 \u043f\u043e\u0442\u043e\u043b\u043e\u043a \u0436\u0451\u0441\u0442\u043a\u043e \u043e\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u0441\u0430\u043c\u043e\u0433\u043e Chel!
+                    if pk_cfg.get("rigid_zogl") and self.chel is not None:
+                        rem_x = (ox_prev + vx_p) - ob_pk["x"]
+                        rem_z = (oz_prev + vz_p) - ob_pk["z"]
+                        if abs(rem_x) > 0.15 and abs(vx_p) > 0.05:
+                            self.chel["x"] -= rem_x
+                        if abs(rem_z) > 0.15 and abs(vz_p) > 0.05:
+                            self.chel["z"] -= rem_z
+                        if abs(vy_p) > 0.05 and ((oy_prev + vy_p) - ob_pk["y"]) > 0.25 and vy_p > 0:
+                            self.chel["y"] -= ((oy_prev + vy_p) - ob_pk["y"])
+                            self.chel["vy"] = min(0.0, float(self.chel.get("vy", 0.0)))
+                        pk_cfg["_prev_t_pos"] = (self.chel["x"], self.chel["y"], self.chel["z"])
+                else:
+                    ob_pk["x"] += vx_p
+                    ob_pk["y"] += vy_p
+                    ob_pk["z"] += vz_p
+                ob_pk["vx"] = vx_p; ob_pk["vy"] = vy_p; ob_pk["vz"] = vz_p
+            else:
+                ob_pk["vx"] = ob_pk["vy"] = ob_pk["vz"] = 0.0
+            if tgt_yaw_p is not None:
+                cur_ry = float(ob_pk.get("ry", 0.0))
+                diff_ry = (tgt_yaw_p - cur_ry + 180.0) % 360.0 - 180.0
+                ob_pk["ry"] = cur_ry + diff_ry * 0.25
+
+        for ob_kr in self.objs:
+            kt = ob_kr.get("_kropid_to")
+            if not kt: continue
+            if kt == "chel_grand" and self.chel is not None:
+                ch_g = self.chel
+                is_fpv_g = (getattr(self, "cam_dist", 240.0) < 42.0)
+                yaw_g = self.cam_yaw if is_fpv_g else ch_g.get("yaw", 0.0)
+                pitch_g = self.cam_pitch if is_fpv_g else 0.0
+                fx_g, fz_g = -math.sin(yaw_g), math.cos(yaw_g)
+                rx_g, rz_g = -math.cos(yaw_g), -math.sin(yaw_g)
+                cp_g, sp_g = math.cos(pitch_g), math.sin(pitch_g)
+                ox_g, oy_g, oz_g = ob_kr.get("_grand_off", (0.0, -35.0, 185.0))
+                base_x_g = self.cam_x if is_fpv_g else ch_g["x"]
+                base_y_g = self.cam_y if is_fpv_g else (ch_g["y"] + ch_g["h"] * 0.62)
+                base_z_g = self.cam_z if is_fpv_g else ch_g["z"]
+                tx_g = base_x_g + rx_g * ox_g + fx_g * cp_g * oz_g
+                ty_g = max(20.0, base_y_g + oy_g + sp_g * oz_g)
+                tz_g = base_z_g + rz_g * ox_g + fz_g * cp_g * oz_g
+                # \u041f\u043b\u0430\u0432\u043d\u0430\u044f \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0442\u044f\u0433\u0430 \u043a \u0442\u043e\u0447\u043a\u0435 \u043f\u0435\u0440\u0435\u0434 \u0432\u0437\u0433\u043b\u044f\u0434\u043e\u043c \u0441 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u043e\u0439 \u0441\u0442\u0435\u043d, \u043f\u043e\u043b\u0430 \u0438 \u043a\u043e\u043b\u043b\u0438\u0437\u0438\u0438 \u0441 \u0441\u0430\u043c\u0438\u043c Chel!
+                dx_g = (tx_g - ob_kr["x"]) * 0.35
+                dy_g = (ty_g - ob_kr["y"]) * 0.35
+                dz_g = (tz_g - ob_kr["z"]) * 0.35
+                ob_kr["solid"] = ob_kr.get("_orig_solid", True)
+                self._move_with_3d_collisions(ob_kr, dx_g, dy_g, dz_g)
+                # \u041d\u0435 \u0434\u0430\u0451\u043c \u043a\u0443\u0431\u0443 \u0432\u043e\u0439\u0442\u0438 \u0432\u043d\u0443\u0442\u0440\u044c \u0441\u0430\u043c\u043e\u0433\u043e Chel (\u0438\u0433\u0440\u043e\u043a \u0434\u043b\u044f \u043a\u0443\u0431\u0430 \u0442\u043e\u0436\u0435 zogl!)
+                min_sep_x = max(18.0, ch_g["w"] * 0.25) + ob_kr["w"] * 0.5
+                min_sep_z = max(18.0, ch_g["d"] * 0.25) + ob_kr["d"] * 0.5
+                if (ob_kr["y"] + ob_kr["h"] > ch_g["y"] + 4.0) and (ob_kr["y"] < ch_g["y"] + ch_g["h"] - 4.0):
+                    ov_gx = min_sep_x - abs(ob_kr["x"] - ch_g["x"])
+                    ov_gz = min_sep_z - abs(ob_kr["z"] - ch_g["z"])
+                    if ov_gx > 0 and ov_gz > 0:
+                        if ov_gx < ov_gz:
+                            ob_kr["x"] += (-ov_gx if ob_kr["x"] < ch_g["x"] else ov_gx)
+                        else:
+                            ob_kr["z"] += (-ov_gz if ob_kr["z"] < ch_g["z"] else ov_gz)
+                ob_kr["ry"] = math.degrees(yaw_g)
+                ob_kr["vx"] = ob_kr["vy"] = ob_kr["vz"] = 0.0
+            else:
+                parents_k = self._find_3d_objs(kt)
+                if parents_k:
+                    pr_o = parents_k[0]
+                    ox_k, oy_k, oz_k = ob_kr.get("_kropid_off", (0.0, pr_o["h"], 0.0))
+                    ob_kr["x"] = pr_o["x"] + ox_k
+                    ob_kr["y"] = pr_o["y"] + oy_k
+                    ob_kr["z"] = pr_o["z"] + oz_k
+                    ob_kr["vx"] = ob_kr["vy"] = ob_kr["vz"] = 0.0
+
+
 
         if not hasattr(self, "_cd_3d"): self._cd_3d = {}
+        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a \u0441\u043e\u0441\u0442\u0430\u0432\u043d\u044b\u0445 \u0443\u0441\u043b\u043e\u0432\u0438\u0439 pska -\u0423\u0441\u043b\u043e\u0432\u0438\u04351 \u0423\u0441\u043b\u043e\u0432\u0438\u04352 ...- \u0432 3D (\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u044e\u0442\u0441\u044f \u0412\u0421\u0415 \u0443\u0441\u043b\u043e\u0432\u0438\u044f \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e!)
         for ev_c, act_c in list(self.event_hooks):
+            ev_s = ev_c.strip()
+            if "~>" not in ev_s and "[" not in ev_s and re.match(r"^chel(?:_\\d+)?\\b", ev_s, re.I) and self.chel is not None:
+                tokens_cond = re.findall(r"Bomkl\\s*(?:>=|>|<=|<|=|==)\\s*[0-9.]+|Prizem\\s+S\\s*(?:>=|>|<=|<|=|==)\\s*[0-9.]+|pekjump|perdia|vpekrid|prisel|dipma", ev_s, re.I)
+                if tokens_cond:
+                    all_ok = True
+                    for tc in tokens_cond:
+                        tcl = tc.lower().strip()
+                        if tcl == "pekjump":
+                            if self.chel.get("_grounded", True) and float(self.chel.get("vy", 0.0)) <= 0.5:
+                                all_ok = False; break
+                        elif tcl == "perdia":
+                            if abs(float(self.chel.get("walk_phase", 0.0)) - float(self.chel.get("_prev_wp_pska", 0.0))) < 1e-4 or self.chel.get("_backpedal", False):
+                                all_ok = False; break
+                        elif tcl == "vpekrid":
+                            if not self.chel.get("_backpedal", False):
+                                all_ok = False; break
+                        elif tcl == "prisel":
+                            if not self.chel.get("_crouching", False):
+                                all_ok = False; break
+                        elif tcl == "dipma":
+                            if (not self.chel.get("_grounded", True)) or abs(float(self.chel.get("walk_phase", 0.0)) - float(self.chel.get("_prev_wp_pska", 0.0))) > 1e-4:
+                                all_ok = False; break
+                        elif tcl.startswith("bomkl"):
+                            mb_m = re.match(r"^bomkl\\s*(>=|>|<=|<|=|==)\\s*([0-9.]+)$", tcl)
+                            if mb_m:
+                                cb = float(self.vars.get("Bomkl", 5.0)); rb = float(mb_m.group(2)); opb = mb_m.group(1)
+                                okb = (cb >= rb) if opb == ">=" else ((cb > rb) if opb == ">" else ((cb <= rb) if opb == "<=" else ((cb < rb) if opb == "<" else abs(cb - rb) < 0.01)))
+                                if not okb: all_ok = False; break
+                        elif tcl.startswith("prizem"):
+                            mp_m = re.match(r"^prizem\\s+s\\s*(>=|>|<=|<|=|==)\\s*([0-9.]+)$", tcl)
+                            if mp_m:
+                                cs = float(self.chel.get("_last_prizem_s", 0.0)) if now_t3 <= float(self.chel.get("_prizem_s_until", 0.0)) else 0.0
+                                ts = float(mp_m.group(2)); opp = mp_m.group(1)
+                                okp = (cs > ts) if opp == ">" else ((cs >= ts) if opp == ">=" else abs(cs - ts) < 0.5)
+                                if not okp: all_ok = False; break
+                    cd_mc = ("__mcond3__", ev_c, act_c)
+                    if all_ok and not self._cd_3d.get(cd_mc, False):
+                        self._cd_3d[cd_mc] = True
+                        if act_c.strip().lower() in ("chel prizem s", "prizem s"):
+                            self._prizem_min_bomkl = float(self.vars.get("Bomkl", 0.0))
+                        else:
+                            self.schedule_3d_line(act_c)
+                    elif not all_ok and self._cd_3d.get(cd_mc, False):
+                        self._cd_3d[cd_mc] = False
+                        for ev_el, act_el_true, act_el in list(getattr(self, "else_hooks_3d", [])):
+                            if ev_el == ev_c and act_el_true == act_c:
+                                self.schedule_3d_line(act_el)
+                    continue
             m_ev_xyz3 = re.match(r"^(\\S+)\\s+\\[([^\\]]+)\\]$", ev_c.strip(), re.I)
             if m_ev_xyz3 and "~>" not in ev_c:
                 t_nm3 = m_ev_xyz3.group(1).strip().lower()
@@ -7685,6 +8840,29 @@ class PekapWorld3D(QOpenGLWidget):
                     for ev_el, act_el_true, act_el in list(getattr(self, "else_hooks_3d", [])):
                         if ev_el == ev_c and act_el_true == act_c:
                             self.schedule_3d_line(act_el)
+        if self.chel is not None:
+            self.chel["_prev_wp_pska"] = float(self.chel.get("walk_phase", 0.0))
+        for cs_item in getattr(self, "collision_sounds", []):
+            pa_c, pb_c, sp_c = cs_item[0], cs_item[1], cs_item[2]
+            vm_c = cs_item[3] if len(cs_item) > 3 else 1.0
+            if vm_c <= 0.0: continue
+            hit_cs = False
+            for sa_c in self._find_3d_objs(pa_c):
+                for sb_c in self._find_3d_objs(pb_c):
+                    if sa_c is sb_c: continue
+                    if (abs(sa_c["x"] - sb_c["x"]) <= (sa_c["w"] + sb_c["w"]) * 0.52 and
+                        abs(sa_c["z"] - sb_c["z"]) <= (sa_c["d"] + sb_c["d"]) * 0.52 and
+                        sa_c["y"] + sa_c["h"] + 7.5 >= sb_c["y"] and sa_c["y"] - 7.5 <= sb_c["y"] + sb_c["h"]):
+                        hit_cs = True; break
+                if hit_cs: break
+            cdk_s = ("__cs__", pa_c, pb_c, sp_c)
+            if hit_cs and not self._cd_3d.get(cdk_s, False):
+                self._cd_3d[cdk_s] = True
+                if now_t3 - self._cd_3d.get(("__cs_ts__", sp_c), 0.0) >= 0.55:
+                    self._cd_3d[("__cs_ts__", sp_c)] = now_t3
+                    _play_pekap_sound_pooled(sp_c, vm_c)
+            elif not hit_cs and self._cd_3d.get(cdk_s, False):
+                self._cd_3d[cdk_s] = False
         self.update()
 
     def _init_gpu_meshes(self, gl):
@@ -7737,10 +8915,14 @@ class PekapWorld3D(QOpenGLWidget):
         vs = """
         attribute vec3 aPos;
         attribute vec3 aNorm;
+        attribute vec3 aVertCol;
+        attribute vec2 aUV;
         varying vec3 vNorm;
         varying vec3 vLocalNorm;
         varying vec3 vLocalPos;
         varying vec3 vWorldPos;
+        varying vec3 vVertCol;
+        varying vec2 vUV;
         varying vec4 vLightSpacePos;
         uniform mat4 uMVP;
         uniform mat4 uLightMVP;
@@ -7748,6 +8930,9 @@ class PekapWorld3D(QOpenGLWidget):
         uniform vec3 uObjScale;
         uniform vec3 uObjRot;
         uniform float uIsBall;
+        uniform float uUseGpuSkin;
+        uniform vec3 uBoneRot[7];
+        uniform vec3 uBonePiv[7];
         vec3 rot3(vec3 p, vec3 r) {
             float cx = cos(r.x), sx = sin(r.x);
             p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
@@ -7758,15 +8943,30 @@ class PekapWorld3D(QOpenGLWidget):
             return p;
         }
         void main() {
+            vec3 posSk = aPos;
+            vec3 normSk = aNorm;
+            vec2 realUV = aUV;
+            if (uUseGpuSkin > 0.5) {
+                int bid = int(floor((aUV.y + 0.5) / 10.0));
+                realUV.y = aUV.y - float(bid) * 10.0;
+                if (bid >= 1 && bid <= 6) {
+                    vec3 piv = uBonePiv[bid];
+                    vec3 brot = uBoneRot[bid];
+                    posSk = rot3(posSk - piv, brot) + piv;
+                    normSk = rot3(normSk, brot);
+                }
+            }
             float yPivot = (uIsBall > 0.5) ? 0.0 : 0.5;
-            vec3 lp = (aPos - vec3(0.0, yPivot, 0.0)) * uObjScale;
+            vec3 lp = (posSk - vec3(0.0, yPivot, 0.0)) * uObjScale;
             vec3 rp = rot3(lp, uObjRot) + vec3(0.0, yPivot * uObjScale.y, 0.0);
             vec3 wp = rp + uObjPos;
             gl_Position = uMVP * vec4(wp, 1.0);
-            vNorm = rot3(aNorm, uObjRot);
-            vLocalNorm = aNorm;
-            vLocalPos = aPos;
+            vNorm = rot3(normSk, uObjRot);
+            vLocalNorm = normSk;
+            vLocalPos = posSk;
             vWorldPos = wp;
+            vVertCol = aVertCol;
+            vUV = realUV;
             vLightSpacePos = uLightMVP * vec4(wp, 1.0);
         }
         """
@@ -7775,12 +8975,16 @@ class PekapWorld3D(QOpenGLWidget):
         varying vec3 vLocalNorm;
         varying vec3 vLocalPos;
         varying vec3 vWorldPos;
+        varying vec3 vVertCol;
+        varying vec2 vUV;
         varying vec4 vLightSpacePos;
         uniform vec3 uCamPos;
         uniform vec4 uColor;
         uniform float uIsFloor;
         uniform float uIsBall;
         uniform float uUseTex;
+        uniform float uUseVertCol;
+        uniform float uUseUV;
         uniform sampler2D uTexMap;
         uniform sampler2D uShadowMap;
         uniform vec3 uSunDir;
@@ -7832,9 +9036,11 @@ class PekapWorld3D(QOpenGLWidget):
             vec3 refl = reflect(-V, N);
             float envRefl = smoothstep(-0.2, 0.85, refl.y) * 0.24 * isMetal;
             float hemi = 0.34 + 0.16 * N.y;
-            vec3 base = uColor.rgb;
+            vec3 base = (uUseVertCol > 0.5) ? vVertCol : uColor.rgb;
             if (uUseTex > 0.5) {
-                if (uIsBall > 0.5) {
+                if (uUseUV > 0.5) {
+                    base = texture2D(uTexMap, vUV).rgb;
+                } else if (uIsBall > 0.5) {
                     vec3 ln = normalize(vLocalNorm);
                     vec3 blend = pow(abs(ln), vec3(4.0));
                     blend /= (blend.x + blend.y + blend.z + 0.0001);
@@ -7851,8 +9057,6 @@ class PekapWorld3D(QOpenGLWidget):
                     base = texture2D(uTexMap, uv).rgb;
                 }
             }
-
-
             float sunK = max(0.0, uSunIntensity);
             vec3 directLight = uSunColor * (diff * 0.62 * sunK * (1.0 - sh * 0.78));
             vec3 pointLights = vec3(0.0);
@@ -7869,9 +9073,10 @@ class PekapWorld3D(QOpenGLWidget):
                     pointLights += uLightColInt[li].rgb * (uLightColInt[li].a * ndl * att * 1.35);
                 }
             }
-            float ambScale = clamp(0.28 + 0.72 * min(1.0, sunK), 0.12, 1.15);
+            float ambScale = clamp(0.95 * min(1.0, sunK), 0.0, 1.15);
             vec3 lit = base * (hemi * ambScale + directLight + pointLights + envRefl * min(1.0, sunK + 0.25)) + uSunColor * (spec * sunK + rim * ambScale);
-            gl_FragColor = vec4(lit, uColor.a);
+            lit = (lit * (2.51 * lit + 0.03)) / (lit * (2.43 * lit + 0.59) + 0.14);
+            gl_FragColor = vec4(clamp(lit, 0.0, 1.0), uColor.a);
         }
         """
         prog.addShaderFromSourceCode(QOpenGLShader.ShaderTypeBit.Vertex, vs)
@@ -7899,6 +9104,28 @@ class PekapWorld3D(QOpenGLWidget):
         buf_b = struct.pack(f"{len(box_v)}f", *box_v)
         self._vbo_box = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
         self._vbo_box.create(); self._vbo_box.bind(); self._vbo_box.allocate(buf_b, len(buf_b)); self._vbo_box.release()
+
+        math = self.math
+        cyl_v = []
+        segs_c = 28
+        for j in range(segs_c):
+            a0 = 2.0 * math.pi * (j / segs_c)
+            a1 = 2.0 * math.pi * ((j + 1) / segs_c)
+            c0, s0 = 0.5 * math.cos(a0), 0.5 * math.sin(a0)
+            c1, s1 = 0.5 * math.cos(a1), 0.5 * math.sin(a1)
+            n0 = (math.cos(a0), 0.0, math.sin(a0))
+            n1 = (math.cos(a1), 0.0, math.sin(a1))
+            # \u0411\u043e\u043a\u043e\u0432\u0430\u044f \u0441\u0442\u0435\u043d\u043a\u0430 \u0446\u0438\u043b\u0438\u043d\u0434\u0440\u0430
+            cyl_v.extend((c0, 0.0, s0, *n0, c1, 0.0, s1, *n1, c1, 1.0, s1, *n1))
+            cyl_v.extend((c0, 0.0, s0, *n0, c1, 1.0, s1, *n1, c0, 1.0, s0, *n0))
+            # \u0412\u0435\u0440\u0445\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430
+            cyl_v.extend((0.0, 1.0, 0.0, 0.0, 1.0, 0.0, c1, 1.0, s1, 0.0, 1.0, 0.0, c0, 1.0, s0, 0.0, 1.0, 0.0))
+            # \u041d\u0438\u0436\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430
+            cyl_v.extend((0.0, 0.0, 0.0, 0.0, -1.0, 0.0, c0, 0.0, s0, 0.0, -1.0, 0.0, c1, 0.0, s1, 0.0, -1.0, 0.0))
+        self._cyl_cnt = len(cyl_v) // 6
+        buf_c = struct.pack(f"{len(cyl_v)}f", *cyl_v)
+        self._vbo_cyl = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
+        self._vbo_cyl.create(); self._vbo_cyl.bind(); self._vbo_cyl.allocate(buf_c, len(buf_c)); self._vbo_cyl.release()
 
         sph_v = []
         math = self.math
@@ -7991,18 +9218,38 @@ class PekapWorld3D(QOpenGLWidget):
             gl.glDrawArrays(0x0004, 0, self._box_cnt)
 
         for ob in self.objs:
-            if (ob["kind"] in ("pekstand", "pekbatch") and not ob.get("invisible", False)) or (ob["kind"] == "kovirnez" and not is_shadow_pass):
+            if (ob["kind"] == "pekstand" and not ob.get("invisible", False)) or (ob["kind"] == "kovirnez" and not is_shadow_pass):
                 is_fl = (ob["w"] >= 160.0 and ob["d"] >= 160.0 and ob["h"] <= 60.0)
                 if is_shadow_pass and is_fl:
                     continue
                 if not is_shadow_pass:
                     self._bind_3d_texture(gl, shader_prog, ob.get("tex_path") or self.vamz_tex.get(ob["tag"].lower()) or self.vamz_tex.get(ob["kind"], ""))
                 draw_box(ob["x"], ob["y"], ob["z"], ob["w"], ob["h"], ob["d"], ob["color"], ob["alpha"], is_fl, ob.get("rx", 0.0), ob.get("ry", 0.0), ob.get("rz", 0.0))
+        self._vbo_box.release()
+
+        if hasattr(self, "_vbo_cyl"):
+            self._vbo_cyl.bind()
+            shader_prog.enableAttributeArray(p_loc); shader_prog.setAttributeBuffer(p_loc, 0x1406, 0, 3, 24)
+            if n_loc >= 0:
+                shader_prog.enableAttributeArray(n_loc); shader_prog.setAttributeBuffer(n_loc, 0x1406, 12, 3, 24)
+            for ob in self.objs:
+                if ob["kind"] == "pekbatch" and not ob.get("invisible", False):
+                    if not is_shadow_pass:
+                        self._bind_3d_texture(gl, shader_prog, ob.get("tex_path") or self.vamz_tex.get(ob["tag"].lower()) or self.vamz_tex.get(ob["kind"], ""))
+                    shader_prog.setUniformValue(loc_pos, QVector3D(float(ob["x"]), float(ob["y"]), float(ob["z"])))
+                    shader_prog.setUniformValue(loc_scl, QVector3D(float(ob["w"]), float(ob["h"]), float(ob["d"])))
+                    shader_prog.setUniformValue(loc_rot, QVector3D(math.radians(ob.get("rx", 0.0)), math.radians(ob.get("ry", 0.0)), math.radians(ob.get("rz", 0.0))))
+                    if not is_shadow_pass:
+                        bc = QColor(ob["color"])
+                        shader_prog.setUniformValue(loc_col, QVector4D(bc.redF(), bc.greenF(), bc.blueF(), float(ob["alpha"])))
+                        gl.glUniform1f(loc_flr, 0.0)
+                    gl.glDrawArrays(0x0004, 0, self._cyl_cnt)
+            self._vbo_cyl.release()
+
         if not is_shadow_pass:
             self._bind_3d_texture(gl, shader_prog, "")
 
         shader_prog.setUniformValue(loc_rot, QVector3D(0.0, 0.0, 0.0))
-        self._vbo_box.release()
 
         self._vbo_sph.bind()
         shader_prog.enableAttributeArray(p_loc); shader_prog.setAttributeBuffer(p_loc, 0x1406, 0, 3, 24)
@@ -8044,6 +9291,83 @@ class PekapWorld3D(QOpenGLWidget):
             if k == "bis":
                 continue
             elif k == "chel":
+                ab_fpv = getattr(self, "active_blog", None)
+                fpv_active = (not is_shadow_pass and self.follow_chel and getattr(self, "cam_dist", 240.0) < 42.0)
+                fpv_with_body = bool(fpv_active and (ab_fpv is None or ab_fpv.get("show_body", True)))
+                if fpv_active and not fpv_with_body:
+                    continue
+                if ob.get("fbx_path") and not is_shadow_pass:
+                    fbx_m = _load_fbx_3d_mesh(ob["fbx_path"])
+                    if fbx_m is not None and "floats" in fbx_m:
+                        import struct as _st_fbx
+                        if fbx_m.get("vbo") is None:
+                            from PySide6.QtOpenGL import QOpenGLBuffer
+                            buf_f = _st_fbx.pack(f"{len(fbx_m['floats'])}f", *fbx_m["floats"])
+                            vbo_f = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
+                            vbo_f.create(); vbo_f.bind(); vbo_f.allocate(buf_f, len(buf_f)); vbo_f.release()
+                            fbx_m["vbo"] = vbo_f
+                            fbx_m["_byte_len"] = len(buf_f)
+                        vbo_f = fbx_m["vbo"]
+                        vbo_f.bind()
+                        uv_loc = shader_prog.attributeLocation("aUV")
+                        loc_uuv = shader_prog.uniformLocation("uUseUV")
+                        shader_prog.enableAttributeArray(p_loc); shader_prog.setAttributeBuffer(p_loc, 0x1406, 0, 3, 32)
+                        if n_loc >= 0:
+                            shader_prog.enableAttributeArray(n_loc); shader_prog.setAttributeBuffer(n_loc, 0x1406, 12, 3, 32)
+                        tex_f = ob.get("tex_path") or fbx_m.get("tex_path", "")
+                        if uv_loc >= 0 and tex_f and not is_shadow_pass:
+                            shader_prog.enableAttributeArray(uv_loc); shader_prog.setAttributeBuffer(uv_loc, 0x1406, 24, 2, 32)
+                            if loc_uuv >= 0: gl.glUniform1f(loc_uuv, 1.0)
+                            self._bind_3d_texture(gl, shader_prog, tex_f)
+                        fbx_anims = ob.get("fbx_anims", {})
+                        cur_act_f = "prisel" if ob.get("_crouching") else ("pekjump" if not ob.get("_grounded", True) else ("vpekrid" if ob.get("_backpedal") else ("perdia" if abs(float(ob.get("walk_phase", 0.0)) - float(ob.get("_last_wp", 0.0))) > 1e-4 else "dipma")))
+                        ob["_last_wp"] = float(ob.get("walk_phase", 0.0))
+                        anim_clip = fbx_anims.get(cur_act_f) or fbx_anims.get("dipma")
+                        hip_dy, pitch_f, roll_f = 0.0, 0.0, 0.0
+                        loc_ugs = shader_prog.uniformLocation("uUseGpuSkin")
+                        if not is_shadow_pass and fbx_m.get("_last_cut_state") != fpv_with_body:
+                            fbx_m["_last_cut_state"] = fpv_with_body
+                            raw_sk = _apply_fbx_bone_skinning(fbx_m, None, math, cut_head=fpv_with_body)
+                            if len(raw_sk) == fbx_m.get("_byte_len", -1):
+                                vbo_f.allocate(raw_sk, len(raw_sk))
+                        t_an = time.monotonic()
+                        b_rots = [(0.0, 0.0, 0.0)] * 7
+                        if anim_clip is not None:
+                            raw_pose = _eval_fbx_anim_pose(anim_clip, t_an)
+                            if ob.get("_blend_act") != cur_act_f:
+                                ob["_blend_from"] = ob.get("_last_pose") or raw_pose
+                                ob["_blend_act"] = cur_act_f
+                                ob["_blend_t0"] = t_an
+                            b_alpha = min(1.0, max(0.0, (t_an - ob.get("_blend_t0", t_an)) / 0.16))
+                            pose_now = _blend_fbx_poses(ob.get("_blend_from"), raw_pose, b_alpha)
+                            ob["_last_pose"] = pose_now
+                            b_rots = _compute_real_fbx_bone_rots(anim_clip, pose_now, math)
+                            htr = pose_now.get("Hips", {}).get("Lcl Translation")
+                            if htr and cur_act_f == "pekjump":
+                                hip_dy = max(0.0, min(26.0, (htr[1] - 85.0) * 0.25))
+                            else:
+                                hip_dy = abs(math.sin(b_rots[1][0])) * 3.0
+                        if loc_ugs >= 0: gl.glUniform1f(loc_ugs, 0.0)
+                        piv_list = fbx_m.get("pivots", [(0.0, 0.5, 0.0)] * 7)
+                        for bi_u in range(7):
+                            shader_prog.setUniformValue(shader_prog.uniformLocation(f"uBoneRot[{bi_u}]"), QVector3D(*b_rots[bi_u]))
+                            shader_prog.setUniformValue(shader_prog.uniformLocation(f"uBonePiv[{bi_u}]"), QVector3D(*piv_list[bi_u]))
+                        ob["_cur_hip_dy"] = hip_dy
+                        shader_prog.setUniformValue(loc_pos, QVector3D(float(ob["x"]), float(ob["y"]) + hip_dy, float(ob["z"])))
+                        shader_prog.setUniformValue(loc_scl, QVector3D(float(ob["h"]), float(ob["h"]), float(ob["h"])))
+                        shader_prog.setUniformValue(loc_rot, QVector3D(pitch_f, float(ob.get("_body_yaw", ob.get("yaw", 0.0))), roll_f))
+                        if not is_shadow_pass:
+                            bc_f = QColor(ob.get("color", "#ffffff"))
+                            shader_prog.setUniformValue(loc_col, QVector4D(bc_f.redF(), bc_f.greenF(), bc_f.blueF(), 1.0))
+                            gl.glUniform1f(loc_flr, 0.0)
+                        gl.glDrawArrays(0x0004, 0, fbx_m["count"])
+                        if uv_loc >= 0 and tex_f and not is_shadow_pass:
+                            shader_prog.disableAttributeArray(uv_loc)
+                            if loc_uuv >= 0: gl.glUniform1f(loc_uuv, 0.0)
+                            self._bind_3d_texture(gl, shader_prog, "")
+                        vbo_f.release()
+                        shader_prog.setUniformValue(loc_rot, QVector3D(0.0, 0.0, 0.0))
+                        continue
                 cx_m, cy_m, cz_m = ob["x"], ob["y"], ob["z"]
                 ct = float(ob.get("_crouch_t", 0.0))
                 full_h = ob.get("_base_h", ob["h"])
@@ -8087,11 +9411,12 @@ class PekapWorld3D(QOpenGLWidget):
                     seg_limb((el_x, cy_m + h * 0.53, el_z), (hd_x, cy_m + h * 0.38, hd_z), full_h * 0.038, body_col)
 
                 draw_sph(cx_m, cy_m + h * 0.77, cz_m, full_h * 0.045, "#52525b", 1.0)
-                head_cy = cy_m + h * 0.88
-                head_rad = full_h * 0.115
-                draw_sph(cx_m, head_cy, cz_m, head_rad, body_col, 1.0)
-                vis_x, vis_z = rot_xz(0.0, head_rad * 0.82)
-                draw_sph(vis_x, head_cy + head_rad * 0.08, vis_z, head_rad * 0.48, accent_col, 1.0)
+                if not fpv_with_body:
+                    head_cy = cy_m + h * 0.88
+                    head_rad = full_h * 0.115
+                    draw_sph(cx_m, head_cy, cz_m, head_rad, body_col, 1.0)
+                    vis_x, vis_z = rot_xz(0.0, head_rad * 0.82)
+                    draw_sph(vis_x, head_cy + head_rad * 0.08, vis_z, head_rad * 0.48, accent_col, 1.0)
 
         self._vbo_sph.release()
         shader_prog.disableAttributeArray(p_loc)
@@ -8139,13 +9464,25 @@ class PekapWorld3D(QOpenGLWidget):
             rx_c, rz_c = -math.cos(self.cam_yaw), -math.sin(self.cam_yaw)
             fx_c, fz_c = -math.sin(self.cam_yaw), math.cos(self.cam_yaw)
             tx = float(ch["x"] + rx_c * ox + fx_c * oz)
-            ty = float(ch["y"] + ch["h"] * 0.72 + oy)
+            is_fpv = (dist_c < 42.0)
+            ty = float(ch["y"] + ch["h"] * (0.84 if is_fpv else 0.72) + oy)
             tz = float(ch["z"] + rz_c * ox + fz_c * oz)
-            self.cam_x = tx - fx * dist_c
-            self.cam_y = max(12.0, ty - fy * dist_c)
-            self.cam_z = tz - fz * dist_c
-            eye = QVector3D(self.cam_x, self.cam_y, self.cam_z)
-            center = QVector3D(tx, ty, tz)
+            if is_fpv:
+                fpv_fwd = 14.0 if (ab is None or ab.get("show_body", True)) else 6.0
+                self.cam_x = tx + fx_c * fpv_fwd
+                self.cam_y = max(12.0, ty)
+                self.cam_z = tz + fz_c * fpv_fwd
+                eye = QVector3D(self.cam_x, self.cam_y, self.cam_z)
+                center = QVector3D(self.cam_x + fx * 100.0, self.cam_y + fy * 100.0, self.cam_z + fz * 100.0)
+            else:
+                ex_raw = tx - fx * dist_c
+                ey_raw = max(12.0, ty - fy * dist_c)
+                ez_raw = tz - fz * dist_c
+                if ab is not None and ab.get("solid", False):
+                    ex_raw, ey_raw, ez_raw = self._clip_camera_ray_3d(tx, ty, tz, ex_raw, ey_raw, ez_raw)
+                self.cam_x, self.cam_y, self.cam_z = ex_raw, ey_raw, ez_raw
+                eye = QVector3D(self.cam_x, self.cam_y, self.cam_z)
+                center = QVector3D(tx, ty, tz)
         else:
             tx, ty, tz = float(self.cam_x), float(self.cam_y), float(self.cam_z)
             eye = QVector3D(tx, ty, tz)
@@ -8156,7 +9493,8 @@ class PekapWorld3D(QOpenGLWidget):
         light_mvp.ortho(-680.0, 680.0, -680.0, 680.0, 50.0, 2600.0)
         raoba_ob = next((o for o in self.objs if o["kind"] == "raoba"), None)
         sun_focus = QVector3D(float(self.chel["x"]) if self.chel else 0.0, 20.0, float(self.chel["z"]) if self.chel else 160.0)
-        if raoba_ob is not None:
+        lus_shadow = next((o for o in sorted(self.objs, key=lambda x: float(x.get("brightness", 1.0)), reverse=True) if o["kind"] == "lusjura" and float(o.get("brightness", 1.0)) > 0.05), None)
+        if raoba_ob is not None and (float(raoba_ob.get("brightness", 1.0)) > 0.05 or lus_shadow is None):
             s_dx, s_dy, s_dz = float(raoba_ob["x"]), max(40.0, float(raoba_ob["y"])), float(raoba_ob["z"])
             s_len = max(1.0, math.hypot(s_dx, s_dy, s_dz))
             sun_dir_v = QVector3D(s_dx / s_len, s_dy / s_len, s_dz / s_len)
@@ -8164,6 +9502,16 @@ class PekapWorld3D(QOpenGLWidget):
             qc_sun = QColor(raoba_ob["color"])
             sun_col_v = QVector3D(qc_sun.redF(), qc_sun.greenF(), qc_sun.blueF())
             sun_int_v = float(raoba_ob.get("brightness", 1.0))
+        elif lus_shadow is not None:
+            s_dx = float(lus_shadow["x"]) - sun_focus.x()
+            s_dy = max(180.0, float(lus_shadow["y"]) - sun_focus.y())
+            s_dz = float(lus_shadow["z"]) - sun_focus.z()
+            s_len = max(1.0, math.hypot(s_dx, s_dy, s_dz))
+            sun_dir_v = QVector3D(s_dx / s_len, s_dy / s_len, s_dz / s_len)
+            sun_eye = QVector3D(sun_focus.x() + sun_dir_v.x() * 980.0, sun_focus.y() + sun_dir_v.y() * 980.0, sun_focus.z() + sun_dir_v.z() * 980.0)
+            qc_sun = QColor(lus_shadow["color"])
+            sun_col_v = QVector3D(qc_sun.redF(), qc_sun.greenF(), qc_sun.blueF())
+            sun_int_v = float(raoba_ob.get("brightness", 0.0)) if raoba_ob is not None else 0.0
         else:
             sun_dir_v = QVector3D(0.52, 0.78, -0.35).normalized()
             sun_eye = QVector3D(sun_focus.x() + 520.0, sun_focus.y() + 780.0, sun_focus.z() - 350.0)
@@ -8198,7 +9546,7 @@ class PekapWorld3D(QOpenGLWidget):
 
         mvp = QMatrix4x4()
         aspect = float(max(1, self.width())) / float(max(1, self.height()))
-        mvp.perspective(60.0, aspect, 18.0, 6000.0)
+        mvp.perspective(65.0, aspect, 3.5, 6000.0)
         mvp.lookAt(eye, center, QVector3D(0.0, 1.0, 0.0))
         self._last_mvp = mvp
         prog = self._ue_prog
@@ -8278,10 +9626,42 @@ class PekapWorld3D(QOpenGLWidget):
                 p.setBrush(grad)
                 p.drawEllipse(QPointF(sx_sun, sy_sun), rad_px, rad_px * 0.88)
         p.setPen(QPen(QColor("#ffffff"), 1.2))
-        mode_s = "\u041a\u0410\u041c\u0415\u0420\u0410: \u0421\u0412\u041e\u0411\u041e\u0414\u041d\u042b\u0419 \u041f\u041e\u041b\u0401\u0422 (WASD + Space/Shift)" if not self.follow_chel else "\u041a\u0410\u041c\u0415\u0420\u0410: 3-\u0415 \u041b\u0418\u0426\u041e \u0417\u0410 CHEL (F2 \u2014 \u0441\u0432\u043e\u0431\u043e\u0434\u043d\u044b\u0439 \u043f\u043e\u043b\u0451\u0442 | \u041a\u043e\u043b\u0451\u0441\u0438\u043a\u043e \u2014 \u0437\u0443\u043c)"
+        mode_s = "\u041a\u0410\u041c\u0415\u0420\u0410: \u0421\u0412\u041e\u0411\u041e\u0414\u041d\u042b\u0419 \u041f\u041e\u041b\u0401\u0422 (WASD + Space/Shift)" if not self.follow_chel else ("\u041a\u0410\u041c\u0415\u0420\u0410: 1-\u0415 \u041b\u0418\u0426\u041e (\u041a\u043e\u043b\u0451\u0441\u0438\u043a\u043e \u043d\u0430\u0437\u0430\u0434 \u2014 3-\u0435 \u043b\u0438\u0446\u043e | F2 \u2014 \u043f\u043e\u043b\u0451\u0442)" if getattr(self, "cam_dist", 240.0) < 42.0 else "\u041a\u0410\u041c\u0415\u0420\u0410: 3-\u0415 \u041b\u0418\u0426\u041e \u0417\u0410 CHEL (\u041a\u043e\u043b\u0451\u0441\u0438\u043a\u043e \u0432\u043f\u0435\u0440\u0451\u0434 \u2014 1-\u0435 \u043b\u0438\u0446\u043e | F2 \u2014 \u043f\u043e\u043b\u0451\u0442)")
         cur_s = "\u041c\u044b\u0448\u044c: \u043e\u0431\u0437\u043e\u0440 360\xb0 [F1 \u2014 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u043a\u0443\u0440\u0441\u043e\u0440]" if self.cursor_locked else "\u041a\u0443\u0440\u0441\u043e\u0440 \u0441\u0432\u043e\u0431\u043e\u0434\u0435\u043d [F1 \u2014 \u0432\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043e\u0431\u0437\u043e\u0440]"
         sel_lbl = f"  |  \u0412\u042b\u0411\u0420\u0410\u041d: {self.selected_3d_obj['tag']}" if getattr(self, "selected_3d_obj", None) in self.objs else ""
         p.drawText(14, 24, f"PEKAP 3D GPU (PedmirGitik)  |  XYZ: [{int(self.cam_x)} {int(self.cam_y)} {int(self.cam_z)}]  |  {mode_s}  |  {cur_s}{sel_lbl}")
+
+        if not self.cursor_locked:
+            from PySide6.QtGui import QVector4D
+            def _proj_lgt(wx, wy, wz):
+                v4 = mvp.map(QVector4D(wx, wy, wz, 1.0))
+                if v4.w() <= 0.01: return None
+                return QPointF((v4.x() / v4.w() * 0.5 + 0.5) * self.width(), (0.5 - v4.y() / v4.w() * 0.5) * self.height())
+            for lo_g in self.objs:
+                if lo_g["kind"] in ("lusjura", "raoba"):
+                    p_c = _proj_lgt(float(lo_g["x"]), float(lo_g["y"]), float(lo_g["z"]))
+                    if p_c is not None:
+                        lc_q = QColor(lo_g.get("color") or "#ffdd88")
+                        br_pct = int(round(float(lo_g.get("brightness", 1.0)) * 100.0))
+                        rad_w = float(lo_g.get("light_radius", 400.0))
+                        # \u041f\u0440\u043e\u0435\u0446\u0438\u0440\u0443\u0435\u043c \u043a\u0440\u0430\u0439 \u0440\u0430\u0434\u0438\u0443\u0441\u0430 \u0441\u0432\u0435\u0442\u0430 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d
+                        p_edge = _proj_lgt(float(lo_g["x"]) + rad_w, float(lo_g["y"]), float(lo_g["z"]))
+                        if p_edge is not None:
+                            r_px = max(18.0, min(650.0, math.hypot(p_edge.x() - p_c.x(), p_edge.y() - p_c.y())))
+                            p.setPen(QPen(QColor(lc_q.red(), lc_q.green(), lc_q.blue(), 130), 1.4, Qt.DashLine))
+                            p.setBrush(Qt.NoBrush)
+                            p.drawEllipse(p_c, r_px, r_px)
+                        # \u0420\u0438\u0441\u0443\u0435\u043c \u0437\u043d\u0430\u0447\u043e\u043a \u043b\u0430\u043c\u043f\u044b/\u0441\u043e\u043b\u043d\u0446\u0430 \u0432 \u0446\u0435\u043d\u0442\u0440\u0435
+                        p.setPen(QPen(QColor("#ffffff"), 2.0))
+                        p.setBrush(QColor(lc_q.red(), lc_q.green(), lc_q.blue(), 220))
+                        p.drawEllipse(p_c, 9.0, 9.0)
+                        for ang_r in range(0, 360, 45):
+                            ar = math.radians(ang_r)
+                            p.drawLine(QPointF(p_c.x() + math.cos(ar)*12.0, p_c.y() + math.sin(ar)*12.0),
+                                       QPointF(p_c.x() + math.cos(ar)*18.0, p_c.y() + math.sin(ar)*18.0))
+                        lbl_l = f"{lo_g['tag']} ({br_pct}% | R={int(rad_w)})"
+                        p.setPen(QPen(QColor("#ffffff"), 1.2))
+                        p.drawText(int(p_c.x()) + 14, int(p_c.y()) + 4, lbl_l)
 
         if not self.cursor_locked:
             mp_f = QPointF(self.mapFromGlobal(QCursor.pos()))
@@ -8304,6 +9684,7 @@ class PekapWorld3D(QOpenGLWidget):
                     best_t = 1e9
                     self._hovered_3d_obj = None
                     for ob_r in self.objs:
+                        if ob_r.get("invisible", False): continue
                         pw_r, ph_r, pd_r = ob_r["w"] * 0.5, ob_r["h"] * 0.5, ob_r["d"] * 0.5
                         pcx_r, pcy_r, pcz_r = ob_r["x"], ob_r["y"] + ph_r, ob_r["z"]
                         rrx = math.radians(float(ob_r.get("rx", 0.0)))
@@ -8470,12 +9851,12 @@ Ped bis/1 [450 400] ip 20 an 20 jbou [ip 550] RChed 14 (sPektr #f97316)\\
 
 class PekapSyntaxHighlighter(QSyntaxHighlighter):
     KNOWN_WORDS = {
-        "pedmir", "pedmirgitik", "ped", "pid", "dip", "pektin", "kovirnez", "lusjura", "raoba", "rekropid", "ako", "chel", "chelhp", "blog", "nemig", "pekstand", "pekbatch",
+        "pedmir", "pedmirgitik", "ped", "pid", "dip", "fbx", "pektin", "kovirnez", "lusjura", "raoba", "ako", "chel", "chelhp", "blog", "nemig", "pekstand", "pekbatch",
         "bis", "pkoaf", "tikbis", "print", "pska", "top", "varysh", "seksha",
         "dipaut", "hamal", "vamz", "all", "spektr", "zogl", "nezogl", "dipant", "ip",
-        "an", "k", "dt", "paslop", "bomkl", "prepek", "perdia", "vpekrid",
+        "an", "k", "s", "dt", "paslop", "bomkl", "prepek", "perdia", "vpekrid",
         "prisel", "pekjump", "prizem", "dipma", "drak", "lofa", "magpedy",
-        "kripek", "kriped", "krippped", "kropid", "grand", "recpek", "speklo", "psianuna", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof",
+        "kripek", "kriped", "krippped", "kropid", "grand", "pekati", "repekati", "recpek", "speklo", "psianuna", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof",
         "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "\u043c\u044b\u0448\u044c",
         "space", "shift", "ctrl", "alt", "enter", "esc", "tab"
     }
@@ -8600,8 +9981,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
                         self.setFormat(i, len(w), self.err_fmt)
                     elif wl == "spektr" and w != "sPektr":
                         self.setFormat(i, len(w), self.err_fmt)
-                    elif wl == "pektin" and not any(k_p in masked.lower() for k_p in ("prepek", "magpedy", "blog", "kripek", "kriped", "krippped", "spektr")):
-                        self.setFormat(i, len(w), self.err_fmt)
+
                     elif len(wl) > 1 and wl not in valid and not re.match(r"^chel_\\d+$", wl) and not (wl.startswith("h") and wl.endswith("p") and wl[1:-1].isdigit()):
                         self.setFormat(i, len(w), self.err_fmt)
                     elif wl in ("pska", "top", "varysh"):
@@ -8610,7 +9990,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
                         self.setFormat(i, len(w), self.reped_fmt)
                     elif wl == "hamal":
                         self.setFormat(i, len(w), self.purple_fmt)
-                    elif wl in ("ped", "pid", "dip", "pektin", "kovirnez", "lusjura", "raoba", "rekropid", "pedmirgitik", "ako", "seksha", "dipaut", "vamz", "kropid", "grand", "kripek", "kriped", "krippped", "kojacha", "psianuna", "recpek", "rched", "krowa", "lovilof"):
+                    elif wl in ("ped", "pid", "dip", "fbx", "pektin", "kovirnez", "lusjura", "raoba", "rekropid", "pedmirgitik", "ako", "seksha", "dipaut", "vamz", "kropid", "grand", "pekati", "re", "kripek", "kriped", "krippped", "kojacha", "psianuna", "recpek", "rched", "krowa", "lovilof", "s"):
                         self.setFormat(i, len(w), self.op_fmt)
                     elif wl in ("pekstand", "pekbatch", "bis"):
                         end_tok = j

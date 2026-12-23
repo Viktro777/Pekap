@@ -1,5 +1,5 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (10321 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (11738 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
 - **Регистр глаголов строгий:** `Ped` (создать), `Pid` (удалить), `Dip` (действие). С маленькой буквы запрещено.
@@ -15,7 +15,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`ako`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `rekropid`, `reped`, `ridstof`, `rmb`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`ako`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}
@@ -311,10 +311,12 @@
 - `pska` => Условие (Если)
 - `raoba` => Солнце в мире
 - `rched` => создает красивый след за обьектом
+- `re` => используется как отрицание. как - не нужно. нет
 - `rekropid` => открепляет
 - `reped` => повторение. цикл то что между двумя Reped зацикливается можно и без начального Reped но в таком случае повторение идет с первого Ped в строке
 - `repek` => повторение. цикл то что между двумя Reped зацикливается можно и без начального Reped но в таком случае повторение идет с первого Ped в строке
 - `ridstof` => свет
+- `s` => Сейтура для указания силы действия
 - `sPektr` => добавить цвет. обязательно пишеться только так sPektr и никак иначе
 - `seksha` => Ждать (N) перед появлением
 - `speklo` => слово прозрачности Speklo (Speklo 0% — невидимый, Speklo 50% — полупрозрачный, Speklo 100% — полностью видимый)

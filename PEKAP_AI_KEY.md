@@ -1,7 +1,8 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (11738 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (12846 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
+- **Закон приставок отмены (`pere-` vs `Re-`):** `pere-` ставится при смене смысла без `Pe-` (`Grand` -> `pereGrand` — выпустить из руки); `Re` ставится ПЕРЕД словом для прямой отмены «от-» (`ReKropid`, `Re Vamz`) и ВСЕГДА перед словами на `Pe-` (`Re pekjump`, `Re pekati`), так как в `Pe-` уже заложено действие.
 - **Регистр глаголов строгий:** `Ped` (создать), `Pid` (удалить), `Dip` (действие). С маленькой буквы запрещено.
 - **Запятые и повторы:** Повторный `Ped` или `Pid` в одной строке разрешён ТОЛЬКО вплотную через запятую (`,Ped` / `,Pid`). Запятая ставится строго вплотную перед оператором (`,Ped`, `,Pid`, `,Dip`, `,Pektin`). `Dip` и `Pektin` можно писать несколько раз как без запятой, так и через `,Dip` / `,Pektin`.
 - **Нумерация объектов и переменных:** вплотную через слэш (`pekstand/1`, `pekbatch/2`, `bis/1`, `Grow/1`, `Grow/2`).
@@ -15,7 +16,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`ako`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`ako`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `peregrand`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `rekropid`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}
@@ -221,6 +222,7 @@
 - `-prepek pkoaf-` => подобран фонарик
 - `0` => Grow у нас будет изначально как 0 означаться
 - `1` => сколько прибавляестся к Grow=0 в данном случае +1
+- `10` => сила чела 10
 - `15` => в этом случае длинна шлейфа
 - `20` => количество челов если пишеться после Chel
 - `4` => Reped 4 на закрывающем Reped указывает сколько раз должна повториться команда
@@ -229,6 +231,7 @@
 - `60-` => обратный отсчет от 60 до 0 секунд
 - `90` => если после an то обозначает какая высота
 - `<` => Меньше
+- `<~` => примагнитить к bis/1 в данном случае
 - `=` => присвоение
 - `>` => больше
 - `Chel` => Создает в Pedmir человечка
@@ -260,11 +263,14 @@
 - `bamklo` => включить/ON
 - `bis` => шар. круг
 - `bis/1` => Первый bis
+- `bisete` => округлая форма
 - `blog` => камера
 - `bomkl` => Скорость. задает скорость
+- `botik` => Бот
 - `chel` => крепит к чему либо
 - `chel_1` => В данном случае дает возможность именно Chel_1 подбирать предмет. а не просто Chel
-- `cherknut` => платформа (вертикальная)
+- `chelandgo` => блок ступенек
+- `cherknut` => Написать текст
 - `dekped` => тряска экрана Windows
 - `dimple` => при повторном нажатии клавиши
 - `dipant` => размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер
@@ -275,6 +281,7 @@
 - `grow/1` => 1 Grow
 - `h80p` => Количество здоровья 80
 - `hamal` => Задает плавную анимацию изменения чего либо
+- `ii` => Искуственный интелект... или все же не искуственный?
 - `ip` => ширина
 - `jbou` => упругость предмета
 - `kapa` => выключить
@@ -289,11 +296,14 @@
 - `lofa` => Здоровье игрока. здоровье чего то еще
 - `lovilof` => Рандомайзер события
 - `lusjura` => источник света
+- `m300k` => 300 пикселей
 - `magpedy` => дает возможность подобрать. например предмет с пола
+- `mk` => пиксели
 - `nemig` => расстояние
 - `nezogl` => отключает коллизию предмета (предмет становиться прозрачным)
 - `paslop` => слой на карте
 - `pedmir` => Создает мир
+- `pedmirbotik` => Запускает окно пульта управления ботом.
 - `pedmirgitik` => Создает мир с возможностями 3д
 - `pekbatch` => платформа (вертикальная)
 - `pekjump` => прыжек. можно поставить на кнопку например пробел. либо просто подбрасывает персонажа вверх

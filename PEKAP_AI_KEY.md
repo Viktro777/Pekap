@@ -1,5 +1,5 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (13356 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (14747 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
 - **Закон приставок отмены (`pere-` vs `Re-`):** `pere-` ставится при смене смысла без `Pe-` (`Grand` -> `pereGrand` — выпустить из руки); `Re` ставится ПЕРЕД словом для прямой отмены «от-» (`ReKropid`, `Re Vamz`) и ВСЕГДА перед словами на `Pe-` (`Re pekjump`, `Re pekati`), так как в `Pe-` уже заложено действие.
@@ -16,7 +16,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`ako`, `all`, `alt`, `an`, `bis`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `peregrand`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `rekropid`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `shift`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`ako`, `all`, `alt`, `an`, `bass`, `basshz`, `basss`, `bis`, `bisete`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `eiffel`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `peregrand`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `redstof`, `rekropid`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `sfera`, `shift`, `skriped`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `token`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}
@@ -194,9 +194,11 @@
 
 ## 4. КОРОБКА СВЯЗЕЙ НИТОЧКАМИ (`word_memory`)
 - `"......."` => обычно сюда ссылка на фото вставляется
+- `"e"` => Надпись на кнопке E
 - `"grow/1:grow/2"` => Grow/1 = 0 Grow/2 = 0 получается print "0:0"
 - `#FFA500` => номер цвета. красит в определенный цвет. пишеться после sPektr
 - `#ffa500` => номер цвета. красит в определенный цвет. пишеться после Spektr
+- `&` => Сокращение от слова Skriped
 - `(` => скобочка если пишеться после prepek то все что тыкнуто на клавиатуре становиться кнопкой внутри (.....)
 - `(5)` => время действия эффекта
 - `(7)` => сколько секунд ждать. в случае если после dipaut
@@ -217,6 +219,7 @@
 - `-chel magpedy pkoaf [200 10]-` => персонаж подобрал фонарик на этих координатах
 - `-chel perdia drak ~> bis/1-` => Если Chel идет вперед и ударяет по bis
 - `-chelhp h80p-` => Условие: если внутри -...- сработало, выполнить то что после top top
+- `-pekbatch/1 m200c nemig chel-` => Если pekbatch на расстоянии 200 пикселей от чела то
 - `-pekstand/1 ~> bis/1-` => Если pekstand коснеться/повлияет на bis
 - `-pekstand/6 [ip 350 an 350 k 40]-` => если пекстанд на координатах таких
 - `-prepek pkoaf-` => подобран фонарик
@@ -261,6 +264,7 @@
 - `ako` => применить. обычно обрезку блоков
 - `an` => высота
 - `bamklo` => включить/ON
+- `bass` => басс гитара как контроллер
 - `bis` => шар. круг
 - `bis/1` => Первый bis
 - `bisete` => округлая форма
@@ -288,6 +292,7 @@
 - `koja` => включить/ON
 - `kojacha` => Кнопка. кликабельный текст или блок
 - `kovirnez` => блок вырезания. работает так что создает пустоту у блока пекстанда и помогает вырезать дыры в нем
+- `kovirnez/1` => Блок вырезки
 - `kripek` => крепиться к предмету и деат возможность прикрепить фото того как должен выглядеть этот предмет в окне мира
 - `kripped` => добавить звук - музыку
 - `krippped` => добавить звук - музыку
@@ -296,8 +301,10 @@
 - `lofa` => Здоровье игрока. здоровье чего то еще
 - `lovilof` => Рандомайзер события
 - `lusjura` => источник света
+- `m300c` => 300 пикселей
 - `m300k` => 300 пикселей
 - `magpedy` => дает возможность подобрать. например предмет с пола
+- `mc` => пиксели
 - `mk` => пиксели
 - `nemig` => расстояние
 - `nezogl` => отключает коллизию предмета (предмет становиться прозрачным)
@@ -305,6 +312,7 @@
 - `pedmir` => Создает мир
 - `pedmirbotik` => Запускает окно пульта управления ботом.
 - `pedmirgitik` => Создает мир с возможностями 3д
+- `pedmirpromt` => Создает промт
 - `pedmirvijma` => создает окошко для 3д моделирования
 - `pekbatch` => платформа (вертикальная)
 - `pekjump` => прыжек. можно поставить на кнопку например пробел. либо просто подбрасывает персонажа вверх

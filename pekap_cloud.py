@@ -2,22 +2,22 @@ from PySide6.QtCore import qInstallMessageHandler
 qInstallMessageHandler(lambda *a: None)
 from PySide6.QtGui import QTextCursor, QFont
 # ==============================================================================
-# [\\u0418\\u041d\\u0421\\u0422\\u0420\\u0423\\u041a\\u0426\\u0418\\u042f \\u0414\\u041b\\u042f \\u041b\\u042e\\u0411\\u041e\\u0413\\u041e \\u0418\\u0418 / \\u0411\\u041e\\u0422\\u0410 \\u041f\\u041e \\u041f\\u0420\\u041e\\u0415\\u041a\\u0422\\u0423 PEKAP \\u2014 \\u0427\\u0418\\u0422\\u0410\\u0422\\u042c \\u041f\\u0415\\u0420\\u0415\\u0414 \\u041f\\u0420\\u0410\\u0412\\u041a\\u0410\\u041c\\u0418!]
-# 1. \\u041d\\u0418\\u041a\\u041e\\u0413\\u0414\\u0410 \\u043d\\u0435 \\u043f\\u0435\\u0440\\u0435\\u043f\\u0438\\u0441\\u044b\\u0432\\u0430\\u0439 \\u044d\\u0442\\u043e\\u0442 \\u0444\\u0430\\u0439\\u043b \\u0441 \\u043d\\u0443\\u043b\\u044f. \\u0414\\u0435\\u043b\\u0430\\u0439 \\u0442\\u043e\\u043b\\u044c\\u043a\\u043e \\u0442\\u043e\\u0447\\u0435\\u0447\\u043d\\u044b\\u0435 \\u0437\\u0430\\u043c\\u0435\\u043d\\u044b.
-# 2. \\u041f\\u043e\\u0441\\u043b\\u0435 \\u041b\\u042e\\u0411\\u041e\\u0419 \\u043f\\u0440\\u0430\\u0432\\u043a\\u0438 \\u043a\\u043e\\u0434\\u0430 \\u043e\\u0431\\u044f\\u0437\\u0430\\u0442\\u0435\\u043b\\u044c\\u043d\\u043e \\u043f\\u0440\\u043e\\u0432\\u0435\\u0440\\u044f\\u0439 \\u0441\\u0438\\u043d\\u0442\\u0430\\u043a\\u0441\\u0438\\u0441 \\u0447\\u0435\\u0440\\u0435\\u0437 ast.parse().
-# 3. \\u0413\\u043b\\u0430\\u0432\\u043d\\u044b\\u0435 \\u043a\\u043b\\u0430\\u0441\\u0441\\u044b:
-#    - ThreadLinker: \\u0432\\u0438\\u0437\\u0443\\u0430\\u043b\\u044c\\u043d\\u044b\\u0439 \\u0440\\u0435\\u0434\\u0430\\u043a\\u0442\\u043e\\u0440 \\u043d\\u0438\\u0442\\u043e\\u0447\\u0435\\u043a (\\u0431\\u0435\\u043b\\u044b\\u0435, \\u043e\\u0440\\u0430\\u043d\\u0436\\u0435\\u0432\\u044b\\u0435, \\u0441\\u0438\\u043d\\u0438\\u0435 \\u043d\\u0438\\u0442\\u0438).
-#    - PekapWorld: \\u0438\\u0433\\u0440\\u043e\\u0432\\u043e\\u0439 \\u0434\\u0432\\u0438\\u0436\\u043e\\u043a (schedule_line, run_line, tick, paintEvent).
-#    - PekapBlackWhiteStudio: \\u0433\\u043b\\u0430\\u0432\\u043d\\u043e\\u0435 \\u043e\\u043a\\u043d\\u043e, \\u043e\\u0442\\u0447\\u0451\\u0442 \\u043f\\u043e\\u043d\\u0438\\u043c\\u0430\\u0435\\u043c\\u043e\\u0441\\u0442\\u0438 (update_report) \\u0438 \\u0441\\u0435\\u0439\\u0444.
-# 4. \\u0413\\u043b\\u0430\\u0432\\u043d\\u044b\\u0435 \\u0437\\u0430\\u043a\\u043e\\u043d\\u044b \\u044f\\u0437\\u044b\\u043a\\u0430 PEKAP:
-#    - \\u0420\\u0435\\u0433\\u0438\\u0441\\u0442\\u0440 \\u0433\\u043b\\u0430\\u0433\\u043e\\u043b\\u043e\\u0432 \\u0441\\u0442\\u0440\\u043e\\u0433\\u0438\\u0439: Ped (\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c), Pid (\\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c), Dip (\\u0434\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0435).
-#    - \\u0421\\u043b\\u043e\\u0438: Paslop {N} (\\u0441\\u0442\\u0440\\u043e\\u0433\\u043e \\u0432 \\u0444\\u0438\\u0433\\u0443\\u0440\\u043d\\u044b\\u0445 \\u0441\\u043a\\u043e\\u0431\\u043a\\u0430\\u0445). Chel \\u0432\\u0441\\u0435\\u0433\\u0434\\u0430 \\u043d\\u0430 \\u0441\\u043b\\u043e\\u0435 {100} \\u043f\\u043e\\u0432\\u0435\\u0440\\u0445 \\u0432\\u0441\\u0435\\u0445, \\u0435\\u0441\\u043b\\u0438 \\u043d\\u0435 \\u0437\\u0430\\u0434\\u0430\\u043d\\u043e \\u043d\\u0438\\u0436\\u0435.
-#    - \\u0422\\u0432\\u0451\\u0440\\u0434\\u043e\\u0441\\u0442\\u044c: zogl (\\u0442\\u0432\\u0451\\u0440\\u0434\\u044b\\u0439), nezogl (\\u043f\\u0440\\u043e\\u0437\\u0440\\u0430\\u0447\\u043d\\u044b\\u0439 \\u0434\\u043b\\u044f \\u043f\\u0440\\u043e\\u0445\\u043e\\u0436\\u0434\\u0435\\u043d\\u0438\\u044f, \\u0432\\u0438\\u0437\\u0443\\u0430\\u043b\\u044c\\u043d\\u043e \\u043d\\u0435 \\u043e\\u0442\\u043b\\u0438\\u0447\\u0430\\u044e\\u0442\\u0441\\u044f).
-#    - \\u041d\\u0443\\u043c\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f: pekstand/1, pekbatch/1, bis/1 (\\u0432\\u043f\\u043b\\u043e\\u0442\\u043d\\u0443\\u044e \\u0447\\u0435\\u0440\\u0435\\u0437 \\u0441\\u043b\\u044d\\u0448).
-#    - \\u0423\\u0441\\u043b\\u043e\\u0432\\u0438\\u044f: pska -\\u0421\\u043e\\u0431\\u044b\\u0442\\u0438\\u0435- top top \\u0414\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0435_1 varysh \\u0414\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0435_2 (varysh = \\u0418\\u041d\\u0410\\u0427\\u0415, \\u043f\\u0440\\u0438\\u043d\\u0430\\u0434\\u043b\\u0435\\u0436\\u0438\\u0442 \\u0442\\u043e\\u043b\\u044c\\u043a\\u043e \\u0441\\u0432\\u043e\\u0435\\u043c\\u0443 pska).
-#    - \\u0421\\u043e\\u0441\\u0442\\u043e\\u044f\\u043d\\u0438\\u044f \\u043a\\u043b\\u0430\\u0432\\u0438\\u0448: koja (\\u0437\\u0430\\u0436\\u0430\\u0442\\u0430), kapa (\\u043e\\u0442\\u0436\\u0430\\u0442\\u0430), prepek(\\u041a\\u041b\\u0410\\u0412\\u0418\\u0428\\u0410).
-#    - \\u0410\\u043d\\u0438\\u043c\\u0430\\u0446\\u0438\\u0438: Hamal (\\u0446\\u0435\\u043b\\u044c \\u043f\\u0430\\u0440\\u0430\\u043c\\u0435\\u0442\\u0440\\u044b (\\u0441\\u0435\\u043a\\u0443\\u043d\\u0434\\u044b)).
-#    - \\u041a\\u0430\\u0440\\u0442\\u0438\\u043d\\u043a\\u0438: kripek "\\u043f\\u0443\\u0442\\u044c" (\\u0434\\u043b\\u044f \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u043e\\u0432 \\u0438 \\u0434\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0439), Kropid \\u041e\\u0431\\u044a\\u0435\\u043a\\u0442 Chel Grand [X Y] (\\u0432 \\u0440\\u0443\\u043a\\u0443).
+# [\u0418\u041d\u0421\u0422\u0420\u0423\u041a\u0426\u0418\u042f \u0414\u041b\u042f \u041b\u042e\u0411\u041e\u0413\u041e \u0418\u0418 / \u0411\u041e\u0422\u0410 \u041f\u041e \u041f\u0420\u041e\u0415\u041a\u0422\u0423 PEKAP \u2014 \u0427\u0418\u0422\u0410\u0422\u042c \u041f\u0415\u0420\u0415\u0414 \u041f\u0420\u0410\u0412\u041a\u0410\u041c\u0418!]
+# 1. \u041d\u0418\u041a\u041e\u0413\u0414\u0410 \u043d\u0435 \u043f\u0435\u0440\u0435\u043f\u0438\u0441\u044b\u0432\u0430\u0439 \u044d\u0442\u043e\u0442 \u0444\u0430\u0439\u043b \u0441 \u043d\u0443\u043b\u044f. \u0414\u0435\u043b\u0430\u0439 \u0442\u043e\u043b\u044c\u043a\u043e \u0442\u043e\u0447\u0435\u0447\u043d\u044b\u0435 \u0437\u0430\u043c\u0435\u043d\u044b.
+# 2. \u041f\u043e\u0441\u043b\u0435 \u041b\u042e\u0411\u041e\u0419 \u043f\u0440\u0430\u0432\u043a\u0438 \u043a\u043e\u0434\u0430 \u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0439 \u0441\u0438\u043d\u0442\u0430\u043a\u0441\u0438\u0441 \u0447\u0435\u0440\u0435\u0437 ast.parse().
+# 3. \u0413\u043b\u0430\u0432\u043d\u044b\u0435 \u043a\u043b\u0430\u0441\u0441\u044b:
+#    - ThreadLinker: \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u044b\u0439 \u0440\u0435\u0434\u0430\u043a\u0442\u043e\u0440 \u043d\u0438\u0442\u043e\u0447\u0435\u043a (\u0431\u0435\u043b\u044b\u0435, \u043e\u0440\u0430\u043d\u0436\u0435\u0432\u044b\u0435, \u0441\u0438\u043d\u0438\u0435 \u043d\u0438\u0442\u0438).
+#    - PekapWorld: \u0438\u0433\u0440\u043e\u0432\u043e\u0439 \u0434\u0432\u0438\u0436\u043e\u043a (schedule_line, run_line, tick, paintEvent).
+#    - PekapBlackWhiteStudio: \u0433\u043b\u0430\u0432\u043d\u043e\u0435 \u043e\u043a\u043d\u043e, \u043e\u0442\u0447\u0451\u0442 \u043f\u043e\u043d\u0438\u043c\u0430\u0435\u043c\u043e\u0441\u0442\u0438 (update_report) \u0438 \u0441\u0435\u0439\u0444.
+# 4. \u0413\u043b\u0430\u0432\u043d\u044b\u0435 \u0437\u0430\u043a\u043e\u043d\u044b \u044f\u0437\u044b\u043a\u0430 PEKAP:
+#    - \u0420\u0435\u0433\u0438\u0441\u0442\u0440 \u0433\u043b\u0430\u0433\u043e\u043b\u043e\u0432 \u0441\u0442\u0440\u043e\u0433\u0438\u0439: Ped (\u0441\u043e\u0437\u0434\u0430\u0442\u044c), Pid (\u0443\u0434\u0430\u043b\u0438\u0442\u044c), Dip (\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435).
+#    - \u0421\u043b\u043e\u0438: Paslop {N} (\u0441\u0442\u0440\u043e\u0433\u043e \u0432 \u0444\u0438\u0433\u0443\u0440\u043d\u044b\u0445 \u0441\u043a\u043e\u0431\u043a\u0430\u0445). Chel \u0432\u0441\u0435\u0433\u0434\u0430 \u043d\u0430 \u0441\u043b\u043e\u0435 {100} \u043f\u043e\u0432\u0435\u0440\u0445 \u0432\u0441\u0435\u0445, \u0435\u0441\u043b\u0438 \u043d\u0435 \u0437\u0430\u0434\u0430\u043d\u043e \u043d\u0438\u0436\u0435.
+#    - \u0422\u0432\u0451\u0440\u0434\u043e\u0441\u0442\u044c: zogl (\u0442\u0432\u0451\u0440\u0434\u044b\u0439), nezogl (\u043f\u0440\u043e\u0437\u0440\u0430\u0447\u043d\u044b\u0439 \u0434\u043b\u044f \u043f\u0440\u043e\u0445\u043e\u0436\u0434\u0435\u043d\u0438\u044f, \u0432\u0438\u0437\u0443\u0430\u043b\u044c\u043d\u043e \u043d\u0435 \u043e\u0442\u043b\u0438\u0447\u0430\u044e\u0442\u0441\u044f).
+#    - \u041d\u0443\u043c\u0435\u0440\u0430\u0446\u0438\u044f: pekstand/1, pekbatch/1, bis/1 (\u0432\u043f\u043b\u043e\u0442\u043d\u0443\u044e \u0447\u0435\u0440\u0435\u0437 \u0441\u043b\u044d\u0448).
+#    - \u0423\u0441\u043b\u043e\u0432\u0438\u044f: pska -\u0421\u043e\u0431\u044b\u0442\u0438\u0435- top top \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_1 varysh \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_2 (varysh = \u0418\u041d\u0410\u0427\u0415, \u043f\u0440\u0438\u043d\u0430\u0434\u043b\u0435\u0436\u0438\u0442 \u0442\u043e\u043b\u044c\u043a\u043e \u0441\u0432\u043e\u0435\u043c\u0443 pska).
+#    - \u0421\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f \u043a\u043b\u0430\u0432\u0438\u0448: koja (\u0437\u0430\u0436\u0430\u0442\u0430), kapa (\u043e\u0442\u0436\u0430\u0442\u0430), prepek(\u041a\u041b\u0410\u0412\u0418\u0428\u0410).
+#    - \u0410\u043d\u0438\u043c\u0430\u0446\u0438\u0438: Hamal (\u0446\u0435\u043b\u044c \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u044b (\u0441\u0435\u043a\u0443\u043d\u0434\u044b)).
+#    - \u041a\u0430\u0440\u0442\u0438\u043d\u043a\u0438: kripek "\u043f\u0443\u0442\u044c" (\u0434\u043b\u044f \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 \u0438 \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0439), Kropid \u041e\u0431\u044a\u0435\u043a\u0442 Chel Grand [X Y] (\u0432 \u0440\u0443\u043a\u0443).
 # ==============================================================================
 def _recolor_pm_swap_rb(pm, mode="to_red"):
     if pm is None or pm.isNull():
@@ -75,7 +75,7 @@ def _resolve_pekap_photo(src):
     if s.startswith("[") and s.endswith("]") and ":" in s:
         fn = s[s.find(":") + 1:-1].strip()
         for fld in ("PEKAP_Real_Chel", "PEKAP_P2_Sprites", "PEKAP_Sprites_PNG", "PEKAP_Anim_Chel", ""):
-            cand = os.path.join(r"D:\\PEKAP", fld, fn) if fld else os.path.join(r"D:\\PEKAP", fn)
+            cand = os.path.join(r"D:\PEKAP", fld, fn) if fld else os.path.join(r"D:\PEKAP", fn)
             if os.path.exists(cand):
                 return cand
     return s
@@ -177,7 +177,7 @@ def _load_fbx_3d_anim(path):
 
         _walk(27, n_bytes)
 
-        # \u0421\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u043c \u043a\u043e\u0441\u0442\u0438 -> AnimationCurveNode -> AnimationCurve
+        # Связываем кости -> AnimationCurveNode -> AnimationCurve
         bone_tracks = {}
         cnode_to_bone = {}
         for ctype, src, dst, prop_lbl in conns:
@@ -249,7 +249,7 @@ def _euler_xyz_to_mat3(rx_d, ry_d, rz_d, math_mod):
     cx, sx = math_mod.cos(rx), math_mod.sin(rx)
     cy, sy = math_mod.cos(ry), math_mod.sin(ry)
     cz, sz = math_mod.cos(rz), math_mod.sin(rz)
-    # Rz * Ry * Rx (\u0441\u0442\u0430\u043d\u0434\u0430\u0440\u0442\u043d\u044b\u0439 \u043f\u043e\u0440\u044f\u0434\u043e\u043a \u0432\u0440\u0430\u0449\u0435\u043d\u0438\u044f FBX Euler XYZ)
+    # Rz * Ry * Rx (стандартный порядок вращения FBX Euler XYZ)
     return (
         (cz * cy, cz * sy * sx - sz * cx, cz * sy * cx + sz * sx),
         (sz * cy, sz * sy * sx + cz * cx, sz * sy * cx - cz * sx),
@@ -267,7 +267,7 @@ def _mat3_transpose(M):
     return ((M[0][0], M[1][0], M[2][0]), (M[0][1], M[1][1], M[2][1]), (M[0][2], M[1][2], M[2][2]))
 
 def _mat3_to_shader_euler(M, math_mod):
-    # \u0418\u0437\u0432\u043b\u0435\u043a\u0430\u0435\u043c \u0443\u0433\u043b\u044b (rx, ry, rz) \u0434\u043b\u044f \u0444\u0443\u043d\u043a\u0446\u0438\u0438 rot3 \u0448\u0435\u0439\u0434\u0435\u0440\u0430 (Rz * Ry * Rx)
+    # Извлекаем углы (rx, ry, rz) для функции rot3 шейдера (Rz * Ry * Rx)
     sy = max(-1.0, min(1.0, -M[2][0]))
     ry = math_mod.asin(sy)
     if abs(sy) < 0.9999:
@@ -279,7 +279,7 @@ def _mat3_to_shader_euler(M, math_mod):
     return (rx, ry, rz)
 
 def _compute_real_fbx_bone_rots(anim_clip, pose_now, math_mod):
-    # \u0412\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u043c \u0442\u043e\u0447\u043d\u044b\u0435 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043c\u0430\u0442\u0440\u0438\u0446\u044b M = R_pre * R_lcl(t) * R_bind_inv \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0439 \u043a\u043e\u0441\u0442\u0438 \u0441\u043a\u0435\u043b\u0435\u0442\u0430 Mixamo!
+    # Вычисляем точные локальные матрицы M = R_pre * R_lcl(t) * R_bind_inv для каждой кости скелета Mixamo!
     b_rots = [(0.0, 0.0, 0.0)] * 7
     if not anim_clip or not pose_now:
         return b_rots
@@ -297,7 +297,7 @@ def _compute_real_fbx_bone_rots(anim_clip, pose_now, math_mod):
         R_pre = _euler_xyz_to_mat3(pre[0], pre[1], pre[2], math_mod)
         R_bind = _mat3_mul(R_pre, _euler_xyz_to_mat3(r0[0], r0[1], r0[2], math_mod))
         R_anim = _mat3_mul(R_pre, _euler_xyz_to_mat3(r_cur[0], r_cur[1], r_cur[2], math_mod))
-        # \u0414\u0435\u043b\u044c\u0442\u0430-\u043c\u0430\u0442\u0440\u0438\u0446\u0430 \u0432 \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430: R_anim * R_bind^T
+        # Дельта-матрица в пространстве персонажа: R_anim * R_bind^T
         M_delta = _mat3_mul(R_anim, _mat3_transpose(R_bind))
         rx, ry, rz = _mat3_to_shader_euler(M_delta, math_mod)
         return (rx * scale_w, ry * scale_w, rz * scale_w)
@@ -354,7 +354,7 @@ def _apply_fbx_bone_skinning(fbx_m, pose_now, math_mod, cut_head=False):
             px0 = min(xs) if abs(min(xs)) < abs(max(xs)) else max(xs)
             return (px0, sum(ys) / len(ys), sum(zs) / len(zs))
 
-        # \u041e\u0434\u0438\u043d \u0440\u0430\u0437 \u043f\u0440\u0438 \u0437\u0430\u0433\u0440\u0443\u0437\u043a\u0435 \u0430\u043a\u043a\u0443\u0440\u0430\u0442\u043d\u043e \u043e\u043f\u0443\u0441\u043a\u0430\u0435\u043c \u0440\u0443\u043a\u0438 \u0438\u0437 T-\u043f\u043e\u0437\u044b \u0432\u0434\u043e\u043b\u044c \u0448\u0442\u0430\u043d\u0438\u043d
+        # Один раз при загрузке аккуратно опускаем руки из T-позы вдоль штанин
         def _drop_arm(idxs, piv):
             if not idxs: return
             ax = sum(base_arr[k] for k in idxs) / len(idxs) - piv[0]
@@ -391,7 +391,7 @@ def _apply_fbx_bone_skinning(fbx_m, pose_now, math_mod, cut_head=False):
 def _load_fbx_3d_mesh(path):
     path = _resolve_pekap_photo(path)
     if not path or not os.path.exists(path):
-        return {"err": "\u0444\u0430\u0439\u043b \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d"}
+        return {"err": "файл не найден"}
     global _PEKAP_FBX_CACHE
     if "_PEKAP_FBX_CACHE" not in globals():
         _PEKAP_FBX_CACHE = {}
@@ -487,11 +487,11 @@ def _load_fbx_3d_mesh(path):
             _walk_nodes(27, n_bytes)
 
         if len(verts_raw) < 9 or len(poly_idx) < 3:
-            res_err = {"err": "\u0432 FBX \u043d\u0435\u0442 3D-\u043c\u0435\u0448\u0430"}
+            res_err = {"err": "в FBX нет 3D-меша"}
             _PEKAP_FBX_CACHE[key] = res_err
             return res_err
 
-        # \u0421\u0432\u044f\u0437\u044b\u0432\u0430\u0435\u043c Deformer Cluster -> Bone Model \u0438 \u0441\u043e\u0431\u0438\u0440\u0430\u0435\u043c \u043a\u0430\u0440\u0442\u0443 \u0432\u0435\u0441\u043e\u0432 \u043a\u0430\u0436\u0434\u043e\u0439 \u0432\u0435\u0440\u0448\u0438\u043d\u044b!
+        # Связываем Deformer Cluster -> Bone Model и собираем карту весов каждой вершины!
         for ctype, src, dst in conns:
             s_id = int(src) if isinstance(src, (int, float)) else 0
             d_id = int(dst) if isinstance(dst, (int, float)) else 0
@@ -578,8 +578,8 @@ def _load_fbx_3d_mesh(path):
         span_xz = max(1e-4, max(max_x - min_x, max_z - min_z))
         norm_pts = [((p[0] - cx) / span_y, (p[1] - min_y) / span_y, (p[2] - cz) / span_y) for p in pts]
 
-        # \u041a\u043e\u0434\u0438\u0440\u0443\u0435\u043c ID \u043a\u043e\u0441\u0442\u0438 \u0432 v_val \u0441\u043e \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u0435\u043c +10.0 * bone_id (0=\u0442\u0435\u043b\u043e/\u043d\u0438\u0437, 1=\u043b\u0435\u0432.\u043d\u043e\u0433\u0430, 2=\u043f\u0440\u0430\u0432.\u043d\u043e\u0433\u0430, 3=\u043b\u0435\u0432.\u0440\u0443\u043a\u0430, 4=\u043f\u0440\u0430\u0432.\u0440\u0443\u043a\u0430, 5=\u0433\u043e\u043b\u043e\u0432\u0430, 6=\u0441\u043f\u0438\u043d\u0430),
-        # \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043c\u0435\u043d\u044f\u0442\u044c stride=32 \u0438 \u0441\u0447\u0438\u0442\u0430\u0442\u044c \u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435 \u043a\u043e\u0441\u0442\u0435\u0439 \u043f\u0440\u044f\u043c\u043e \u043d\u0430 \u0432\u0438\u0434\u0435\u043e\u043a\u0430\u0440\u0442\u0435 (GPU) \u0437\u0430 0.01 \u043c\u0441!
+        # Кодируем ID кости в v_val со смещением +10.0 * bone_id (0=тело/низ, 1=лев.нога, 2=прав.нога, 3=лев.рука, 4=прав.рука, 5=голова, 6=спина),
+        # чтобы не менять stride=32 и считать вращение костей прямо на видеокарте (GPU) за 0.01 мс!
         bone_id_map = {
             "LeftUpLeg": 1, "LeftLeg": 1,
             "RightUpLeg": 2, "RightLeg": 2,
@@ -641,14 +641,14 @@ def _load_fbx_3d_mesh(path):
                             tri_is_head.append(v_i in head_vert_set)
                 poly.clear()
         if not tri_buf:
-            res_err = {"err": "\u043f\u0443\u0441\u0442\u0430\u044f \u0433\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u044f FBX"}
+            res_err = {"err": "пустая геометрия FBX"}
             _PEKAP_FBX_CACHE[key] = res_err
             return res_err
         res = {"floats": tri_buf, "groups": tri_groups, "is_head": tri_is_head, "pivots": bone_pivots, "count": len(tri_buf) // 8, "stride": 32, "tex_path": emb_tex_path, "vbo": None}
         _PEKAP_FBX_CACHE[key] = res
         return res
     except Exception as ex:
-        res_err = {"err": f"\u043e\u0448\u0438\u0431\u043a\u0430 FBX: {ex}"}
+        res_err = {"err": f"ошибка FBX: {ex}"}
         _PEKAP_FBX_CACHE[key] = res_err
         return res_err
 
@@ -735,30 +735,30 @@ def _fast_load_pm(path):
 from PySide6.QtCore import Qt, QTimer, QRectF, QPointF
 from PySide6.QtGui import QPainter, QColor, QPen, QPainterPath, QRadialGradient
 
-SAVE_STATE = r"D:\\\\PEKAP\\\\pekap_autosave.json"
+SAVE_STATE = r"D:\\PEKAP\\pekap_autosave.json"
 
 DEFAULT_RULES = [
-    ("Pedmir {w} {h}", "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0435\\u0442 \\u043c\\u0438\\u0440 \\u0440\\u0430\\u0437\\u043c\\u0435\\u0440\\u043e\\u043c {w} \\u043d\\u0430 {h}"),
-    ("Ped Chel", "\\u0435\\u0441\\u043b\\u0438 \\u043f\\u0438\\u0448\\u0435\\u0442\\u0441\\u044f \\u043f\\u043e\\u0441\\u043b\\u0435 Ped \\u0442\\u043e \\u0441\\u043e\\u0437\\u0434\\u0430\\u0435\\u0442 \\u043d\\u0430 \\u043a\\u0430\\u0440\\u0442\\u0443 \\u0447\\u0435\\u043b\\u043e\\u0432\\u0435\\u0447\\u043a\\u0430"),
-    ("Ped Chel [{x} {y}]", "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0435\\u0442 \\u043d\\u0430 \\u043a\\u0430\\u0440\\u0442\\u0443 \\u0447\\u0435\\u043b\\u043e\\u0432\\u0435\\u0447\\u043a\\u0430 \\u0432 \\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u0430\\u0445 [{x} {y}]"),
-    ("Ped Chel {n}", "\\u0421\\u043e\\u0437\\u0434\\u0430\\u0435\\u0442 \\u0432 Pedmir {n} \\u0447\\u0435\\u043b\\u043e\\u0432\\u0435\\u0447\\u043a\\u043e\\u0432"),
-    ("Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target}", "\\u0421\\u043e\\u0437\\u0434\\u0430\\u043d\\u0438\\u0435 ChelHP \\u0441\\u043e H{hp}P \\u043f\\u043e \\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u0430\\u043c [{x} {y}] \\u0438 \\u0443\\u0434\\u0430\\u043b\\u0435\\u043d\\u0438\\u0435 {target} \\u0447\\u0435\\u0440\\u0435\\u0437 ({sec}) \\u0441\\u0435\\u043a\\u0443\\u043d\\u0434"),
-    ("Ped ChelHP H{hp}P [{x} {y}]", "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043f\\u043e\\u043b\\u043e\\u0441\\u043a\\u0443 \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u044f \\u0441\\u043e \\u0437\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435\\u043c {hp} \\u0432 \\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u0430\\u0445 [{x} {y}]"),
-    ("Ped ChelHP H{hp}P", "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043f\\u043e\\u043b\\u043e\\u0441\\u043a\\u0443 \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u044f \\u0441\\u043e \\u0437\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435\\u043c {hp}"),
-    ("Dip ChelHP H{hp}P", "\\u0438\\u0437\\u043c\\u0435\\u043d\\u0438\\u0442\\u044c \\u043f\\u043e\\u043b\\u043e\\u0441\\u043a\\u0443 \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u044f \\u043d\\u0430 {hp} \\u0435\\u0434\\u0438\\u043d\\u0438\\u0446"),
-    ("Pid {name}", "\\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name}"),
-    ("print {text}", "\\u0432\\u044b\\u0432\\u0435\\u0441\\u0442\\u0438 \\u043d\\u0430 \\u044d\\u043a\\u0440\\u0430\\u043d {text}"),("Dip Dekped tusa {power} ({sec})", "\\u0442\\u0440\\u044f\\u0441\\u043a\\u0430 \\u0432\\u0441\\u0435\\u0433\\u043e \\u043e\\u043a\\u043d\\u0430 \\u043d\\u0430 \\u044d\\u043a\\u0440\\u0430\\u043d\\u0435 \\u043c\\u043e\\u0449\\u043d\\u043e\\u0441\\u0442\\u044c\\u044e {power} \\u0432 \\u0442\\u0435\\u0447\\u0435\\u043d\\u0438\\u0435 ({sec}) \\u0441\\u0435\\u043a\\u0443\\u043d\\u0434"),("Dip tusa {target} {power} ({sec})", "\\u0442\\u0440\\u044f\\u0441\\u043a\\u0430 \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u0430 {target} \\u043c\\u043e\\u0449\\u043d\\u043e\\u0441\\u0442\\u044c\\u044e {power} \\u0432 \\u0442\\u0435\\u0447\\u0435\\u043d\\u0438\\u0435 ({sec}) \\u0441\\u0435\\u043a\\u0443\\u043d\\u0434"),("Dip tusa {power} ({sec})", "\\u0442\\u0440\\u044f\\u0441\\u043a\\u0430 \\u043c\\u0438\\u0440\\u0430 \\u043c\\u043e\\u0449\\u043d\\u043e\\u0441\\u0442\\u044c\\u044e {power} \\u0432 \\u0442\\u0435\\u0447\\u0435\\u043d\\u0438\\u0435 ({sec}) \\u0441\\u0435\\u043a\\u0443\\u043d\\u0434")]
+    ("Pedmir {w} {h}", "\u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043c\u0438\u0440 \u0440\u0430\u0437\u043c\u0435\u0440\u043e\u043c {w} \u043d\u0430 {h}"),
+    ("Ped Chel", "\u0435\u0441\u043b\u0438 \u043f\u0438\u0448\u0435\u0442\u0441\u044f \u043f\u043e\u0441\u043b\u0435 Ped \u0442\u043e \u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0440\u0442\u0443 \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u0430"),
+    ("Ped Chel [{x} {y}]", "\u0441\u043e\u0437\u0434\u0430\u0435\u0442 \u043d\u0430 \u043a\u0430\u0440\u0442\u0443 \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u0430 \u0432 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u0445 [{x} {y}]"),
+    ("Ped Chel {n}", "\u0421\u043e\u0437\u0434\u0430\u0435\u0442 \u0432 Pedmir {n} \u0447\u0435\u043b\u043e\u0432\u0435\u0447\u043a\u043e\u0432"),
+    ("Ped ChelHP H{hp}P [{x} {y}] dipaut ({sec}) Pid {target}", "\u0421\u043e\u0437\u0434\u0430\u043d\u0438\u0435 ChelHP \u0441\u043e H{hp}P \u043f\u043e \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u043c [{x} {y}] \u0438 \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u0435 {target} \u0447\u0435\u0440\u0435\u0437 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),
+    ("Ped ChelHP H{hp}P [{x} {y}]", "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u0441\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\u043c {hp} \u0432 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u0430\u0445 [{x} {y}]"),
+    ("Ped ChelHP H{hp}P", "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u0441\u043e \u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435\u043c {hp}"),
+    ("Dip ChelHP H{hp}P", "\u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u043f\u043e\u043b\u043e\u0441\u043a\u0443 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f \u043d\u0430 {hp} \u0435\u0434\u0438\u043d\u0438\u0446"),
+    ("Pid {name}", "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}"),
+    ("print {text}", "\u0432\u044b\u0432\u0435\u0441\u0442\u0438 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d {text}"),("Dip Dekped tusa {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u0432\u0441\u0435\u0433\u043e \u043e\u043a\u043d\u0430 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d\u0435 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),("Dip tusa {target} {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 {target} \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434"),("Dip tusa {power} ({sec})", "\u0442\u0440\u044f\u0441\u043a\u0430 \u043c\u0438\u0440\u0430 \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u044c\u044e {power} \u0432 \u0442\u0435\u0447\u0435\u043d\u0438\u0435 ({sec}) \u0441\u0435\u043a\u0443\u043d\u0434")]
 
 class CherknutDialog(QDialog):
     def __init__(self, word, existing, on_done):
         super().__init__()
-        self.setWindowTitle(f"Cherknut \\u2014 \\u041d\\u0430\\u0440\\u0438\\u0441\\u0443\\u0439: {word}")
+        self.setWindowTitle(f"Cherknut \u2014 \u041d\u0430\u0440\u0438\u0441\u0443\u0439: {word}")
         self.setFixedSize(300, 350)
         self.setStyleSheet("background:#000;color:#fff;font-family:Consolas,monospace")
         self.strokes = [list(s) for s in existing] if existing else []
         self.cur = []
         lay = QVBoxLayout(self)
-        lay.addWidget(QLabel(f"\\u0420\\u0438\\u0441\\u0443\\u0439 \\u043c\\u044b\\u0448\\u043a\\u043e\\u0439 \\u0432\\u0438\\u0434 \\u0434\\u043b\\u044f \\xab{word}\\xbb:"))
+        lay.addWidget(QLabel(f"\u0420\u0438\u0441\u0443\u0439 \u043c\u044b\u0448\u043a\u043e\u0439 \u0432\u0438\u0434 \u0434\u043b\u044f \xab{word}\xbb:"))
         self.pad = QWidget(); self.pad.setFixedSize(276, 260)
         self.pad.paintEvent = self._paint_pad
         self.pad.mousePressEvent = self._mp
@@ -766,7 +766,7 @@ class CherknutDialog(QDialog):
         self.pad.mouseReleaseEvent = self._mr
         lay.addWidget(self.pad)
         row = QHBoxLayout()
-        b_clr = QPushButton("\\u041e\\u0447\\u0438\\u0441\\u0442\\u0438\\u0442\\u044c"); b_ok = QPushButton("\\u0421\\u043e\\u0445\\u0440\\u0430\\u043d\\u0438\\u0442\\u044c \\u0432\\u0438\\u0434")
+        b_clr = QPushButton("\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c"); b_ok = QPushButton("\u0421\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u044c \u0432\u0438\u0434")
         b_clr.setStyleSheet("background:#fff;color:#000;font-weight:bold;padding:5px")
         b_ok.setStyleSheet("background:#0088ff;color:#fff;font-weight:bold;padding:5px")
         row.addWidget(b_clr); row.addWidget(b_ok); lay.addLayout(row)
@@ -809,14 +809,14 @@ class ThreadLinker(QWidget):
         self._init_default_bots()
 
     def _init_default_bots(self):
-        base = ["\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "\\u043f\\u043e\\u043b\\u043e\\u0441\\u043a\\u0430 \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u044f", "\\u0437\\u043d\\u0430\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u044f", "\\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u044b [X Y]", "\\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "\\u0432\\u044b\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0442\\u0435\\u043a\\u0441\\u0442", "\\u0436\\u0434\\u0430\\u0442\\u044c \\u0432\\u0440\\u0435\\u043c\\u044f", "\\u0432\\u0440\\u0435\\u043c\\u0435\\u043d\\u043d\\u0430\\u044f \\u043f\\u0430\\u0443\\u0437\\u0430 \\u0432 \\u0441\\u0442\\u0440\\u043e\\u043a\\u0435", "\\u0441\\u043a\\u043e\\u043b\\u044c\\u043a\\u043e \\u0441\\u0435\\u043a\\u0443\\u043d\\u0434 \\u0436\\u0434\\u0430\\u0442\\u044c. \\u0432 \\u0441\\u043b\\u0443\\u0447\\u0430\\u0435 \\u0435\\u0441\\u043b\\u0438 \\u043f\\u043e\\u0441\\u043b\\u0435 dipaut", "Cherknut", "\\u0423\\u0441\\u043b\\u043e\\u0432\\u0438\\u0435: \\u043f\\u0438\\u0441\\u0430\\u0442\\u044c \\u0441\\u0442\\u0440\\u043e\\u0433\\u043e \\u0432 -...- \\u0438 \\u043f\\u0440\\u0438 \\u0441\\u0440\\u0430\\u0431\\u0430\\u0442\\u044b\\u0432\\u0430\\u043d\\u0438\\u0438 \\u0432\\u043d\\u0443\\u0442\\u0440\\u0438 \\u0432\\u044b\\u043f\\u043e\\u043b\\u043d\\u0438\\u0442\\u044c \\u0434\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0435 \\u043f\\u043e\\u0441\\u043b\\u0435 top top", "[SPAWN] \\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name} \\u0432 [{x} {y}]", "[DELETE] \\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name}", "[HP_SET] \\u0437\\u0430\\u0434\\u0430\\u0442\\u044c \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u0435 {hp} \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u0443 {name}", "[HP_ADD] \\u0438\\u0437\\u043c\\u0435\\u043d\\u0438\\u0442\\u044c \\u0437\\u0434\\u043e\\u0440\\u043e\\u0432\\u044c\\u0435 \\u043d\\u0430 {hp} \\u0443 {name}", "[MOVE] \\u0441\\u0434\\u0432\\u0438\\u043d\\u0443\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name} \\u043d\\u0430 [{x} {y}]", "[SIZE] \\u0438\\u0437\\u043c\\u0435\\u043d\\u0438\\u0442\\u044c \\u0440\\u0430\\u0437\\u043c\\u0435\\u0440 {name} \\u043d\\u0430 {n}"]
+        base = ["\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u043f\u043e\u043b\u043e\u0441\u043a\u0430 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f", "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435 \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u044f", "\u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b [X Y]", "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u0432\u044b\u0432\u0435\u0441\u0442\u0438 \u0442\u0435\u043a\u0441\u0442", "\u0436\u0434\u0430\u0442\u044c \u0432\u0440\u0435\u043c\u044f", "\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u0430\u044f \u043f\u0430\u0443\u0437\u0430 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435", "\u0441\u043a\u043e\u043b\u044c\u043a\u043e \u0441\u0435\u043a\u0443\u043d\u0434 \u0436\u0434\u0430\u0442\u044c. \u0432 \u0441\u043b\u0443\u0447\u0430\u0435 \u0435\u0441\u043b\u0438 \u043f\u043e\u0441\u043b\u0435 dipaut", "Cherknut", "\u0423\u0441\u043b\u043e\u0432\u0438\u0435: \u043f\u0438\u0441\u0430\u0442\u044c \u0441\u0442\u0440\u043e\u0433\u043e \u0432 -...- \u0438 \u043f\u0440\u0438 \u0441\u0440\u0430\u0431\u0430\u0442\u044b\u0432\u0430\u043d\u0438\u0438 \u0432\u043d\u0443\u0442\u0440\u0438 \u0432\u044b\u043f\u043e\u043b\u043d\u0438\u0442\u044c \u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043f\u043e\u0441\u043b\u0435 top top", "[SPAWN] \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u0432 [{x} {y}]", "[DELETE] \u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}", "[HP_SET] \u0437\u0430\u0434\u0430\u0442\u044c \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 {hp} \u043e\u0431\u044a\u0435\u043a\u0442\u0443 {name}", "[HP_ADD] \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0437\u0434\u043e\u0440\u043e\u0432\u044c\u0435 \u043d\u0430 {hp} \u0443 {name}", "[MOVE] \u0441\u0434\u0432\u0438\u043d\u0443\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u043d\u0430 [{x} {y}]", "[SIZE] \u0438\u0437\u043c\u0435\u043d\u0438\u0442\u044c \u0440\u0430\u0437\u043c\u0435\u0440 {name} \u043d\u0430 {n}"]
         x = 20.0
         for t in base:
             self.bot_nodes.append({"text": t, "x": x, "y": 240.0})
             x += max(95.0, len(t) * 8.5 + 24.0)
 
     def set_code_line(self, line):
-        toks = [t.strip() for t in re.findall(r"-[^-]+-|\\[[^\\]]+\\]|\\([^()]*\\([^()]*\\)[^()]*\\)|\\([^)]+\\)|\\S+", line.strip()) if t.strip()]
+        toks = [t.strip() for t in re.findall(r"-[^-]+-|\[[^\]]+\]|\([^()]*\([^()]*\)[^()]*\)|\([^)]+\)|\S+", line.strip()) if t.strip()]
         if not toks: return
         bx, by = self.mouse_world.x(), self.mouse_world.y()
         cur_x = bx
@@ -880,7 +880,7 @@ class ThreadLinker(QWidget):
                 _cy_p = int(round(_po_c["y"]))
                 _res_p = f"[{_cx_p} {_cy_p}]"
                 QApplication.clipboard().setText(_res_p)
-                self.logs = (self.logs + [f"F9 \\u2014 \\u0421\\u043a\\u043e\\u043f\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u043e PecPek: {_res_p}"])[-3:]
+                self.logs = (self.logs + [f"F9 \u2014 \u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e PecPek: {_res_p}"])[-3:]
                 self.update()
             return
         if e.key() in (Qt.Key_K, 1051) or e.nativeScanCode() == 37:
@@ -888,7 +888,7 @@ class ThreadLinker(QWidget):
             hs = getattr(self, "hover_seq", -1)
             hl = getattr(self, "hover_link", -1)
             if (0 <= hb < len(getattr(self, "blue_links", []))) or (0 <= hs < len(self.seq_links)) or (0 <= hl < len(self.links)):
-                pwd, ok = QInputDialog.getText(self, "\\u0417\\u0430\\u0449\\u0438\\u0442\\u0430 PEKAP", "\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c \\u0434\\u043b\\u044f \\u0443\\u0434\\u0430\\u043b\\u0435\\u043d\\u0438\\u044f \\u043d\\u0438\\u0442\\u0438:", QLineEdit.Password)
+                pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c \u0434\u043b\u044f \u0443\u0434\u0430\u043b\u0435\u043d\u0438\u044f \u043d\u0438\u0442\u0438:", QLineEdit.Password)
                 if not ok or pwd.strip() != "70010071":
                     return
                 self._push_undo()
@@ -924,12 +924,12 @@ class ThreadLinker(QWidget):
             else:
                 words_avail = [n["text"].strip() for n in self.top_nodes if n.get("text", "").strip().lower() not in ("ped", "kripek", "cherknut")]
                 if not words_avail: return
-                w_nm, ok_w = QInputDialog.getItem(self, "\\u0421\\u0438\\u043d\\u044f\\u044f \\u043d\\u0438\\u0442\\u043e\\u0447\\u043a\\u0430 (kripek)", "\\u0412\\u044b\\u0431\\u0435\\u0440\\u0438 \\u0441\\u043b\\u043e\\u0432\\u043e \\u0434\\u043b\\u044f \\u043f\\u0440\\u0438\\u0432\\u044f\\u0437\\u043a\\u0438 \\u0444\\u043e\\u0442\\u043e:", words_avail, 0, False)
+                w_nm, ok_w = QInputDialog.getItem(self, "\u0421\u0438\u043d\u044f\u044f \u043d\u0438\u0442\u043e\u0447\u043a\u0430 (kripek)", "\u0412\u044b\u0431\u0435\u0440\u0438 \u0441\u043b\u043e\u0432\u043e \u0434\u043b\u044f \u043f\u0440\u0438\u0432\u044f\u0437\u043a\u0438 \u0444\u043e\u0442\u043e:", words_avail, 0, False)
                 if not ok_w or not w_nm: return
                 word_node_idx = next((i for i, n in enumerate(self.top_nodes) if n["text"].strip() == w_nm), -1)
         w_nm = self.top_nodes[word_node_idx]["text"].strip()
         def_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pekbatch_vertical.png" if "batch" in w_nm.lower() else "pekstand_horizontal.png")
-        url_p, ok_p = QInputDialog.getText(self, f"\\u0424\\u043e\\u0442\\u043e \\u0434\\u043b\\u044f \\xab{w_nm}\\xbb", f"\\u0412\\u0441\\u0442\\u0430\\u0432\\u044c \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443 \\u043d\\u0430 \\u0444\\u043e\\u0442\\u043e \\u0438\\u043b\\u0438 \\u043f\\u0443\\u0442\\u044c \\u043a \\u0444\\u0430\\u0439\\u043b\\u0443 \\u0434\\u043b\\u044f \\xab{w_nm}\\xbb:", text=def_path)
+        url_p, ok_p = QInputDialog.getText(self, f"\u0424\u043e\u0442\u043e \u0434\u043b\u044f \xab{w_nm}\xbb", f"\u0412\u0441\u0442\u0430\u0432\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u043d\u0430 \u0444\u043e\u0442\u043e \u0438\u043b\u0438 \u043f\u0443\u0442\u044c \u043a \u0444\u0430\u0439\u043b\u0443 \u0434\u043b\u044f \xab{w_nm}\xbb:", text=def_path)
         if ok_p and url_p.strip():
             if not hasattr(self, "photo_links"): self.photo_links = {}
             self.photo_links[w_nm] = url_p.strip()
@@ -944,7 +944,7 @@ class ThreadLinker(QWidget):
         if j < 0 or j >= len(self.bot_nodes):
             return
         old_txt = self.bot_nodes[j]["text"]
-        new_txt, ok = QInputDialog.getText(self, "\\u0420\\u0435\\u0434\\u0430\\u043a\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435 \\u043a\\u043e\\u043c\\u0430\\u043d\\u0434\\u044b", "\\u0418\\u0437\\u043c\\u0435\\u043d\\u0438 \\u0442\\u0435\\u043a\\u0441\\u0442 \\u043d\\u0438\\u0436\\u043d\\u0435\\u0433\\u043e \\u043a\\u0432\\u0430\\u0434\\u0440\\u0430\\u0442\\u0438\\u043a\\u0430:", text=old_txt)
+        new_txt, ok = QInputDialog.getText(self, "\u0420\u0435\u0434\u0430\u043a\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u043e\u043f\u0438\u0441\u0430\u043d\u0438\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b", "\u0418\u0437\u043c\u0435\u043d\u0438 \u0442\u0435\u043a\u0441\u0442 \u043d\u0438\u0436\u043d\u0435\u0433\u043e \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0438\u043a\u0430:", text=old_txt)
         if ok and new_txt.strip() and new_txt.strip() != old_txt:
             self._push_undo()
             nt = new_txt.strip()
@@ -1000,7 +1000,7 @@ class ThreadLinker(QWidget):
                 if self._node_rect(n, True).contains(wp):
                     if any(i in g["top"] for g in self.groups): return
                     if any(lk[0] == i for lk in self.links):
-                        pwd, ok = QInputDialog.getText(self, "\\u0417\\u0430\\u0449\\u0438\\u0442\\u0430 PEKAP", "\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c:", QLineEdit.Password)
+                        pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c:", QLineEdit.Password)
                         if not ok or pwd.strip() != "70010071": return
                     self._push_undo()
                     _del_w = self.top_nodes[i]["text"].strip()
@@ -1016,7 +1016,7 @@ class ThreadLinker(QWidget):
                 if self._node_rect(n, False).contains(wp):
                     if any(j in g["bot"] for g in self.groups): return
                     if any(lk[1] == j for lk in self.links):
-                        pwd, ok = QInputDialog.getText(self, "\\u0417\\u0430\\u0449\\u0438\\u0442\\u0430 PEKAP", "\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c:", QLineEdit.Password)
+                        pwd, ok = QInputDialog.getText(self, "\u0417\u0430\u0449\u0438\u0442\u0430 PEKAP", "\u041f\u0430\u0440\u043e\u043b\u044c:", QLineEdit.Password)
                         if not ok or pwd.strip() != "70010071": return
                     self._push_undo(); self.bot_nodes.pop(j)
                     self.links = [(a, b - (1 if b > j else 0)) for a, b in self.links if b != j]
@@ -1240,7 +1240,7 @@ class ThreadLinker(QWidget):
                             p.drawPath(pth)
                     p.restore()
                     p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen); p.drawRect(QRectF(px + 66, py, 20, 20))
-                    p.setPen(QPen(QColor("#ffffff"), 1.5)); p.drawText(QRectF(px + 66, py, 20, 20), Qt.AlignCenter, "\\u270e"); p.setBrush(Qt.NoBrush)
+                    p.setPen(QPen(QColor("#ffffff"), 1.5)); p.drawText(QRectF(px + 66, py, 20, 20), Qt.AlignCenter, "\u270e"); p.setBrush(Qt.NoBrush)
                 w_orig = self.top_nodes[ti]["text"].strip()
                 if not is_b and bi < len(self.top_nodes) and "kripek" in self.top_nodes[bi]["text"].lower():
                     same_k = [k_i for k_i, (a_i, b_i, ib_i) in enumerate(getattr(self, "blue_links", [])) if not ib_i and b_i == bi]
@@ -1249,7 +1249,7 @@ class ThreadLinker(QWidget):
                     p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen)
                     p.drawRect(QRectF(bx_e, by_e, 22, 22))
                     p.setPen(QPen(QColor("#ffffff"), 1.5))
-                    p.drawText(QRectF(bx_e, by_e, 22, 22), Qt.AlignCenter, "\\u270e")
+                    p.drawText(QRectF(bx_e, by_e, 22, 22), Qt.AlignCenter, "\u270e")
                     p.setBrush(Qt.NoBrush)
                     img_u = getattr(self, "photo_links", {}).get(w_orig) or getattr(self, "photo_links", {}).get(w_orig.lower(), "")
                     if img_u:
@@ -1263,7 +1263,7 @@ class ThreadLinker(QWidget):
             n["text"] = n["text"].strip()
             p.setPen(QPen(QColor("#ffffff"), 3 if (self.sel_node == ("top", idx) or ("top", idx) in self.multi_sel) else 1))
             r = self._node_rect(n, True); p.drawRect(r); p.drawText(r, Qt.AlignCenter, n["text"])
-            is_spawn_obj = n.get("blue_pin") or any(self.top_nodes[a]["text"] == "Ped" and b == idx for a, b in self.seq_links) or any(ti == idx and "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442" in self.bot_nodes[bi]["text"].lower() for ti, bi in self.links if bi < len(self.bot_nodes))
+            is_spawn_obj = n.get("blue_pin") or any(self.top_nodes[a]["text"] == "Ped" and b == idx for a, b in self.seq_links) or any(ti == idx and "\u0441\u043e\u0437\u0434\u0430\u0442" in self.bot_nodes[bi]["text"].lower() for ti, bi in self.links if bi < len(self.bot_nodes))
             if is_spawn_obj:
                 p.setBrush(QColor("#0088ff")); p.setPen(Qt.NoPen); p.drawEllipse(QPointF(r.center().x(), r.top()), 4, 4); p.setBrush(Qt.NoBrush); p.setPen(QPen(QColor("#ffffff"), 1))
             if n.get("force_pin") or n["text"].startswith("(") or n["text"].startswith("[") or (not self.lookup_mem(n["text"]) and not any(lk[0] == idx for lk in self.links)):
@@ -1464,7 +1464,7 @@ class PekapBassGuitarListener:
                                 if min_v < 0.32:
                                     best_tau = cmndf.index(min_v, min_lag, max_lag)
                             if best_tau > 0:
-                                # \u041f\u0430\u0440\u0430\u0431\u043e\u043b\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0438\u043d\u0442\u0435\u0440\u043f\u043e\u043b\u044f\u0446\u0438\u044f \u043c\u0438\u043d\u0438\u043c\u0443\u043c\u0430 YIN \u0434\u043b\u044f \u0442\u043e\u0447\u043d\u043e\u0441\u0442\u0438 \u0434\u043e 0.2 \u0413\u0446
+                                # Параболическая интерполяция минимума YIN для точности до 0.2 Гц
                                 t_exact = float(best_tau)
                                 if min_lag < best_tau < max_lag - 1:
                                     y0, y1, y2 = cmndf[best_tau - 1], cmndf[best_tau], cmndf[best_tau + 1]
@@ -1531,7 +1531,7 @@ def _send_pekap_redstof_signal(cfg, turn_on=True, hex_color=""):
 class PekapWorld(QWidget):
     def __init__(self, code, rules_list):
         super().__init__()
-        self.setWindowTitle("PEKAP \\u2014 \\u0418\\u0413\\u0420\\u041e\\u0412\\u041e\\u0419 \\u041c\\u0418\\u0420")
+        self.setWindowTitle("PEKAP \u2014 \u0418\u0413\u0420\u041e\u0412\u041e\u0419 \u041c\u0418\u0420")
         self.resize(800, 500)
         self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True); self._hover_pos = QPointF(-999, -999)
         self.vars, self.objs, self.event_hooks, self.keys, self.logs, self.shake_t, self.shake_p, self.start_time, self.timeline, self.print_q = {}, {}, [], set(), [], 0, 0.0, time.monotonic(), [], []
@@ -1557,7 +1557,11 @@ class PekapWorld(QWidget):
                 else:
                     buf2.append(s_ln)
                 continue
-            m_op2 = re.match(r"^(_[^_\\s][^_]*_)(?:\\s*=\\s*(.*))?$", s_ln)
+            m_op2 = re.match(r"^(_[^_\s][^_]*_|[A-Za-zА-Яа-я][A-Za-zА-Яа-я0-9_]*)(?:\s*=\s*(.*))?$", s_ln)
+            if m_op2 and m_op2.group(2) is not None and not m_op2.group(1).startswith("_"):
+                rhs_chk = m_op2.group(2).strip()
+                if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Vamz|Seksha|pska|Kropid|Hamal|Reped|fbx)\b", rhs_chk, re.I):
+                    m_op2 = None
             if m_op2:
                 mk2 = m_op2.group(1).strip()
                 t2 = (m_op2.group(2) or "").strip()
@@ -1567,23 +1571,22 @@ class PekapWorld(QWidget):
                     in_mac2 = mk2; buf2 = []
                 continue
             clean_lines.append(ln)
-        res = "\
-".join(clean_lines)
+        res = "\n".join(clean_lines)
         for _ in range(2):
             changed = False
             for mk, mv in sorted(macros.items(), key=lambda x: len(x[0]), reverse=True):
-                pat_m = re.compile(rf"(?:(?:Ped|Dip)\\s+)?{re.escape(mk)}(?:/\\d+)?(?:\\s+\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\])?", re.I)
+                pat_m = re.compile(rf"(?:(?:Ped|Dip)\s+)?{re.escape(mk)}(?:/\d+)?(?:\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\])?", re.I)
                 if pat_m.search(res):
                     def _rep_mac2(m_call, body_tpl=mv):
                         out_b = body_tpl
                         if m_call.group(1) and m_call.group(2):
-                            out_b = re.sub(r"\\[\\s*ip\\s+an\\s*\\]", f"[{m_call.group(1)} {m_call.group(2)}]", out_b, flags=re.I)
+                            out_b = re.sub(r"\[\s*ip\s+an\s*\]", f"[{m_call.group(1)} {m_call.group(2)}]", out_b, flags=re.I)
                         return out_b
                     res = pat_m.sub(_rep_mac2, res)
                     changed = True
             if not changed:
                 break
-        # \\u0420\\u0430\\u0437\\u0432\\u043e\\u0440\\u0430\\u0447\\u0438\\u0432\\u0430\\u0435\\u043c \\u043c\\u043d\\u043e\\u0433\\u043e\\u0441\\u0442\\u0440\\u043e\\u0447\\u043d\\u044b\\u0435 \\u0446\\u0438\\u043a\\u043b\\u044b: Reped ... Reped N (\\u0438\\u043b\\u0438 \\u0431\\u0435\\u0441\\u043a\\u043e\\u043d\\u0435\\u0447\\u043d\\u044b\\u0439 Reped)
+        # \u0420\u0430\u0437\u0432\u043e\u0440\u0430\u0447\u0438\u0432\u0430\u0435\u043c \u043c\u043d\u043e\u0433\u043e\u0441\u0442\u0440\u043e\u0447\u043d\u044b\u0435 \u0446\u0438\u043a\u043b\u044b: Reped ... Reped N (\u0438\u043b\u0438 \u0431\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 Reped)
         out_rep = []
         in_blk = False
         blk_lines = []
@@ -1594,7 +1597,7 @@ class PekapWorld(QWidget):
                 blk_lines = []
                 continue
             if in_blk:
-                m_end_r = re.match(r"^Reped(?:\\s+(\\d+))?$", st_r, re.I)
+                m_end_r = re.match(r"^Reped(?:\s+(\d+))?$", st_r, re.I)
                 if m_end_r:
                     in_blk = False
                     cnt_r = int(m_end_r.group(1)) if m_end_r.group(1) else 0
@@ -1607,8 +1610,7 @@ class PekapWorld(QWidget):
             out_rep.append(l_r)
         if in_blk and blk_lines:
             out_rep.extend(blk_lines)
-        return "\
-".join(out_rep)
+        return "\n".join(out_rep)
 
     def live_reload_2d(self, code, rules_list):
         saved_players = {
@@ -1644,7 +1646,7 @@ class PekapWorld(QWidget):
         cur_room = None
         cur_lines = []
         for ln in code.splitlines():
-            m_rm = re.match(r"^\\s*Psianuna\\s*\\(\\s*([^)]+?)\\s*\\)(.*)$", ln.strip(), re.I)
+            m_rm = re.match(r"^\s*Psianuna\s*\(\s*([^)]+?)\s*\)(.*)$", ln.strip(), re.I)
             if m_rm:
                 if cur_room is not None:
                     self.rooms[cur_room.lower()] = (cur_room, cur_lines)
@@ -1670,7 +1672,7 @@ class PekapWorld(QWidget):
     def enter_room(self, room_name):
         rk = room_name.strip().strip("()").strip().lower()
         if rk not in self.rooms:
-            self.logs = (self.logs + [f"\\u041a\\u043e\\u043c\\u043d\\u0430\\u0442\\u0430 ({room_name}) \\u043d\\u0435 \\u043d\\u0430\\u0439\\u0434\\u0435\\u043d\\u0430!"])[-3:]
+            self.logs = (self.logs + [f"\u041a\u043e\u043c\u043d\u0430\u0442\u0430 ({room_name}) \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u0430!"])[-3:]
             return
         orig_nm, r_lines = self.rooms[rk]
         self.current_room = orig_nm
@@ -1706,13 +1708,13 @@ class PekapWorld(QWidget):
                 o, p = tok.split(".", 1)
                 return str(self.objs.get(o, {}).get(p, 0))
             return str(self.vars.get(tok, tok))
-        clean = re.sub(r"[A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_.]*(?:/\\d+)?", repl, str(expr))
+        clean = re.sub(r"[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_.]*(?:/\d+)?", repl, str(expr))
         try: return float(eval(clean, {"__builtins__": None}, {}))
         except Exception: return 0.0
 
     def match_user_rule(self, line):
         for pat, desc in sorted(self.rules_list, key=lambda x: len(x[0]), reverse=True):
-            rx = "^" + re.sub(r"\\{(\\w+)\\}", lambda m: f"(?P<{m.group(1)}>[^\\\\s\\\\]]+)", re.escape(pat.strip()).replace(r"\\{", "{").replace(r"\\}", "}")).replace(r"\\ ", r"\\s+") + "$"
+            rx = "^" + re.sub(r"\{(\w+)\}", lambda m: f"(?P<{m.group(1)}>[^\\s\\]]+)", re.escape(pat.strip()).replace(r"\{", "{").replace(r"\}", "}")).replace(r"\ ", r"\s+") + "$"
             try:
                 try: m = re.match(rx, line.strip(), re.I)
                 except Exception: continue
@@ -1747,7 +1749,7 @@ class PekapWorld(QWidget):
     def _apply_jbou_str(self, obj, raw_jb):
         s_jb = self._eval_lovilof(str(raw_jb).strip())
         cur_x, cur_y = float(obj.get("x", 0.0)), float(obj.get("y", 0.0))
-        brackets = re.findall(r"\\[ *([^\\]]+?) *\\]", s_jb)
+        brackets = re.findall(r"\[ *([^\]]+?) *\]", s_jb)
         if brackets:
             tx_j = None
             ty_j = None
@@ -1823,37 +1825,37 @@ class PekapWorld(QWidget):
                 return str(int(round(val)))
             return tl
         def _rep_br(m):
-            inner = re.sub(r"\\s*->\\s*", "->", re.sub(r"\\s*\\^\\s*", "^", m.group(1).strip()))
+            inner = re.sub(r"\s*->\s*", "->", re.sub(r"\s*\^\s*", "^", m.group(1).strip()))
             if inner.lower().startswith("ip "):
                 return "[ip " + _pick_tok(inner[3:]) + "]"
             if inner.lower().endswith(" an"):
                 return "[" + _pick_tok(inner[:-3]) + " an]"
             toks = [x for x in re.split(r" +", inner) if x]
             return "[" + " ".join(_pick_tok(t) for t in toks if _pick_tok(t)) + "]"
-        res = re.sub(r"Lovilof *\\[ *([^\\]]+?) *\\]", _rep_br, txt, flags=re.I)
-        res = re.sub(r"Lovilof +(#[0-9A-Fa-f]{3,8}(?: *\\^ *#[0-9A-Fa-f]{3,8})+)", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), res, flags=re.I)
-        res = re.sub(r"Lovilof +(-?[0-9.]+(?: *\\^ *-?[0-9.]+)+|-?[0-9.]+ *-> *-?[0-9.]+)", lambda m: _pick_tok(m.group(1)), res, flags=re.I)
+        res = re.sub(r"Lovilof *\[ *([^\]]+?) *\]", _rep_br, txt, flags=re.I)
+        res = re.sub(r"Lovilof +(#[0-9A-Fa-f]{3,8}(?: *\^ *#[0-9A-Fa-f]{3,8})+)", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), res, flags=re.I)
+        res = re.sub(r"Lovilof +(-?[0-9.]+(?: *\^ *-?[0-9.]+)+|-?[0-9.]+ *-> *-?[0-9.]+)", lambda m: _pick_tok(m.group(1)), res, flags=re.I)
         return res
 
     def _handle_reped_line(self, line):
         s = line.strip()
         if not s or s.startswith("//") or s.lower().startswith("pska"):
             return False
-        m_tail = re.search(r"\\bReped(?:\\s+(\\d+))?(?:\\s*\\(\\s*([0-9.]+)\\s*\\))?\\s*$", s, re.I)
+        m_tail = re.search(r"\bReped(?:\s+(\d+))?(?:\s*\(\s*([0-9.]+)\s*\))?\s*$", s, re.I)
         if not m_tail:
             return False
-        # \\u0415\\u0441\\u043b\\u0438 \\u0432 \\u0441\\u0442\\u0440\\u043e\\u043a\\u0435 \\u0442\\u043e\\u043b\\u044c\\u043a\\u043e \\u043e\\u0434\\u043d\\u043e \\u0441\\u043b\\u043e\\u0432\\u043e "Reped" \\u0431\\u0435\\u0437 \\u0442\\u0435\\u043b\\u0430 \\u2014 \\u043d\\u0435 \\u0446\\u0438\\u043a\\u043b
+        # \u0415\u0441\u043b\u0438 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435 \u0442\u043e\u043b\u044c\u043a\u043e \u043e\u0434\u043d\u043e \u0441\u043b\u043e\u0432\u043e "Reped" \u0431\u0435\u0437 \u0442\u0435\u043b\u0430 \u2014 \u043d\u0435 \u0446\u0438\u043a\u043b
         if m_tail.start() == 0:
             return False
-        cnt = int(m_tail.group(1)) if m_tail.group(1) is not None else -1  # -1 = \\u0431\\u0435\\u0441\\u043a\\u043e\\u043d\\u0435\\u0447\\u043d\\u044b\\u0439 \\u0446\\u0438\\u043a\\u043b
+        cnt = int(m_tail.group(1)) if m_tail.group(1) is not None else -1  # -1 = \u0431\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 \u0446\u0438\u043a\u043b
         before = s[:m_tail.start()].strip()
         prefix = ""
-        m_open = re.search(r"\\bReped\\b", before, re.I)
+        m_open = re.search(r"\bReped\b", before, re.I)
         if m_open:
             prefix = before[:m_open.start()].strip()
             body = before[m_open.end():].strip()
         else:
-            m_ped = re.search(r"\\bPed\\b", before)
+            m_ped = re.search(r"\bPed\b", before)
             if m_ped:
                 prefix = before[:m_ped.start()].strip()
                 body = before[m_ped.start():].strip()
@@ -1864,17 +1866,17 @@ class PekapWorld(QWidget):
         if prefix:
             self.schedule_line(prefix)
 
-        # \\u0412\\u044b\\u0447\\u0438\\u0441\\u043b\\u044f\\u0435\\u043c \\u0434\\u043b\\u0438\\u0442\\u0435\\u043b\\u044c\\u043d\\u043e\\u0441\\u0442\\u044c \\u043e\\u0434\\u043d\\u043e\\u0439 \\u0438\\u0442\\u0435\\u0440\\u0430\\u0446\\u0438\\u0438 \\u0446\\u0438\\u043a\\u043b\\u0430 (\\u0441\\u0443\\u043c\\u043c\\u0430 dipaut / Seksha \\u0432\\u043d\\u0443\\u0442\\u0440\\u0438 body, \\u043c\\u0438\\u043d\\u0438\\u043c\\u0443\\u043c 0.05 \\u0441\\u0435\\u043a)
+        # \u0412\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u043c \u0434\u043b\u0438\u0442\u0435\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043e\u0434\u043d\u043e\u0439 \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0438 \u0446\u0438\u043a\u043b\u0430 (\u0441\u0443\u043c\u043c\u0430 dipaut / Seksha \u0432\u043d\u0443\u0442\u0440\u0438 body, \u043c\u0438\u043d\u0438\u043c\u0443\u043c 0.05 \u0441\u0435\u043a)
         step_dur = 0.0
-        for m_d in re.finditer(r"\\b(?:dipaut|seksha)\\s*\\(\\s*([0-9]+(?:[.,][0-9]+)?)\\s*\\)", body, re.I):
+        for m_d in re.finditer(r"\b(?:dipaut|seksha)\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)", body, re.I):
             step_dur += float(m_d.group(1).replace(",", "."))
         if m_tail.lastindex and m_tail.lastindex >= 2 and m_tail.group(2) is not None:
             step_dur = float(m_tail.group(2))
         elif step_dur <= 0.01:
             step_dur = 0.15
 
-        # \\u041e\\u0447\\u0438\\u0449\\u0430\\u0435\\u043c \\u0445\\u0432\\u043e\\u0441\\u0442\\u043e\\u0432\\u043e\\u0439 dipaut \\u0438\\u0437 \\u0441\\u0430\\u043c\\u043e\\u0433\\u043e \\u0442\\u0435\\u043b\\u0430 \\u0438\\u0442\\u0435\\u0440\\u0430\\u0446\\u0438\\u0438, \\u0447\\u0442\\u043e\\u0431\\u044b \\u043d\\u0435 \\u043f\\u043b\\u043e\\u0434\\u0438\\u0442\\u044c \\u043f\\u0443\\u0441\\u0442\\u044b\\u0435 \\u043f\\u0430\\u0443\\u0437\\u044b
-        body_clean = re.sub(r"\\s*\\b(?:dipaut|seksha)\\s*\\(\\s*[0-9]+(?:[.,][0-9]+)?\\s*\\)\\s*$", "", body, flags=re.I).strip()
+        # \u041e\u0447\u0438\u0449\u0430\u0435\u043c \u0445\u0432\u043e\u0441\u0442\u043e\u0432\u043e\u0439 dipaut \u0438\u0437 \u0441\u0430\u043c\u043e\u0433\u043e \u0442\u0435\u043b\u0430 \u0438\u0442\u0435\u0440\u0430\u0446\u0438\u0438, \u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043f\u043b\u043e\u0434\u0438\u0442\u044c \u043f\u0443\u0441\u0442\u044b\u0435 \u043f\u0430\u0443\u0437\u044b
+        body_clean = re.sub(r"\s*\b(?:dipaut|seksha)\s*\(\s*[0-9]+(?:[.,][0-9]+)?\s*\)\s*$", "", body, flags=re.I).strip()
         if not body_clean:
             return True
 
@@ -1891,7 +1893,7 @@ class PekapWorld(QWidget):
                 else:
                     self.timeline.append([now_t + delay_i, f"__REPED_SPAWN__ {body_clean}", delay_i])
         else:
-            # \\u0411\\u0435\\u0441\\u043a\\u043e\\u043d\\u0435\\u0447\\u043d\\u044b\\u0439 \\u0446\\u0438\\u043a\\u043b Reped (\\u043f\\u043b\\u0430\\u043d\\u0438\\u0440\\u0443\\u0435\\u043c \\u0441\\u043b\\u0435\\u0434\\u0443\\u044e\\u0449\\u0438\\u0439 \\u0432\\u0438\\u0442\\u043e\\u043a \\u0447\\u0435\\u0440\\u0435\\u0437 step_dur)
+            # \u0411\u0435\u0441\u043a\u043e\u043d\u0435\u0447\u043d\u044b\u0439 \u0446\u0438\u043a\u043b Reped (\u043f\u043b\u0430\u043d\u0438\u0440\u0443\u0435\u043c \u0441\u043b\u0435\u0434\u0443\u044e\u0449\u0438\u0439 \u0432\u0438\u0442\u043e\u043a \u0447\u0435\u0440\u0435\u0437 step_dur)
             self.schedule_line(body_clean)
             self.timeline.append([time.monotonic() + step_dur, f"{body_clean} dipaut ({step_dur}) Reped", step_dur])
         return True
@@ -1916,12 +1918,12 @@ class PekapWorld(QWidget):
                 self._pending_rched_col = _m_cl_in.group(1).strip() if _m_cl_in else ""
                 _m_im_in = re.search(r"(?:kripek|kriped) *: *\"([^\"]+)\"|(?:kripek|kriped) *\"([^\"]+)\"", _in_rc, re.I)
                 self._pending_rched_img = (_m_im_in.group(1) or _m_im_in.group(2) or "").strip() if _m_im_in else ""
-        _mp_s = re.search(r"\\bPaslop\\s*[\\{\\(]?\\s*(-?[0-9]+)\\s*[\\}\\)]?", line, re.I)
+        _mp_s = re.search(r"\bPaslop\s*[\{\(]?\s*(-?[0-9]+)\s*[\}\)]?", line, re.I)
         self._sched_paslop = int(_mp_s.group(1)) if _mp_s else None
-        _m_tag = re.search(r"\\b((?:pekstand|pekbatch|bis|chel)/\\d+)\\b", line, re.I)
+        _m_tag = re.search(r"\b((?:pekstand|pekbatch|bis|chel)/\d+)\b", line, re.I)
         if _m_tag: self._cur_obj_tag = _m_tag.group(1).lower()
-        cl = re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\\b).*$", "", line).strip() if ("peregrand" in line.lower() or "hamal" in line.lower() or "pektin" in line.lower() or "magpedy" in line.lower() or "pska" in line.lower() or "kropid" in line.lower() or "kripek" in line.lower() or "magpedy" in line.lower() or "bis/" in line.lower() or "recpek" in line.lower() or "recpek/" in line.lower() or "pecpek/" in line.lower() or "pid " in line.lower() or "chel_" in line.lower()) else re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\\b).*$", "", line).strip()
-        cl = re.sub(r"(RChed *[0-9.]+) *\\([^)]*\\)", r"\\1", cl, flags=re.I)
+        cl = re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\b).*$", "", line).strip() if ("peregrand" in line.lower() or "hamal" in line.lower() or "pektin" in line.lower() or "magpedy" in line.lower() or "pska" in line.lower() or "kropid" in line.lower() or "kripek" in line.lower() or "magpedy" in line.lower() or "bis/" in line.lower() or "recpek" in line.lower() or "recpek/" in line.lower() or "pecpek/" in line.lower() or "pid " in line.lower() or "chel_" in line.lower()) else re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\b).*$", "", line).strip()
+        cl = re.sub(r"(RChed *[0-9.]+) *\([^)]*\)", r"\1", cl, flags=re.I)
         if not cl or cl.startswith("//"): return
         if "rched" in line.lower() and not line.lower().strip().startswith("pska"):
             _m_rc_g = re.search(r"RChed *([0-9.]+)", line, re.I)
@@ -1930,31 +1932,50 @@ class PekapWorld(QWidget):
                 self._pending_rched = 0 if _rv_g <= 0 else (max(6, int(_rv_g * 40)) if _rv_g < 3.0 else int(_rv_g))
                 _m_rimg_g = re.search(r"RChed *[0-9.]+ *(?:kripek|kriped) *: *\"([^\"]+)\"|RChed *[0-9.]+ *(?:kripek|kriped) *\"([^\"]+)\"", line, re.I)
                 self._pending_rched_img = (_m_rimg_g.group(1) or _m_rimg_g.group(2) or "").strip() if _m_rimg_g else ""
-                _m_rcol_g = re.search(r"RChed *[0-9.]+[^\\
+                _m_rcol_g = re.search(r"RChed *[0-9.]+[^\
 ]*?sPektr *(#[0-9A-Fa-f]{3,8})", line, re.I)
                 self._pending_rched_col = _m_rcol_g.group(1).strip() if _m_rcol_g else ""
-        if "speklo" in cl.lower() and re.match(r"^(?:Ped\\s+)?(bis(?:/\\d+)?)", cl, re.I):
-            _tg_sb = re.match(r"^(?:Ped\\s+)?(bis(?:/\\d+)?)", cl, re.I).group(1).lower()
+        if "speklo" in cl.lower() and re.match(r"^(?:Ped\s+)?(bis(?:/\d+)?)", cl, re.I):
+            _tg_sb = re.match(r"^(?:Ped\s+)?(bis(?:/\d+)?)", cl, re.I).group(1).lower()
             _vl_sb = re.search(r"speklo *([0-9.]+)", cl, re.I)
             if _vl_sb:
                 if not hasattr(self, "_tag_alphas"): self._tag_alphas = {}
                 self._tag_alphas[_tg_sb] = max(0.0, min(1.0, float(_vl_sb.group(1)) / 100.0))
-        if re.match(r"^(?:(?:Dip|Pid)\\s+)?P(?:id|ed)mir$", cl, re.I):
+        m_pachka_cmd = re.match(r'^(?:Dip\s+|Ped\s+)?Pachka\s+"([^"]+)"\s*$', cl, re.I)
+        if m_pachka_cmd:
+            import subprocess as _sp_pc
+            _cmd_pc = m_pachka_cmd.group(1).strip()
+            for _vk, _vv in self.vars.items():
+                _cmd_pc = _cmd_pc.replace("{" + _vk + "}", str(_vv))
+            _cands = [
+                _cmd_pc,
+                os.path.join(os.path.dirname(os.path.abspath(__file__)), _cmd_pc),
+                os.path.join(os.path.expanduser("~"), "Desktop", _cmd_pc),
+                os.path.join(r"D:\PEKAP", _cmd_pc),
+            ]
+            _hit_path = next((p for p in _cands if os.path.exists(p)), None)
+            if _hit_path:
+                os.startfile(_hit_path)
+            else:
+                _sp_pc.Popen(_cmd_pc, shell=True)
+            self.fire_hooks(cl); return
+
+        if re.match(r"^(?:(?:Dip|Pid)\s+)?P(?:id|ed)mir$", cl, re.I):
             self.close()
             return
-        m_go_rm = re.match(r"^(?:Dip\\s+)?Psianuna\\s*\\(\\s*([^)]+?)\\s*\\)$", cl, re.I)
+        m_go_rm = re.match(r"^(?:Dip\s+)?Psianuna\s*\(\s*([^)]+?)\s*\)$", cl, re.I)
         if m_go_rm:
             self.enter_room(m_go_rm.group(1))
             return
         pass
-        if cl.startswith("Ped ") and re.search(r"\\s+Dip\\b[\\s\\S]*?\\bHamal\\b", cl, re.I) and "pska " not in cl.lower() and "dipaut" not in cl.lower() and "seksha" not in cl.lower():
-            _m_split = re.search(r"\\s+(Dip\\b[\\s\\S]*?\\bHamal\\b.*)$", cl, re.I)
+        if cl.startswith("Ped ") and re.search(r"\s+Dip\b[\s\S]*?\bHamal\b", cl, re.I) and "pska " not in cl.lower() and "dipaut" not in cl.lower() and "seksha" not in cl.lower():
+            _m_split = re.search(r"\s+(Dip\b[\s\S]*?\bHamal\b.*)$", cl, re.I)
             if _m_split:
                 _ped_part = cl[:_m_split.start()].strip()
                 _m_tail_rc = re.search(r"(RChed *[0-9.]+(?: *(?:kripek|kriped) *: *\"[^\"]+\"| *(?:kripek|kriped) *\"[^\"]+\")?)", cl, re.I)
                 if _m_tail_rc: _ped_part = _ped_part + " " + _m_tail_rc.group(1)
                 _ham_part = _m_split.group(1).strip()
-                _m_t_sp = re.search(r"\\b((?:bis|pekstand|pekbatch)/\\d+)\\b", _ped_part, re.I)
+                _m_t_sp = re.search(r"\b((?:bis|pekstand|pekbatch)/\d+)\b", _ped_part, re.I)
                 self.run_line(_ped_part)
                 if _m_t_sp and self.objs:
                     list(self.objs.values())[-1]["tag"] = _m_t_sp.group(1).lower()
@@ -1967,23 +1988,23 @@ class PekapWorld(QWidget):
                         pass
                 self.schedule_line(_ham_part)
                 return
-        m_ham = re.search(r"(?:\\bDip\\b[\\s\\S]*?)?Hamal\\s*\\(([^()]*\\([^()]*\\)[^()]*)\\)", cl, re.I)
+        m_ham = re.search(r"(?:\bDip\b[\s\S]*?)?Hamal\s*\(([^()]*\([^()]*\)[^()]*)\)", cl, re.I)
         if m_ham and "pska " not in cl.lower() and "dipaut" not in cl.lower():
             inner_h = m_ham.group(1).strip()
             cl_rest_h = (cl[:m_ham.start()] + " " + cl[m_ham.end():]).strip()
             if cl_rest_h:
-                cl_rest_h = re.sub(r"\\bDip\\s*$", "", cl_rest_h, flags=re.I).strip()
+                cl_rest_h = re.sub(r"\bDip\s*$", "", cl_rest_h, flags=re.I).strip()
                 _tw_s = inner_h.split()[0].lower() if inner_h else ""
                 if "/" in _tw_s: self._cur_obj_tag = _tw_s
                 if cl_rest_h: self.run_line(cl_rest_h)
                 if "/" in _tw_s and self.objs:
                     list(self.objs.values())[-1]["tag"] = _tw_s
-            m_dur_h = re.search(r"\\(([0-9]+(?:[.,][0-9]+)?)\\)\\s*$", inner_h)
+            m_dur_h = re.search(r"\(([0-9]+(?:[.,][0-9]+)?)\)\s*$", inner_h)
             dur_s = float(m_dur_h.group(1).replace(",", ".")) if m_dur_h else 2.0
             body_h = inner_h[:m_dur_h.start()].strip() if m_dur_h else inner_h
             if not hasattr(self, "hamal_anims"): self.hamal_anims = []
             now_h = time.monotonic()
-            m_hstep = re.search(r"\\b(perdia|vpekrid)\\s+([0-9.]+)", body_h, re.I)
+            m_hstep = re.search(r"\b(perdia|vpekrid)\s+([0-9.]+)", body_h, re.I)
             if m_hstep and "chel" in self.objs:
                 pl_h = self.objs["chel"]
                 dir_s = 1.0 if m_hstep.group(1).lower() == "perdia" else -1.0
@@ -1992,21 +2013,21 @@ class PekapWorld(QWidget):
                 pl_h["vx"] = dir_s * (dist_s / frames_s) * 2.2
                 pl_h["_slide_decay"] = 0.89 if dur_s <= 0.5 else 0.94
                 return
-            m_hbmk = re.search(r"Bomkl\\s+([0-9.]+)", body_h, re.I)
+            m_hbmk = re.search(r"Bomkl\s+([0-9.]+)", body_h, re.I)
             if m_hbmk:
                 st_v = float(self.vars.get("Bomkl", 5.0))
                 en_v = float(m_hbmk.group(1))
                 self.vars["Bomkl"] = st_v
                 self.hamal_anims = [h for h in self.hamal_anims if h.get("kind") != "bomkl"]
                 self.hamal_anims.append({"kind": "bomkl", "t0": now_h, "dur": max(0.05, dur_s), "v0": st_v, "v1": en_v})
-                _m_jb = re.search(r"\\bjbou\\s+([+-]?[0-9.]+)", cl, re.I)
+                _m_jb = re.search(r"\bjbou\s+([+-]?[0-9.]+)", cl, re.I)
                 if _m_jb and self.objs:
                     list(self.objs.values())[-1]["jbou"] = float(_m_jb.group(1))
-                _m_psl = re.search(r"\\bPaslop\\s*[\\{\\(]?\\s*([+-]?\\d+)\\s*[\\}\\)?]?", line, re.I)
+                _m_psl = re.search(r"\bPaslop\s*[\{\(]?\s*([+-]?\d+)\s*[\}\)?]?", line, re.I)
                 if _m_psl and self.objs:
                     list(self.objs.values())[-1]["paslop"] = int(_m_psl.group(1))
                 self.fire_hooks(cl); return
-            m_hkrowa = re.match(r"^(\\S+)\\s+krowa\\s+\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\]$", body_h, re.I)
+            m_hkrowa = re.match(r"^(\S+)\s+krowa\s+\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]$", body_h, re.I)
             if m_hkrowa:
                 _t_hk = m_hkrowa.group(1).strip().lower()
                 _dx1_k, _dy1_k = float(m_hkrowa.group(2)), float(m_hkrowa.group(3))
@@ -2019,13 +2040,13 @@ class PekapWorld(QWidget):
             tgt_w = body_h.split()[0].lower()
             for ok_h, ob_h in self.objs.items():
                 if ob_h.get("tag", "").lower() == tgt_w or (tgt_w.startswith("recpek") and ob_h.get("tag", "").lower() == tgt_w) or ("/" not in tgt_w and tgt_w == "recpek" and ob_h.get("pkind") == "pecpek") or ("/" not in tgt_w and tgt_w in ok_h.lower()):
-                    _body_no_xy = re.sub(r"\\[[^\\]]*\\]", "", body_h)
-                    m_sc_h = re.search(r"\\bDipant\\s+([0-9.]+)(?!\\s*(?:ip|an|dt))", _body_no_xy, re.I)
+                    _body_no_xy = re.sub(r"\[[^\]]*\]", "", body_h)
+                    m_sc_h = re.search(r"\bDipant\s+([0-9.]+)(?!\s*(?:ip|an|dt))", _body_no_xy, re.I)
                     sc_f = float(m_sc_h.group(1)) if m_sc_h else 1.0
-                    m_ip_h = re.search(r"\\bip\\s+([0-9.]+)", _body_no_xy, re.I)
-                    m_an_h = re.search(r"\\ban\\s+([0-9.]+)", _body_no_xy, re.I)
-                    m_dt_h = re.search(r"\\bdt\\s+(-?[0-9.]+)", body_h, re.I)
-                    m_xy_h = re.search(r"\\[\\s*(ip|-?[0-9.]+)\\s+(an|-?[0-9.]+)\\s*\\]", body_h, re.I)
+                    m_ip_h = re.search(r"\bip\s+([0-9.]+)", _body_no_xy, re.I)
+                    m_an_h = re.search(r"\ban\s+([0-9.]+)", _body_no_xy, re.I)
+                    m_dt_h = re.search(r"\bdt\s+(-?[0-9.]+)", body_h, re.I)
+                    m_xy_h = re.search(r"\[\s*(ip|-?[0-9.]+)\s+(an|-?[0-9.]+)\s*\]", body_h, re.I)
                     _bw0 = ob_h.setdefault("_base_w", ob_h["w"])
                     _bh0 = ob_h.setdefault("_base_h", ob_h["h"])
                     w1 = (float(m_ip_h.group(1)) if m_ip_h else _bw0) * sc_f
@@ -2045,7 +2066,7 @@ class PekapWorld(QWidget):
                         self.hamal_anims.append({"kind": "grand", "obj": ob_h, "t0": now_h, "dur": max(0.05, dur_s), "ox0": float(ob_h.get("_grand_ox", 100.0)), "ox1": x1, "oy0": float(ob_h.get("_grand_oy", -110.0)), "oy1": y1})
                         self.update()
                         return
-                    _m_spk_h = re.search(r"\\bspeklo\\s+([0-9.]+)%?", _body_no_xy, re.I)
+                    _m_spk_h = re.search(r"\bspeklo\s+([0-9.]+)%?", _body_no_xy, re.I)
                     _al1 = max(0.0, min(1.0, float(_m_spk_h.group(1)) / 100.0)) if _m_spk_h else float(ob_h.get("alpha", 1.0))
                     self.hamal_anims.append({
                         "kind": "obj", "obj": ob_h, "t0": now_h, "dur": max(0.05, dur_s),
@@ -2054,12 +2075,12 @@ class PekapWorld(QWidget):
                         "x0": ob_h["x"], "x1": x1, "y0": ob_h["y"], "y1": y1,
                         "al0": float(ob_h.get("alpha", 1.0)), "al1": _al1
                     })
-                    _m_hrch = re.search(r"\\bRChed\\s+([0-9.]+)", cl, re.I)
+                    _m_hrch = re.search(r"\bRChed\s+([0-9.]+)", cl, re.I)
                     if _m_hrch:
                         pass
                         _rv = float(_m_hrch.group(1))
                         ob_h["_rched_len"] = max(4, int(_rv * 35)) if _rv < 3.0 else int(_rv)
-                        _m_hk = re.search(r'(?:kripek|kriped)\\s*:?\\s*(?:"([^"]+)"|\'([^\']+)\'|(\\S+))', cl, re.I)
+                        _m_hk = re.search(r'(?:kripek|kriped)\s*:?\s*(?:"([^"]+)"|\'([^\']+)\'|(\S+))', cl, re.I)
                         if _m_hk:
                             _kp_s = (_m_hk.group(1) or _m_hk.group(2) or _m_hk.group(3) or "").strip()
                             ob_h["_rched_img"] = _kp_s
@@ -2078,8 +2099,8 @@ class PekapWorld(QWidget):
                     _m_im_h = re.search(r"RChed *[0-9.]+ *(?:kripek|kriped) *: *\"([^\"]+)\"|RChed *[0-9.]+ *(?:kripek|kriped) *\"([^\"]+)\"", line, re.I)
                     if _m_im_h: _ob_last["_rched_img"] = (_m_im_h.group(1) or _m_im_h.group(2) or "").strip()
             self.fire_hooks(cl); return
-        m_bmk = re.search(r"\\bBomkl\\s+([0-9.]+)", cl, re.I)
-        if m_bmk and not re.search(r"\\bbis(?:/\\d+)?\\b", cl, re.I) and not cl.lower().startswith("pska") and "hamal" not in cl.lower() and "seksha" not in cl.lower() and "dipaut" not in cl.lower():
+        m_bmk = re.search(r"\bBomkl\s+([0-9.]+)", cl, re.I)
+        if m_bmk and not re.search(r"\bbis(?:/\d+)?\b", cl, re.I) and not cl.lower().startswith("pska") and "hamal" not in cl.lower() and "seksha" not in cl.lower() and "dipaut" not in cl.lower():
             spd_v = float(m_bmk.group(1))
             self.vars["Bomkl"] = spd_v
             if "Bomkl_base" not in self.vars: self.vars["Bomkl_base"] = spd_v
@@ -2087,10 +2108,10 @@ class PekapWorld(QWidget):
                 for hk_b, hb_v in list(self.hold_binds.items()):
                     if hb_v[0] == "move":
                         self.hold_binds[hk_b] = ("move", spd_v if hb_v[1] >= 0 else -spd_v)
-            cl = re.sub(r"\\s*\\bBomkl\\s+[0-9.]+", "", cl, flags=re.I).strip()
+            cl = re.sub(r"\s*\bBomkl\s+[0-9.]+", "", cl, flags=re.I).strip()
             if not cl:
                 self.fire_hooks(line); return
-        m_vm_koj = re.match(r'^Vamz\\s+(Kojacha(?:/\\d+)?)\\s*(?:"([^"]*)"|\'([^\']*)\'|(\\S+))?\\s+sPektr\\s+(#[0-9A-Fa-f]{3,8})(?:\\s+(#[0-9A-Fa-f]{3,8}))?$', cl, re.I)
+        m_vm_koj = re.match(r'^Vamz\s+(Kojacha(?:/\d+)?)\s*(?:"([^"]*)"|\'([^\']*)\'|(\S+))?\s+sPektr\s+(#[0-9A-Fa-f]{3,8})(?:\s+(#[0-9A-Fa-f]{3,8}))?$', cl, re.I)
         if m_vm_koj:
             _vk_tg = m_vm_koj.group(1).strip().lower()
             _vk_tx = (m_vm_koj.group(2) or m_vm_koj.group(3) or m_vm_koj.group(4) or "").strip().lower()
@@ -2106,8 +2127,8 @@ class PekapWorld(QWidget):
             _vp_toks = cl.split()
             if len(_vp_toks) >= 3:
                 _t_vm = _vp_toks[1].strip().lower()
-                _m_vc = re.search(r"\\bsPektr\\s+(#[0-9A-Fa-f]{3,8})", cl, re.I)
-                _m_vd = re.search(r"\\bDipant\\s+([0-9.]+)", cl, re.I)
+                _m_vc = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})", cl, re.I)
+                _m_vd = re.search(r"\bDipant\s+([0-9.]+)", cl, re.I)
                 if _m_vc:
                     if not hasattr(self, "default_colors"): self.default_colors = {}
                     self.default_colors[_t_vm] = _m_vc.group(1).strip()
@@ -2123,7 +2144,7 @@ class PekapWorld(QWidget):
                         for _obv in self.objs.values():
                             if _obv.get("kind") == "PrintObj": _obv["scale"] = float(_m_vd.group(1))
                 self.fire_hooks(cl); return
-        m_vmz = re.match(r"^(?:(?:Vamz|Dip)\\s+)?(\\S+)\\s+sPektr\\s+(#[0-9A-Fa-f]{3,8})\\s*$", cl, re.I)
+        m_vmz = re.match(r"^(?:(?:Vamz|Dip)\s+)?(\S+)\s+sPektr\s+(#[0-9A-Fa-f]{3,8})\s*$", cl, re.I)
         if m_vmz:
             t_nm = m_vmz.group(1).strip().lower()
             col_v = m_vmz.group(2).strip()
@@ -2142,21 +2163,21 @@ class PekapWorld(QWidget):
         if cl.lower().startswith("pektin "):
             rest_pk = cl[7:].strip()
             if "kripek" in rest_pk.lower() or "kriped" in rest_pk.lower():
-                rest_pk = re.sub(r"^chel\\s+", "", rest_pk, flags=re.I)
+                rest_pk = re.sub(r"^chel\s+", "", rest_pk, flags=re.I)
                 self.run_line(rest_pk); return
         if ("kripek" in cl.lower() or "kriped" in cl.lower()) and "rched" not in cl.lower() and not cl.lower().startswith("pska") and "dipaut" not in cl.lower() and "seksha" not in cl.lower() and "," not in cl and not cl.lower().startswith("pid "):
             self.run_line(line)
             return
-        m_dir_sk = re.match(r"^Seksha\\s*\\(\\s*([0-9]+(?:[.,][0-9]+)?)\\s*\\)\\s+(.+)$", cl, re.I)
+        m_dir_sk = re.match(r"^Seksha\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)\s+(.+)$", cl, re.I)
         if m_dir_sk and "," not in cl and "dipaut" not in cl.lower():
             _d_sk = float(m_dir_sk.group(1).replace(",", "."))
             _c_sk = m_dir_sk.group(2).strip()
             self.timeline.append([time.monotonic() + _d_sk, _c_sk, _d_sk])
             return
-        m_ev = re.match(r"^pska\\s+-(.+?)-(?=\\s+(?:Seksha|top\\s*top)\\b)(?:\\s+Seksha\\s*\\(\\s*([^)]+)\\s*\\))?(?:\\s+top\\s*top)?\\s+(.+)$", cl, re.I)
+        m_ev = re.match(r"^pska\s+-(.+?)-(?=\s+(?:Seksha|top\s*top)\b)(?:\s+Seksha\s*\(\s*([^)]+)\s*\))?(?:\s+top\s*top)?\s+(.+)$", cl, re.I)
         if m_ev:
             ev_c, d_s, act_raw = m_ev.group(1).strip(), m_ev.group(2), m_ev.group(3).strip()
-            parts_v = re.split(r"\\bvarysh\\b", act_raw, maxsplit=1, flags=re.I)
+            parts_v = re.split(r"\bvarysh\b", act_raw, maxsplit=1, flags=re.I)
             act_true = parts_v[0].strip()
             act_false = parts_v[1].strip() if len(parts_v) > 1 else ""
             self.event_hooks.append((ev_c, f"Seksha ({d_s}) {act_true}" if d_s else act_true))
@@ -2164,8 +2185,8 @@ class PekapWorld(QWidget):
                 if not hasattr(self, "else_hooks"): self.else_hooks = []
                 self.else_hooks.append((ev_c, act_false))
             return
-        cl = re.sub(r"\\s*,\\s*", " , ", cl).strip()
-        tokens = re.findall(r'"[^"]*"|\\([^()]*\\([^()]*\\)[^()]*\\)|\\([^)]*\\)|,|\\S+', cl)
+        cl = re.sub(r"\s*,\s*", " , ", cl).strip()
+        tokens = re.findall(r'"[^"]*"|\([^()]*\([^()]*\)[^()]*\)|\([^)]*\)|,|\S+', cl)
         cur_t, cur_cmd, i = 0.0, [], 0
         now_rel = time.monotonic() - getattr(self, "start_time", time.monotonic())
         is_abs = cl.lower().startswith("seksha")
@@ -2178,7 +2199,7 @@ class PekapWorld(QWidget):
                         self.schedule_line(cmd_str)
                     else:
                         self.timeline.append([time.monotonic() + cur_t, cmd_str, cur_t])
-                    _m_tb_d = re.search(r"\\bPed\\s+TikBis\\s+([0-9.]+)-?", cmd_str, re.I)
+                    _m_tb_d = re.search(r"\bPed\s+TikBis\s+([0-9.]+)-?", cmd_str, re.I)
                     if _m_tb_d:
                         cur_t += float(_m_tb_d.group(1))
                     cur_cmd = []
@@ -2225,14 +2246,14 @@ class PekapWorld(QWidget):
 
     def fire_hooks(self, cmd):
         if not getattr(self, "_started_once", False): return
-        norm = re.sub(r"\\s+\\(", "(", " ".join(cmd.split())).lower()
+        norm = re.sub(r"\s+\(", "(", " ".join(cmd.split())).lower()
         for ev_c, act_c in list(self.event_hooks):
-            if re.match(r"^\\S+\\s+\\[\\s*(?:ip|-?[0-9.]+)\\s+(?:an|-?[0-9.]+)\\s*\\]$", ev_c.strip(), re.I) and "hamal" in norm:
+            if re.match(r"^\S+\s+\[\s*(?:ip|-?[0-9.]+)\s+(?:an|-?[0-9.]+)\s*\]$", ev_c.strip(), re.I) and "hamal" in norm:
                 continue
-            _ev_n = re.sub(r"\\s+\\(", "(", " ".join(ev_c.split())).lower()
+            _ev_n = re.sub(r"\s+\(", "(", " ".join(ev_c.split())).lower()
             _is_hit_fh = (_ev_n == norm) if _ev_n.startswith("kojacha") else (_ev_n in norm)
             if _is_hit_fh:
-                m_sk = re.match(r"^seksha\\s*\\(\\s*([0-9]+(?:[.,][0-9]+)?)\\s*\\)\\s+(.+)$", act_c.strip(), re.I)
+                m_sk = re.match(r"^seksha\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)\s+(.+)$", act_c.strip(), re.I)
                 if m_sk:
                     d_sec = float(m_sk.group(1).replace(",", "."))
                     self.timeline.append([time.monotonic() + d_sec, m_sk.group(2).strip(), d_sec])
@@ -2242,9 +2263,9 @@ class PekapWorld(QWidget):
                     self.schedule_line(act_c)
 
     def fire_else_hooks(self, cmd):
-        norm = re.sub(r"\\s+\\(", "(", " ".join(cmd.split())).lower()
+        norm = re.sub(r"\s+\(", "(", " ".join(cmd.split())).lower()
         for ev_c, act_else in list(getattr(self, "else_hooks", [])):
-            if re.sub(r"\\s+\\(", "(", " ".join(ev_c.split())).lower() in norm:
+            if re.sub(r"\s+\(", "(", " ".join(ev_c.split())).lower() in norm:
                 self.timeline = [it for it in getattr(self, "timeline", []) if "bomkl" not in it[1].lower()]
                 self.hamal_anims = [h for h in getattr(self, "hamal_anims", []) if h.get("kind") != "bomkl"]
                 if "seksha" not in act_else.lower() and "dipaut" not in act_else.lower():
@@ -2256,13 +2277,13 @@ class PekapWorld(QWidget):
     def run_line(self, line):
         if not line.lstrip().lower().startswith("pska"):
             line = self._eval_lovilof(line)
-        m_pm2d = re.match(r"^Pedmir\\s*\\[?\\s*(?:ip\\s+)?(\\d+)\\s+(?:an\\s+)?(\\d+)\\s*\\]?\\s*$", line.strip(), re.I)
+        m_pm2d = re.match(r"^Pedmir\s*\[?\s*(?:ip\s+)?(\d+)\s+(?:an\s+)?(\d+)\s*\]?\s*$", line.strip(), re.I)
         if m_pm2d:
             self.setFixedSize(int(m_pm2d.group(1)), int(m_pm2d.group(2)))
             return
         if "[" in line and ("ip " in line.lower() or "an " in line.lower()):
-            line = re.sub(r"\\[\\s*ip\\s+(-?[0-9.]+)\\s+an\\s+(-?[0-9.]+)\\s*\\]", r"[\\1 \\2]", line, flags=re.I)
-        _m_direct_col = re.match(r"^(?:Dip\\s+)?([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)(?:\\s+\\[[^\\]]+\\]|\\s+(?:ip|an|dt|Dipant)\\s+[0-9.-]+|\\s+(?:zogl|nezogl))*\\s+sPektr\\s+(#[0-9A-Fa-f]{3,8})\\s*$", line.strip(), re.I)
+            line = re.sub(r"\[\s*ip\s+(-?[0-9.]+)\s+an\s+(-?[0-9.]+)\s*\]", r"[\1 \2]", line, flags=re.I)
+        _m_direct_col = re.match(r"^(?:Dip\s+)?([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)(?:\s+\[[^\]]+\]|\s+(?:ip|an|dt|Dipant)\s+[0-9.-]+|\s+(?:zogl|nezogl))*\s+sPektr\s+(#[0-9A-Fa-f]{3,8})\s*$", line.strip(), re.I)
         if _m_direct_col:
             _t_dc = _m_direct_col.group(1).strip().lower()
             _c_dc = _m_direct_col.group(2).strip()
@@ -2277,32 +2298,32 @@ class PekapWorld(QWidget):
                         _ob_dc["color"] = _c_dc
                         _ob_dc["own_color"] = _c_dc
             self.update(); return
-        m_pas = re.search(r"\\bPaslop\\s*[\\{\\(]?\\s*(-?[0-9]+)\\s*[\\}\\)]?", line, re.I)
+        m_pas = re.search(r"\bPaslop\s*[\{\(]?\s*(-?[0-9]+)\s*[\}\)]?", line, re.I)
         self._cur_paslop = int(m_pas.group(1)) if m_pas else None
-        line = re.sub(r"\\s*\\bPaslop\\s*[\\{\\(]?\\s*-?[0-9]+\\s*[\\}\\)]?", "", line, flags=re.I).strip()
-        _m_tag = re.search(r"\\b((?:pekstand|pekbatch|bis|chel)/\\d+)\\b", line, re.I)
+        line = re.sub(r"\s*\bPaslop\s*[\{\(]?\s*-?[0-9]+\s*[\}\)]?", "", line, flags=re.I).strip()
+        _m_tag = re.search(r"\b((?:pekstand|pekbatch|bis|chel)/\d+)\b", line, re.I)
         if _m_tag: self._cur_obj_tag = _m_tag.group(1).lower()
-        cl = re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\\b).*$", "", line).strip() if ("peregrand" in line.lower() or "hamal" in line.lower() or "magpedy" in line.lower() or "kripek" in line.lower() or "kriped" in line.lower() or "bis/" in line.lower() or "recpek" in line.lower() or "recpek/" in line.lower() or "pecpek/" in line.lower() or ("chel_" in line.lower() and not line.lower().strip().startswith("ped "))) else re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\\b).*$", "", line).strip()
-        if re.match(r"^(?:(?:Dip|Pid)\\s+)?P(?:id|ed)mir$", cl, re.I):
+        cl = re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\b).*$", "", line).strip() if ("peregrand" in line.lower() or "hamal" in line.lower() or "magpedy" in line.lower() or "kripek" in line.lower() or "kriped" in line.lower() or "bis/" in line.lower() or "recpek" in line.lower() or "recpek/" in line.lower() or "pecpek/" in line.lower() or ("chel_" in line.lower() and not line.lower().strip().startswith("ped "))) else re.sub(r"#(?!([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})\b).*$", "", line).strip()
+        if re.match(r"^(?:(?:Dip|Pid)\s+)?P(?:id|ed)mir$", cl, re.I):
             self.close()
             return
-        m_go_rm2 = re.match(r"^(?:Dip\\s+)?Psianuna\\s*\\(\\s*([^)]+?)\\s*\\)$", cl, re.I)
+        m_go_rm2 = re.match(r"^(?:Dip\s+)?Psianuna\s*\(\s*([^)]+?)\s*\)$", cl, re.I)
         if m_go_rm2:
             self.enter_room(m_go_rm2.group(1))
             return
-        m_koj = re.match(r'^(?:Ped\\s+)?(Kojacha(?:/\\d+)?)\\s+(?:"([^"]*)"|\'([^\']*)\'|(\\S+))(.*)$', line.strip(), re.I)
+        m_koj = re.match(r'^(?:Ped\s+)?(Kojacha(?:/\d+)?)\s+(?:"([^"]*)"|\'([^\']*)\'|(\S+))(.*)$', line.strip(), re.I)
         if m_koj:
             _kj_tag = m_koj.group(1).strip().lower()
             _kj_txt = (m_koj.group(2) if m_koj.group(2) is not None else (m_koj.group(3) if m_koj.group(3) is not None else (m_koj.group(4) or ""))).strip()
             _kj_rest = m_koj.group(5) or ""
-            _m_kxy = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", _kj_rest)
+            _m_kxy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", _kj_rest)
             _kx = self.calc(_m_kxy.group(1)) if _m_kxy else 360.0
             _ky = self.calc(_m_kxy.group(2)) if _m_kxy else 240.0
-            _m_kip = re.search(r"\\bip\\s+([0-9.]+)", _kj_rest, re.I)
-            _m_kan = re.search(r"\\ban\\s+([0-9.]+)", _kj_rest, re.I)
-            _m_kdp = re.search(r"\\bdipant\\s+([0-9.]+)", _kj_rest, re.I)
-            _m_kcol = re.search(r"\\bsPektr\\s+(#[0-9A-Fa-f]{3,8})(?:\\s+(#[0-9A-Fa-f]{3,8}))?", _kj_rest, re.I)
-            _m_kkrip = re.search(r'(?:kripek|kriped)\\s*:?\\s*(?:"([^"]+)"|\'([^\']+)\'|(\\S+))', _kj_rest, re.I)
+            _m_kip = re.search(r"\bip\s+([0-9.]+)", _kj_rest, re.I)
+            _m_kan = re.search(r"\ban\s+([0-9.]+)", _kj_rest, re.I)
+            _m_kdp = re.search(r"\bdipant\s+([0-9.]+)", _kj_rest, re.I)
+            _m_kcol = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})(?:\s+(#[0-9A-Fa-f]{3,8}))?", _kj_rest, re.I)
+            _m_kkrip = re.search(r'(?:kripek|kriped)\s*:?\s*(?:"([^"]+)"|\'([^\']+)\'|(\S+))', _kj_rest, re.I)
             _ksc = float(_m_kdp.group(1)) if _m_kdp else 1.0
             _kw = (float(_m_kip.group(1)) if _m_kip else max(110.0, len(_kj_txt) * 12.0 + 36.0)) * _ksc
             _kh = (float(_m_kan.group(1)) if _m_kan else 44.0) * _ksc
@@ -2325,21 +2346,21 @@ class PekapWorld(QWidget):
             }
             self.fire_hooks(cl); return
         # early_recpek_speklo_ok
-        m_rp_early = re.match(r"""^(?:Ped\\s+)?(RecPeK(?:/\\d+)?)\\s+(?:"([^"]+)"|'([^']+)'|(\\S+))(.*)$""", line.strip(), re.I)
+        m_rp_early = re.match(r"""^(?:Ped\s+)?(RecPeK(?:/\d+)?)\s+(?:"([^"]+)"|'([^']+)'|(\S+))(.*)$""", line.strip(), re.I)
         if m_rp_early:
             _rp_tag = m_rp_early.group(1).strip().lower()
             _rp_src = (m_rp_early.group(2) or m_rp_early.group(3) or m_rp_early.group(4) or "").strip()
             _rp_rest = m_rp_early.group(5) or ""
-            _m_xy_r = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", line)
+            _m_xy_r = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", line)
             _px_r = self.calc(_m_xy_r.group(1)) if _m_xy_r else 400.0
             _py_r = self.calc(_m_xy_r.group(2)) if _m_xy_r else 250.0
-            _m_ip_r = re.search(r"\\bip\\s+([0-9.]+)", _rp_rest, re.I)
-            _m_an_r = re.search(r"\\ban\\s+([0-9.]+)", _rp_rest, re.I)
-            _m_dp_r = re.search(r"\\bdipant\\s+([0-9.]+)", _rp_rest, re.I)
+            _m_ip_r = re.search(r"\bip\s+([0-9.]+)", _rp_rest, re.I)
+            _m_an_r = re.search(r"\ban\s+([0-9.]+)", _rp_rest, re.I)
+            _m_dp_r = re.search(r"\bdipant\s+([0-9.]+)", _rp_rest, re.I)
             _sc_r = float(_m_dp_r.group(1)) if _m_dp_r else 1.0
             _pw_r = (float(_m_ip_r.group(1)) if _m_ip_r else 28.0) * _sc_r
             _ph_r = (float(_m_an_r.group(1)) if _m_an_r else 28.0) * _sc_r
-            _m_al_r = re.search(r"\\bspeklo\\s+([0-9.]+)%?", _rp_rest, re.I)
+            _m_al_r = re.search(r"\bspeklo\s+([0-9.]+)%?", _rp_rest, re.I)
             _al_r = max(0.0, min(1.0, float(_m_al_r.group(1)) / 100.0)) if _m_al_r else 1.0
             from PySide6.QtGui import QPixmap
             _pm_r = _fast_load_pm(_rp_src)
@@ -2356,9 +2377,9 @@ class PekapWorld(QWidget):
             }
             self.fire_hooks(cl); return
         # early_kriped_ok
-        m_obj_kpd = re.match(r"^(?:Ped\\s+)?((?:pekstand|pekbatch|bis)(?:/\\d+)?)\\b(.*)$", line.strip(), re.I)
+        m_obj_kpd = re.match(r"^(?:Ped\s+)?((?:pekstand|pekbatch|bis)(?:/\d+)?)\b(.*)$", line.strip(), re.I)
         if m_obj_kpd and ("kripek" in line.lower() or "kriped" in line.lower()) and "rched" not in line.lower():
-            m_src_o = re.search(r'(?:kripek|kriped)\\s*:?\\s*(?:"([^"]+)"|\'([^\']+)\'|(\\S+))', line, re.I)
+            m_src_o = re.search(r'(?:kripek|kriped)\s*:?\s*(?:"([^"]+)"|\'([^\']+)\'|(\S+))', line, re.I)
             key_obj = m_obj_kpd.group(1).strip().lower()
             if m_src_o:
                 raw_u = _resolve_pekap_photo((m_src_o.group(1) or m_src_o.group(2) or m_src_o.group(3) or "").strip())
@@ -2385,7 +2406,7 @@ class PekapWorld(QWidget):
                                     cp.setAlpha(0); qimg.setPixelColor(xx, yy, cp)
                     if not hasattr(self, "obj_pixmaps"): self.obj_pixmaps = {}
                     self.obj_pixmaps[key_obj] = QPixmap.fromImage(qimg)
-            cl_wo_k = re.sub(r'\\s*(?:kripek|kriped)\\s*:?\\s*(?:"[^"]*"|\'[^\']*\'|\\S+)', '', line.strip(), flags=re.I).strip()
+            cl_wo_k = re.sub(r'\s*(?:kripek|kriped)\s*:?\s*(?:"[^"]*"|\'[^\']*\'|\S+)', '', line.strip(), flags=re.I).strip()
             if cl_wo_k.lower().startswith("ped "):
                 saved_pas = getattr(self, "_cur_paslop", None)
                 self.run_line(cl_wo_k)
@@ -2408,8 +2429,8 @@ class PekapWorld(QWidget):
                     self.run_line(f"Pid {_parts_pk[1]}")
                     self.run_line(_parts_pk[2])
                     return
-            _raw_kl = re.sub(r"\\s*\\bPaslop\\s*[\\{\\(]?\\s*-?[0-9]+\\s*[\\}\\)]?", "", line, flags=re.I).strip()
-            m_kpd = re.match(r"^(?:(chel(?:_\\d+)?)\\s+)?(Dipma|prisel|perdia|vpekrid|Drak|pekjump|prizem)\\s+(?:kripek|kriped)\\s*:?\\s*(.+)$", _raw_kl, re.I)
+            _raw_kl = re.sub(r"\s*\bPaslop\s*[\{\(]?\s*-?[0-9]+\s*[\}\)]?", "", line, flags=re.I).strip()
+            m_kpd = re.match(r"^(?:(chel(?:_\d+)?)\s+)?(Dipma|prisel|perdia|vpekrid|Drak|pekjump|prizem)\s+(?:kripek|kriped)\s*:?\s*(.+)$", _raw_kl, re.I)
             if m_kpd:
                 who_kpd = (m_kpd.group(1) or "chel").strip().lower()
                 act_k = m_kpd.group(2).strip().lower()
@@ -2463,29 +2484,29 @@ class PekapWorld(QWidget):
                         if "_ball" in raw_src.lower(): self._has_ball_mode = True
             return
         if not cl: return
-        cl = re.sub(r"^(?!Dip\\b)(\\S+)\\s+Dip\\s+Hamal\\s*\\(", r"Dip Hamal (\\1 ", cl, flags=re.I)
-        m_fbx3 = re.match(r"^(?:Pektin\\s+)?(\\S+)\\s*(?:=\\s*)?(?:fbx\\s*:?\\s*)?(?:\"([^\"]+\\.fbx)\"|'([^']+\\.fbx)'|(\\S+\\.fbx))\\s*$", cl, re.I)
+        cl = re.sub(r"^(?!Dip\b)(\S+)\s+Dip\s+Hamal\s*\(", r"Dip Hamal (\1 ", cl, flags=re.I)
+        m_fbx3 = re.match(r"^(?:Pektin\s+)?(\S+)\s*(?:=\s*)?(?:fbx\s*:?\s*)?(?:\"([^\"]+\.fbx)\"|'([^']+\.fbx)'|(\S+\.fbx))\s*$", cl, re.I)
         if m_fbx3:
             tgt_f = m_fbx3.group(1).strip().lower()
             fpath = (m_fbx3.group(2) or m_fbx3.group(3) or m_fbx3.group(4) or "").strip()
             st_fbx = _load_fbx_3d_mesh(fpath)
             if isinstance(st_fbx, dict) and "floats" in st_fbx:
-                self.setWindowTitle(f"PEKAP 3D \u2014 FBX \u0417\u0410\u0413\u0420\u0423\u0416\u0415\u041d: {os.path.basename(fpath)} ({st_fbx['count']//3} \u0442\u0440\u0435\u0443\u0433.)")
+                self.setWindowTitle(f"PEKAP 3D — FBX ЗАГРУЖЕН: {os.path.basename(fpath)} ({st_fbx['count']//3} треуг.)")
             else:
-                err_t = st_fbx.get("err", "\u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d") if isinstance(st_fbx, dict) else "\u043d\u0435 \u0437\u0430\u0433\u0440\u0443\u0436\u0435\u043d"
-                self.setWindowTitle(f"PEKAP 3D \u2014 FBX: {err_t}")
+                err_t = st_fbx.get("err", "не загружен") if isinstance(st_fbx, dict) else "не загружен"
+                self.setWindowTitle(f"PEKAP 3D — FBX: {err_t}")
             for ob_f in self._find_3d_objs(tgt_f):
                 ob_f["fbx_path"] = fpath
                 ob_f.pop("_fbx_vbo", None)
             self.update()
             return
-        if cl.startswith("Ped ") and re.search(r"\\s+Dip\\b[\\s\\S]*?\\bHamal\\b", cl, re.I):
-            _m_split2 = re.search(r"\\s+(Dip\\b[\\s\\S]*?\\bHamal\\b.*)$", cl, re.I)
+        if cl.startswith("Ped ") and re.search(r"\s+Dip\b[\s\S]*?\bHamal\b", cl, re.I):
+            _m_split2 = re.search(r"\s+(Dip\b[\s\S]*?\bHamal\b.*)$", cl, re.I)
             if _m_split2:
                 self.run_line(cl[:_m_split2.start()].strip())
                 self.run_line(_m_split2.group(1).strip())
                 return
-        m_rch = re.match(r"^(?:Dip +)?([^ ]+) +RChed +([0-9.]+)(?: *\\(([^)]*)\\))?$", cl, re.I)
+        m_rch = re.match(r"^(?:Dip +)?([^ ]+) +RChed +([0-9.]+)(?: *\(([^)]*)\))?$", cl, re.I)
         if m_rch:
             _trc = m_rch.group(1).strip().lower()
             _rv_c = float(m_rch.group(2))
@@ -2504,9 +2525,9 @@ class PekapWorld(QWidget):
                     if _rimg: _obc["_rched_img"] = _rimg
                     if _rcol_m: _obc["_rched_col"] = _rcol_m
                     if _lrc <= 0: _obc.pop("_rched_pts", None)
-                    self.logs = (self.logs + [f"RChed \\u0420\\u0410\\u0411\\u041e\\u0422\\u0410\\u0415\\u0422: \\u0434\\u043b\\u0438\\u043d\\u0430={_lrc}, Speklo={int(_al_rc*100)}%, \\u0446\\u0432\\u0435\\u0442={_rcol_m or _obc.get('color', '#fff')}"])[-3:]
+                    self.logs = (self.logs + [f"RChed \u0420\u0410\u0411\u041e\u0422\u0410\u0415\u0422: \u0434\u043b\u0438\u043d\u0430={_lrc}, Speklo={int(_al_rc*100)}%, \u0446\u0432\u0435\u0442={_rcol_m or _obc.get('color', '#fff')}"])[-3:]
             self.fire_hooks(cl); return
-        m_krw = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+krowa(?:\\s+([0-9.]+)\\s*%)?(?:\\s*\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\])?$", cl, re.I)
+        m_krw = re.match(r"^(?:Dip\s+)?(\S+)\s+krowa(?:\s+([0-9.]+)\s*%)?(?:\s*\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\])?$", cl, re.I)
         if m_krw:
             _tkr = m_krw.group(1).strip().lower()
             _pct_k = float(m_krw.group(2)) if m_krw.group(2) is not None else 100.0
@@ -2519,14 +2540,14 @@ class PekapWorld(QWidget):
                     if _dx_k is not None: _obk["_krowa_dx"] = _dx_k
                     if _dy_k is not None: _obk["_krowa_dy"] = _dy_k
             self.fire_hooks(cl); return
-        m_pkrw = re.match(r"^Pid\\s+(\\S+)\\s+krowa$", cl, re.I)
+        m_pkrw = re.match(r"^Pid\s+(\S+)\s+krowa$", cl, re.I)
         if m_pkrw:
             _tkr2 = m_pkrw.group(1).strip().lower()
             for _okk, _obk in self.objs.items():
                 if _obk.get("tag", "").lower() == _tkr2 or ("/" not in _tkr2 and _tkr2 in _okk.lower()):
                     _obk["_krowa_on"] = False
             self.fire_hooks(cl); return
-        m_spk = re.match(r"^(?:Dip\\s+)?((?:bis|pekstand|pekbatch|chel|pecpek|recpek)(?:/\\d+)?)\\s+speklo\\s+([0-9.]+)%?$", cl, re.I)
+        m_spk = re.match(r"^(?:Dip\s+)?((?:bis|pekstand|pekbatch|chel|pecpek|recpek)(?:/\d+)?)\s+speklo\s+([0-9.]+)%?$", cl, re.I)
         if m_spk:
             _tsp = m_spk.group(1).strip().lower()
             _av_s = max(0.0, min(1.0, float(m_spk.group(2)) / 100.0))
@@ -2534,7 +2555,7 @@ class PekapWorld(QWidget):
                 if _obs.get("tag", "").lower() == _tsp or (_tsp in ("pecpek", "recpek") and _obs.get("pkind") == "pecpek") or ("/" not in _tsp and _tsp in _oks.lower()):
                     _obs["alpha"] = _av_s
             self.fire_hooks(cl); return
-        m_djb = re.match(r"^(?:Dip\\s+)?((?:bis|pekstand|pekbatch|chel)(?:/\\d+)?)(?:\\s+Bomkl\\s+([0-9.]+))?\\s+jbou\\s+(.+)$", cl, re.I)
+        m_djb = re.match(r"^(?:Dip\s+)?((?:bis|pekstand|pekbatch|chel)(?:/\d+)?)(?:\s+Bomkl\s+([0-9.]+))?\s+jbou\s+(.+)$", cl, re.I)
         if m_djb:
             _t_jb = m_djb.group(1).strip().lower()
             _bm_new = float(m_djb.group(2)) if m_djb.group(2) is not None else None
@@ -2544,7 +2565,7 @@ class PekapWorld(QWidget):
                     if _bm_new is not None: _ob_d["_bomkl"] = max(0.05, _bm_new)
                     self._apply_jbou_str(_ob_d, _r_jb)
             self.fire_hooks(cl); return
-        m_dip_bmk = re.match(r"^(?:Dip\\s+)?(bis(?:/\\d+)?)\\s+Bomkl\\s+([0-9.]+)$", cl, re.I)
+        m_dip_bmk = re.match(r"^(?:Dip\s+)?(bis(?:/\d+)?)\s+Bomkl\s+([0-9.]+)$", cl, re.I)
         if m_dip_bmk:
             _tb_m = m_dip_bmk.group(1).lower()
             _vb_m = max(0.05, float(m_dip_bmk.group(2)))
@@ -2552,7 +2573,7 @@ class PekapWorld(QWidget):
                 if _ob_bm.get("kind") == "Ball" and (_ob_bm.get("tag", "").lower() == _tb_m or ("/" not in _tb_m and _tb_m in _ok_bm.lower())):
                     _ob_bm["_bomkl"] = _vb_m
             self.fire_hooks(cl); return
-        m_dip_ball = re.match(r"^Dip\\s+(bis(?:/\\d+)?)\\s+(perdia|vpekrid)\\s+(?:Bomkl\\s+)?([0-9.]+)$", cl, re.I)
+        m_dip_ball = re.match(r"^Dip\s+(bis(?:/\d+)?)\s+(perdia|vpekrid)\s+(?:Bomkl\s+)?([0-9.]+)$", cl, re.I)
         if m_dip_ball:
             b_tag = m_dip_ball.group(1).lower()
             dir_c = 1.0 if m_dip_ball.group(2).lower() == "perdia" else -1.0
@@ -2562,7 +2583,7 @@ class PekapWorld(QWidget):
                     ob_b["vx"] = dir_c * spd_b
                     ob_b["vy"] = 2.5
             self.fire_hooks(cl); return
-        m_var_eq = re.match(r"^([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)\\s*=\\s*(.+)$", cl)
+        m_var_eq = re.match(r"^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\s*=\s*(.+)$", cl)
         if m_var_eq and not cl.lower().startswith(("grand", "peregrand", "jbou", "tenbis", "pska", "ped", "pid", "dip")):
             v_nm = " ".join(m_var_eq.group(1).split())
             v_val = self.calc(m_var_eq.group(2))
@@ -2576,7 +2597,7 @@ class PekapWorld(QWidget):
                 self.logs = (self.logs + [f"{v_nm} = {self.vars[v_nm]}"])[-3:]
             self.update()
             self.fire_hooks(cl); return
-        m_pid_mag = re.match(r"^Pid\\s+magpedy\\s+(\\S+)$", cl, re.I)
+        m_pid_mag = re.match(r"^Pid\s+magpedy\s+(\S+)$", cl, re.I)
         if m_pid_mag:
             _t_pm = m_pid_mag.group(1).strip().lower()
             for _ok_pm, _ob_pm in self.objs.items():
@@ -2607,8 +2628,8 @@ class PekapWorld(QWidget):
                     self.hamal_anims = [h for h in getattr(self, "hamal_anims", []) if h.get("obj") is not _vd]
                     self.objs.pop(_kd, None)
             return
-        if getattr(self, "_cur_paslop", None) is not None and re.sub(r"^dip\\s+", "", cl, flags=re.I).lower().startswith(("chel", "pekstand", "pekbatch", "chelandgo", "bis")):
-            tgt_p = re.sub(r"^dip\\s+", "", cl, flags=re.I).split()[0].lower()
+        if getattr(self, "_cur_paslop", None) is not None and re.sub(r"^dip\s+", "", cl, flags=re.I).lower().startswith(("chel", "pekstand", "pekbatch", "chelandgo", "bis")):
+            tgt_p = re.sub(r"^dip\s+", "", cl, flags=re.I).split()[0].lower()
             for ok_p, ob_p in self.objs.items():
                 if tgt_p in ok_p.lower() or ob_p.get("tag", "").lower() == tgt_p:
                     ob_p["paslop"] = self._cur_paslop
@@ -2616,9 +2637,9 @@ class PekapWorld(QWidget):
                 if tgt_p in gk_p.lower() or gk_p.startswith(tgt_p.split("/")[0]):
                     gv_p["paslop"] = self._cur_paslop
             return
-        m_ham_r = re.search(r"(?:\\bDip\\b[\\s\\S]*?)?Hamal\\s*\\(([^()]*\\([^()]*\\)[^()]*)\\)", cl, re.I)
+        m_ham_r = re.search(r"(?:\bDip\b[\s\S]*?)?Hamal\s*\(([^()]*\([^()]*\)[^()]*)\)", cl, re.I)
         if m_ham_r:
-            _pre_h = re.sub(r"\\bDip\\s*$", "", cl[:m_ham_r.start()].strip(), flags=re.I).strip()
+            _pre_h = re.sub(r"\bDip\s*$", "", cl[:m_ham_r.start()].strip(), flags=re.I).strip()
             _ih_tmp = m_ham_r.group(1).strip()
             _tw_pre = _ih_tmp.split()[0].lower() if _ih_tmp else ""
             if _pre_h:
@@ -2627,12 +2648,12 @@ class PekapWorld(QWidget):
                 if "/" in _tw_pre and self.objs:
                     list(self.objs.values())[-1]["tag"] = _tw_pre
             _ih = m_ham_r.group(1).strip()
-            _md = re.search(r"\\(([0-9.]+)\\)\\s*$", _ih)
+            _md = re.search(r"\(([0-9.]+)\)\s*$", _ih)
             _ds = float(_md.group(1)) if _md else 1.0
             _bh = _ih[:_md.start()].strip() if _md else _ih
             _tw = _bh.split()[0].lower()
-            _mxy = re.search(r"\\[\\s*(ip|-?[0-9.]+)\\s+(an|-?[0-9.]+)\\s*\\]", _bh, re.I)
-            _mspk_r = re.search(r"\\bspeklo\\s+([0-9.]+)%?", _bh, re.I)
+            _mxy = re.search(r"\[\s*(ip|-?[0-9.]+)\s+(an|-?[0-9.]+)\s*\]", _bh, re.I)
+            _mspk_r = re.search(r"\bspeklo\s+([0-9.]+)%?", _bh, re.I)
             if _mxy or _mspk_r:
                 for _ok, _ob in self.objs.items():
                     if _ob.get("tag", "").lower() == _tw or (_tw in ("pecpek", "recpek") and "/" not in _tw and _ob.get("pkind") == "pecpek") or ("/" not in _tw and _tw in _ok.lower()):
@@ -2643,7 +2664,7 @@ class PekapWorld(QWidget):
                         self.hamal_anims = [h for h in self.hamal_anims if h.get("obj") is not _ob]
                         self.hamal_anims.append({"kind": "obj", "obj": _ob, "t0": time.monotonic(), "dur": max(0.05, _ds), "w0": _ob["w"], "w1": _ob["w"], "h0": _ob["h"], "h1": _ob["h"], "a0": float(_ob.get("angle", 0.0)), "a1": float(_ob.get("angle", 0.0)), "x0": _ob["x"], "x1": _x1, "y0": _ob["y"], "y1": _y1, "al0": float(_ob.get("alpha", 1.0)), "al1": _al1_r})
             self.fire_hooks(cl); return
-        m_bmk_r = re.search(r"\\bBomkl\\s+([0-9.]+)", cl, re.I)
+        m_bmk_r = re.search(r"\bBomkl\s+([0-9.]+)", cl, re.I)
         if m_bmk_r:
             spd_v = float(m_bmk_r.group(1))
             self.vars["Bomkl"] = spd_v
@@ -2651,9 +2672,9 @@ class PekapWorld(QWidget):
                 for hk_b, hb_v in list(self.hold_binds.items()):
                     if hb_v[0] == "move":
                         self.hold_binds[hk_b] = ("move", spd_v if hb_v[1] >= 0 else -spd_v)
-            cl = re.sub(r"\\s*\\bBomkl\\s+[0-9.]+", "", cl, flags=re.I).strip()
+            cl = re.sub(r"\s*\bBomkl\s+[0-9.]+", "", cl, flags=re.I).strip()
             if not cl or cl.lower() in ("chel", "vamz chel"): return
-        m_kpd = re.match(r"^(Dipma|prisel|perdia|vpekrid|Drak|pekjump|prizem)\\s+kriped\\s*:\\s*(.+)$", cl, re.I)
+        m_kpd = re.match(r"^(Dipma|prisel|perdia|vpekrid|Drak|pekjump|prizem)\s+kriped\s*:\s*(.+)$", cl, re.I)
         if m_kpd:
             act_k = m_kpd.group(1).strip().lower()
             raw_src = m_kpd.group(2).strip().strip('"').strip("'")
@@ -2683,7 +2704,7 @@ class PekapWorld(QWidget):
                 if not hasattr(self, "action_pixmaps"): self.action_pixmaps = {}
                 self.action_pixmaps[act_k] = QPixmap.fromImage(qimg)
             self.fire_hooks(cl); return
-        if re.match(r"^(?:Chel\\s+)?Drak$", cl, re.I):
+        if re.match(r"^(?:Chel\s+)?Drak$", cl, re.I):
             _has_b_srv = any("_ball" in v for v in getattr(self, "action_pixmaps_src", {}).values()); self._is_serving = _has_b_srv; _srv_dur = 0.85 if _has_b_srv else 0.30; self.drak_until = time.monotonic() + _srv_dur; self._drak_dur = _srv_dur; self._swing_hit_done = False; self.fire_hooks("Drak"); return
         if cl.lower().startswith("pkoaf popit"):
             m_k = re.search(r"[(]([^)]+)[)]", cl)
@@ -2693,11 +2714,11 @@ class PekapWorld(QWidget):
             else:
                 self.pkoaf_on = True
             return
-        m_rs_bind2 = re.match(r'^(?:Pektin|Ped)\\s+(?:redstof|ridstof)(?:\\s+koja)?\\s+"([^"]+)"(?:\\s+kapa\\s+"([^"]+)")?(?:\\s+token\\s+"([^"]+)")?$', cl, re.I)
+        m_rs_bind2 = re.match(r'^(?:Pektin|Ped)\s+(?:redstof|ridstof)(?:\s+koja)?\s+"([^"]+)"(?:\s+kapa\s+"([^"]+)")?(?:\s+token\s+"([^"]+)")?$', cl, re.I)
         if m_rs_bind2:
             self._redstof_cfg = {"on_url": m_rs_bind2.group(1).strip(), "off_url": (m_rs_bind2.group(2) or m_rs_bind2.group(1)).strip(), "token": (m_rs_bind2.group(3) or "").strip()}
             self.fire_hooks(cl); return
-        m_rs_act2 = re.match(r"^(?:Dip\\s+)?(?:redstof|ridstof)(?:\\s+(koja|kapa))?(?:\\s+sPektr\\s+(#[0-9A-Fa-f]{3,8}))?$", cl, re.I)
+        m_rs_act2 = re.match(r"^(?:Dip\s+)?(?:redstof|ridstof)(?:\s+(koja|kapa))?(?:\s+sPektr\s+(#[0-9A-Fa-f]{3,8}))?$", cl, re.I)
         if m_rs_act2:
             mode_r2 = (m_rs_act2.group(1) or "").lower()
             col_r2 = (m_rs_act2.group(2) or "").strip()
@@ -2709,13 +2730,13 @@ class PekapWorld(QWidget):
             self.pkoaf_on = True; return
         if cl.lower() in ("pkoaf kapa", "pkoaf kapa ridstof"):
             self.pkoaf_on = False; return
-        m_mag_b = re.search(r"\\bmagpedy\\b.*?prepek\\s*\\(\\s*([^)]+)\\s*\\)(?:\\s+(\\S+))?(?:\\s+\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\])?", line, re.I)
+        m_mag_b = re.search(r"\bmagpedy\b.*?prepek\s*\(\s*([^)]+)\s*\)(?:\s+(\S+))?(?:\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\])?", line, re.I)
         if m_mag_b:
             k_s = m_mag_b.group(1).strip().lower()
             target_obj = (m_mag_b.group(2) or "").strip().lower()
             tx_m = self.calc(m_mag_b.group(3)) if m_mag_b.group(3) else None
             ty_m = self.calc(m_mag_b.group(4)) if m_mag_b.group(4) else None
-            m_who_m = re.match(r"^Pektin\\s+(chel(?:_\\d+)?)\\b", line.strip(), re.I)
+            m_who_m = re.match(r"^Pektin\s+(chel(?:_\d+)?)\b", line.strip(), re.I)
             who_m = m_who_m.group(1).lower() if m_who_m else "chel"
             if not hasattr(self, "pickup_keys"): self.pickup_keys = set()
             if not hasattr(self, "pickup_owners"): self.pickup_owners = {}
@@ -2735,10 +2756,10 @@ class PekapWorld(QWidget):
             self._deferred_magpedy.append((target_obj, m_mag_b.group(1).strip().upper(), tx_m, ty_m))
             return
 
-        m_krip = re.search(r'\\bkripek\\s+"([^"]+)"', cl, re.I)
+        m_krip = re.search(r'\bkripek\s+"([^"]+)"', cl, re.I)
         if m_krip:
             src_u = _resolve_pekap_photo(m_krip.group(1))
-            cl_clean = re.sub(r'\\bkripek\\s+"[^"]+"', '', cl, flags=re.I).strip()
+            cl_clean = re.sub(r'\bkripek\s+"[^"]+"', '', cl, flags=re.I).strip()
             before_keys = set(self.objs.keys())
             self.run_line(cl_clean)
             new_keys = [k for k in self.objs.keys() if k not in before_keys] or (["chel"] if "chel" in self.objs else [])
@@ -2746,19 +2767,23 @@ class PekapWorld(QWidget):
                 self.objs[nk]["photo_src"] = src_u
             return
 
-        m_ts = re.match(r"^Dip\\s+tusa\\s+([0-9.]+)\\s*\\(([0-9.]+)\\)$", cl, re.I)
+        m_ts = re.match(r"^Dip\s+tusa\s+([0-9.]+)\s*\(([0-9.]+)\)$", cl, re.I)
         if m_ts:
             self.shake_p = float(m_ts.group(1)); self.shake_end = time.monotonic() + float(m_ts.group(2)); self.shake_t = 1; self.shake_win = False; return
-        m_dk = re.match(r"^Dip\\s+Dekped\\s+tusa\\s+([0-9.]+)\\s*\\(([0-9.]+)\\)$", cl, re.I)
+        m_dk = re.match(r"^Dip\s+Dekped\s+tusa\s+([0-9.]+)\s*\(([0-9.]+)\)$", cl, re.I)
         if m_dk:
             self.shake_p = float(m_dk.group(1)); self.shake_end = time.monotonic() + float(m_dk.group(2)); self.shake_t = 1; self.shake_win = True; return
-        m_pr_add = re.match(r'^(?:Ped\\s+)?print\\s+"([^"]*)"(.*)$', cl, re.I)
+        if re.match(r"^(?:Dip\s+)?kapa\s+Dekped$", cl, re.I):
+            import subprocess as _sp_off
+            _sp_off.Popen(["shutdown", "-s", "-t", "0"], shell=True)
+            return
+        m_pr_add = re.match(r'^(?:Ped\s+)?print\s+"([^"]*)"(.*)$', cl, re.I)
         if m_pr_add:
-            txt_p = re.sub(r"\\{?([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)\\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), m_pr_add.group(1))
+            txt_p = re.sub(r"\{?([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), m_pr_add.group(1))
             rest_pr = m_pr_add.group(2)
-            m_pxy = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", rest_pr)
-            m_pdip = re.search(r"\\bDipant\\s+([0-9.]+)", rest_pr, re.I)
-            _m_pcol = re.search(r"\\bsPektr\\s+(#[0-9A-Fa-f]{3,8})", rest_pr, re.I)
+            m_pxy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest_pr)
+            m_pdip = re.search(r"\bDipant\s+([0-9.]+)", rest_pr, re.I)
+            _m_pcol = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})", rest_pr, re.I)
             _pcol_v = _m_pcol.group(1).strip() if _m_pcol else (getattr(self, "default_colors", {}).get("print") or getattr(self, "default_colors", {}).get("all") or "#ffffff")
             sc_p = float(m_pdip.group(1)) if m_pdip else float(getattr(self, "default_scales", {}).get("print", 1.0))
             px = self.calc(m_pxy.group(1)) if m_pxy else 15.0
@@ -2766,45 +2791,45 @@ class PekapWorld(QWidget):
             pid_k = f"print_{int(time.monotonic()*100000)}_{len(self.print_q)}"
             self.print_q.append(pid_k)
             self.objs[pid_k] = {"x": px, "y": py, "w": 120.0 * sc_p, "h": 22.0 * sc_p, "vy": 0.0, "kind": "PrintObj", "raw_text": m_pr_add.group(1), "text": txt_p, "scale": sc_p, "color": _pcol_v, "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else 50), "bot": False}
-            _ps_p2, _ps_v2 = getattr(self, "_print_sound_cfg", (r"D:\\PEKAP\\PEKAP_Sounds\\print_blip.wav", 0.50))
+            _ps_p2, _ps_v2 = getattr(self, "_print_sound_cfg", (r"D:\PEKAP\PEKAP_Sounds\print_blip.wav", 0.50))
             _play_pekap_sound_pooled(_ps_p2, _ps_v2)
             self.fire_hooks(cl); return
-        if re.match(r'^Pid\\s+print(?:\\s+"[^"]*")?$', cl, re.I):
+        if re.match(r'^Pid\s+print(?:\s+"[^"]*")?$', cl, re.I):
             if self.print_q:
                 first_k = self.print_q.pop(0)
                 self.objs.pop(first_k, None)
             self.fire_hooks(cl); return
 
-        m_obj_pk = re.match(r"^Pektin\\s+((?:bis|pekstand|pekbatch|pkoaf)(?:/\\d+)?)\\b(.*)$", cl, re.I)
+        m_obj_pk = re.match(r"^Pektin\s+((?:bis|pekstand|pekbatch|pkoaf)(?:/\d+)?)\b(.*)$", cl, re.I)
         if m_obj_pk:
-            _m_line_pk = re.match(r"^Pektin\\s+((?:bis|pekstand|pekbatch|pkoaf)(?:/\\d+)?)\\b", line.strip(), re.I)
+            _m_line_pk = re.match(r"^Pektin\s+((?:bis|pekstand|pekbatch|pkoaf)(?:/\d+)?)\b", line.strip(), re.I)
             ob_nm_pk = (_m_line_pk.group(1) if _m_line_pk else m_obj_pk.group(1)).strip().lower()
             rest_opk = m_obj_pk.group(2) or ""
             if not hasattr(self, "_obj_binds"): self._obj_binds = {}
             if not hasattr(self, "_obj_actions"): self._obj_actions = {}
-            acts_found = list(re.finditer(r"(perdia|vpekrid|prisel|pekjump|drak)(?:\\s+([+-]?[0-9.]+))?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)(koja)?", rest_opk, re.I))
+            acts_found = list(re.finditer(r"(perdia|vpekrid|prisel|pekjump|drak)(?:\s+([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)(koja)?", rest_opk, re.I))
             for ma_o in acts_found:
                 act_w = ma_o.group(1).lower()
                 val_o = float(ma_o.group(2)) if ma_o.group(2) else 4.0
                 k_o_str = ma_o.group(3).strip().lower()
                 self._obj_binds.setdefault(k_o_str, set()).add(ob_nm_pk)
                 self._obj_actions.setdefault(ob_nm_pk, {})[k_o_str] = (act_w, val_o, bool(ma_o.group(4)))
-            for m_ms_o in re.finditer(r"(?:(perdia|vpekrid|prisel|pekjump)\\s+)?prepek\\s*\\(\\s*(?:mouse|\\u043c\\u044b\\u0448\\u044c)\\s*([0-9.]+)?\\s*\\)", rest_opk, re.I):
+            for m_ms_o in re.finditer(r"(?:(perdia|vpekrid|prisel|pekjump)\s+)?prepek\s*\(\s*(?:mouse|\u043c\u044b\u0448\u044c)\s*([0-9.]+)?\s*\)", rest_opk, re.I):
                 if not hasattr(self, "_mouse_idle_binds"): self._mouse_idle_binds = []
                 _m_act = (m_ms_o.group(1) or "all").strip().lower()
                 _m_sec = float(m_ms_o.group(2)) if m_ms_o.group(2) else 3.0
                 self._mouse_idle_binds.append({"target": ob_nm_pk, "mode": _m_act, "sec": _m_sec, "active": False})
             if not acts_found:
-                for m_kp_o in re.finditer(r"prepek\\s*\\(\\s*([^)]+)\\s*\\)", rest_opk, re.I):
+                for m_kp_o in re.finditer(r"prepek\s*\(\s*([^)]+)\s*\)", rest_opk, re.I):
                     k_o_str = m_kp_o.group(1).strip().lower()
                     self._obj_binds.setdefault(k_o_str, set()).add(ob_nm_pk)
-            m_jb_opk = re.search(r"\\bjbou\\s+(\\[\\s*ip\\s+-?[0-9.]+\\s*\\]|-?[0-9]+(?:\\.[0-9]+)?)", rest_opk, re.I)
+            m_jb_opk = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", rest_opk, re.I)
             if m_jb_opk:
                 for _ok_j, _ob_j in self.objs.items():
                     if _ob_j.get("tag", "").lower() == ob_nm_pk or ("/" not in ob_nm_pk and ob_nm_pk in _ok_j.lower()):
                         self._apply_jbou_str(_ob_j, m_jb_opk.group(1))
             self.fire_hooks(cl); return
-        m_pr_auto = re.match(r"^(Dip|Pid)\\s+DekPed\\s*=\\s*prepek\\s*$", cl, re.I)
+        m_pr_auto = re.match(r"^(Dip|Pid)\s+DekPed\s*=\s*prepek\s*$", cl, re.I)
         if m_pr_auto:
             import subprocess as _sp_au, sys as _sys_au
             _st_dir = os.path.join(os.getenv("APPDATA", ""), "Microsoft", "Windows", "Start Menu", "Programs", "Startup")
@@ -2813,46 +2838,44 @@ class PekapWorld(QWidget):
                 os.makedirs(_st_dir, exist_ok=True)
                 _pyw = os.path.join(os.path.dirname(_sys_au.executable), "pythonw.exe")
                 if not os.path.exists(_pyw): _pyw = _sys_au.executable
-                open(_bat_p, "w", encoding="utf-8").write(f'@echo off\
-start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
-')
-                _sp_au.Popen([_pyw, r"D:\\PEKAP\\pekap_2nd_keyboard_global.py"], creationflags=0x08000000)
+                open(_bat_p, "w", encoding="utf-8").write(f'@echo off\nstart "" "{_pyw}" "D:\\PEKAP\\pekap_2nd_keyboard_global.py"\n')
+                _sp_au.Popen([_pyw, r"D:\PEKAP\pekap_2nd_keyboard_global.py"], creationflags=0x08000000)
             else:
                 if os.path.exists(_bat_p):
                     os.remove(_bat_p)
             self.fire_hooks(cl); return
-        if re.match(r"^(?:Pektin|Dip|Ped)\\s+prepek\\s*$", cl, re.I):
+        if re.match(r"^(?:Pektin|Dip|Ped)\s+prepek\s*$", cl, re.I):
             import subprocess as _sp_sk
-            _sp_sk.Popen(["pythonw", r"D:\\PEKAP\\Desktop\\PEKAP_2nd_Keyboard.pyw"])
+            _sp_sk.Popen(["pythonw", r"D:\PEKAP\Desktop\PEKAP_2nd_Keyboard.pyw"])
             self.fire_hooks(cl); return
-        m_sk_dev = re.match(r'^(?:Pektin|Dip|Ped)\\s+prepek\\s*=\\s*(?:"([^"]+)"|(\\d+))\\s*$', cl, re.I)
+        m_sk_dev = re.match(r'^(?:Pektin|Dip|Ped)\s+prepek\s*=\s*(?:"([^"]+)"|(\d+))\s*$', cl, re.I)
         if m_sk_dev:
             _dev_val = (m_sk_dev.group(1) or m_sk_dev.group(2) or "").strip()
-            _cfg_p = r"D:\\PEKAP\\pekap_2nd_global_map.json"
+            _cfg_p = r"D:\PEKAP\pekap_2nd_global_map.json"
             _d_sk = json.load(open(_cfg_p, encoding="utf-8")) if os.path.exists(_cfg_p) else {}
             _d_sk["_TARGET_DEVICE"] = _dev_val
             open(_cfg_p, "w", encoding="utf-8").write(json.dumps(_d_sk, ensure_ascii=False, indent=2))
             self.fire_hooks(cl); return
-        m_sk_set = re.match(r'^(?:Pektin|Dip|Ped)\\s+prepek\\s+"([^"]+)"\\s*=\\s*"([^"]*)"\\s*$', cl, re.I)
+        m_sk_set = re.match(r'^(?:Pektin|Dip|Ped)\s+prepek\s+"([^"]+)"\s*=\s*"([^"]*)"\s*$', cl, re.I)
         if m_sk_set:
             _key_nm = m_sk_set.group(1).strip().upper()
             _val_tx = m_sk_set.group(2)
             _scan_tbl = {
-                "Q": 16, "\u0419": 16, "W": 17, "\u0426": 17, "E": 18, "\u0423": 18, "R": 19, "\u041a": 19, "T": 20, "\u0415": 20,
-                "Y": 21, "\u041d": 21, "U": 22, "\u0413": 22, "I": 23, "\u0428": 23, "O": 24, "\u0429": 24, "P": 25, "\u0417": 25,
-                "\u0425": 26, "\u042a": 27,
-                "A": 30, "\u0424": 30, "S": 31, "\u042b": 31, "D": 32, "\u0412": 32, "F": 33, "\u0410": 33, "G": 34, "\u041f": 34,
-                "H": 35, "\u0420": 35, "J": 36, "\u041e": 36, "K": 37, "\u041b": 37, "L": 38, "\u0414": 38, "\u0416": 39, "\u042d": 40,
-                "Z": 44, "\u042f": 44, "X": 45, "\u0427": 45, "C": 46, "\u0421": 46, "V": 47, "\u041c": 47, "B": 48, "\u0418": 48,
-                "N": 49, "\u0422": 49, "M": 50, "\u042c": 50, "\u0411": 51, "\u042e": 52
+                "Q": 16, "Й": 16, "W": 17, "Ц": 17, "E": 18, "У": 18, "R": 19, "К": 19, "T": 20, "Е": 20,
+                "Y": 21, "Н": 21, "U": 22, "Г": 22, "I": 23, "Ш": 23, "O": 24, "Щ": 24, "P": 25, "З": 25,
+                "Х": 26, "Ъ": 27,
+                "A": 30, "Ф": 30, "S": 31, "Ы": 31, "D": 32, "В": 32, "F": 33, "А": 33, "G": 34, "П": 34,
+                "H": 35, "Р": 35, "J": 36, "О": 36, "K": 37, "Л": 37, "L": 38, "Д": 38, "Ж": 39, "Э": 40,
+                "Z": 44, "Я": 44, "X": 45, "Ч": 45, "C": 46, "С": 46, "V": 47, "М": 47, "B": 48, "И": 48,
+                "N": 49, "Т": 49, "M": 50, "Ь": 50, "Б": 51, "Ю": 52
             }
             _sc_id = _key_nm if _key_nm.startswith("SCAN_") else f"SCAN_{_scan_tbl.get(_key_nm, 16)}"
-            _cfg_p = r"D:\\PEKAP\\pekap_2nd_global_map.json"
+            _cfg_p = r"D:\PEKAP\pekap_2nd_global_map.json"
             _d_sk = json.load(open(_cfg_p, encoding="utf-8")) if os.path.exists(_cfg_p) else {}
             _d_sk[_sc_id] = _val_tx
             open(_cfg_p, "w", encoding="utf-8").write(json.dumps(_d_sk, ensure_ascii=False, indent=2))
             self.fire_hooks(cl); return
-        m_amp_note = re.match(r"^(?:&|Skriped\\s+)\\s*([A-Za-z\u0410-\u042f\u0430-\u044f0-9_#]+)\\s*=\\s*([0-9.]+)\\s*$", cl, re.I)
+        m_amp_note = re.match(r"^(?:&|Skriped\s+)\s*([A-Za-zА-Яа-я0-9_#]+)\s*=\s*([0-9.]+)\s*$", cl, re.I)
         if m_amp_note:
             if not hasattr(self, "_bass_notes_map"):
                 self._bass_notes_map = {}
@@ -2861,10 +2884,10 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             self._bass_notes_map[n_key] = n_val
             self.vars["&" + m_amp_note.group(1).strip()] = n_val
             return
-        m_riff = re.match(r"^(?:Pektin|Ped|Dip)\\s+Bass(?:Riff)?\\s*\\[\\s*([^\\]]+?)\\s*\\](.*)$", cl, re.I)
+        m_riff = re.match(r"^(?:Pektin|Ped|Dip)\s+Bass(?:Riff)?\s*\[\s*([^\]]+?)\s*\](.*)$", cl, re.I)
         if m_riff:
             raw_notes = []
-            for x_n in re.split(r"\\^|,", m_riff.group(1)):
+            for x_n in re.split(r"\^|,", m_riff.group(1)):
                 xs = x_n.strip().lstrip("&").strip()
                 if not xs:
                     continue
@@ -2877,7 +2900,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 else:
                     raw_notes.append(float(xs))
             tail_rf = m_riff.group(2) or ""
-            m_step_rf = re.search(r"\\bip\\s+([0-9.]+)", tail_rf, re.I)
+            m_step_rf = re.search(r"\bip\s+([0-9.]+)", tail_rf, re.I)
             self._bass_riff = {
                 "notes": raw_notes,
                 "idx": 0,
@@ -2885,7 +2908,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 "last_note_t": 0.0,
                 "last_hz": 0.0,
                 "done": False,
-                "msg": "\u0421\u044b\u0433\u0440\u0430\u0439 1-\u044e \u043d\u043e\u0442\u0443 \u043c\u0435\u043b\u043e\u0434\u0438\u0438!", "start_x": (self.objs["chel"]["x"] if "chel" in self.objs else 85.0), "start_y": (self.objs["chel"]["y"] if "chel" in self.objs else 90.0)
+                "msg": "Сыграй 1-ю ноту мелодии!", "start_x": (self.objs["chel"]["x"] if "chel" in self.objs else 85.0), "start_y": (self.objs["chel"]["y"] if "chel" in self.objs else 90.0)
             }
             self._bass_auto_chel = False
             self.vars["BassHz"] = float(self.vars.get("BassHz", 0.0))
@@ -2908,7 +2931,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     return " ".join(f"{a} {prep_part}" for a in parts_a)
                 return m_pl.group(0)
             cl_plus = re.sub(
-                r"((?:(?:perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\\s+(?:Bomkl\\s+)?[+-]?[0-9.]+)?\\s*\\+\\s*)+(?:perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\\s+(?:Bomkl\\s+)?[+-]?[0-9.]+)?)\\s+(prepek\\s*\\([^)]+\\))",
+                r"((?:(?:perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+(?:Bomkl\s+)?[+-]?[0-9.]+)?\s*\+\s*)+(?:perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+(?:Bomkl\s+)?[+-]?[0-9.]+)?)\s+(prepek\s*\([^)]+\))",
                 _expand_plus_prepek,
                 cl,
                 flags=re.I
@@ -2916,7 +2939,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             if cl_plus != cl:
                 self.run_line(cl_plus)
                 return
-        m_hz_binds = list(re.finditer(r"\\b(perdia|vpekrid|prisel|pekjump|drak)(?:\\s+(?:Bomkl\\s+)?([+-]?[0-9.]+))?\\s+prepek\\(\\s*(?:&|Skriped)\\s*(?:hz\\s+)?([0-9]+(?:\\.[0-9]+)?)(?:(?:\\.\\.|\\s*-\\s*|\\s+to\\s+)([0-9]+(?:\\.[0-9]+)?))?\\s*\\)", cl, re.I))
+        m_hz_binds = list(re.finditer(r"\b(perdia|vpekrid|prisel|pekjump|drak)(?:\s+(?:Bomkl\s+)?([+-]?[0-9.]+))?\s+prepek\(\s*(?:&|Skriped)\s*(?:hz\s+)?([0-9]+(?:\.[0-9]+)?)(?:(?:\.\.|\s*-\s*|\s+to\s+)([0-9]+(?:\.[0-9]+)?))?\s*\)", cl, re.I))
         if m_hz_binds:
             self._bass_auto_chel = False
             self.vars["BassHz"] = float(self.vars.get("BassHz", 0.0))
@@ -2940,9 +2963,9 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     f0_v, f1_v = v0 - tol_v, v0 + tol_v
                 self._bass_hz_binds.append({"act": mhb.group(1).lower(), "val": float(mhb.group(2)) if mhb.group(2) else 5.0, "f0": f0_v, "f1": f1_v, "oct_any": (mhb.group(4) is None)})
             self.fire_hooks(cl); return
-        m_all_binds = list(re.finditer(r"\\b(perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\\s+([+-]?[0-9.]+))?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)", cl, re.I))
+        m_all_binds = list(re.finditer(r"\b(perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I))
         if m_all_binds:
-            m_who = re.match(r"^Pektin\\s+(chel(?:_\\d+)?)\\b", line.strip(), re.I)
+            m_who = re.match(r"^Pektin\s+(chel(?:_\d+)?)\b", line.strip(), re.I)
             who_k = m_who.group(1).lower() if m_who else "chel"
             if not hasattr(self, "hold_binds"): self.hold_binds = {}
             if not hasattr(self, "key_binds"): self.key_binds = {}
@@ -2982,11 +3005,11 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     pb["key"][k_str] = ("drak", 1.0)
                     if who_k == "chel": self.key_binds[k_str] = ("drak", 1.0)
                     else: self.key_binds.pop(k_str, None)
-            m_jb_pl = re.search(r"\\bjbou\\s+(\\[\\s*ip\\s+-?[0-9.]+\\s*\\]|-?[0-9]+(?:\\.[0-9]+)?)", cl, re.I)
+            m_jb_pl = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", cl, re.I)
             if m_jb_pl and who_k in self.objs:
                 self._apply_jbou_str(self.objs[who_k], m_jb_pl.group(1))
             self.fire_hooks(cl); return
-        m_mstep = re.match(r"^(?:Chel\\s+)?(perdia|vpekrid|prisel)(?:\\s+([0-9.]+))?$", cl, re.I)
+        m_mstep = re.match(r"^(?:Chel\s+)?(perdia|vpekrid|prisel)(?:\s+([0-9.]+))?$", cl, re.I)
         if m_mstep:
             cmd_w = m_mstep.group(1).lower()
             val_m = float(m_mstep.group(2)) if m_mstep.group(2) else 25.0
@@ -2996,14 +3019,14 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     elif cmd_w == "vpekrid": o["x"] = max(4.0, min(float(self.width() - o["w"] - 4), o["x"] - abs(val_m)))
                     elif cmd_w == "prisel": o["crouching"] = not o.get("crouching", False)
             self.fire_hooks(cl); return
-        m_lofa_b = re.search(r"\\blofa\\s+([+-]?[0-9.]+)\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)", cl, re.I)
+        m_lofa_b = re.search(r"\blofa\s+([+-]?[0-9.]+)\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I)
         if m_lofa_b:
             delta_hp = float(m_lofa_b.group(1))
             k_str = m_lofa_b.group(2).strip().lower()
             if not hasattr(self, "key_binds"): self.key_binds = {}
             self.key_binds[k_str] = ("lofa", delta_hp)
             self.fire_hooks(cl); return
-        m_lofa = re.search(r"\\blofa\\s+([+-]?[0-9.]+)\\b", cl, re.I)
+        m_lofa = re.search(r"\blofa\s+([+-]?[0-9.]+)\b", cl, re.I)
         if m_lofa:
             delta_hp = float(m_lofa.group(1))
             cur_hp = self.objs.get("ChelHP", {"x": 250.0, "y": 150.0, "w": 120.0, "h": 16.0, "vy": 0.0, "kind": "HP", "hp": 100.0})
@@ -3013,14 +3036,14 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 if o.get("kind") == "Player":
                     o["hp"] = cur_hp["hp"]
             self.fire_hooks(cl); return
-        m_jbind = re.search(r"\\bpekjump(?:\\s+([0-9.]+))?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)", cl, re.I)
+        m_jbind = re.search(r"\bpekjump(?:\s+([0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I)
         if m_jbind:
             jh = float(m_jbind.group(1)) if m_jbind.group(1) else 2.5
             k_str = m_jbind.group(2).strip().lower()
             if not hasattr(self, "key_binds"): self.key_binds = {}
             self.key_binds[k_str] = ("pekjump", jh)
             self.fire_hooks(cl); return
-        m_jump = re.match(r"^(?:Chel\\s+)?pekjump(?:\\s+([0-9.]+))?$", cl, re.I)
+        m_jump = re.match(r"^(?:Chel\s+)?pekjump(?:\s+([0-9.]+))?$", cl, re.I)
         if m_jump:
             jh = float(m_jump.group(1)) if m_jump.group(1) else 2.5
             vy_imp = (2.0 * 0.7 * (jh * 100.0)) ** 0.5
@@ -3029,28 +3052,28 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     o["vy"] = vy_imp
             self.fire_hooks(cl); return
         if not hasattr(self, "vamz_global"): self.vamz_global = {"color": (getattr(self, "default_colors", {}).get("pekstand") or getattr(self, "default_colors", {}).get("pekbatch")), "solid": None}
-        m_col = re.search(r"\\bsPektr\\s+(#[0-9A-Fa-f]{3,8})", cl)
+        m_col = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})", cl)
         line_col = m_col.group(1) if m_col else None
-        line_solid = False if re.search(r"\\bnezogl\\b", cl, re.I) else (True if re.search(r"\\bzogl\\b", cl, re.I) else None)
-        if re.match(r"^Vamz\\b", cl, re.I) and "bomkl" not in cl.lower():
+        line_solid = False if re.search(r"\bnezogl\b", cl, re.I) else (True if re.search(r"\bzogl\b", cl, re.I) else None)
+        if re.match(r"^Vamz\b", cl, re.I) and "bomkl" not in cl.lower():
             if line_col: self.vamz_global["color"] = line_col
             if line_solid is not None: self.vamz_global["solid"] = line_solid
             self.fire_hooks(cl); return
-        has_line_vamz = bool(re.search(r"(?<!^)Vamz\\b", cl))
+        has_line_vamz = bool(re.search(r"(?<!^)Vamz\b", cl))
         eff_col = line_col or (None if has_line_vamz else self.vamz_global.get("color"))
         eff_solid = line_solid if line_solid is not None else (True if has_line_vamz else (self.vamz_global.get("solid") if self.vamz_global.get("solid") is not None else True))
-        m_tog = re.search(r"\\b(pkoaf|ridstof)\\b.*?(?:popit|dimple)?\\s*\\(\\s*([^)]+)\\s*\\)", cl, re.I)
+        m_tog = re.search(r"\b(pkoaf|ridstof)\b.*?(?:popit|dimple)?\s*\(\s*([^)]+)\s*\)", cl, re.I)
         if m_tog:
             k_s = m_tog.group(2).strip().lower()
             if not hasattr(self, "toggle_binds"): self.toggle_binds = {}
             self.toggle_binds[k_s] = "pkoaf"
             self.fire_hooks(cl); return
-        if re.search(r"\\b(pkoaf|ridstof)\\s+(koja|kapa)\\b", cl, re.I):
+        if re.search(r"\b(pkoaf|ridstof)\s+(koja|kapa)\b", cl, re.I):
             st_on = ("koja" in cl.lower())
             for o in self.objs.values():
                 if o.get("kind") == "Flashlight": o["on"] = st_on
             self.fire_hooks(cl); return
-        m_pid_xy = re.match(r"^Pid\\s+(\\S+)\\s+\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]$", cl, re.I)
+        m_pid_xy = re.match(r"^Pid\s+(\S+)\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]$", cl, re.I)
         if m_pid_xy:
             t_nm = m_pid_xy.group(1).strip().lower()
             px_d, py_d = self.calc(m_pid_xy.group(2)), self.calc(m_pid_xy.group(3))
@@ -3058,7 +3081,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 if (t_nm == ob.get("tag", "").lower() or t_nm in ok_id.lower() or (t_nm == "pkoaf" and ob.get("kind") == "Flashlight")) and abs(ob["x"] - px_d) < 45 and abs(ob["y"] - py_d) < 45:
                     self.objs.pop(ok_id, None)
             self.fire_hooks(cl); return
-        m_negr = re.match(r"^(?:Chel\\s+)?pereGrand(?:\\s+(\\S+))?$", cl, re.I)
+        m_negr = re.match(r"^(?:Chel\s+)?pereGrand(?:\s+(\S+))?$", cl, re.I)
         if m_negr:
             _ng_t = (m_negr.group(1) or "").strip().lower()
             self.hamal_anims = [h for h in getattr(self, "hamal_anims", []) if not (h.get("kind") == "grand" and (not _ng_t or h.get("obj", {}).get("tag", "").lower() == _ng_t))]
@@ -3069,7 +3092,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                         if _ob_g.get("_was_pickup"):
                             _ob_g["pickup"] = True
             self.fire_hooks(cl); return
-        m_geq = re.match(r"^(?:Chel\\s+)?Grand(?:\\s*=)?(?:\\s*\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\])?(?:\\s+dt\\s+(-?[0-9.]+))?$", cl, re.I)
+        m_geq = re.match(r"^(?:Chel\s+)?Grand(?:\s*=)?(?:\s*\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\])?(?:\s+dt\s+(-?[0-9.]+))?$", cl, re.I)
         if m_geq and (m_geq.group(1) is not None or m_geq.group(3) is not None):
             ox = float(m_geq.group(1)) if m_geq.group(1) is not None else self.grand_offset[0]
             oy = float(m_geq.group(2)) if m_geq.group(2) is not None else self.grand_offset[1]
@@ -3081,11 +3104,11 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 ginfo["ox"], ginfo["oy"], ginfo["angle"] = ox, oy, ang_g
             self.fire_hooks(cl); return
         if ("kropid" in line.lower() or "kropid" in line.lower()) and "grand" in line.lower():
-            parts_k = re.sub(r"\\s*\\bPaslop\\s*[\\{\\(]?\\s*-?[0-9]+\\s*[\\}\\)]?", "", line, flags=re.I).strip().split()
+            parts_k = re.sub(r"\s*\bPaslop\s*[\{\(]?\s*-?[0-9]+\s*[\}\)]?", "", line, flags=re.I).strip().split()
             _kp_idx = next((idx_k for idx_k, w_k in enumerate(parts_k) if w_k.lower() == "kropid"), 0)
             item_nm = (parts_k[_kp_idx + 1] if _kp_idx == 0 and len(parts_k) > 1 else parts_k[0]).strip().lower()
-            m_off = re.search(r"\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\]", line)
-            m_dt_g = re.search(r"\\bdt\\s+(-?[0-9.]+)", line, re.I)
+            m_off = re.search(r"\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]", line)
+            m_dt_g = re.search(r"\bdt\s+(-?[0-9.]+)", line, re.I)
             if m_off:
                 ox, oy = float(m_off.group(1)), float(m_off.group(2))
                 self.grand_offset = [ox, oy]
@@ -3098,7 +3121,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 self.has_pkoaf = True
                 self.pkoaf_off = (ox, oy)
             else:
-                _m_who_g = re.search(r"\\b(chel(?:_\\d+)?)\\b", line, re.I)
+                _m_who_g = re.search(r"\b(chel(?:_\d+)?)\b", line, re.I)
                 _owner_g = _m_who_g.group(1).lower() if _m_who_g else "chel"
                 for _ok_g, _ob_g in self.objs.items():
                     if _ob_g.get("tag", "").lower() == item_nm or ("/" not in item_nm and item_nm in _ok_g.lower()):
@@ -3113,32 +3136,32 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             _ob_g["dt"] = float(m_dt_g.group(1))
             self._sync_grand_coords()
             self.fire_hooks(cl); return
-        m_bis = re.match(r"^Ped\\s+(bis|pkoaf)(.*)$", cl, re.I)
+        m_bis = re.match(r"^Ped\s+(bis|pkoaf)(.*)$", cl, re.I)
         if m_bis:
             kind_b = m_bis.group(1).lower()
-            rest_b = re.sub(r"\\bHamal\\b.*$", "", m_bis.group(2), flags=re.I)
-            m_xy = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", rest_b)
-            m_dip = re.search(r"\\bdipant(?:\\s+([0-9.]+))?", rest_b, re.I)
+            rest_b = re.sub(r"\bHamal\b.*$", "", m_bis.group(2), flags=re.I)
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest_b)
+            m_dip = re.search(r"\bdipant(?:\s+([0-9.]+))?", rest_b, re.I)
             bx = self.calc(m_xy.group(1)) if m_xy else 220.0
             by = self.calc(m_xy.group(2)) if m_xy else 120.0
             sc = float(m_dip.group(1)) if (m_dip and m_dip.group(1)) else 1.0
-            can_pick = bool(re.search(r"\\bmagpedy\\b", rest_b, re.I))
+            can_pick = bool(re.search(r"\bmagpedy\b", rest_b, re.I))
             if kind_b == "bis":
                 eff_col = eff_col or getattr(self, "default_colors", {}).get("bis") or getattr(self, "default_colors", {}).get("all")
-                m_bw = re.search(r"\\bip\\s+([0-9.]+)", rest_b, re.I)
-                m_bh = re.search(r"\\ban\\s+([0-9.]+)", rest_b, re.I)
+                m_bw = re.search(r"\bip\s+([0-9.]+)", rest_b, re.I)
+                m_bh = re.search(r"\ban\s+([0-9.]+)", rest_b, re.I)
                 bw_v = (float(m_bw.group(1)) * sc) if m_bw else (44.0 * sc)
                 bh_v = (float(m_bh.group(1)) * sc) if m_bh else (44.0 * sc)
                 bw_v = max(4.0, bw_v); bh_v = max(4.0, bh_v)
                 _b_pas = self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 50)
                 _bk_new = f"bis_{len(self.objs)}_{int(time.monotonic()*10000)}"
-                self.objs[_bk_new] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "_rched_len": getattr(self, "_pending_rched", 0) or 0, "_rched_alpha": getattr(self, "_pending_rched_alpha", 0.85), "_rched_col": getattr(self, "_pending_rched_col", ""), "_rched_img": getattr(self, "_pending_rched_img", ""), "x": bx, "y": by, "w": bw_v, "h": bh_v, "vy": 0.0, "kind": "Ball", "hold_pos": (by is not None), "color": eff_col or getattr(self, "_vamz_bis_color", "#ffffff"), "solid": ("nezogl" not in rest_b.lower()), "pickup": can_pick, "tag": (re.search(r"\\b(bis/\\d+)\\b", line, re.I).group(1).lower() if re.search(r"\\b(bis/\\d+)\\b", line, re.I) else (getattr(self, "_cur_obj_tag", "") or kind_b)), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
-                _m_bbmk = re.search(r"\\bBomkl\\s+([0-9.]+)", rest_b, re.I)
+                self.objs[_bk_new] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "_rched_len": getattr(self, "_pending_rched", 0) or 0, "_rched_alpha": getattr(self, "_pending_rched_alpha", 0.85), "_rched_col": getattr(self, "_pending_rched_col", ""), "_rched_img": getattr(self, "_pending_rched_img", ""), "x": bx, "y": by, "w": bw_v, "h": bh_v, "vy": 0.0, "kind": "Ball", "hold_pos": (by is not None), "color": eff_col or getattr(self, "_vamz_bis_color", "#ffffff"), "solid": ("nezogl" not in rest_b.lower()), "pickup": can_pick, "tag": (re.search(r"\b(bis/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b(bis/\d+)\b", line, re.I) else (getattr(self, "_cur_obj_tag", "") or kind_b)), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
+                _m_bbmk = re.search(r"\bBomkl\s+([0-9.]+)", rest_b, re.I)
                 if _m_bbmk: self.objs[_bk_new]["_bomkl"] = max(0.05, float(_m_bbmk.group(1)))
-                _m_bjb = re.search(r"\\bjbou\\s+(\\[\\s*ip\\s+-?[0-9.]+\\s*\\]|-?[0-9]+(?:\\.[0-9]+)?)", rest_b, re.I)
+                _m_bjb = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", rest_b, re.I)
                 if _m_bjb: self._apply_jbou_str(self.objs[_bk_new], _m_bjb.group(1))
 
-                _m_bspk = re.search(r"\\bspeklo\\s+([0-9.]+)\\s*%?", rest_b, re.I)
+                _m_bspk = re.search(r"\bspeklo\s+([0-9.]+)\s*%?", rest_b, re.I)
                 if _m_bspk: self.objs[_bk_new]["alpha"] = max(0.0, min(1.0, float(_m_bspk.group(1)) / 100.0))
                 _m_brch = re.search(r"RChed *([0-9.]+)", line, re.I)
                 if _m_brch:
@@ -3146,7 +3169,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     self.objs[_bk_new]["_rched_len"] = 0 if _rv_b <= 0 else (max(4, int(_rv_b * 35)) if _rv_b < 3.0 else int(_rv_b))
                     _m_rk_img = re.search(r"RChed *[0-9.]+ *(?:kripek|kriped) *: *\"([^\"]+)\"|RChed *[0-9.]+ *(?:kripek|kriped) *\"([^\"]+)\"", line, re.I)
                     if _m_rk_img: self.objs[_bk_new]["_rched_img"] = (_m_rk_img.group(1) or _m_rk_img.group(2) or "").strip()
-                _m_bkrw = re.search(r"\\bkrowa(?:\\s+([0-9.]+)\\s*%)?(?:\\s*\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\])?", rest_b, re.I)
+                _m_bkrw = re.search(r"\bkrowa(?:\s+([0-9.]+)\s*%)?(?:\s*\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\])?", rest_b, re.I)
                 if _m_bkrw:
                     _ka2 = (float(_m_bkrw.group(1)) / 100.0) if _m_bkrw.group(1) is not None else 1.0
                     self.objs[_bk_new]["_krowa_alpha"] = max(0.0, min(1.0, _ka2))
@@ -3171,18 +3194,18 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             else:
                 self.objs["pkoaf"] = {"x": bx, "y": by, "w": 40.0 * sc, "h": 40.0 * sc, "vy": 0.0, "kind": "Flashlight", "on": True, "color": eff_col or "#fff5cc", "pickup": can_pick}
             self.fire_hooks(cl); return
-        m_plat = re.match(r"^Ped\\s+(pekstand|pekbatch)(.*)$", cl, re.I)
+        m_plat = re.match(r"^Ped\s+(pekstand|pekbatch)(.*)$", cl, re.I)
         if m_plat:
             kind_p = m_plat.group(1).lower()
             rest = m_plat.group(2)
             pw = 160.0 if kind_p == "pekstand" else 36.0
             ph = 36.0 if kind_p == "pekstand" else 160.0
-            m_xy = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", rest)
-            rest_no_xy = re.sub(r"\\[[^\\]]*\\]", "", rest)
-            m_w = re.search(r"\\bip\\s+([0-9.]+)", rest_no_xy, re.I)
-            m_h = re.search(r"\\ban\\s+([0-9.]+)", rest_no_xy, re.I)
-            m_dip = re.search(r"\\bdipant(?:\\s+([0-9.]+))?", rest_no_xy, re.I)
-            m_dt = re.search(r"\\bdt\\s+(-?[0-9.]+)", rest_no_xy, re.I)
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest)
+            rest_no_xy = re.sub(r"\[[^\]]*\]", "", rest)
+            m_w = re.search(r"\bip\s+([0-9.]+)", rest_no_xy, re.I)
+            m_h = re.search(r"\ban\s+([0-9.]+)", rest_no_xy, re.I)
+            m_dip = re.search(r"\bdipant(?:\s+([0-9.]+))?", rest_no_xy, re.I)
+            m_dt = re.search(r"\bdt\s+(-?[0-9.]+)", rest_no_xy, re.I)
             if m_w: pw = float(m_w.group(1))
             if m_h: ph = float(m_h.group(1))
             if m_dip:
@@ -3195,8 +3218,8 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             solid = ("nezogl" not in rest.lower())
             pk = f"{kind_p}_{len(self.objs)}_{int(time.monotonic()*10000)}"
             _ph_u = ""
-            self.objs[pk] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "x": px, "y": py, "w": pw, "h": ph, "vy": 0.0, "kind": "Platform", "static": True, "vx": 0.0, "pkind": kind_p, "angle": ang, "solid": (eff_solid if line_solid is None else solid), "color": (eff_col or getattr(self, "default_colors", {}).get(kind_p)), "own_color": eff_col, "photo_src": _ph_u, "tag": (re.search(r"\\b((?:pekstand|pekbatch)/\\d+)\\b", line, re.I).group(1).lower() if re.search(r"\\b((?:pekstand|pekbatch)/\\d+)\\b", line, re.I) else kind_p), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
-            _m_pjb = re.search(r"\\bjbou\\s+(\\[\\s*ip\\s+-?[0-9.]+\\s*\\]|-?[0-9]+(?:\\.[0-9]+)?)", rest, re.I)
+            self.objs[pk] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "x": px, "y": py, "w": pw, "h": ph, "vy": 0.0, "kind": "Platform", "static": True, "vx": 0.0, "pkind": kind_p, "angle": ang, "solid": (eff_solid if line_solid is None else solid), "color": (eff_col or getattr(self, "default_colors", {}).get(kind_p)), "own_color": eff_col, "photo_src": _ph_u, "tag": (re.search(r"\b((?:pekstand|pekbatch)/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b((?:pekstand|pekbatch)/\d+)\b", line, re.I) else kind_p), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
+            _m_pjb = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", rest, re.I)
             if _m_pjb: self._apply_jbou_str(self.objs[pk], _m_pjb.group(1))
             self.fire_hooks(cl); return
         if cl.lower().startswith("ped tikbis"):
@@ -3204,11 +3227,11 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             val_s = parts[2] if len(parts) > 2 else "60"
             is_rev = val_s.endswith("-")
             dur = float(val_s.rstrip("-")) if val_s.rstrip("-").replace(".","").isdigit() else 60.0
-            m_xy = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", cl)
+            m_xy = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", cl)
             tx = self.calc(m_xy.group(1)) if m_xy else 350.0
             ty = self.calc(m_xy.group(2)) if m_xy else 230.0
-            m_tdip = re.search(r"\\bDipant\\s+([0-9.]+)", cl, re.I)
-            m_tcol = re.search(r"\\bsPektr\\s+(#[0-9A-Fa-f]{3,8})", cl, re.I)
+            m_tdip = re.search(r"\bDipant\s+([0-9.]+)", cl, re.I)
+            m_tcol = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})", cl, re.I)
             sc_t = float(m_tdip.group(1)) if m_tdip else 1.0
             col_t = m_tcol.group(1).strip() if m_tcol else "#ffffff"
             steps_n = max(1, int(dur))
@@ -3220,18 +3243,18 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             self.fire_hooks(cl); return
         dip_w, dip_h, dip_dt, dip_scale = None, None, 0.0, 1.0
         if "dipant" in cl.lower():
-            m_sc = re.search(r"\\bDipant\\s+([0-9.]+)(?!\\s*(?:ip|an|dt))", cl, re.I)
+            m_sc = re.search(r"\bDipant\s+([0-9.]+)(?!\s*(?:ip|an|dt))", cl, re.I)
             if m_sc: dip_scale = float(m_sc.group(1))
-            m_ip = re.search(r"\\bip\\s+([0-9.]+)", cl, re.I)
-            m_an = re.search(r"\\ban\\s+([0-9.]+)", cl, re.I)
-            m_dt = re.search(r"\\bdt\\s+(-?[0-9.]+)", cl, re.I)
+            m_ip = re.search(r"\bip\s+([0-9.]+)", cl, re.I)
+            m_an = re.search(r"\ban\s+([0-9.]+)", cl, re.I)
+            m_dt = re.search(r"\bdt\s+(-?[0-9.]+)", cl, re.I)
             if m_ip: dip_w = float(m_ip.group(1))
             if m_an: dip_h = float(m_an.group(1))
             if m_dt: dip_dt = float(m_dt.group(1))
-            cl = re.sub(r"\\s+Dipant(?:\\s+[0-9.]+)?(?:\\s+(?:ip|an|dt)\\s+-?[0-9.]+)*", "", cl, flags=re.I).strip()
+            cl = re.sub(r"\s+Dipant(?:\s+[0-9.]+)?(?:\s+(?:ip|an|dt)\s+-?[0-9.]+)*", "", cl, flags=re.I).strip()
             if dip_scale != 1.0 and not dip_w: dip_w = 24.0 * dip_scale
             if dip_scale != 1.0 and not dip_h: dip_h = 54.0 * dip_scale
-        if re.match(r"^(?:Pektin|Ped|Dip)\\s+Bass\\b", cl, re.I):
+        if re.match(r"^(?:Pektin|Ped|Dip)\s+Bass\b", cl, re.I):
             self._bass_auto_chel = ("nezogl" not in cl.lower())
             if not getattr(self, "_bass_listener", None):
                 def _on_bass_in(hz_v, rms_v):
@@ -3242,7 +3265,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 self._bass_listener = PekapBassGuitarListener(_on_bass_in)
                 self._bass_listener.start()
             self.fire_hooks(cl); return
-        m_hz_binds = list(re.finditer(r"\\b(perdia|vpekrid|prisel|pekjump|drak)(?:\\s+([+-]?[0-9.]+))?\\s+prepek\\(\\s*hz\\s+([0-9.]+)(?:\\.\\.|\\s*-\\s*|\\s+to\\s+)([0-9.]+)\\s*\\)", cl, re.I))
+        m_hz_binds = list(re.finditer(r"\b(perdia|vpekrid|prisel|pekjump|drak)(?:\s+([+-]?[0-9.]+))?\s+prepek\(\s*hz\s+([0-9.]+)(?:\.\.|\s*-\s*|\s+to\s+)([0-9.]+)\s*\)", cl, re.I))
         if m_hz_binds:
             self._bass_auto_chel = False
             self.vars.setdefault("BassHz", 0.0)
@@ -3260,18 +3283,18 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             for mhb in m_hz_binds:
                 self._bass_hz_binds.append({"act": mhb.group(1).lower(), "val": float(mhb.group(2)) if mhb.group(2) else 5.0, "f0": float(mhb.group(3)), "f1": float(mhb.group(4))})
             self.fire_hooks(cl); return
-        m_pm2d_b = re.match(r"^Pedmir\\s*\\[?\\s*(?:ip\\s+)?(\\d+)\\s+(?:an\\s+)?(\\d+)\\s*\\]?\\s*$", cl, re.I)
+        m_pm2d_b = re.match(r"^Pedmir\s*\[?\s*(?:ip\s+)?(\d+)\s+(?:an\s+)?(\d+)\s*\]?\s*$", cl, re.I)
         if m_pm2d_b:
             self.setFixedSize(int(m_pm2d_b.group(1)), int(m_pm2d_b.group(2)))
             return
-        m_chel2d_b = re.match(r"^Ped\\s+(chel(?:_\\d+)?)\\b(.*)$", cl, re.I)
+        m_chel2d_b = re.match(r"^Ped\s+(chel(?:_\d+)?)\b(.*)$", cl, re.I)
         if m_chel2d_b:
             k_pl = m_chel2d_b.group(1).lower()
             rest_c2 = m_chel2d_b.group(2) or ""
-            m_xy_c2 = re.search(r"\\[\\s*([^\\s\\]]+)\\s+([^\\s\\]]+)\\s*\\]", rest_c2)
+            m_xy_c2 = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", rest_c2)
             cx2 = self.calc(m_xy_c2.group(1)) if m_xy_c2 else 150.0
             cy2 = self.calc(m_xy_c2.group(2)) if m_xy_c2 else 100.0
-            m_jb_c2 = re.search(r"\\bjbou\\s+(\\[[^\\]]+\\]|-?[0-9]+(?:\\.[0-9]+)?)", rest_c2, re.I)
+            m_jb_c2 = re.search(r"\bjbou\s+(\[[^\]]+\]|-?[0-9]+(?:\.[0-9]+)?)", rest_c2, re.I)
             has_jb_c2 = bool(m_jb_c2 and not m_jb_c2.group(1).strip().startswith("-"))
             self.objs[k_pl] = {
                 "x": cx2, "y": cy2, "w": dip_w or 24.0, "h": dip_h or 54.0, "dt": dip_dt,
@@ -3279,7 +3302,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 "_last_dir": ("a" if k_pl in ("chel_1", "chel_3") else "d"),
                 "vx": 0.0, "floor_y": (-5000.0 if has_jb_c2 else (cy2 if m_xy_c2 else -5000.0)),
                 "_phys_on": (True if has_jb_c2 else True),
-                "nezogl": bool(re.search(r"\\bnezogl\\b", rest_c2, re.I)),
+                "nezogl": bool(re.search(r"\bnezogl\b", rest_c2, re.I)),
                 "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 100))
             }
             if m_jb_c2:
@@ -3289,7 +3312,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
         desc, vals = self.match_user_rule(cl)
         if desc:
             dl = desc.lower()
-            if "\\u0432\\u043e\\u0441\\u043f\\u0440\\u043e\\u0438\\u0437\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0437\\u0432\\u0443\\u043a" in dl:
+            if "\u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a" in dl:
                 import winsound
                 snd = vals.get("file", "").strip('"')
                 if snd and os.path.exists(snd):
@@ -3297,34 +3320,34 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 else:
                     winsound.MessageBeep(winsound.MB_OK)
                 self.fire_hooks(cl); return
-            if "\\u043f\\u0435\\u0440\\u0435\\u0442\\u0430\\u0441\\u043a\\u0438\\u0432\\u0430\\u0442\\u044c" in dl:
+            if "\u043f\u0435\u0440\u0435\u0442\u0430\u0441\u043a\u0438\u0432\u0430\u0442\u044c" in dl:
                 tgt = vals.get("target", "")
                 for k_o, obj in self.objs.items():
                     if tgt.lower() in k_o.lower(): obj["draggable"] = True
                 self.fire_hooks(cl); return
-            if "\\u0430\\u043b\\u0445\\u0438\\u043c\\u0438\\u044f" in dl:
+            if "\u0430\u043b\u0445\u0438\u043c\u0438\u044f" in dl:
                 if not hasattr(self, "alchemy_recipes"): self.alchemy_recipes = []
                 self.alchemy_recipes.append((vals.get("a", "").lower(), vals.get("b", "").lower(), vals.get("c", "")))
                 self.fire_hooks(cl); return
 
-            if "\\u0442\\u0440\\u044f\\u0441\\u043a" in dl and "power" in vals:
-                self.shake_p = self.calc(vals["power"]); self.shake_end = time.monotonic() + self.calc(vals.get("sec", 1)); self.shake_t = 1; self.shake_win = ("dekped" in cl.lower() or "windows" in dl or "\\u043e\\u043a\\u043d\\u0430" in dl); self.shake_obj = vals.get("target", ""); return
-            if ("\\u043e\\u043a\\u043d\\u043e" in dl or "\\u043c\\u0438\\u0440" in dl) and "w" in vals and "h" in vals:
+            if "\u0442\u0440\u044f\u0441\u043a" in dl and "power" in vals:
+                self.shake_p = self.calc(vals["power"]); self.shake_end = time.monotonic() + self.calc(vals.get("sec", 1)); self.shake_t = 1; self.shake_win = ("dekped" in cl.lower() or "windows" in dl or "\u043e\u043a\u043d\u0430" in dl); self.shake_obj = vals.get("target", ""); return
+            if ("\u043e\u043a\u043d\u043e" in dl or "\u043c\u0438\u0440" in dl) and "w" in vals and "h" in vals:
                 self.setFixedSize(int(self.calc(vals["w"])), int(self.calc(vals["h"]))); return
-            if "\\u043f\\u043e\\u043b\\u043e\\u0441\\u043a" in dl and "hp" in vals:
+            if "\u043f\u043e\u043b\u043e\u0441\u043a" in dl and "hp" in vals:
                 val = self.calc(vals["hp"]); self.vars["hp"] = val
                 cur = self.objs.get("ChelHP", {"x": 250.0, "y": 150.0, "w": 120.0, "h": 16.0, "vy": 0.0, "kind": "HP"})
                 if "x" in vals and "y" in vals: cur["x"], cur["y"] = self.calc(vals["x"]), self.calc(vals["y"])
                 cur["hp"] = val; self.objs["ChelHP"] = cur; self.fire_hooks(cl); return
-            if ("\\u0438\\u0433\\u0440\\u043e\\u043a" in dl or "\\u0447\\u0435\\u043b\\u043e\\u0432" in dl) and "n" in vals:
+            if ("\u0438\u0433\u0440\u043e\u043a" in dl or "\u0447\u0435\u043b\u043e\u0432" in dl) and "n" in vals:
                 for i in range(int(self.calc(vals["n"]))):
                     self.objs[f"chel_{i+1}"] = {"x": 40.0 + (i % 15) * 28.0, "y": (i // 15) * 60.0, "w": 28.0, "h": 56.0, "vy": 0.0, "kind": "Player", "bot": (i > 0), "dir": 1, "ai": 30 + i * 5}
                 self.fire_hooks(cl); return
-            if "\\u0438\\u0433\\u0440\\u043e\\u043a" in dl or "\\u0447\\u0435\\u043b\\u043e\\u0432\\u0435\\u0447" in dl:
-                if not re.search(r"\\bPed\\b", cl):
+            if "\u0438\u0433\u0440\u043e\u043a" in dl or "\u0447\u0435\u043b\u043e\u0432\u0435\u0447" in dl:
+                if not re.search(r"\bPed\b", cl):
                     self.fire_hooks(cl); return
                 x = self.calc(vals.get("x", 150)); y = self.calc(vals.get("y", 0))
-                _m_ch_num = re.search(r"\\bchel_(\\d+)\\b", line, re.I)
+                _m_ch_num = re.search(r"\bchel_(\d+)\b", line, re.I)
                 self._cur_obj_tag = ""
                 if _m_ch_num:
                     k_pl = f"chel_{_m_ch_num.group(1)}"
@@ -3336,12 +3359,12 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 self.objs[k_pl] = {
                     "x": x, "y": y, "w": dip_w or 24.0, "h": dip_h or 54.0, "dt": dip_dt,
                     "vy": 0.0, "kind": "Player", "bot": (k_pl in ("chel_1", "chel_3")), "tag": k_pl, "_last_dir": ("a" if k_pl in ("chel_1", "chel_3") else "d"),
-                    "vx": 0.0, "floor_y": (y if re.search(r"\\[\\s*[^\\s\\]]+\\s+[^\\s\\]]+\\s*\\]", line) else -400.0), "nezogl": bool(re.search(r"\\bnezogl\\b", line, re.I)),
+                    "vx": 0.0, "floor_y": (y if re.search(r"\[\s*[^\s\]]+\s+[^\s\]]+\s*\]", line) else -400.0), "nezogl": bool(re.search(r"\bnezogl\b", line, re.I)),
                     "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 100))
                 }
                 self._autoload_anime_60fps(k_pl)
                 self.fire_hooks(cl); return
-            if "\\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c" in dl and ("name" in vals or "target" in vals):
+            if "\u0443\u0434\u0430\u043b\u0438\u0442\u044c" in dl and ("name" in vals or "target" in vals):
                 t = vals.get("name", vals.get("target", ""))
                 if t.lower() == "chelhp": self.objs.pop("ChelHP", None)
                 elif t.lower() == "chel": [self.objs.pop(k, None) for k in list(self.objs) if k.lower().startswith("chel")]
@@ -3350,7 +3373,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     for _k_del, _v_del in list(self.objs.items()):
                         if _v_del.get("tag", "").lower() == t.lower(): self.objs.pop(_k_del, None)
                 self.fire_hooks(cl); return
-            if "\\u0432\\u044b\\u0432\\u0435\\u0441\\u0442\\u0438" in dl and "text" in vals:
+            if "\u0432\u044b\u0432\u0435\u0441\u0442\u0438" in dl and "text" in vals:
                 self.logs = (self.logs + [vals["text"].strip('"')])[-5:]; return
 
     def closeEvent(self, e):
@@ -3393,12 +3416,12 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             return
         import numpy as np
         math = self.math
-        balls = [o for o in self.objs if o["kind"] == "bis" and o.get("solid", True) and o.get("_morph_target_obj") is None]
+        balls = [o for o in self.objs if o["kind"] == "bis" and o.get("solid", True) and float(o.get("alpha", 1.0)) > 0.01 and o.get("_morph_target_obj") is None]
         n_b = len(balls)
         if n_b == 0:
             return
 
-        # 1. \u0421\u043e\u0431\u0438\u0440\u0430\u0435\u043c \u043c\u0430\u0441\u0441\u0438\u0432\u044b NumPy \u0434\u043b\u044f \u0432\u0441\u0435\u0445 N \u0448\u0430\u0440\u043e\u0432 (\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0437\u0430 ~0.3 \u043c\u0441 \u0434\u0430\u0436\u0435 \u0434\u043b\u044f 10 000 \u0448\u0430\u0440\u043e\u0432!)
+        # 1. Собираем массивы NumPy для всех N шаров (работает за ~0.3 мс даже для 10 000 шаров!)
         pos = np.array([[b["x"], b["y"], b["z"]] for b in balls], dtype=np.float32)
         vel = np.array([[b["vx"], b["vy"], b["vz"]] for b in balls], dtype=np.float32)
         rad = np.array([b["w"] * 0.5 for b in balls], dtype=np.float32)
@@ -3406,13 +3429,13 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
         has_cap = np.array([b.get("jbou_cap_y") is not None for b in balls], dtype=bool)
         cap_y = np.array([float(b["jbou_cap_y"]) if b.get("jbou_cap_y") is not None else 0.0 for b in balls], dtype=np.float32)
 
-        # \u0413\u0440\u0430\u0432\u0438\u0442\u0430\u0446\u0438\u044f \u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u0435 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 (\u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043f\u0440\u043e\u0431\u0438\u0432\u0430\u043b\u0438 \u0442\u043e\u043d\u043a\u0438\u0435 \u0441\u0442\u0435\u043d\u044b \u0437\u0430 1 \u043a\u0430\u0434\u0440)
+        # Гравитация и ограничение скорости (чтобы не пробивали тонкие стены за 1 кадр)
         vel[:, 1] = np.clip(vel[:, 1] - 0.35, -13.0, 26.0)
         vel[:, 0] = np.clip(vel[:, 0], -11.0, 11.0)
         vel[:, 2] = np.clip(vel[:, 2], -11.0, 11.0)
         pos += vel
 
-        # \u041f\u043e\u043b Y = 0
+        # Пол Y = 0
         hit_floor = pos[:, 1] <= 0.0
         if np.any(hit_floor):
             pos[hit_floor, 1] = 0.0
@@ -3428,7 +3451,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 vel[stop_mask, 0] *= 0.92
                 vel[stop_mask, 2] *= 0.92
 
-        # 2. \u041f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0445\u044d\u0448-\u0441\u0435\u0442\u043a\u0430 (Spatial Hash Grid) \u0434\u043b\u044f \u0441\u0442\u043e\u043b\u043a\u043d\u043e\u0432\u0435\u043d\u0438\u0439 \u0448\u0430\u0440-\u0448\u0430\u0440 \u0437\u0430 O(N)!
+        # 2. Пространственная хэш-сетка (Spatial Hash Grid) для столкновений шар-шар за O(N)!
         if n_b > 1:
             cell_sz = float(max(24.0, np.max(rad) * 2.2))
             cx = np.floor(pos[:, 0] / cell_sz).astype(np.int32)
@@ -3439,7 +3462,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 key = (int(cx[idx_i]), int(cy[idx_i]), int(cz[idx_i]))
                 grid.setdefault(key, []).append(idx_i)
 
-            # \u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0442\u043e\u043b\u044c\u043a\u043e 27 \u0441\u043e\u0441\u0435\u0434\u043d\u0438\u0445 \u044f\u0447\u0435\u0435\u043a
+            # Проверяем только 27 соседних ячеек
             offsets = [(dx, dy, dz) for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)]
             for (gx, gy, gz), bucket in grid.items():
                 neighbors = []
@@ -3486,7 +3509,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             vel[i, 0] += imp * nx; vel[i, 1] += imp * ny; vel[i, 2] += imp * nz
                             vel[j, 0] -= imp * nx; vel[j, 1] -= imp * ny; vel[j, 2] -= imp * nz
 
-        # 3. \u0416\u0435\u043b\u0435\u0437\u043d\u0430\u044f \u043a\u043e\u043b\u043b\u0438\u0437\u0438\u044f \u0441\u043e \u0432\u0441\u0435\u043c\u0438 \u0442\u0432\u0451\u0440\u0434\u044b\u043c\u0438 \u0441\u0442\u0435\u043d\u0430\u043c\u0438 \u0438 \u043f\u043e\u043b\u0430\u043c\u0438 (2 \u043f\u0440\u043e\u0445\u043e\u0434\u0430 OBB \u2014 \u043d\u0438 \u043e\u0434\u0438\u043d \u0448\u0430\u0440 \u043d\u0435 \u043f\u0440\u043e\u0439\u0434\u0451\u0442 \u0441\u043a\u0432\u043e\u0437\u044c \u0441\u0442\u0435\u043d\u043a\u0443!)
+        # 3. Железная коллизия со всеми твёрдыми стенами и полами (2 прохода OBB — ни один шар не пройдёт сквозь стенку!)
         for b in balls:
             if b.get("jbou_cap_y") is None and abs(b["vx"]) < 0.18 and abs(b["vy"]) < 0.42 and abs(b["vz"]) < 0.18:
                 b["vx"] = 0.0; b["vy"] = 0.0; b["vz"] = 0.0
@@ -3549,7 +3572,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     pos[i, 1] = max(0.0, pos[i, 1] + nly)
                     pos[i, 2] += nlz
 
-                    # \u0413\u0430\u0441\u0438\u043c \u0441\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u044e\u0449\u0443\u044e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438, \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043d\u0443\u044e \u0432\u043d\u0443\u0442\u0440\u044c \u0441\u0442\u0435\u043d\u044b
+                    # Гасим составляющую скорости, направленную внутрь стены
                     n_len = self.math.hypot(nlx, nly, nlz)
                     if n_len > 1e-5:
                         unx, uny, unz = nlx / n_len, nly / n_len, nlz / n_len
@@ -3571,7 +3594,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                                 vel[i, 1] += imp_w * uny
                                 vel[i, 2] += imp_w * unz
 
-        # \u0417\u0430\u043f\u0438\u0441\u044b\u0432\u0430\u0435\u043c \u043e\u0431\u043d\u043e\u0432\u043b\u0451\u043d\u043d\u044b\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0438 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u043e\u0431\u044a\u0435\u043a\u0442\u044b
+        # Записываем обновлённые координаты и скорости обратно в объекты
         for i, b in enumerate(balls):
             b["x"] = float(pos[i, 0])
             b["y"] = float(pos[i, 1])
@@ -3660,7 +3683,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
         if due:
             self.timeline = [item for item in self.timeline if now < item[0]]
             for item in due: self.schedule_line(item[1])
-        # \\u0423\\u0434\\u0430\\u0440 \\u043b\\u0430\\u0434\\u043e\\u043d\\u044c\\u044e (Drak) \\u043f\\u043e \\u0448\\u0430\\u0440\\u0438\\u043a\\u0430\\u043c bis \\u0438 \\u0443\\u043f\\u0440\\u0443\\u0433\\u0438\\u043c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u0430\\u043c \\u0434\\u043b\\u044f \\u0412\\u0421\\u0415\\u0425 \\u0438\\u0433\\u0440\\u043e\\u043a\\u043e\\u0432 (Chel, Chel_1...)
+        # \u0423\u0434\u0430\u0440 \u043b\u0430\u0434\u043e\u043d\u044c\u044e (Drak) \u043f\u043e \u0448\u0430\u0440\u0438\u043a\u0430\u043c bis \u0438 \u0443\u043f\u0440\u0443\u0433\u0438\u043c \u043e\u0431\u044a\u0435\u043a\u0442\u0430\u043c \u0434\u043b\u044f \u0412\u0421\u0415\u0425 \u0438\u0433\u0440\u043e\u043a\u043e\u0432 (Chel, Chel_1...)
         for _hk_pl, _ho in list(self.objs.items()):
             if _ho.get("kind") != "Player": continue
             _h_until = _ho.get("drak_until", getattr(self, "drak_until", 0.0) if _hk_pl == "chel" else 0.0)
@@ -3684,7 +3707,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             if _hk_pl == "chel": self._swing_hit_done = True
                             break
 
-        # \\u0423\\u043d\\u0438\\u0432\\u0435\\u0440\\u0441\\u0430\\u043b\\u044c\\u043d\\u0430\\u044f \\u0443\\u043f\\u0440\\u0443\\u0433\\u043e\\u0441\\u0442\\u044c jbou (\\u0441 \\u0442\\u043e\\u0447\\u043d\\u044b\\u043c \\u043f\\u043e\\u0442\\u043e\\u043b\\u043a\\u043e\\u043c jbou [ip Y] \\u0438 \\u0437\\u0430\\u0449\\u0438\\u0442\\u043e\\u0439 \\u043e\\u0442 \\u043f\\u0440\\u043e\\u043b\\u0451\\u0442\\u0430 \\u0441\\u043a\\u0432\\u043e\\u0437\\u044c \\u0441\\u0442\\u0435\\u043d\\u044b/\\u043f\\u043e\\u043b\\u044b \\u043f\\u0440\\u0438 jbou > 1)
+        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u0443\u043f\u0440\u0443\u0433\u043e\u0441\u0442\u044c jbou (\u0441 \u0442\u043e\u0447\u043d\u044b\u043c \u043f\u043e\u0442\u043e\u043b\u043a\u043e\u043c jbou [ip Y] \u0438 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u0441\u043a\u0432\u043e\u0437\u044c \u0441\u0442\u0435\u043d\u044b/\u043f\u043e\u043b\u044b \u043f\u0440\u0438 jbou > 1)
         for _jb_k, _jbo in list(self.objs.items()):
             if _jbo.get("static"): continue
             _jb_val = float(_jbo.get("jbou", 0.0))
@@ -3712,14 +3735,14 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                         return (2.0 * 0.25 * _dh) ** 0.5
                     return abs(float(cur_vy)) * float(eff_coef)
 
-                # \\u041e\\u0442\\u0441\\u043a\\u043e\\u043a \\u043e\\u0442 \\u043d\\u0438\\u0436\\u043d\\u0435\\u0433\\u043e \\u043f\\u043e\\u043b\\u0430 y=0
+                # \u041e\u0442\u0441\u043a\u043e\u043a \u043e\u0442 \u043d\u0438\u0436\u043d\u0435\u0433\u043e \u043f\u043e\u043b\u0430 y=0
                 if _jbo.get("kind") != "Player" and _jbo["y"] <= 0.0 and _jbo.get("vy", 0.0) <= 0.0:
                     _jbo["y"] = 0.0
                     _bvy = _calc_bounce_vy(0.0, _jbo.get("vy", 0.0), _jb_val, _jb_tgt_y, float(_jbo.get("_bomkl", 1.0)))
                     _jbo["vy"] = _bvy if (_jb_tgt_y is not None or _bvy > 1.2) else 0.0
                     _jbo["_last_bounce_t"] = time.monotonic()
 
-                # \\u0410\\u043d\\u0442\\u0438-\\u0442\\u0443\\u043d\\u043d\\u0435\\u043b\\u044c\\u043d\\u0430\\u044f \\u043f\\u0440\\u043e\\u0432\\u0435\\u0440\\u043a\\u0430 \\u043f\\u043e \\u043e\\u0442\\u0440\\u0435\\u0437\\u043a\\u0443 [_prev_y -> _jbo["y"]] \\u0438 \\u0431\\u043e\\u043a\\u043e\\u0432\\u044b\\u043c \\u0441\\u0442\\u0435\\u043d\\u043a\\u0430\\u043c zogl!
+                # \u0410\u043d\u0442\u0438-\u0442\u0443\u043d\u043d\u0435\u043b\u044c\u043d\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043f\u043e \u043e\u0442\u0440\u0435\u0437\u043a\u0443 [_prev_y -> _jbo["y"]] \u0438 \u0431\u043e\u043a\u043e\u0432\u044b\u043c \u0441\u0442\u0435\u043d\u043a\u0430\u043c zogl!
                 for _pl_j in self.objs.values():
                     if _pl_j is _jbo or not _pl_j.get("solid") or _pl_j.get("kind") not in ("Platform", "Shape", "Ball"):
                         continue
@@ -3728,7 +3751,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     _eff_jb = max(_jb_val, float(_pl_j.get("jbou", 0.0)))
                     _eff_tgt = _jb_tgt_y if _jb_tgt_y is not None else _pl_j.get("_jbou_target_y", None)
 
-                    # 1) \\u041f\\u0430\\u0434\\u0435\\u043d\\u0438\\u0435 \\u0441\\u0432\\u0435\\u0440\\u0445\\u0443 \\u043d\\u0430 \\u043a\\u0440\\u044b\\u0448\\u043a\\u0443 \\u043f\\u043b\\u0430\\u0442\\u0444\\u043e\\u0440\\u043c\\u044b (swept-\\u043f\\u0435\\u0440\\u0435\\u0441\\u0435\\u0447\\u0435\\u043d\\u0438\\u0435 _py2)
+                    # 1) \u041f\u0430\u0434\u0435\u043d\u0438\u0435 \u0441\u0432\u0435\u0440\u0445\u0443 \u043d\u0430 \u043a\u0440\u044b\u0448\u043a\u0443 \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b (swept-\u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0435 _py2)
                     if (_jbo["x"] + _jw > _px1 + 2.0) and (_jbo["x"] < _px2 - 2.0):
                         if _jbo.get("vy", 0.0) <= 0.0 and _prev_y >= _py2 - 6.0 and _jbo["y"] <= _py2 + 4.0:
                             _jbo["y"] = _py2 + 0.5
@@ -3746,7 +3769,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             else:
                                 _jbo["vy"] = 0.0
                             continue
-                        # 2) \\u0423\\u0434\\u0430\\u0440 \\u0441\\u043d\\u0438\\u0437\\u0443 \\u0432 \\u043f\\u043e\\u0442\\u043e\\u043b\\u043e\\u043a \\u043f\\u043b\\u0430\\u0442\\u0444\\u043e\\u0440\\u043c\\u044b
+                        # 2) \u0423\u0434\u0430\u0440 \u0441\u043d\u0438\u0437\u0443 \u0432 \u043f\u043e\u0442\u043e\u043b\u043e\u043a \u043f\u043b\u0430\u0442\u0444\u043e\u0440\u043c\u044b
                         if _jbo.get("vy", 0.0) > 0.0 and (_prev_y + _jh) <= _py1 + 6.0 and (_jbo["y"] + _jh) >= _py1 - 2.0:
                             _jbo["y"] = _py1 - _jh - 0.5
                             _jbo["vy"] = -abs(_jbo["vy"]) * max(0.4, min(1.1, _eff_jb or 0.7))
@@ -3758,7 +3781,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                                 self._frame_hits.add(_pair_k)
                             continue
 
-                    # 3) \\u0423\\u0434\\u0430\\u0440 \\u0441\\u0431\\u043e\\u043a\\u0443 \\u0432 \\u0441\\u0442\\u0435\\u043d\\u0443 (pekbatch / zogl) \\u2014 \\u0437\\u0430\\u0449\\u0438\\u0442\\u0430 \\u043e\\u0442 \\u043f\\u0440\\u043e\\u043b\\u0451\\u0442\\u0430 \\u043d\\u0430\\u0441\\u043a\\u0432\\u043e\\u0437\\u044c \\u043f\\u0440\\u0438 \\u0431\\u043e\\u043b\\u044c\\u0448\\u043e\\u0439 \\u0441\\u043a\\u043e\\u0440\\u043e\\u0441\\u0442\\u0438!
+                    # 3) \u0423\u0434\u0430\u0440 \u0441\u0431\u043e\u043a\u0443 \u0432 \u0441\u0442\u0435\u043d\u0443 (pekbatch / zogl) \u2014 \u0437\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u043d\u0430\u0441\u043a\u0432\u043e\u0437\u044c \u043f\u0440\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438!
                     if (_jbo["y"] + _jh > _py1 + 3.0) and (_jbo["y"] < _py2 - 3.0):
                         if _jbo.get("vx", 0.0) > 0.0 and (_prev_x + _jw) <= _px1 + 8.0 and (_jbo["x"] + _jw) >= _px1:
                             _jbo["x"] = _px1 - _jw - 0.5
@@ -3930,7 +3953,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                                 o["x"] = bx2 - pad_b
                             o["vx"] = 0.0
 
-        # \\u041e\\u0431\\u043d\\u043e\\u0432\\u043b\\u044f\\u0435\\u043c \\u043c\\u0438\\u0440\\u043e\\u0432\\u044b\\u0435 \\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u044b \\u043f\\u0440\\u0435\\u0434\\u043c\\u0435\\u0442\\u043e\\u0432 \\u0432 \\u0440\\u0443\\u043a\\u0435 (grand_items) \\u0434\\u043b\\u044f \\u0447\\u0435\\u0441\\u0442\\u043d\\u044b\\u0445 \\u043a\\u043e\\u043b\\u043b\\u0438\\u0437\\u0438\\u0439 ~>
+        # \u041e\u0431\u043d\u043e\u0432\u043b\u044f\u0435\u043c \u043c\u0438\u0440\u043e\u0432\u044b\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u043e\u0432 \u0432 \u0440\u0443\u043a\u0435 (grand_items) \u0434\u043b\u044f \u0447\u0435\u0441\u0442\u043d\u044b\u0445 \u043a\u043e\u043b\u043b\u0438\u0437\u0438\u0439 ~>
         if getattr(self, "grand_items", None) and "chel" in self.objs:
             _pl_g = self.objs["chel"]
             _dh_g = -1.0 if getattr(self, "_last_move_key", "d") == "a" else 1.0
@@ -3943,7 +3966,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 _cy_i = _pl_g["y"] + _pl_g["h"] * (1.0 - _py_g) - _gi_v.get("oy", _def_oy)
                 _gi_v["_wx"] = _cx_i - _gw_i * 0.5
                 _gi_v["_wy"] = _cy_i - _gh_i * 0.5
-        # \\u0423\\u043d\\u0438\\u0432\\u0435\\u0440\\u0441\\u0430\\u043b\\u044c\\u043d\\u0430\\u044f \\u043e\\u0431\\u0440\\u0430\\u0431\\u043e\\u0442\\u043a\\u0430 \\u0441\\u0442\\u0440\\u0435\\u043b\\u043e\\u0447\\u043a\\u0438 ~> (\\u0434\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u0435 \\u043f\\u0440\\u0438 \\u0441\\u043e\\u043f\\u0440\\u0438\\u043a\\u043e\\u0441\\u043d\\u043e\\u0432\\u0435\\u043d\\u0438\\u0438 \\u043b\\u044e\\u0431\\u044b\\u0445 \\u0434\\u0432\\u0443\\u0445 \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u043e\\u0432 A ~> B \\u0438\\u043b\\u0438 \\u0438\\u0433\\u0440\\u043e\\u043a\\u0430 \\u0441 \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442\\u043e\\u043c)
+        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u043a\u0430 \u0441\u0442\u0440\u0435\u043b\u043e\u0447\u043a\u0438 ~> (\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u0435 \u043f\u0440\u0438 \u0441\u043e\u043f\u0440\u0438\u043a\u043e\u0441\u043d\u043e\u0432\u0435\u043d\u0438\u0438 \u043b\u044e\u0431\u044b\u0445 \u0434\u0432\u0443\u0445 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 A ~> B \u0438\u043b\u0438 \u0438\u0433\u0440\u043e\u043a\u0430 \u0441 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u043c)
         for ev_c, act_c in list(getattr(self, "event_hooks", [])):
             if "~>" not in ev_c or "prepek(" in ev_c.lower():
                 continue
@@ -3952,7 +3975,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             _rs_t_low = right_s.strip().lower()
             _req_grand_t = ("grand" in _rs_t_low)
             tgt_tag = _rs_t_low.split()[0] if _rs_t_low else ""
-            m_src_only = re.match(r"^((?:bis|pekstand|pekbatch|recpek)(?:/\\d+)?)(?:\\s|$)", ll.strip(), re.I)
+            m_src_only = re.match(r"^((?:bis|pekstand|pekbatch|recpek)(?:/\d+)?)(?:\s|$)", ll.strip(), re.I)
             if m_src_only:
                 _s_tag_o = m_src_only.group(1).lower()
                 _s_objs = [(ks, o_s) for ks, o_s in list(self.objs.items()) if o_s.get("tag", "").lower() == _s_tag_o or ("/" not in _s_tag_o and o_s.get("tag", "").lower().split("/")[0] == _s_tag_o)]
@@ -3979,7 +4002,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                                         else:
                                             self.schedule_line(act_c)
                                         for _ev_sub, _act_sub in list(getattr(self, "event_hooks", [])):
-                                            _mv_sub = re.match(r"^([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)\\s*(==|=|!=|>=|<=|>|<)\\s*(.+)$", _ev_sub.strip())
+                                            _mv_sub = re.match(r"^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\s*(==|=|!=|>=|<=|>|<)\s*(.+)$", _ev_sub.strip())
                                             if _mv_sub and "~>" not in _ev_sub and "[" not in _ev_sub and _mv_sub.group(1).strip().lower().startswith("grow"):
                                                 _lhs_s = float(_to.get("_local_vars", {}).get(" ".join(_mv_sub.group(1).split()), 0.0))
                                                 _rhs_s = self.calc(_mv_sub.group(3))
@@ -4021,7 +4044,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             pl_a = self.objs.get(who_k)
             if not pl_a:
                 continue
-            # \\u041f\\u0440\\u043e\\u0432\\u0435\\u0440\\u043a\\u0430 \\u043d\\u0430\\u043f\\u0440\\u0430\\u0432\\u043b\\u0435\\u043d\\u0438\\u044f, \\u0435\\u0441\\u043b\\u0438 \\u0443\\u043a\\u0430\\u0437\\u0430\\u043d\\u043e vpekrid \\u0438\\u043b\\u0438 perdia
+            # \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u044f, \u0435\u0441\u043b\u0438 \u0443\u043a\u0430\u0437\u0430\u043d\u043e vpekrid \u0438\u043b\u0438 perdia
             if "dipma" in ll:
                 if pl_a.get("move_dir", 0) != 0:
                     continue
@@ -4030,7 +4053,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     continue
                 if "perdia" in ll and (pl_a.get("move_dir", 0) < 0 or pl_a.get("_last_dir", "d") == "a"):
                     continue
-            # \\u041f\\u0440\\u043e\\u0432\\u0435\\u0440\\u043a\\u0430 \\u0441\\u043e\\u0441\\u0442\\u043e\\u044f\\u043d\\u0438\\u044f/\\u0434\\u0435\\u0439\\u0441\\u0442\\u0432\\u0438\\u044f (Prisel, Drak, pekjump)
+            # \u041f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u044f/\u0434\u0435\u0439\u0441\u0442\u0432\u0438\u044f (Prisel, Drak, pekjump)
             act_ok = True
             if "prisel" in ll:
                 act_ok = bool(pl_a.get("crouching", False))
@@ -4041,8 +4064,8 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 act_ok = (abs(float(pl_a.get("vy", 0.0))) > 0.25 or float(pl_a.get("y", 0.0)) > 45.0)
             if not act_ok:
                 continue
-            # \\u0415\\u0441\\u043b\\u0438 \\u0441\\u043b\\u0435\\u0432\\u0430 \\u043e\\u0442 ~> \\u0443\\u043a\\u0430\\u0437\\u0430\\u043d \\u043a\\u043e\\u043d\\u043a\\u0440\\u0435\\u0442\\u043d\\u044b\\u0439 \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 (\\u043d\\u0430\\u043f\\u0440\\u0438\\u043c\\u0435\\u0440 bis/2), \\u043f\\u0440\\u043e\\u0432\\u0435\\u0440\\u044f\\u0435\\u043c \\u043f\\u0435\\u0440\\u0435\\u0441\\u0435\\u0447\\u0435\\u043d\\u0438\\u0435 \\u0435\\u0433\\u043e \\u043a\\u0432\\u0430\\u0434\\u0440\\u0430\\u0442\\u0430 \\u0441 \\u0446\\u0435\\u043b\\u044c\\u044e:
-            m_src_tag = re.search(r"\\b((?:bis|pekstand|pekbatch)/\\d+)\\b", ll)
+            # \u0415\u0441\u043b\u0438 \u0441\u043b\u0435\u0432\u0430 \u043e\u0442 ~> \u0443\u043a\u0430\u0437\u0430\u043d \u043a\u043e\u043d\u043a\u0440\u0435\u0442\u043d\u044b\u0439 \u043e\u0431\u044a\u0435\u043a\u0442 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 bis/2), \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0435 \u0435\u0433\u043e \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u0430 \u0441 \u0446\u0435\u043b\u044c\u044e:
+            m_src_tag = re.search(r"\b((?:bis|pekstand|pekbatch)/\d+)\b", ll)
             src_tag = m_src_tag.group(1) if m_src_tag else ""
             if src_tag:
                 src_ob = next((o_s for o_s in self.objs.values() if o_s.get("tag", "").lower() == src_tag), None)
@@ -4109,7 +4132,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 pl_s["_hit_ball_ok"] = False
                 pl_s["_hook_swing_done"] = False
         for ev_c, act_c in list(getattr(self, "event_hooks", [])):
-            m_ev_gr = re.match(r"^(\\S+)\\s+Grand\\s+\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\]$", ev_c.strip(), re.I)
+            m_ev_gr = re.match(r"^(\S+)\s+Grand\s+\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]$", ev_c.strip(), re.I)
             if m_ev_gr:
                 _tg_g = m_ev_gr.group(1).lower()
                 _gox_t, _goy_t = float(m_ev_gr.group(2)), float(m_ev_gr.group(3))
@@ -4126,7 +4149,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 if not _in_gr_z:
                     self._xy_cd[ev_c] = False
                 continue
-            m_ev_var = re.match(r"^([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)\\s*(==|=|!=|>=|<=|>|<)\\s*(.+)$", ev_c.strip())
+            m_ev_var = re.match(r"^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\s*(==|=|!=|>=|<=|>|<)\s*(.+)$", ev_c.strip())
             if m_ev_var and "~>" not in ev_c and "[" not in ev_c:
                 _vn_e = " ".join(m_ev_var.group(1).split())
                 _op_e = m_ev_var.group(2)
@@ -4144,7 +4167,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 else:
                     self._var_hook_cd[ev_c] = False
                 continue
-            m_ev_xy = re.match(r"^(\\S+)\\s+\\[\\s*(ip|-?[0-9.]+)\\s+(an|-?[0-9.]+)\\s*\\]$", ev_c.strip(), re.I)
+            m_ev_xy = re.match(r"^(\S+)\s+\[\s*(ip|-?[0-9.]+)\s+(an|-?[0-9.]+)\s*\]$", ev_c.strip(), re.I)
             if m_ev_xy:
                 t_nm_ev = m_ev_xy.group(1).lower()
                 _raw_xe, _raw_ye = m_ev_xy.group(2).lower(), m_ev_xy.group(3).lower()
@@ -4183,7 +4206,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     if _elapsed_m >= _mb["sec"]:
                         if not _mb["active"]:
                             _mb["active"] = True
-                            self.logs = (self.logs + [f"\\u041c\\u044b\\u0448\\u044c ({_mb['sec']:.0f}\\u0441): \\u0443\\u043f\\u0440\\u0430\\u0432\\u043b\\u0435\\u043d\\u0438\\u0435 {_mb['target']} \\u043a\\u0443\\u0440\\u0441\\u043e\\u0440\\u043e\\u043c!"])[-3:]
+                            self.logs = (self.logs + [f"\u041c\u044b\u0448\u044c ({_mb['sec']:.0f}\u0441): \u0443\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u0438\u0435 {_mb['target']} \u043a\u0443\u0440\u0441\u043e\u0440\u043e\u043c!"])[-3:]
                         _t_nm = _mb["target"]
                         _md = _mb["mode"]
                         for _ok_m, _ob_m in self.objs.items():
@@ -4194,16 +4217,16 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                                 if _md in ("all", "pekjump", "prisel"):
                                     _ob_m["y"] = max(0.0, min(float(self.height() - _oh_m - 4), _my_w - _oh_m * 0.5))
                                     _ob_m["vy"] = 0.0
-        if getattr(self, "_bass_listener", None) and getattr(self, "_bass_riff", None) and "chel" in self.objs:
+        if getattr(self, "_bass_listener", None) and getattr(self, "_bass_riff", None):
             rf = self._bass_riff
             _bhz_r = float(getattr(self, "_last_bass_hz", 0.0))
             _brms_r = float(getattr(self, "_last_bass_rms", 0.0))
             _now_r = time.monotonic()
-            # \u0416\u0434\u0451\u043c \u043f\u0430\u0443\u0437\u0443 \u0442\u0438\u0448\u0438\u043d\u044b \u043c\u0435\u0436\u0434\u0443 \u043d\u043e\u0442\u0430\u043c\u0438, \u0447\u0442\u043e\u0431\u044b \u043e\u0434\u043d\u0430 \u0442\u044f\u043d\u0443\u0449\u0430\u044f\u0441\u044f \u0441\u0442\u0440\u0443\u043d\u0430 \u043d\u0435 \u0437\u0430\u0441\u0447\u0438\u0442\u0430\u043b\u0430\u0441\u044c \u0434\u0432\u0430\u0436\u0434\u044b
+            # Ждём паузу тишины между нотами, чтобы одна тянущаяся струна не засчиталась дважды
             if _brms_r < 0.008 or _bhz_r < 32.0:
                 rf["armed"] = True
             elif rf.get("armed", True) and (_now_r - rf["last_note_t"] >= 0.24) and not rf["done"] and rf["notes"]:
-                # \u041f\u043e\u0434\u0442\u0432\u0435\u0440\u0436\u0434\u0430\u0435\u043c \u0441\u0442\u0430\u0431\u0438\u043b\u044c\u043d\u043e\u0441\u0442\u044c \u043d\u043e\u0442\u044b (2 \u043a\u0430\u0434\u0440\u0430 \u043f\u043e\u0434\u0440\u044f\u0434 \u0431\u043b\u0438\u0437\u043a\u0430\u044f \u0447\u0430\u0441\u0442\u043e\u0442\u0430)
+                # Подтверждаем стабильность ноты (2 кадра подряд близкая частота)
                 prev_h = rf.get("cand_hz", 0.0)
                 if prev_h > 0.0 and abs(_bhz_r - prev_h) / max(1.0, prev_h) <= 0.055:
                     rf["stab_cnt"] = rf.get("stab_cnt", 0) + 1
@@ -4219,14 +4242,16 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     ok_main = abs(_bhz_r - tgt_hz) <= max(2.2, tgt_hz * 0.065)
                     if ok_main:
                         rf["idx"] += 1
-                        pl_r = self.objs["chel"]
-                        pl_r["move_dir"] = 1; pl_r["_last_dir"] = "d"
-                        pl_r["y"] = float(pl_r["y"]) + 4.0
+                        pl_r = self.objs.get("chel")
+                        if pl_r is not None:
+                            pl_r["move_dir"] = 1; pl_r["_last_dir"] = "d"
+                        if pl_r is not None:
+                            pl_r["y"] = float(pl_r["y"]) + 4.0
                         ahead_plats = sorted(
                             [o for o in self.objs.values() if o.get("kind") == "Platform" and o.get("solid", True) and (o["x"] + o["w"] * 0.5) > (pl_r["x"] + pl_r["w"] * 0.5 + 30.0)],
                             key=lambda o: o["x"]
                         )
-                        if ahead_plats:
+                        if pl_r is not None and ahead_plats:
                             nxt_p = ahead_plats[0]
                             tx_p = nxt_p["x"] + nxt_p["w"] * 0.5 - pl_r["w"] * 0.5
                             ty_p = nxt_p["y"] + nxt_p["h"]
@@ -4240,19 +4265,19 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             pl_r["vx"] = (tx_p - pl_r["x"]) / t_tot
                             pl_r["_slide_decay"] = 1.0
                             pl_r["_parkour_jump"] = True
-                        else:
+                        elif pl_r is not None:
                             pl_r["vy"] = 14.0
                             pl_r["vx"] = rf["step_px"] / 22.0
                             pl_r["_slide_decay"] = 0.98
                         if rf["idx"] >= len(rf["notes"]):
                             rf["done"] = True
-                            rf["msg"] = "\u041c\u0415\u041b\u041e\u0414\u0418\u042f \u0421\u042b\u0413\u0420\u0410\u041d\u0410! \u0424\u0418\u041d\u0418\u0428 \u0414\u041e\u0421\u0422\u0418\u0413\u041d\u0423\u0422!"
+                            rf["msg"] = "МЕЛОДИЯ СЫГРАНА! ФИНИШ ДОСТИГНУТ!"
                             self.fire_hooks("Bass"); self.fire_hooks("BassRiff")
                         else:
-                            rf["msg"] = f"\u0412\u0415\u0420\u041d\u041e ({round(_bhz_r, 1)} \u0413\u0446)! \u041f\u0440\u044b\u0436\u043e\u043a {rf['idx']}/{len(rf['notes'])}"
+                            rf["msg"] = f"ВЕРНО ({round(_bhz_r, 1)} Гц)! Прыжок {rf['idx']}/{len(rf['notes'])}"
                     else:
                         rf["idx"] = 0
-                        rf["msg"] = f"\u041d\u0415 \u0422\u0410 \u041d\u041e\u0422\u0410 ({round(_bhz_r, 1)} \u0413\u0446, \u043d\u0443\u0436\u043d\u0430 {round(tgt_hz, 1)} \u0413\u0446) \u2014 \u0441\u0440\u044b\u0432 \u0432\u043d\u0438\u0437!"
+                        rf["msg"] = f"НЕ ТА НОТА ({round(_bhz_r, 1)} Гц, нужна {round(tgt_hz, 1)} Гц) — срыв вниз!"
                         pl_rst = self.objs.get("chel")
                         if pl_rst:
                             tx_b = rf.get("start_x", 85.0)
@@ -4338,7 +4363,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 if "~>" in _ev_m and f"prepek({mn})" in _ev_m.lower():
                     _ls_m, _rs_m = [x.strip() for x in _ev_m.split("~>", 1)]
                     _ll_m, _tgt_m = _ls_m.lower(), _rs_m.strip().lower()
-                    _m_stm = re.search(r"\\b((?:bis|pekstand|pekbatch)/\\d+)\\b", _ll_m)
+                    _m_stm = re.search(r"\b((?:bis|pekstand|pekbatch)/\d+)\b", _ll_m)
                     _stag_m = _m_stm.group(1) if _m_stm else ""
                     _hit_m2 = False
                     if _stag_m:
@@ -4449,7 +4474,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
         if e.nativeScanCode() == 29 or e.key() == Qt.Key_Control: kn = "ctrl"
         elif e.nativeScanCode() == 30: kn = "a"
 
-        # \\u0418\\u0433\\u043d\\u043e\\u0440\\u0438\\u0440\\u0443\\u0435\\u043c \\u043b\\u044e\\u0431\\u044b\\u0435 \\u043d\\u0435\\u043d\\u0430\\u0437\\u043d\\u0430\\u0447\\u0435\\u043d\\u043d\\u044b\\u0435 \\u0432 \\u043a\\u043e\\u0434\\u0435 \\u043a\\u043b\\u0430\\u0432\\u0438\\u0448\\u0438!
+        # \u0418\u0433\u043d\u043e\u0440\u0438\u0440\u0443\u0435\u043c \u043b\u044e\u0431\u044b\u0435 \u043d\u0435\u043d\u0430\u0437\u043d\u0430\u0447\u0435\u043d\u043d\u044b\u0435 \u0432 \u043a\u043e\u0434\u0435 \u043a\u043b\u0430\u0432\u0438\u0448\u0438!
         if not self._is_bound_key(kn, e.nativeScanCode()):
             return
 
@@ -4508,7 +4533,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     _rs_low = _rs_k.strip().lower()
                     _req_grand_k = ("grand" in _rs_low)
                     _tgt_k = _rs_low.split()[0] if _rs_low else ""
-                    _m_st = re.search(r"\\b((?:bis|pekstand|pekbatch)/\\d+)\\b", _ll_k)
+                    _m_st = re.search(r"\b((?:bis|pekstand|pekbatch)/\d+)\b", _ll_k)
                     _stag = _m_st.group(1) if _m_st else ""
                     _hit_k = False
                     if _stag:
@@ -4758,7 +4783,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                         p.setPen(QPen(QColor("#38bdf8"), 2.0))
                         p.setBrush(QColor(56, 189, 248, 55))
                         p.drawRoundedRect(box_r, 4, 4)
-                        p.drawText(int(_bsx - 10), int(_bsy - 8), f"[{o.get('pickup_key', 'LMB')}] \\u041f\\u041e\\u0414\\u041e\\u0411\\u0420\\u0410\\u0422\\u042c")
+                        p.drawText(int(_bsx - 10), int(_bsy - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                 _b_tag = o.get("tag", "").lower()
                 _pm_b = getattr(self, "obj_pixmaps", {}).get(name) or getattr(self, "obj_pixmaps", {}).get(_b_tag)
                 _al_b = max(0.0, min(1.0, float(o.get("alpha", 1.0))))
@@ -4823,7 +4848,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                             p.setPen(QPen(QColor("#38bdf8"), 2.0))
                             p.setBrush(QColor(56, 189, 248, 40))
                             p.drawRoundedRect(box_r, 4, 4)
-                            p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \\u041f\\u041e\\u0414\\u041e\\u0411\\u0420\\u0410\\u0422\\u042c")
+                            p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                     p.restore()
                     continue
                 if o.get("pkind") == "pecpek" and pw_d <= 60 and ph_d <= 60:
@@ -4846,14 +4871,14 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                         p.setPen(QPen(QColor("#38bdf8"), 1.8))
                         p.setBrush(QColor(56, 189, 248, 35))
                         p.drawRoundedRect(box_r, 4, 4)
-                        p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \\u041f\\u041e\\u0414\\u041e\\u0411\\u0420\\u0410\\u0422\\u042c")
+                        p.drawText(int(sx), int(sy_d - 8), f"[{o.get('pickup_key', 'LMB')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c")
                 p.restore()
                 continue
             ang = o.get("dt", 0.0)
             if ang:
                 cx_r, cy_r = sx + w / 2.0, sy + h / 2.0
                 p.translate(cx_r, cy_r); p.rotate(ang); p.translate(-cx_r, -cy_r)
-            base_k = re.sub(r"_\\d+$", "", name.lower())
+            base_k = re.sub(r"_\d+$", "", name.lower())
             act_pm = None
             if o["kind"] == "Player" and (getattr(self, "action_pixmaps", None) or getattr(self, "action_media", None) or getattr(self, "_p2_media", None)):
                 if o.get("bot"):
@@ -5221,11 +5246,11 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 f_pr.setPointSizeF(max(9.0, 10.0 * float(o.get("scale", 1.0))))
                 f_pr.setBold(float(o.get("scale", 1.0)) > 1.2)
                 p.setFont(f_pr)
-                disp_pr = re.sub(r"\\{?([A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*(?:/\\d+)?)\\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), o.get("raw_text", o.get("text", ""))); p.drawText(max(5, sx), max(24, min(gy - 5, sy + int(16 * float(o.get("scale", 1.0))))), disp_pr)
+                disp_pr = re.sub(r"\{?([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\d+)?)\}?", lambda m: str(self.vars[" ".join(m.group(1).split())]) if " ".join(m.group(1).split()) in self.vars else m.group(0), o.get("raw_text", o.get("text", ""))); p.drawText(max(5, sx), max(24, min(gy - 5, sy + int(16 * float(o.get("scale", 1.0))))), disp_pr)
                 p.restore(); continue
             elif o["kind"] == "Timer":
                 t_val = max(0.0, time.monotonic() - getattr(self, "start_time", time.monotonic()))
-                p.drawText(sx, sy + 16, f"{t_val:.1f} \\u0441\\u0435\\u043a")
+                p.drawText(sx, sy + 16, f"{t_val:.1f} \u0441\u0435\u043a")
                 p.restore(); continue
             elif o["kind"] == "HP":
                 hp = max(0.0, min(100.0, o.get("hp", 100.0)))
@@ -5254,7 +5279,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                     p.setBrush(QColor(56, 189, 248, 35))
                     p.drawRoundedRect(box_r, 4, 4)
                     p.restore()
-            lbl_top = f"[{o.get('pickup_key', 'E')}] \\u041f\\u041e\\u0414\\u041e\\u0411\\u0420\\u0410\\u0422\\u042c" if o.get("pickup") else ("" if o.get("kind") in ("Platform", "Ball", "Player") else name)
+            lbl_top = f"[{o.get('pickup_key', 'E')}] \u041f\u041e\u0414\u041e\u0411\u0420\u0410\u0422\u042c" if o.get("pickup") else ("" if o.get("kind") in ("Platform", "Ball", "Player") else name)
             if is_hov:
                 p.setPen(QPen(QColor("#38bdf8"), 1.5))
             p.drawText(sx - 10 if o.get("pickup") else sx, sy - 8, lbl_top)
@@ -5262,7 +5287,7 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
                 import math
                 _dir_h = -1.0 if getattr(self, "_last_move_key", "d") == "a" else 1.0
                 _cx_p = sx + o["w"] * 0.5
-                # \\u0422\\u043e\\u0447\\u043d\\u0430\\u044f \\u0444\\u0438\\u043a\\u0441\\u0430\\u0446\\u0438\\u044f \\u043b\\u0430\\u0434\\u043e\\u043d\\u0438 \\u043f\\u043e\\u0434 \\u0441\\u043f\\u0440\\u0430\\u0439\\u0442\\u044b \\u0431\\u0435\\u0437 \\u043f\\u0430\\u0440\\u0430\\u0437\\u0438\\u0442\\u043d\\u043e\\u0433\\u043e \\u043f\\u043e\\u043b\\u0451\\u0442\\u0430:
+                # \u0422\u043e\u0447\u043d\u0430\u044f \u0444\u0438\u043a\u0441\u0430\u0446\u0438\u044f \u043b\u0430\u0434\u043e\u043d\u0438 \u043f\u043e\u0434 \u0441\u043f\u0440\u0430\u0439\u0442\u044b \u0431\u0435\u0437 \u043f\u0430\u0440\u0430\u0437\u0438\u0442\u043d\u043e\u0433\u043e \u043f\u043e\u043b\u0451\u0442\u0430:
                 if o.get("crouching"):
                     _px_rel, _py_rel = 0.14 * _dir_h, 0.76
                 elif bool(getattr(self, "_drak_in_jump", False)) or o.get("_in_air", False):
@@ -5360,28 +5385,28 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
             seq_parts = []
             for ni, nv in enumerate(notes_l):
                 if ni < cur_i:
-                    seq_parts.append(f"[\u2713 {int(nv)}]")
+                    seq_parts.append(f"[✓ {int(nv)}]")
                 elif ni == cur_i and not rf.get("done"):
-                    seq_parts.append(f"[\u25ba {int(nv)} \u0413\u0446]")
+                    seq_parts.append(f"[► {int(nv)} Гц]")
                 else:
                     seq_parts.append(f"[{int(nv)}]")
             p.setPen(QPen(QColor("#facc15" if not rf.get("done") else "#4ade80"), 1.6))
-            p.drawText(16, 32, f"\u041c\u0415\u041b\u041e\u0414\u0418\u042f \u041a \u0424\u0418\u041d\u0418\u0428\u0423: {'  ->  '.join(seq_parts)}")
+            p.drawText(16, 32, f"МЕЛОДИЯ К ФИНИШУ: {'  ->  '.join(seq_parts)}")
             p.setPen(QPen(QColor("#e2e8f0"), 1.3))
-            p.drawText(16, 54, f"\u0421\u0422\u0410\u0422\u0423\u0421: {rf.get('msg', '')}")
+            p.drawText(16, 54, f"СТАТУС: {rf.get('msg', '')}")
         if getattr(self, "_bass_listener", None) is not None:
             _bhz_d = float(self.vars.get("BassHz", 0.0))
             _bs_d = float(self.vars.get("BassS", 0.0))
-            _st_d = getattr(self._bass_listener, "status", "\u0430\u043a\u0442\u0438\u0432\u0435\u043d")
-            _fret_hint = "\u0442\u0438\u0448\u0438\u043d\u0430 (\u0434\u0451\u0440\u043d\u0438 \u0441\u0442\u0440\u0443\u043d\u0443)"
+            _st_d = getattr(self._bass_listener, "status", "активен")
+            _fret_hint = "тишина (дёрни струну)"
             if _bhz_d >= 35.0:
-                if _bhz_d < 54.0: _fret_hint = "4-\u044f \u0441\u0442\u0440. \u041c\u0438 (0-4 \u043b\u0430\u0434)"
-                elif _bhz_d < 72.0: _fret_hint = "4-\u044f \u0441\u0442\u0440. 5-9 \u043b\u0430\u0434 / 3-\u044f \u0441\u0442\u0440. \u041b\u044f (0-4 \u043b\u0430\u0434)"
-                elif _bhz_d < 96.0: _fret_hint = "3-\u044f \u0441\u0442\u0440. 5-9 \u043b\u0430\u0434 / 2-\u044f \u0441\u0442\u0440. \u0420\u0435 (0-4 \u043b\u0430\u0434)"
-                elif _bhz_d < 145.0: _fret_hint = "2-\u044f \u0441\u0442\u0440. 5-9 \u043b\u0430\u0434 / 1-\u044f \u0441\u0442\u0440. \u0421\u043e\u043b\u044c (0-6 \u043b\u0430\u0434)"
-                else: _fret_hint = "\u0412\u044b\u0441\u043e\u043a\u0438\u0435 \u043b\u0430\u0434\u044b / \u043e\u0431\u0435\u0440\u0442\u043e\u043d (7-15+ \u043b\u0430\u0434)"
+                if _bhz_d < 54.0: _fret_hint = "4-я стр. Ми (0-4 лад)"
+                elif _bhz_d < 72.0: _fret_hint = "4-я стр. 5-9 лад / 3-я стр. Ля (0-4 лад)"
+                elif _bhz_d < 96.0: _fret_hint = "3-я стр. 5-9 лад / 2-я стр. Ре (0-4 лад)"
+                elif _bhz_d < 145.0: _fret_hint = "2-я стр. 5-9 лад / 1-я стр. Соль (0-6 лад)"
+                else: _fret_hint = "Высокие лады / обертон (7-15+ лад)"
             p.setPen(QPen(QColor("#38bdf8"), 1.5))
-            p.drawText(16, self.height() - 12, f"\u0411\u0410\u0421-\u0422\u042e\u041d\u0415\u0420 [{_st_d}]: {_bhz_d} \u0413\u0446  |  \u0421\u0438\u043b\u0430: {_bs_d}  |  {_fret_hint}")
+            p.drawText(16, self.height() - 12, f"БАС-ТЮНЕР [{_st_d}]: {_bhz_d} Гц  |  Сила: {_bs_d}  |  {_fret_hint}")
         mp = getattr(self, "_mouse_pos", None)
         if mp is not None:
             mx_w = int(round(mp.x()))
@@ -5422,25 +5447,25 @@ start "" "{_pyw}" "D:\\\\PEKAP\\\\pekap_2nd_keyboard_global.py"\
 
 class PekapVoyage(QWidget):
     BASES = [
-        {"name": "\\u0411\\u0410\\u0417\\u0410 \\u0411\\u041e\\u041b\\u042c\\u0428\\u0418\\u0425 \\u0420\\u0423\\u041a (\\u0421\\u0415\\u041a\\u0422\\u041e\\u0420 1)", "x": 0.0, "y": 0.0, "zone": 0},
-        {"name": "\\u0411\\u0410\\u0417\\u0410 \\u041f\\u0415\\u0429\\u0415\\u0420\\u041d\\u041e\\u0413\\u041e \\u041b\\u0410\\u0411\\u0418\\u0420\\u0418\\u041d\\u0422\\u0410", "x": 26000.0, "y": 0.0, "zone": 1},
-        {"name": "\\u0411\\u0415\\u041b\\u0410\\u042f \\u0426\\u0418\\u0422\\u0410\\u0414\\u0415\\u041b\\u042c (\\u0421\\u0415\\u041a\\u0422\\u041e\\u0420 3)", "x": 45000.0, "y": 0.0, "zone": 2},
-        {"name": "\\u0421\\u0422\\u0410\\u041d\\u0426\\u0418\\u042f \\u0411\\u0415\\u0417\\u0414\\u041d\\u042b (\\u0421\\u0415\\u041a\\u0422\\u041e\\u0420 4)", "x": 63000.0, "y": 0.0, "zone": 3}
+        {"name": "\u0411\u0410\u0417\u0410 \u0411\u041e\u041b\u042c\u0428\u0418\u0425 \u0420\u0423\u041a (\u0421\u0415\u041a\u0422\u041e\u0420 1)", "x": 0.0, "y": 0.0, "zone": 0},
+        {"name": "\u0411\u0410\u0417\u0410 \u041f\u0415\u0429\u0415\u0420\u041d\u041e\u0413\u041e \u041b\u0410\u0411\u0418\u0420\u0418\u041d\u0422\u0410", "x": 26000.0, "y": 0.0, "zone": 1},
+        {"name": "\u0411\u0415\u041b\u0410\u042f \u0426\u0418\u0422\u0410\u0414\u0415\u041b\u042c (\u0421\u0415\u041a\u0422\u041e\u0420 3)", "x": 45000.0, "y": 0.0, "zone": 2},
+        {"name": "\u0421\u0422\u0410\u041d\u0426\u0418\u042f \u0411\u0415\u0417\u0414\u041d\u042b (\u0421\u0415\u041a\u0422\u041e\u0420 4)", "x": 63000.0, "y": 0.0, "zone": 3}
     ]
 
     def __init__(self, studio):
         super().__init__()
         self.studio = studio
-        self.setWindowTitle("PEKAP \\u2014 \\u041f\\u0423\\u0422\\u0415\\u0428\\u0415\\u0421\\u0422\\u0412\\u0418\\u0415: \\u041f\\u0420\\u041e\\u041b\\u041e\\u0413, \\u041f\\u0415\\u0429\\u0415\\u0420\\u042b \\u0418 \\u0411\\u0415\\u0417\\u0414\\u041d\\u0410")
+        self.setWindowTitle("PEKAP \u2014 \u041f\u0423\u0422\u0415\u0428\u0415\u0421\u0422\u0412\u0418\u0415: \u041f\u0420\u041e\u041b\u041e\u0413, \u041f\u0415\u0429\u0415\u0420\u042b \u0418 \u0411\u0415\u0417\u0414\u041d\u0410")
         self.setFixedSize(1080, 720)
         self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True); self._hover_pos = QPointF(-999, -999)
         self.keys = set()
         self.phase = "menu"
         self.saved_phase = "prologue"
         self.menu_idx = 0
-        self.my_nick = "\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi"
+        self.my_nick = "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"
         self.coop_url = "http://26.51.215.167:8765"
-        self.coop_guest = {"connected": False, "x": 0.0, "y": 0.0, "facing": 1, "name": "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"}
+        self.coop_guest = {"connected": False, "x": 0.0, "y": 0.0, "facing": 1, "name": "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"}
         self._net_tick = 0
         try:
             import sys
@@ -5479,46 +5504,46 @@ class PekapVoyage(QWidget):
         self.ship_mods = {"gun_count": 1, "hyper_tp": False, "dmg_bonus": 0, "pkoaf": False}
         self.leviathan = {"active": False, "x": 0.0, "y": 0.0, "hp": 140}
         self.bp_catalog = [
-            {"id": "build_ship", "name": "\\u0427\\u0435\\u0440\\u0442\\u0451\\u0436: \\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430 (\\u041f\\u0440\\u043e\\u043b\\u043e\\u0433)", "reqs": ["\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "\\u0412\\u0438\\u043d\\u0442", "\\u0420\\u0435\\u0430\\u043a\\u0442\\u043e\\u0440"], "reward": "\\u0421\\u043e\\u0431\\u0438\\u0440\\u0430\\u0435\\u0442 \\u043c\\u043d\\u043e\\u0433\\u043e\\u043f\\u0430\\u043b\\u0443\\u0431\\u043d\\u0443\\u044e \\u043a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0443 \\u0438 \\u043f\\u0435\\u0440\\u0435\\u0441\\u0430\\u0436\\u0438\\u0432\\u0430\\u0435\\u0442 \\u0442\\u0435\\u0431\\u044f \\u0437\\u0430 \\u0448\\u0442\\u0443\\u0440\\u0432\\u0430\\u043b!"},
+            {"id": "build_ship", "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430 (\u041f\u0440\u043e\u043b\u043e\u0433)", "reqs": ["\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u0412\u0438\u043d\u0442", "\u0420\u0435\u0430\u043a\u0442\u043e\u0440"], "reward": "\u0421\u043e\u0431\u0438\u0440\u0430\u0435\u0442 \u043c\u043d\u043e\u0433\u043e\u043f\u0430\u043b\u0443\u0431\u043d\u0443\u044e \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0443 \u0438 \u043f\u0435\u0440\u0435\u0441\u0430\u0436\u0438\u0432\u0430\u0435\u0442 \u0442\u0435\u0431\u044f \u0437\u0430 \u0448\u0442\u0443\u0440\u0432\u0430\u043b!"},
             {
                 "id": "twin_gun",
-                "name": "\\u0427\\u0435\\u0440\\u0442\\u0451\\u0436: \\u0414\\u043e\\u043f\\u043e\\u043b\\u043d\\u0438\\u0442\\u0435\\u043b\\u044c\\u043d\\u0430\\u044f \\u041f\\u0443\\u0448\\u043a\\u0430 (\\u0434\\u043e 5 \\u0448\\u0442.)",
-                "reqs": ["\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "\\u041f\\u0443\\u0448\\u043a\\u0430", "\\u0414\\u043e\\u0431\\u0430\\u0432\\u0438\\u0442\\u044c", "\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430"],
-                "reward": "\\u0414\\u043e\\u0431\\u0430\\u0432\\u043b\\u044f\\u0435\\u0442 +1 \\u0431\\u043e\\u0440\\u0442\\u043e\\u0432\\u0443\\u044e \\u043f\\u0443\\u0448\\u043a\\u0443 \\u043d\\u0430 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u0443 (\\u043c\\u0430\\u043a\\u0441\\u0438\\u043c\\u0443\\u043c 5 \\u043f\\u0443\\u0448\\u0435\\u043a!)"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u0430\u044f \u041f\u0443\u0448\u043a\u0430 (\u0434\u043e 5 \u0448\u0442.)",
+                "reqs": ["\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041f\u0443\u0448\u043a\u0430", "\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430"],
+                "reward": "\u0414\u043e\u0431\u0430\u0432\u043b\u044f\u0435\u0442 +1 \u0431\u043e\u0440\u0442\u043e\u0432\u0443\u044e \u043f\u0443\u0448\u043a\u0443 \u043d\u0430 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u0443 (\u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c 5 \u043f\u0443\u0448\u0435\u043a!)"
             },
             {
                 "id": "dmg_up",
-                "name": "\\u0427\\u0435\\u0440\\u0442\\u0451\\u0436: \\u0424\\u043e\\u043a\\u0443\\u0441\\u0438\\u0440\\u043e\\u0432\\u0449\\u0438\\u043a \\u0423\\u0440\\u043e\\u043d\\u0430",
-                "reqs": ["\\u0423\\u0441\\u0438\\u043b\\u0438\\u0442\\u044c", "\\u0423\\u0440\\u043e\\u043d", "\\u041f\\u0443\\u0448\\u043a\\u0430", "\\u041c\\u043e\\u0449\\u044c"],
-                "reward": "\\u041d\\u0430\\u0432\\u0441\\u0435\\u0433\\u0434\\u0430 \\u0443\\u0432\\u0435\\u043b\\u0438\\u0447\\u0438\\u0432\\u0430\\u0435\\u0442 \\u0443\\u0440\\u043e\\u043d \\u0432\\u0441\\u0435\\u0445 \\u043e\\u0440\\u0443\\u0434\\u0438\\u0439 \\u043b\\u043e\\u0434\\u043a\\u0438"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0424\u043e\u043a\u0443\u0441\u0438\u0440\u043e\u0432\u0449\u0438\u043a \u0423\u0440\u043e\u043d\u0430",
+                "reqs": ["\u0423\u0441\u0438\u043b\u0438\u0442\u044c", "\u0423\u0440\u043e\u043d", "\u041f\u0443\u0448\u043a\u0430", "\u041c\u043e\u0449\u044c"],
+                "reward": "\u041d\u0430\u0432\u0441\u0435\u0433\u0434\u0430 \u0443\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0443\u0440\u043e\u043d \u0432\u0441\u0435\u0445 \u043e\u0440\u0443\u0434\u0438\u0439 \u043b\u043e\u0434\u043a\u0438"
             },
             {
                 "id": "hyper_tp",
-                "name": "\\u0427\\u0435\\u0440\\u0442\\u0451\\u0436: \\u0413\\u0438\\u043f\\u0435\\u0440\\u043f\\u0440\\u044b\\u0436\\u043e\\u043a \\u0421\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b",
-                "reqs": ["\\u0422\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c\\u0441\\u044f", "\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "\\u041a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u044b", "\\u041c\\u0433\\u043d\\u043e\\u0432\\u0435\\u043d\\u043d\\u043e"],
-                "reward": "\\u041e\\u0442\\u043a\\u0440\\u044b\\u0432\\u0430\\u0435\\u0442 \\u043a\\u043e\\u043c\\u0430\\u043d\\u0434\\u0443 \\u0442\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0430\\u0446\\u0438\\u0438 \\u043b\\u043e\\u0434\\u043a\\u0438 \\u0432 \\u043b\\u044e\\u0431\\u0443\\u044e \\u0442\\u043e\\u0447\\u043a\\u0443 [X Y]"
+                "name": "\u0427\u0435\u0440\u0442\u0451\u0436: \u0413\u0438\u043f\u0435\u0440\u043f\u0440\u044b\u0436\u043e\u043a \u0421\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b",
+                "reqs": ["\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b", "\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e"],
+                "reward": "\u041e\u0442\u043a\u0440\u044b\u0432\u0430\u0435\u0442 \u043a\u043e\u043c\u0430\u043d\u0434\u0443 \u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0430\u0446\u0438\u0438 \u043b\u043e\u0434\u043a\u0438 \u0432 \u043b\u044e\u0431\u0443\u044e \u0442\u043e\u0447\u043a\u0443 [X Y]"
             }
         ]
         self.tier1_pool = [
-            ("\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "{word} {name} [{x} {y}] = \\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name} \\u0432 [{x} {y}]"),
-            ("\\u041f\\u0443\\u0448\\u043a\\u0430", "{word} = \\u043c\\u043e\\u0434\\u0443\\u043b\\u044c \\u0431\\u043e\\u0440\\u0442\\u043e\\u0432\\u043e\\u0433\\u043e \\u043e\\u0440\\u0443\\u0434\\u0438\\u044f"),
-            ("\\u0414\\u043e\\u0431\\u0430\\u0432\\u0438\\u0442\\u044c", "{word} {part} = \\u043f\\u0440\\u0438\\u0441\\u043e\\u0435\\u0434\\u0438\\u043d\\u0438\\u0442\\u044c \\u043c\\u043e\\u0434\\u0443\\u043b\\u044c \\u043a \\u043a\\u043e\\u0440\\u043f\\u0443\\u0441\\u0443"),
-            ("\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "{word} = \\u043a\\u043e\\u0440\\u043f\\u0443\\u0441 \\u043a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0439 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b"),
-            ("\\u0412\\u0438\\u043d\\u0442", "{word} = \\u043c\\u0430\\u0440\\u0448\\u0435\\u0432\\u044b\\u0439 \\u0434\\u0432\\u0438\\u0433\\u0430\\u0442\\u0435\\u043b\\u044c \\u0438 \\u0432\\u0438\\u043d\\u0442"),
-            ("\\u0420\\u0435\\u0430\\u043a\\u0442\\u043e\\u0440", "{word} = \\u044d\\u043d\\u0435\\u0440\\u0433\\u0435\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0435 \\u044f\\u0434\\u0440\\u043e \\u043b\\u043e\\u0434\\u043a\\u0438"),
-            ("\\u0423\\u0441\\u0438\\u043b\\u0438\\u0442\\u044c", "{word} {stat} = \\u0443\\u0441\\u0438\\u043b\\u0438\\u0442\\u044c \\u0445\\u0430\\u0440\\u0430\\u043a\\u0442\\u0435\\u0440\\u0438\\u0441\\u0442\\u0438\\u043a\\u0443"),
-            ("\\u0423\\u0440\\u043e\\u043d", "{word} = \\u043f\\u0430\\u0440\\u0430\\u043c\\u0435\\u0442\\u0440 \\u0431\\u043e\\u0435\\u0432\\u043e\\u0439 \\u043c\\u043e\\u0449\\u0438"),
-            ("\\u041c\\u043e\\u0449\\u044c", "{word} = \\u043f\\u0440\\u0438\\u0431\\u0430\\u0432\\u043a\\u0430 +15 \\u043a \\u043f\\u0430\\u0440\\u0430\\u043c\\u0435\\u0442\\u0440\\u0443")
+            ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "{word} {name} [{x} {y}] = \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name} \u0432 [{x} {y}]"),
+            ("\u041f\u0443\u0448\u043a\u0430", "{word} = \u043c\u043e\u0434\u0443\u043b\u044c \u0431\u043e\u0440\u0442\u043e\u0432\u043e\u0433\u043e \u043e\u0440\u0443\u0434\u0438\u044f"),
+            ("\u0414\u043e\u0431\u0430\u0432\u0438\u0442\u044c", "{word} {part} = \u043f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c \u043c\u043e\u0434\u0443\u043b\u044c \u043a \u043a\u043e\u0440\u043f\u0443\u0441\u0443"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438"),
+            ("\u0423\u0441\u0438\u043b\u0438\u0442\u044c", "{word} {stat} = \u0443\u0441\u0438\u043b\u0438\u0442\u044c \u0445\u0430\u0440\u0430\u043a\u0442\u0435\u0440\u0438\u0441\u0442\u0438\u043a\u0443"),
+            ("\u0423\u0440\u043e\u043d", "{word} = \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440 \u0431\u043e\u0435\u0432\u043e\u0439 \u043c\u043e\u0449\u0438"),
+            ("\u041c\u043e\u0449\u044c", "{word} = \u043f\u0440\u0438\u0431\u0430\u0432\u043a\u0430 +15 \u043a \u043f\u0430\u0440\u0430\u043c\u0435\u0442\u0440\u0443")
         ]
         self.tier2_pool = [
-            ("\\u0422\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c\\u0441\\u044f", "{word} [{x} {y}] = \\u0442\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b \\u0432 [{x} {y}]"),
-            ("\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "{word} = \\u043a\\u043e\\u0440\\u043f\\u0443\\u0441 \\u043a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0439 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b"),
-            ("\\u0412\\u0438\\u043d\\u0442", "{word} = \\u043c\\u0430\\u0440\\u0448\\u0435\\u0432\\u044b\\u0439 \\u0434\\u0432\\u0438\\u0433\\u0430\\u0442\\u0435\\u043b\\u044c \\u0438 \\u0432\\u0438\\u043d\\u0442"),
-            ("\\u0420\\u0435\\u0430\\u043a\\u0442\\u043e\\u0440", "{word} = \\u044d\\u043d\\u0435\\u0440\\u0433\\u0435\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0435 \\u044f\\u0434\\u0440\\u043e \\u043b\\u043e\\u0434\\u043a\\u0438"),
-            ("\\u041a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442\\u044b", "{word} [{x} {y}] = \\u0432\\u0435\\u043a\\u0442\\u043e\\u0440 \\u043f\\u0440\\u043e\\u0441\\u0442\\u0440\\u0430\\u043d\\u0441\\u0442\\u0432\\u0435\\u043d\\u043d\\u044b\\u0445 \\u043a\\u043e\\u043e\\u0440\\u0434\\u0438\\u043d\\u0430\\u0442"),
-            ("\\u041c\\u0433\\u043d\\u043e\\u0432\\u0435\\u043d\\u043d\\u043e", "{word} = \\u0438\\u0441\\u043f\\u043e\\u043b\\u043d\\u0435\\u043d\\u0438\\u0435 \\u0431\\u0435\\u0437 \\u0437\\u0430\\u0434\\u0435\\u0440\\u0436\\u043a\\u0438"),
-            ("\\u0412\\u043e\\u0441\\u043f\\u0440\\u043e\\u0438\\u0437\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0437\\u0432\\u0443\\u043a", "{word} = \\u0430\\u043a\\u0443\\u0441\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u0438\\u043c\\u043f\\u0443\\u043b\\u044c\\u0441 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b"),
-            ("\\u0410\\u043b\\u0445\\u0438\\u043c\\u0438\\u044f: \\u0441\\u043e\\u0435\\u0434\\u0438\\u043d\\u0438\\u0442\\u044c A + B", "{word} {a} + {b} -> {c} = \\u0441\\u043b\\u0438\\u044f\\u043d\\u0438\\u0435 {a} \\u0438 {b} \\u0432 {c}")
+            ("\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f", "{word} [{x} {y}] = \u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b \u0432 [{x} {y}]"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438"),
+            ("\u041a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b", "{word} [{x} {y}] = \u0432\u0435\u043a\u0442\u043e\u0440 \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u044b\u0445 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442"),
+            ("\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u043e", "{word} = \u0438\u0441\u043f\u043e\u043b\u043d\u0435\u043d\u0438\u0435 \u0431\u0435\u0437 \u0437\u0430\u0434\u0435\u0440\u0436\u043a\u0438"),
+            ("\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a", "{word} = \u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0410\u043b\u0445\u0438\u043c\u0438\u044f: \u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c A + B", "{word} {a} + {b} -> {c} = \u0441\u043b\u0438\u044f\u043d\u0438\u0435 {a} \u0438 {b} \u0432 {c}")
         ]
         self.stars = [(random.uniform(-5000, 5000), random.uniform(-5000, 5000), random.uniform(-100, 100), random.choice([1, 2])) for _ in range(360)]
         self._build_cave_walls()
@@ -5526,13 +5551,13 @@ class PekapVoyage(QWidget):
         self.wild_nodes = []
         for _ in range(4): self._spawn_wild(initial=True)
 
-        self.btn_wb = QPushButton("\\u0412\\u0415\\u0420\\u0421\\u0422\\u0410\\u041a [F]", self)
+        self.btn_wb = QPushButton("\u0412\u0415\u0420\u0421\u0422\u0410\u041a [F]", self)
         self.btn_wb.setGeometry(16, 86, 110, 26)
         self.btn_wb.setStyleSheet("background:#fff;color:#000;font-weight:bold;border:1px solid #fff")
         self.btn_wb.setFocusPolicy(Qt.NoFocus)
         self.btn_wb.clicked.connect(self._toggle_wb_btn)
 
-        self.btn_sv = QPushButton("\\u041c\\u0415\\u041d\\u042e / \\u0421\\u041b\\u041e\\u0422 [ESC]", self)
+        self.btn_sv = QPushButton("\u041c\u0415\u041d\u042e / \u0421\u041b\u041e\u0422 [ESC]", self)
         self.btn_sv.setGeometry(134, 86, 145, 26)
         self.btn_sv.setStyleSheet("background:#fff;color:#000;font-weight:bold;border:1px solid #fff")
         self.btn_sv.setFocusPolicy(Qt.NoFocus)
@@ -5554,12 +5579,12 @@ class PekapVoyage(QWidget):
         rng = random.Random()
         self.pro_debris = []
         pro_pool = [
-            ("\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "{word} {name} [{x} {y}] = \\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442 {name}"),
-            ("\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "{word} = \\u043a\\u043e\\u0440\\u043f\\u0443\\u0441 \\u043a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0439 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u044b"),
-            ("\\u0412\\u0438\\u043d\\u0442", "{word} = \\u043c\\u0430\\u0440\\u0448\\u0435\\u0432\\u044b\\u0439 \\u0434\\u0432\\u0438\\u0433\\u0430\\u0442\\u0435\\u043b\\u044c \\u0438 \\u0432\\u0438\\u043d\\u0442"),
-            ("\\u0420\\u0435\\u0430\\u043a\\u0442\\u043e\\u0440", "{word} = \\u044d\\u043d\\u0435\\u0440\\u0433\\u0435\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0435 \\u044f\\u0434\\u0440\\u043e \\u043b\\u043e\\u0434\\u043a\\u0438")
+            ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "{word} {name} [{x} {y}] = \u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442 {name}"),
+            ("\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "{word} = \u043a\u043e\u0440\u043f\u0443\u0441 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0439 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u044b"),
+            ("\u0412\u0438\u043d\u0442", "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442"),
+            ("\u0420\u0435\u0430\u043a\u0442\u043e\u0440", "{word} = \u044d\u043d\u0435\u0440\u0433\u0435\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0435 \u044f\u0434\u0440\u043e \u043b\u043e\u0434\u043a\u0438")
         ]
-        # \\u0421\\u043d\\u0430\\u0447\\u0430\\u043b\\u0430 \\u0433\\u0430\\u0440\\u0430\\u043d\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u043d\\u044b\\u0439 \\u0447\\u0435\\u0440\\u0442\\u0451\\u0436 \\u043a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0438 \\u043d\\u0435\\u043f\\u043e\\u0434\\u0430\\u043b\\u0451\\u043a\\u0443 (360\\u043c) + 14 \\u043a\\u0443\\u0441\\u043a\\u043e\\u0432 \\u043a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u043e\\u0433\\u043e \\u043c\\u0443\\u0441\\u043e\\u0440\\u0430
+        # \u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0433\u0430\u0440\u0430\u043d\u0442\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u0447\u0435\u0440\u0442\u0451\u0436 \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0438 \u043d\u0435\u043f\u043e\u0434\u0430\u043b\u0451\u043a\u0443 (360\u043c) + 14 \u043a\u0443\u0441\u043a\u043e\u0432 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e \u043c\u0443\u0441\u043e\u0440\u0430
         bp_ship = self.bp_catalog[0]
         self.pro_debris.append({"x": 340.0, "y": 170.0, "rot": 15.0, "rot_spd": 0.5, "is_bp": True, "bp": bp_ship, "pts": [(-20,-14),(20,-14),(20,14),(-20,14)]})
         for idx_d in range(14):
@@ -5642,9 +5667,9 @@ class PekapVoyage(QWidget):
                     pass
             if show_banner:
                 self.save_banner_t = 180
-                self.ship_log = "\\u041c\\u0418\\u0420 \\u0418 \\u041f\\u0420\\u041e\\u0413\\u0420\\u0415\\u0421\\u0421 \\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0415\\u041d\\u042b \\u0412 \\u0421\\u041b\\u041e\\u0422 #1!"
+                self.ship_log = "\u041c\u0418\u0420 \u0418 \u041f\u0420\u041e\u0413\u0420\u0415\u0421\u0421 \u0421\u041e\u0425\u0420\u0410\u041d\u0415\u041d\u042b \u0412 \u0421\u041b\u041e\u0422 #1!"
         except Exception as ex:
-            self.ship_log = f"\\u041e\\u0448\\u0438\\u0431\\u043a\\u0430 \\u0441\\u0435\\u0439\\u0432\\u0430: {ex}"
+            self.ship_log = f"\u041e\u0448\u0438\u0431\u043a\u0430 \u0441\u0435\u0439\u0432\u0430: {ex}"
 
     def _load_voyage_save(self):
         fp = self._voyage_save_path()
@@ -5691,7 +5716,7 @@ class PekapVoyage(QWidget):
             if self.wb_open and (not self.wb_my_word or self.wb_my_word not in words) and words:
                 self.wb_my_word = words[0]
         else:
-            self.ship_log = "\\u041f\\u043e\\u0434\\u043f\\u043b\\u044b\\u0432\\u0438 \\u043a \\u0411\\u0430\\u0437\\u0435 \\u0411\\u043e\\u043b\\u044c\\u0448\\u0438\\u0445 \\u0420\\u0443\\u043a (\\u0434\\u043e 360\\u043c, \\u0433\\u043b\\u0443\\u0431\\u0438\\u043d\\u0430 Z=0), \\u0447\\u0442\\u043e\\u0431\\u044b \\u043e\\u0442\\u043a\\u0440\\u044b\\u0442\\u044c \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a!"
+            self.ship_log = "\u041f\u043e\u0434\u043f\u043b\u044b\u0432\u0438 \u043a \u0411\u0430\u0437\u0435 \u0411\u043e\u043b\u044c\u0448\u0438\u0445 \u0420\u0443\u043a (\u0434\u043e 360\u043c, \u0433\u043b\u0443\u0431\u0438\u043d\u0430 Z=0), \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0412\u0435\u0440\u0441\u0442\u0430\u043a!"
 
     def _get_zone(self):
         d = (self.sx**2 + self.sy**2)**0.5
@@ -5798,24 +5823,24 @@ class PekapVoyage(QWidget):
 
     def _known_studio_word(self, func_name):
         fl = func_name.lower()
-        # \\u0421\\u043d\\u0430\\u0447\\u0430\\u043b\\u0430 \\u043f\\u0440\\u043e\\u0432\\u0435\\u0440\\u044f\\u0435\\u043c \\u0443\\u0436\\u0435 \\u0432\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u043d\\u044b\\u0435 \\u0441\\u043b\\u043e\\u0432\\u0430 \\u0432 \\u043f\\u0443\\u0442\\u0435\\u0448\\u0435\\u0441\\u0442\\u0432\\u0438\\u0438
+        # \u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0443\u0436\u0435 \u0432\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 \u0432 \u043f\u0443\u0442\u0435\u0448\u0435\u0441\u0442\u0432\u0438\u0438
         for wk, fv in getattr(self, "voyage_words", {}).items():
             if fv.lower() == fl:
                 return wk
-        # \\u0418\\u0449\\u0435\\u043c \\u0432 \\u043f\\u0430\\u043c\\u044f\\u0442\\u0438 \\u0441\\u0432\\u044f\\u0437\\u0435\\u0439 \\u043d\\u0438\\u0442\\u043e\\u0447\\u043a\\u0430\\u043c\\u0438 (word_memory)
+        # \u0418\u0449\u0435\u043c \u0432 \u043f\u0430\u043c\u044f\u0442\u0438 \u0441\u0432\u044f\u0437\u0435\u0439 \u043d\u0438\u0442\u043e\u0447\u043a\u0430\u043c\u0438 (word_memory)
         mem = getattr(getattr(self.studio, "linker", None), "word_memory", {})
         for wk, desc in mem.items():
             dl = str(desc).lower()
             if (fl in dl or dl in fl) and len(wk) > 1:
                 return wk
-        # \\u0418\\u0449\\u0435\\u043c \\u0432 \\u043f\\u0440\\u0430\\u0432\\u0438\\u043b\\u0430\\u0445 \\u0441\\u043b\\u043e\\u0432\\u0430\\u0440\\u044f (_full_dict)
+        # \u0418\u0449\u0435\u043c \u0432 \u043f\u0440\u0430\u0432\u0438\u043b\u0430\u0445 \u0441\u043b\u043e\u0432\u0430\u0440\u044f (_full_dict)
         kw_map = {
-            "\\u0441\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442": "\\u0441\\u043e\\u0437\\u0434\\u0430",
-            "\\u0443\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442": "\\u0443\\u0434\\u0430\\u043b",
-            "\\u0444\\u043e\\u043d\\u0430\\u0440\\u0438\\u043a": "\\u0444\\u043e\\u043d\\u0430\\u0440",
-            "\\u0432\\u043e\\u0441\\u043f\\u0440\\u043e\\u0438\\u0437\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0437\\u0432\\u0443\\u043a": "\\u0437\\u0432\\u0443\\u043a",
-            "\\u0442\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c\\u0441\\u044f": "\\u0442\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442",
-            "\\u0430\\u043b\\u0445\\u0438\\u043c\\u0438\\u044f: \\u0441\\u043e\\u0435\\u0434\\u0438\\u043d\\u0438\\u0442\\u044c a + b": "\\u0430\\u043b\\u0445\\u0438\\u043c"
+            "\u0441\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "\u0441\u043e\u0437\u0434\u0430",
+            "\u0443\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "\u0443\u0434\u0430\u043b",
+            "\u0444\u043e\u043d\u0430\u0440\u0438\u043a": "\u0444\u043e\u043d\u0430\u0440",
+            "\u0432\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "\u0437\u0432\u0443\u043a",
+            "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f": "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442",
+            "\u0430\u043b\u0445\u0438\u043c\u0438\u044f: \u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c a + b": "\u0430\u043b\u0445\u0438\u043c"
         }
         needle = kw_map.get(fl, fl[:6])
         for line in getattr(self.studio, "_full_dict", "").splitlines():
@@ -5825,12 +5850,12 @@ class PekapVoyage(QWidget):
                 w0 = left.split()[0]
                 if w0 and not w0.startswith("{") and not w0.startswith("["):
                     return w0
-        if "\\u0444\\u043e\\u043d\\u0430\\u0440\\u0438\\u043a" in fl: return "Pkoaf"
-        if "\\u0434\\u043e\\u0431\\u0430\\u0432\\u0438\\u0442\\u044c" in fl: return "Pektin"
+        if "\u0444\u043e\u043d\u0430\u0440\u0438\u043a" in fl: return "Pkoaf"
+        if "\u0434\u043e\u0431\u0430\u0432\u0438\u0442\u044c" in fl: return "Pektin"
         return ""
 
     def _get_wb_words(self):
-        base = [n["text"] for n in self.studio.linker.top_nodes if re.match(r"^[A-Za-z\\u0410-\\u042f\\u0430-\\u044f_][A-Za-z\\u0410-\\u042f\\u0430-\\u044f0-9_]*$", n["text"])]
+        base = [n["text"] for n in self.studio.linker.top_nodes if re.match(r"^[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*$", n["text"])]
         custom = self._load_my_words_vault()
         return list(dict.fromkeys(custom + base))
 
@@ -5839,9 +5864,9 @@ class PekapVoyage(QWidget):
         if getattr(self, "coop_url", "") and not getattr(self, "_url_copied", False):
             self._url_copied = True
             QApplication.clipboard().setText(self.coop_url)
-            self.ship_log = f"\\u0421\\u0421\\u042b\\u041b\\u041a\\u0410 \\u0421\\u041a\\u041e\\u041f\\u0418\\u0420\\u041e\\u0412\\u0410\\u041d\\u0410 \\u0412 \\u0411\\u0423\\u0424\\u0415\\u0420! \\u041f\\u0430\\u0440\\u043e\\u043b\\u044c: 2222 | {self.coop_url}"
+            self.ship_log = f"\u0421\u0421\u042b\u041b\u041a\u0410 \u0421\u041a\u041e\u041f\u0418\u0420\u041e\u0412\u0410\u041d\u0410 \u0412 \u0411\u0423\u0424\u0415\u0420! \u041f\u0430\u0440\u043e\u043b\u044c: 2222 | {self.coop_url}"
         if self.phase == "menu":
-            if e.key() == Qt.Key_N or chl in ("n", "\\u0442") or sc == 49:
+            if e.key() == Qt.Key_N or chl in ("n", "\u0442") or sc == 49:
                 self._change_my_nick(); return
             if ch == "1":
                 self._load_voyage_save(); self.phase = self.saved_phase or "prologue"; self._sfx("levelup"); return
@@ -5853,9 +5878,9 @@ class PekapVoyage(QWidget):
                 self._host_coop_lobby(); return
             if ch == "5":
                 self._join_coop_lobby(); return
-            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\\u0446"):
+            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                 self.menu_idx = (self.menu_idx - 1) % 5; self._sfx("click")
-            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\\u044b"):
+            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                 self.menu_idx = (self.menu_idx + 1) % 5; self._sfx("click")
             elif e.key() in (Qt.Key_Return, Qt.Key_Enter) or sc == 28:
                 if self.menu_idx == 0: self._load_voyage_save(); self.phase = self.saved_phase or "prologue"; self._sfx("levelup")
@@ -5878,28 +5903,28 @@ class PekapVoyage(QWidget):
                     ang_r = rng_r.uniform(0, 6.283)
                     dist_r = rng_r.uniform(290.0, 560.0)
                     pts_r = [(self.math.cos(6.283/7*v)*rng_r.uniform(14, 24), self.math.sin(6.283/7*v)*rng_r.uniform(14, 24)) for v in range(7)]
-                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\\u0412\\u0438\\u043d\\u0442", "tmpl": "{word} = \\u043c\\u0430\\u0440\\u0448\\u0435\\u0432\\u044b\\u0439 \\u0434\\u0432\\u0438\\u0433\\u0430\\u0442\\u0435\\u043b\\u044c \\u0438 \\u0432\\u0438\\u043d\\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
+                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\u0412\u0438\u043d\u0442", "tmpl": "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
             if getattr(self, "wb_new_mode", False) or self.wb_open:
                 pass
             else:
                 self.keys.add(e.key()); self.keys.add(sc)
                 if e.key() == Qt.Key_Escape: self._open_main_menu(); return
-                if e.key() == Qt.Key_E or chl in ("e", "\\u0443") or sc == 18:
+                if e.key() == Qt.Key_E or chl in ("e", "\u0443") or sc == 18:
                     for db in list(self.pro_debris):
                         if ((self.astro_x - db["x"])**2 + (self.astro_y - db["y"])**2)**0.5 < 85:
                             if db.get("is_bp"):
                                 self.pro_debris.remove(db)
                                 if not any(x["id"] == db["bp"]["id"] for x in self.blueprints):
                                     self.blueprints.append(db["bp"])
-                                self._sfx("levelup"); self.ship_log = "\\u041d\\u0410\\u0419\\u0414\\u0415\\u041d \\u0427\\u0415\\u0420\\u0422\\u0401\\u0416 \\u041a\\u041e\\u0421\\u041c\\u041e\\u041b\\u041e\\u0414\\u041a\\u0418! \\u041b\\u0435\\u0442\\u0438 \\u043a \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u043c\\u0443 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a\\u0443 \\u0443 \\u0411\\u0435\\u043b\\u043e\\u0439 \\u0414\\u044b\\u0440\\u044b [F]!"
+                                self._sfx("levelup"); self.ship_log = "\u041d\u0410\u0419\u0414\u0415\u041d \u0427\u0415\u0420\u0422\u0401\u0416 \u041a\u041e\u0421\u041c\u041e\u041b\u041e\u0414\u041a\u0418! \u041b\u0435\u0442\u0438 \u043a \u041f\u043e\u043b\u0435\u0432\u043e\u043c\u0443 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0443 \u0443 \u0411\u0435\u043b\u043e\u0439 \u0414\u044b\u0440\u044b [F]!"
                             else:
                                 if len(self.cargo) >= 4:
-                                    self.ship_log = "\\u0420\\u044e\\u043a\\u0437\\u0430\\u043a \\u0441\\u043a\\u0430\\u0444\\u0430\\u043d\\u0434\\u0440\\u0430 \\u043f\\u043e\\u043b\\u043e\\u043d (4/4)! \\u0421\\u0434\\u0430\\u0439 \\u043c\\u0443\\u0441\\u043e\\u0440 \\u0432 \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u0439 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a [F]!"; break
+                                    self.ship_log = "\u0420\u044e\u043a\u0437\u0430\u043a \u0441\u043a\u0430\u0444\u0430\u043d\u0434\u0440\u0430 \u043f\u043e\u043b\u043e\u043d (4/4)! \u0421\u0434\u0430\u0439 \u043c\u0443\u0441\u043e\u0440 \u0432 \u041f\u043e\u043b\u0435\u0432\u043e\u0439 \u0412\u0435\u0440\u0441\u0442\u0430\u043a [F]!"; break
                                 self.pro_debris.remove(db); self.cargo.append(db); self._sfx("absorb")
-                                self.ship_log = f"\\u041f\\u043e\\u0434\\u043e\\u0431\\u0440\\u0430\\u043d \\u043e\\u0431\\u043b\\u043e\\u043c\\u043e\\u043a \\u043c\\u0443\\u0441\\u043e\\u0440\\u0430 ({len(self.cargo)}/4). \\u041e\\u0447\\u0438\\u0441\\u0442\\u0438 \\u0435\\u0433\\u043e \\u043d\\u0430 \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u043c \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a\\u0435 [F]!"
+                                self.ship_log = f"\u041f\u043e\u0434\u043e\u0431\u0440\u0430\u043d \u043e\u0431\u043b\u043e\u043c\u043e\u043a \u043c\u0443\u0441\u043e\u0440\u0430 ({len(self.cargo)}/4). \u041e\u0447\u0438\u0441\u0442\u0438 \u0435\u0433\u043e \u043d\u0430 \u041f\u043e\u043b\u0435\u0432\u043e\u043c \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0435 [F]!"
                             break
                     return
-                if e.key() == Qt.Key_F or chl in ("f", "\\u0430") or sc == 33:
+                if e.key() == Qt.Key_F or chl in ("f", "\u0430") or sc == 33:
                     wx_p, wy_p = getattr(self, "pro_wb_pos", (165.0, -95.0))
                     if ((self.astro_x - wx_p)**2 + (self.astro_y - wy_p)**2)**0.5 < 140:
                         if self.cargo:
@@ -5908,11 +5933,11 @@ class PekapVoyage(QWidget):
                         words = self._get_wb_words()
                         if (not self.wb_my_word or self.wb_my_word not in words) and words: self.wb_my_word = words[0]
                     else:
-                        self.ship_log = "\\u041f\\u043e\\u0434\\u043b\\u0435\\u0442\\u0438 \\u0431\\u043b\\u0438\\u0436\\u0435 \\u043a \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u043c\\u0443 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a\\u0443 \\u0443 \\u0411\\u0435\\u043b\\u043e\\u0439 \\u0414\\u044b\\u0440\\u044b, \\u0447\\u0442\\u043e\\u0431\\u044b \\u043e\\u0442\\u043a\\u0440\\u044b\\u0442\\u044c \\u0435\\u0433\\u043e [F]!"
+                        self.ship_log = "\u041f\u043e\u0434\u043b\u0435\u0442\u0438 \u0431\u043b\u0438\u0436\u0435 \u043a \u041f\u043e\u043b\u0435\u0432\u043e\u043c\u0443 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0443 \u0443 \u0411\u0435\u043b\u043e\u0439 \u0414\u044b\u0440\u044b, \u0447\u0442\u043e\u0431\u044b \u043e\u0442\u043a\u0440\u044b\u0442\u044c \u0435\u0433\u043e [F]!"
                     return
-        if e.key() == Qt.Key_L or chl in ("l", "\\u0434") or sc == 38:
+        if e.key() == Qt.Key_L or chl in ("l", "\u0434") or sc == 38:
             if not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode):
-                if not self.ship_mods.get("pkoaf", False): self.ship_log = "\\u041f\\u0440\\u043e\\u0436\\u0435\\u043a\\u0442\\u043e\\u0440 Pkoaf \\u0435\\u0449\\u0451 \\u043d\\u0435 \\u0443\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u043b\\u0435\\u043d! \\u041d\\u0430\\u0439\\u0434\\u0438 \\u0430\\u0440\\u0442\\u0435\\u0444\\u0430\\u043a\\u0442 Pkoaf \\u0438 \\u0441\\u043e\\u0431\\u0435\\u0440\\u0438 \\u0447\\u0435\\u0440\\u0442\\u0451\\u0436 \\u043d\\u0430 \\u0411\\u0430\\u0437\\u0435 [F]."; return
+                if not self.ship_mods.get("pkoaf", False): self.ship_log = "\u041f\u0440\u043e\u0436\u0435\u043a\u0442\u043e\u0440 Pkoaf \u0435\u0449\u0451 \u043d\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d! \u041d\u0430\u0439\u0434\u0438 \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442 Pkoaf \u0438 \u0441\u043e\u0431\u0435\u0440\u0438 \u0447\u0435\u0440\u0442\u0451\u0436 \u043d\u0430 \u0411\u0430\u0437\u0435 [F]."; return
                 self.light_on = not getattr(self, "light_on", False); self._sfx("click"); return
         if getattr(self, "wb_new_mode", False):
             if e.key() == Qt.Key_Escape: self.wb_new_mode = False; self.wb_new_buf = ""
@@ -5923,7 +5948,7 @@ class PekapVoyage(QWidget):
                     if nw not in self.custom_wb_words: self.custom_wb_words.append(nw)
                     self._save_my_words_vault()
                     self.wb_my_word = nw
-                    self.wb_msg = f"\\u0421\\u043e\\u0437\\u0434\\u0430\\u043d\\u043e \\u043d\\u043e\\u0432\\u043e\\u0435 \\u0441\\u043b\\u043e\\u0432\\u043e: \\xab{nw}\\xbb!"
+                    self.wb_msg = f"\u0421\u043e\u0437\u0434\u0430\u043d\u043e \u043d\u043e\u0432\u043e\u0435 \u0441\u043b\u043e\u0432\u043e: \xab{nw}\xbb!"
                     self._sfx("levelup")
                 self.wb_new_mode = False; self.wb_new_buf = ""
             elif e.key() == Qt.Key_Backspace: self.wb_new_buf = self.wb_new_buf[:-1]
@@ -5945,19 +5970,19 @@ class PekapVoyage(QWidget):
             else:
                 self._open_main_menu()
             return
-        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_O or chl in ("o", "\\u0449") or sc == 24):
+        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_O or chl in ("o", "\u0449") or sc == 24):
             self.rep_open = not getattr(self, "rep_open", False); self.bp_open = False; self.art_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "art_open", False)) and (e.key() == Qt.Key_B or chl in ("b", "\\u0438") or sc == 48):
+        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "art_open", False)) and (e.key() == Qt.Key_B or chl in ("b", "\u0438") or sc == 48):
             self.bp_open = not getattr(self, "bp_open", False); self.rep_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "bp_open", False)) and (e.key() == Qt.Key_K or chl in ("k", "\\u043b") or sc == 37):
+        if not (self.wb_open or self.upg_open or self.inv_open or getattr(self, "bp_open", False)) and (e.key() == Qt.Key_K or chl in ("k", "\u043b") or sc == 37):
             self.art_open = not getattr(self, "art_open", False); self.rep_open = False; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open) and (e.key() == Qt.Key_I or chl in ("i", "\\u0448") or sc == 23):
+        if not (self.wb_open or self.upg_open) and (e.key() == Qt.Key_I or chl in ("i", "\u0448") or sc == 23):
             self.inv_open = not self.inv_open; self._sfx("click"); return
-        if not (self.wb_open or self.inv_open) and (e.key() == Qt.Key_U or chl in ("u", "\\u0433") or sc == 22):
+        if not (self.wb_open or self.inv_open) and (e.key() == Qt.Key_U or chl in ("u", "\u0433") or sc == 22):
             self.upg_open = not self.upg_open; self._sfx("click"); return
-        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_G or chl in ("g", "\\u043f") or sc == 34):
+        if not (self.wb_open or self.upg_open or self.inv_open) and (e.key() == Qt.Key_G or chl in ("g", "\u043f") or sc == 34):
             self.ship_cmd_mode = True; self.ship_cmd_buf = ""; return
-        if e.key() == Qt.Key_E or chl in ("e", "\\u0443") or sc == 18:
+        if e.key() == Qt.Key_E or chl in ("e", "\u0443") or sc == 18:
             if not (self.wb_open or self.upg_open):
                 self.gateway_open = not self.gateway_open; self._sfx("gate")
         if (e.key() == Qt.Key_Space or sc == 57) and not e.isAutoRepeat() and not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode):
@@ -5970,7 +5995,7 @@ class PekapVoyage(QWidget):
                     self.projectiles.append({"x": self.sx + self.facing * 162, "y": self.sy + off_y, "vx": self.vx + self.facing * 19.5, "life": 55, "dmg": dmg})
                 self._sfx("shot")
             return
-        if e.key() == Qt.Key_F or chl in ("f", "\\u0430") or sc == 33:
+        if e.key() == Qt.Key_F or chl in ("f", "\u0430") or sc == 33:
             self._toggle_wb_btn(); return
         if self.upg_open and ch in ("1", "2", "3", "4", "5"):
             keys_map = {"1": "speed", "2": "cargo", "3": "oxygen", "4": "armor_pierce", "5": "attack"}
@@ -5980,10 +6005,10 @@ class PekapVoyage(QWidget):
                 if sk == "oxygen": self.o2 = self._max_o2()
                 self._sfx("levelup"); self._save_voyage_progress(False)
             return
-        if getattr(self, "rep_open", False) and (e.key() == Qt.Key_C or chl in ("c", "\\u0441")):
+        if getattr(self, "rep_open", False) and (e.key() == Qt.Key_C or chl in ("c", "\u0441")):
             rep_txt = self._build_research_report()
             QApplication.clipboard().setText(rep_txt)
-            self.ship_log = "\\u041e\\u0442\\u0447\\u0451\\u0442 \\u0441\\u043a\\u043e\\u043f\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d \\u0432 \\u0431\\u0443\\u0444\\u0435\\u0440 \\u0438 \\u0441\\u043e\\u0445\\u0440\\u0430\\u043d\\u0451\\u043d \\u0432 research_report.txt!"
+            self.ship_log = "\u041e\u0442\u0447\u0451\u0442 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d \u0432 \u0431\u0443\u0444\u0435\u0440 \u0438 \u0441\u043e\u0445\u0440\u0430\u043d\u0451\u043d \u0432 research_report.txt!"
             self._sfx("levelup"); return
         if self.wb_open:
             if not hasattr(self, "scrap_storage"): self.scrap_storage = []
@@ -5995,13 +6020,13 @@ class PekapVoyage(QWidget):
                 if not hasattr(self, "bp_idx"): self.bp_idx = 0
                 if not hasattr(self, "bp_w_pick"): self.bp_w_pick = 0
                 if not hasattr(self, "bp_code_line"): self.bp_code_line = []
-                if e.key() == Qt.Key_Q or chl in ("q", "\\u0439"):
+                if e.key() == Qt.Key_Q or chl in ("q", "\u0439"):
                     if self.blueprints: self.bp_idx = (self.bp_idx - 1) % len(self.blueprints); self.bp_code_line = []; self._sfx("click")
-                elif e.key() == Qt.Key_E or chl in ("e", "\\u0443"):
+                elif e.key() == Qt.Key_E or chl in ("e", "\u0443"):
                     if self.blueprints: self.bp_idx = (self.bp_idx + 1) % len(self.blueprints); self.bp_code_line = []; self._sfx("click")
-                elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\\u0444"):
+                elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\u0444"):
                     if charged: self.bp_w_pick = (self.bp_w_pick - 1) % len(charged); self._sfx("click")
-                elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\\u0432"):
+                elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\u0432"):
                     if charged: self.bp_w_pick = (self.bp_w_pick + 1) % len(charged); self._sfx("click")
                 elif e.key() == Qt.Key_Space or sc == 57:
                     if charged:
@@ -6013,37 +6038,37 @@ class PekapVoyage(QWidget):
                 return
             if self.wb_tab == 3: return
             if self.wb_tab == 0:
-                if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\\u0446"):
+                if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                     if self.scrap_storage: self.wb_sel_idx = (self.wb_sel_idx - 1) % len(self.scrap_storage); self._sfx("click")
-                elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\\u044b"):
+                elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                     if self.scrap_storage: self.wb_sel_idx = (self.wb_sel_idx + 1) % len(self.scrap_storage); self._sfx("click")
                 elif e.key() in (Qt.Key_Return, Qt.Key_Enter):
                     self._do_clean_scrap()
                 return
             words = self._get_wb_words()
-            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\\u0446"):
+            if e.key() in (Qt.Key_Up, Qt.Key_W) or chl in ("w", "\u0446"):
                 if self.base_storage:
                     self.wb_sel_idx = (self.wb_sel_idx - 1) % len(self.base_storage); self._sfx("click")
                     kw_auto = self._known_studio_word(self.base_storage[self.wb_sel_idx]["func"])
                     if kw_auto: self.wb_my_word = kw_auto
-            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\\u044b"):
+            elif e.key() in (Qt.Key_Down, Qt.Key_S) or chl in ("s", "\u044b"):
                 if self.base_storage:
                     self.wb_sel_idx = (self.wb_sel_idx + 1) % len(self.base_storage); self._sfx("click")
                     kw_auto = self._known_studio_word(self.base_storage[self.wb_sel_idx]["func"])
                     if kw_auto: self.wb_my_word = kw_auto
-            elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\\u0432"):
+            elif e.key() in (Qt.Key_Right, Qt.Key_D) or chl in ("d", "\u0432"):
                 if words:
                     cur_i = words.index(self.wb_my_word) if self.wb_my_word in words else -1
                     self.wb_my_word = words[(cur_i + 1) % len(words)]; self._sfx("click")
-            elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\\u0444"):
+            elif e.key() in (Qt.Key_Left, Qt.Key_A) or chl in ("a", "\u0444"):
                 if words:
                     cur_i = words.index(self.wb_my_word) if self.wb_my_word in words else 0
                     self.wb_my_word = words[(cur_i - 1) % len(words)]; self._sfx("click")
-            elif e.key() == Qt.Key_N or chl in ("n", "\\u0442") or sc == 49:
+            elif e.key() == Qt.Key_N or chl in ("n", "\u0442") or sc == 49:
                 self.wb_new_mode = True; self.wb_new_buf = ""; self._sfx("click")
             elif e.key() in (Qt.Key_Return, Qt.Key_Enter) or sc == 28: self._do_in_game_absorb()
-            elif e.key() == Qt.Key_X or chl in ("x", "\\u0447") or sc == 45: self._do_in_game_melt()
-            elif e.key() == Qt.Key_M or chl in ("m", "\\u044c") or sc == 50: self._do_recycle_10_to_sp()
+            elif e.key() == Qt.Key_X or chl in ("x", "\u0447") or sc == 45: self._do_in_game_melt()
+            elif e.key() == Qt.Key_M or chl in ("m", "\u044c") or sc == 50: self._do_recycle_10_to_sp()
             return
 
     def mousePressEvent(self, e):
@@ -6097,27 +6122,26 @@ class PekapVoyage(QWidget):
     def _build_research_report(self):
         g_cnt = max(1, min(5, getattr(self, "ship_mods", {}).get("gun_count", 1)))
         lines = [
-            "=== \\u042d\\u041a\\u0421\\u041f\\u0415\\u0414\\u0418\\u0426\\u0418\\u041e\\u041d\\u041d\\u042b\\u0419 \\u041e\\u0422\\u0427\\u0401\\u0422 \\u041f\\u041e \\u0418\\u0421\\u0421\\u041b\\u0415\\u0414\\u041e\\u0412\\u0410\\u041d\\u0418\\u042e \\u041a\\u041e\\u0421\\u041c\\u041e\\u0421\\u0410 PEKAP ===",
-            f"\\u041e\\u0442\\u043a\\u0440\\u044b\\u0442\\u043e \\u0430\\u0440\\u0442\\u0435\\u0444\\u0430\\u043a\\u0442\\u043e\\u0432: {self.collected_total}  |  \\u0427\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439: {len(self.blueprints)}  |  \\u041f\\u0443\\u0448\\u0435\\u043a \\u043d\\u0430 \\u043b\\u043e\\u0434\\u043a\\u0435: {g_cnt}/5  |  \\u0411\\u043e\\u043d\\u0443\\u0441 \\u0443\\u0440\\u043e\\u043d\\u0430: +{self.ship_mods.get('dmg_bonus',0)}",
+            "=== \u042d\u041a\u0421\u041f\u0415\u0414\u0418\u0426\u0418\u041e\u041d\u041d\u042b\u0419 \u041e\u0422\u0427\u0401\u0422 \u041f\u041e \u0418\u0421\u0421\u041b\u0415\u0414\u041e\u0412\u0410\u041d\u0418\u042e \u041a\u041e\u0421\u041c\u041e\u0421\u0410 PEKAP ===",
+            f"\u041e\u0442\u043a\u0440\u044b\u0442\u043e \u0430\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432: {self.collected_total}  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439: {len(self.blueprints)}  |  \u041f\u0443\u0448\u0435\u043a \u043d\u0430 \u043b\u043e\u0434\u043a\u0435: {g_cnt}/5  |  \u0411\u043e\u043d\u0443\u0441 \u0443\u0440\u043e\u043d\u0430: +{self.ship_mods.get('dmg_bonus',0)}",
             "",
-            "--- \\u0412\\u042b\\u041f\\u041b\\u0410\\u0412\\u041b\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0421\\u041b\\u041e\\u0412\\u0410 (\\u0413\\u041e\\u0422\\u041e\\u0412\\u042b\\u0415 \\u041f\\u0420\\u0410\\u0412\\u0418\\u041b\\u0410 \\u0414\\u041b\\u042f \\u0421\\u041b\\u041e\\u0412\\u0410\\u0420\\u042f PEKAP) ---"
+            "--- \u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 (\u0413\u041e\u0422\u041e\u0412\u042b\u0415 \u041f\u0420\u0410\u0412\u0418\u041b\u0410 \u0414\u041b\u042f \u0421\u041b\u041e\u0412\u0410\u0420\u042f PEKAP) ---"
         ]
         if not self.voyage_words:
-            lines.append("(\\u041f\\u043e\\u043a\\u0430 \\u043d\\u0435\\u0442 \\u0432\\u044b\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u043d\\u044b\\u0445 \\u0441\\u043b\\u043e\\u0432)")
+            lines.append("(\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432)")
         else:
             for w_k, fn_v in self.voyage_words.items():
                 lines.append(f"{w_k} = {fn_v}")
         lines.append("")
-        lines.append("--- \\u041e\\u0427\\u0418\\u0429\\u0415\\u041d\\u041d\\u042b\\u0415 \\u041a\\u0420\\u0418\\u0421\\u0422\\u0410\\u041b\\u041b\\u042b \\u041d\\u0410 \\u0421\\u041a\\u041b\\u0410\\u0414\\u0415 \\u0411\\u0410\\u0417\\u042b ---")
+        lines.append("--- \u041e\u0427\u0418\u0429\u0415\u041d\u041d\u042b\u0415 \u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b \u041d\u0410 \u0421\u041a\u041b\u0410\u0414\u0415 \u0411\u0410\u0417\u042b ---")
         for it in self.base_storage:
-            lines.append(f"\\u2022 {it['func']}   (\\u0448\\u0430\\u0431\\u043b\\u043e\\u043d: {it.get('tmpl', '')})")
+            lines.append(f"\u2022 {it['func']}   (\u0448\u0430\u0431\u043b\u043e\u043d: {it.get('tmpl', '')})")
         lines.append("")
-        lines.append("--- \\u0418\\u0417\\u0423\\u0427\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0427\\u0415\\u0420\\u0422\\u0415\\u0416\\u0418 ---")
+        lines.append("--- \u0418\u0417\u0423\u0427\u0415\u041d\u041d\u042b\u0415 \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ---")
         for bp in self.blueprints:
             reqs = " -> ".join(bp.get("reqs", []))
-            lines.append(f"\\u2022 {bp['name']}: [{reqs}] => {bp['reward']}")
-        txt = "\
-".join(lines)
+            lines.append(f"\u2022 {bp['name']}: [{reqs}] => {bp['reward']}")
+        txt = "\n".join(lines)
         try:
             d = "D:/PEKAP_SAFE" if os.path.exists("D:/") else os.path.expanduser("~/PEKAP_SAFE")
             os.makedirs(d, exist_ok=True)
@@ -6132,54 +6156,54 @@ class PekapVoyage(QWidget):
         w0 = cmd.split()[0]
         fn = self.voyage_words.get(w0, "")
         if not fn:
-            self.ship_log = f"\\u0421\\u043b\\u043e\\u0432\\u043e \\xab{w0}\\xbb \\u0435\\u0449\\u0451 \\u043d\\u0435 \\u0432\\u044b\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u043e \\u0432 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a\\u0435!"; return
+            self.ship_log = f"\u0421\u043b\u043e\u0432\u043e \xab{w0}\xbb \u0435\u0449\u0451 \u043d\u0435 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043e \u0432 \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0435!"; return
         fl = fn.lower()
-        if "\\u0442\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442" in fl:
-            m_xy = re.search(r"\\\\[\\\\s*(-?[0-9.]+)\\\\s+(-?[0-9.]+)\\\\s*\\\\]", cmd)
+        if "\u0442\u0435\u043b\u0435\u043f\u043e\u0440\u0442" in fl:
+            m_xy = re.search(r"\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\]", cmd)
             tx = float(m_xy.group(1)) if m_xy else 0.0
             ty = float(m_xy.group(2)) if m_xy else 0.0
             self.sx, self.sy, self.sz = tx, ty, 0.0; self.vx = self.vy = self.vz = 0.0
-            self._sfx("absorb"); self.ship_log = f"\\u0422\\u0415\\u041b\\u0415\\u041f\\u041e\\u0420\\u0422 \\u0421\\u0423\\u0411\\u041c\\u0410\\u0420\\u0418\\u041d\\u042b \\u0412 [{int(tx)} {int(ty)}]!"
-        elif "\\u0437\\u0432\\u0443\\u043a" in fl:
-            self._sfx("sonar"); self.ship_log = "\\u0410\\u041a\\u0423\\u0421\\u0422\\u0418\\u0427\\u0415\\u0421\\u041a\\u0418\\u0419 \\u0418\\u041c\\u041f\\u0423\\u041b\\u042c\\u0421 \\u0421\\u0423\\u0411\\u041c\\u0410\\u0420\\u0418\\u041d\\u042b!"
+            self._sfx("absorb"); self.ship_log = f"\u0422\u0415\u041b\u0415\u041f\u041e\u0420\u0422 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b \u0412 [{int(tx)} {int(ty)}]!"
+        elif "\u0437\u0432\u0443\u043a" in fl:
+            self._sfx("sonar"); self.ship_log = "\u0410\u041a\u0423\u0421\u0422\u0418\u0427\u0415\u0421\u041a\u0418\u0419 \u0418\u041c\u041f\u0423\u041b\u042c\u0421 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b!"
         else:
-            self.ship_log = f"\\u0410\\u043a\\u0442\\u0438\\u0432\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u043e \\u043d\\u0430 \\u0431\\u043e\\u0440\\u0442\\u0443: {w0} ({fn})"
+            self.ship_log = f"\u0410\u043a\u0442\u0438\u0432\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u043d\u0430 \u0431\u043e\u0440\u0442\u0443: {w0} ({fn})"
 
     def _do_craft_blueprint(self):
         if not self.blueprints:
-            self.wb_msg = "\\u041d\\u0435\\u0442 \\u043d\\u0430\\u0439\\u0434\\u0435\\u043d\\u043d\\u044b\\u0445 \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439! \\u0418\\u0449\\u0438 \\u043a\\u043e\\u043d\\u0442\\u0435\\u0439\\u043d\\u0435\\u0440\\u044b \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435."; return
+            self.wb_msg = "\u041d\u0435\u0442 \u043d\u0430\u0439\u0434\u0435\u043d\u043d\u044b\u0445 \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439! \u0418\u0449\u0438 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435."; return
         bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
         reqs = bp.get("reqs", [bp.get("req1", ""), bp.get("req2", "")])
         line_words = getattr(self, "bp_code_line", [])
         if len(line_words) != len(reqs):
-            self.wb_msg = f"\\u0412 \\u0441\\u0442\\u0440\\u043e\\u043a\\u0435 \\u043a\\u043e\\u0434\\u0430 \\u0434\\u043e\\u043b\\u0436\\u043d\\u043e \\u0431\\u044b\\u0442\\u044c {len(reqs)} \\u0441\\u043b\\u043e\\u0432(\\u0430) \\u043f\\u043e \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0443 (\\u0441\\u0435\\u0439\\u0447\\u0430\\u0441: {len(line_words)})!"; return
+            self.wb_msg = f"\u0412 \u0441\u0442\u0440\u043e\u043a\u0435 \u043a\u043e\u0434\u0430 \u0434\u043e\u043b\u0436\u043d\u043e \u0431\u044b\u0442\u044c {len(reqs)} \u0441\u043b\u043e\u0432(\u0430) \u043f\u043e \u0447\u0435\u0440\u0442\u0435\u0436\u0443 (\u0441\u0435\u0439\u0447\u0430\u0441: {len(line_words)})!"; return
         for idx_r, req_fn in enumerate(reqs):
             w_cand = line_words[idx_r]
             got_fn = self.voyage_words.get(w_cand, "")
             if got_fn != req_fn:
-                self.wb_msg = f"\\u0421\\u043b\\u043e\\u0432\\u043e \\xab{w_cand}\\xbb \\u0438\\u043c\\u0435\\u0435\\u0442 \\u0441\\u0438\\u043b\\u0443 [{got_fn or '\\u043f\\u0443\\u0441\\u0442\\u043e'}], \\u0430 \\u043f\\u043e \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0443 \\u043d\\u0430 {idx_r+1}-\\u043c \\u043c\\u0435\\u0441\\u0442\\u0435 \\u043d\\u0443\\u0436\\u043d\\u043e [{req_fn}]!"; return
+                self.wb_msg = f"\u0421\u043b\u043e\u0432\u043e \xab{w_cand}\xbb \u0438\u043c\u0435\u0435\u0442 \u0441\u0438\u043b\u0443 [{got_fn or '\u043f\u0443\u0441\u0442\u043e'}], \u0430 \u043f\u043e \u0447\u0435\u0440\u0442\u0435\u0436\u0443 \u043d\u0430 {idx_r+1}-\u043c \u043c\u0435\u0441\u0442\u0435 \u043d\u0443\u0436\u043d\u043e [{req_fn}]!"; return
         slots = list(line_words)
         self.bp_code_line = []
         if bp["id"] == "build_ship":
             self.phase = "voyage"; self.saved_phase = "prologue"; self.wb_open = False
             self.sx = self.sy = self.sz = 0.0; self.o2 = self._max_o2(); self.hull_hp = 100.0
             self._save_voyage_progress(True); self._sfx("levelup")
-            self.ship_log = "\\u041a\\u041e\\u0414 \\u0418\\u0421\\u041f\\u041e\\u041b\\u041d\\u0415\\u041d: \\u041a\\u041e\\u0421\\u041c\\u041e\\u041b\\u041e\\u0414\\u041a\\u0410 \\u041f\\u041e\\u0421\\u0422\\u0420\\u041e\\u0415\\u041d\\u0410! \\u0414\\u041e\\u0411\\u0420\\u041e \\u041f\\u041e\\u0416\\u0410\\u041b\\u041e\\u0412\\u0410\\u0422\\u042c \\u041d\\u0410 \\u0411\\u041e\\u0420\\u0422!"; return
+            self.ship_log = "\u041a\u041e\u0414 \u0418\u0421\u041f\u041e\u041b\u041d\u0415\u041d: \u041a\u041e\u0421\u041c\u041e\u041b\u041e\u0414\u041a\u0410 \u041f\u041e\u0421\u0422\u0420\u041e\u0415\u041d\u0410! \u0414\u041e\u0411\u0420\u041e \u041f\u041e\u0416\u0410\u041b\u041e\u0412\u0410\u0422\u042c \u041d\u0410 \u0411\u041e\u0420\u0422!"; return
         if bp["id"] == "twin_gun":
             cur_g = self.ship_mods.get("gun_count", 2 if self.ship_mods.get("twin_gun") else 1)
             if cur_g >= 5:
-                self.wb_msg = "\\u041d\\u0430 \\u0441\\u0443\\u0431\\u043c\\u0430\\u0440\\u0438\\u043d\\u0435 \\u0443\\u0436\\u0435 \\u0443\\u0441\\u0442\\u0430\\u043d\\u043e\\u0432\\u043b\\u0435\\u043d\\u043e \\u043c\\u0430\\u043a\\u0441\\u0438\\u043c\\u0443\\u043c (5 \\u0438\\u0437 5 \\u043f\\u0443\\u0448\\u0435\\u043a)!"; return
+                self.wb_msg = "\u041d\u0430 \u0441\u0443\u0431\u043c\u0430\u0440\u0438\u043d\u0435 \u0443\u0436\u0435 \u0443\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u043e \u043c\u0430\u043a\u0441\u0438\u043c\u0443\u043c (5 \u0438\u0437 5 \u043f\u0443\u0448\u0435\u043a)!"; return
             self.ship_mods["gun_count"] = cur_g + 1
         elif bp["id"] == "dmg_up": self.ship_mods["dmg_bonus"] = self.ship_mods.get("dmg_bonus", 0) + 15
         elif bp["id"] == "hyper_tp": self.ship_mods["hyper_tp"] = True
         elif bp["id"] == "pkoaf": self.ship_mods["pkoaf"] = True
         self.wb_flash = 55
-        self.wb_msg = f"\\u0421\\u0418\\u041d\\u0422\\u0415\\u0417 \\u0417\\u0410\\u0412\\u0415\\u0420\\u0428\\u0401\\u041d! \\u0426\\u0435\\u043f\\u043e\\u0447\\u043a\\u0430 \\xab{' '.join(slots)}\\xbb \\u0441\\u043e\\u0431\\u0440\\u0430\\u043d\\u0430! {bp['reward']}"
+        self.wb_msg = f"\u0421\u0418\u041d\u0422\u0415\u0417 \u0417\u0410\u0412\u0415\u0420\u0428\u0401\u041d! \u0426\u0435\u043f\u043e\u0447\u043a\u0430 \xab{' '.join(slots)}\xbb \u0441\u043e\u0431\u0440\u0430\u043d\u0430! {bp['reward']}"
         self._sfx("levelup"); self._save_voyage_progress(True)
 
     def _do_clean_scrap(self):
         if not getattr(self, "scrap_storage", []):
-            self.wb_msg = "\\u041d\\u0435\\u0442 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c\\u0430 \\u0434\\u043b\\u044f \\u043e\\u0447\\u0438\\u0441\\u0442\\u043a\\u0438! \\u0421\\u043e\\u0431\\u0435\\u0440\\u0438 \\u043e\\u0431\\u043b\\u043e\\u043c\\u043a\\u0438 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435."; return
+            self.wb_msg = "\u041d\u0435\u0442 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430 \u0434\u043b\u044f \u043e\u0447\u0438\u0441\u0442\u043a\u0438! \u0421\u043e\u0431\u0435\u0440\u0438 \u043e\u0431\u043b\u043e\u043c\u043a\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435."; return
         idx = min(self.wb_sel_idx, len(self.scrap_storage) - 1)
         scrap = self.scrap_storage.pop(idx)
         self.wb_sel_idx = max(0, idx - 1)
@@ -6188,17 +6212,17 @@ class PekapVoyage(QWidget):
         roll = random.random()
         if zlvl == 2 and roll < 0.02:
             scrap["is_scrap"] = False
-            scrap["func"] = random.choice(["\\u042f\\u0434\\u0440\\u043e \\u0410\\u0431\\u0441\\u043e\\u043b\\u044e\\u0442\\u0430 (\\u0412\\u0441\\u0435\\u0441\\u0438\\u043b\\u044c\\u043d\\u044b\\u0439 \\u043c\\u043e\\u0434\\u0438\\u0444\\u0438\\u043a\\u0430\\u0442\\u043e\\u0440)", "\\u0421\\u0438\\u043d\\u0433\\u0443\\u043b\\u044f\\u0440\\u043d\\u043e\\u0441\\u0442\\u044c PEKAP (\\u041c\\u0433\\u043d\\u043e\\u0432\\u0435\\u043d\\u043d\\u044b\\u0439 \\u0441\\u0438\\u043d\\u0442\\u0435\\u0437)", "\\u041a\\u043e\\u0434 \\u0414\\u0435\\u043c\\u0438\\u0443\\u0440\\u0433\\u0430 (x5 \\u0423\\u0440\\u043e\\u043d \\u0438 \\u0421\\u043a\\u043e\\u0440\\u043e\\u0441\\u0442\\u044c)"])
+            scrap["func"] = random.choice(["\u042f\u0434\u0440\u043e \u0410\u0431\u0441\u043e\u043b\u044e\u0442\u0430 (\u0412\u0441\u0435\u0441\u0438\u043b\u044c\u043d\u044b\u0439 \u043c\u043e\u0434\u0438\u0444\u0438\u043a\u0430\u0442\u043e\u0440)", "\u0421\u0438\u043d\u0433\u0443\u043b\u044f\u0440\u043d\u043e\u0441\u0442\u044c PEKAP (\u041c\u0433\u043d\u043e\u0432\u0435\u043d\u043d\u044b\u0439 \u0441\u0438\u043d\u0442\u0435\u0437)", "\u041a\u043e\u0434 \u0414\u0435\u043c\u0438\u0443\u0440\u0433\u0430 (x5 \u0423\u0440\u043e\u043d \u0438 \u0421\u043a\u043e\u0440\u043e\u0441\u0442\u044c)"])
             self.base_storage.append(scrap)
             self.collected_total += 1
             self.wb_flash = 85
-            self.wb_msg = f"\\u041b\\u0415\\u0413\\u0415\\u041d\\u0414\\u0410\\u0420\\u041d\\u0410\\u042f \\u041d\\u0410\\u0425\\u041e\\u0414\\u041a\\u0410 \\u0411\\u0415\\u0417\\u0414\\u041d\\u042b (2%)!\\
-\\u0412\\u042b \\u041d\\u0410\\u0428\\u041b\\u0418 \\u0410\\u0420\\u0422\\u0415\\u0424\\u0410\\u041a\\u0422: \\xab{scrap['func']}\\xbb! \\u041f\\u041e\\u0417\\u0414\\u0420\\u0410\\u0412\\u041b\\u042f\\u0415\\u041c!"
+            self.wb_msg = f"\u041b\u0415\u0413\u0415\u041d\u0414\u0410\u0420\u041d\u0410\u042f \u041d\u0410\u0425\u041e\u0414\u041a\u0410 \u0411\u0415\u0417\u0414\u041d\u042b (2%)!\
+\u0412\u042b \u041d\u0410\u0428\u041b\u0418 \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422: \xab{scrap['func']}\xbb! \u041f\u041e\u0417\u0414\u0420\u0410\u0412\u041b\u042f\u0415\u041c!"
             self._sfx("levelup")
             if self.collected_total >= self.quest_goal:
                 self.sp += 1; self.quest_goal += 10
-                self.ship_log = f"\\u0417\\u0410\\u0414\\u0410\\u041d\\u0418\\u0415 \\u0412\\u042b\\u041f\\u041e\\u041b\\u041d\\u0415\\u041d\\u041e! +1 \\u041e\\u0427\\u041a\\u041e \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0418 [U]!"
-        elif roll < chance or (zlvl == 0 and any(m not in (set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}) for m in ("\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442", "\\u041a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0430", "\\u0412\\u0438\\u043d\\u0442", "\\u0420\\u0435\\u0430\\u043a\\u0442\\u043e\\u0440"))):
+                self.ship_log = f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415 \u0412\u042b\u041f\u041e\u041b\u041d\u0415\u041d\u041e! +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
+        elif roll < chance or (zlvl == 0 and any(m not in (set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}) for m in ("\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442", "\u041a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0430", "\u0412\u0438\u043d\u0442", "\u0420\u0435\u0430\u043a\u0442\u043e\u0440"))):
             owned = set(self.voyage_words.values()) | {x["func"] for x in self.base_storage}
             pool_cur = self.tier2_pool if zlvl >= 1 else self.tier1_pool
             missing = [it for it in pool_cur if it[0] not in owned]
@@ -6211,34 +6235,34 @@ class PekapVoyage(QWidget):
             self.base_storage.append(scrap)
             self.collected_total += 1
             self.wb_flash = 45
-            art_name = random.choice(["\\u041a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b \\u042d\\u0445\\u0430", "\\u0421\\u0444\\u0435\\u0440\\u0430 \\u0418\\u043c\\u043f\\u0443\\u043b\\u044c\\u0441\\u0430", "\\u042f\\u0434\\u0440\\u043e \\u041f\\u0443\\u0441\\u0442\\u043e\\u0442\\u044b", "\\u041e\\u0441\\u043a\\u043e\\u043b\\u043e\\u043a \\u0420\\u0430\\u0437\\u0443\\u043c\\u0430", "\\u041c\\u043e\\u0434\\u0443\\u043b\\u044c \\u0411\\u0435\\u0437\\u0434\\u043d\\u044b", "\\u0410\\u0440\\u0442\\u0435\\u0444\\u0430\\u043a\\u0442 \\u0421\\u0438\\u043d\\u0442\\u0435\\u0437\\u0430"])
-            self.wb_msg = f"\\u0412\\u042b \\u041d\\u0410\\u0428\\u041b\\u0418 \\u041d\\u041e\\u0412\\u042b\\u0419 \\u0418\\u041d\\u041e\\u0420\\u041e\\u0414\\u041d\\u042b\\u0419 \\u041e\\u0411\\u042a\\u0415\\u041a\\u0422: \\xab{art_name}\\xbb!\\
-\\u0421\\u043a\\u0440\\u044b\\u0442\\u0430\\u044f \\u0441\\u043f\\u043e\\u0441\\u043e\\u0431\\u043d\\u043e\\u0441\\u0442\\u044c: [{scrap['func']}]. \\u041f\\u041e\\u0417\\u0414\\u0420\\u0410\\u0412\\u041b\\u042f\\u0415\\u041c!"
+            art_name = random.choice(["\u041a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u042d\u0445\u0430", "\u0421\u0444\u0435\u0440\u0430 \u0418\u043c\u043f\u0443\u043b\u044c\u0441\u0430", "\u042f\u0434\u0440\u043e \u041f\u0443\u0441\u0442\u043e\u0442\u044b", "\u041e\u0441\u043a\u043e\u043b\u043e\u043a \u0420\u0430\u0437\u0443\u043c\u0430", "\u041c\u043e\u0434\u0443\u043b\u044c \u0411\u0435\u0437\u0434\u043d\u044b", "\u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442 \u0421\u0438\u043d\u0442\u0435\u0437\u0430"])
+            self.wb_msg = f"\u0412\u042b \u041d\u0410\u0428\u041b\u0418 \u041d\u041e\u0412\u042b\u0419 \u0418\u041d\u041e\u0420\u041e\u0414\u041d\u042b\u0419 \u041e\u0411\u042a\u0415\u041a\u0422: \xab{art_name}\xbb!\
+\u0421\u043a\u0440\u044b\u0442\u0430\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u044c: [{scrap['func']}]. \u041f\u041e\u0417\u0414\u0420\u0410\u0412\u041b\u042f\u0415\u041c!"
             self._sfx("levelup")
             if self.collected_total >= self.quest_goal:
                 self.sp += 1; self.quest_goal += 10
-                self.ship_log = f"\\u0417\\u0410\\u0414\\u0410\\u041d\\u0418\\u0415 \\u0412\\u042b\\u041f\\u041e\\u041b\\u041d\\u0415\\u041d\\u041e! +1 \\u041e\\u0427\\u041a\\u041e \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0418 [U]!"
+                self.ship_log = f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415 \u0412\u042b\u041f\u041e\u041b\u041d\u0415\u041d\u041e! +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
         else:
             self.wb_flash = 0
-            self.wb_msg = "\\u041e\\u0427\\u0418\\u0421\\u0422\\u041a\\u0410 \\u0417\\u0410\\u0412\\u0415\\u0420\\u0428\\u0415\\u041d\\u0410: \\u0432\\u043d\\u0443\\u0442\\u0440\\u0438 \\u043e\\u043a\\u0430\\u0437\\u0430\\u043b\\u0441\\u044f \\u0442\\u043e\\u043b\\u044c\\u043a\\u043e \\u043f\\u0443\\u0441\\u0442\\u043e\\u0439 \\u043a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u0445\\u043b\\u0430\\u043c."
+            self.wb_msg = "\u041e\u0427\u0418\u0421\u0422\u041a\u0410 \u0417\u0410\u0412\u0415\u0420\u0428\u0415\u041d\u0410: \u0432\u043d\u0443\u0442\u0440\u0438 \u043e\u043a\u0430\u0437\u0430\u043b\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u043f\u0443\u0441\u0442\u043e\u0439 \u043a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0445\u043b\u0430\u043c."
             self._sfx("melt")
         self._save_voyage_progress(False)
 
     def _do_in_game_absorb(self):
         if not self.wb_my_word or not self.base_storage:
-            self.wb_msg = "\\u0412\\u044b\\u0431\\u0435\\u0440\\u0438 \\u0441\\u043b\\u043e\\u0432\\u043e [A/D] \\u0438 \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b [W/S]!"; return
+            self.wb_msg = "\u0412\u044b\u0431\u0435\u0440\u0438 \u0441\u043b\u043e\u0432\u043e [A/D] \u0438 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b [W/S]!"; return
         if self.wb_my_word in self.voyage_words:
-            self.wb_msg = f"\\xab{self.wb_my_word}\\xbb \\u0443\\u0436\\u0435 \\u0437\\u0430\\u0440\\u044f\\u0436\\u0435\\u043d\\u043e \\u2014 \\u043d\\u0430\\u0436\\u043c\\u0438 [X], \\u0447\\u0442\\u043e\\u0431\\u044b \\u0441\\u043d\\u0430\\u0447\\u0430\\u043b\\u0430 \\u0440\\u0430\\u0441\\u043f\\u043b\\u0430\\u0432\\u0438\\u0442\\u044c!"; return
+            self.wb_msg = f"\xab{self.wb_my_word}\xbb \u0443\u0436\u0435 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043e \u2014 \u043d\u0430\u0436\u043c\u0438 [X], \u0447\u0442\u043e\u0431\u044b \u0441\u043d\u0430\u0447\u0430\u043b\u0430 \u0440\u0430\u0441\u043f\u043b\u0430\u0432\u0438\u0442\u044c!"; return
         idx = min(self.wb_sel_idx, len(self.base_storage) - 1)
         stolen = self.base_storage.pop(idx)
         self.wb_sel_idx = max(0, idx - 1)
         self.voyage_words[self.wb_my_word] = stolen["func"]
         self._sfx("absorb"); self._save_voyage_progress(True)
-        self.wb_msg = f"\\u0413\\u041e\\u0422\\u041e\\u0412\\u041e: \\xab{self.wb_my_word}\\xbb = [{stolen['func']}]"
+        self.wb_msg = f"\u0413\u041e\u0422\u041e\u0412\u041e: \xab{self.wb_my_word}\xbb = [{stolen['func']}]"
 
     def _do_recycle_10_to_sp(self):
         if len(self.base_storage) < 10:
-            self.wb_msg = f"\\u0414\\u043b\\u044f \\u043f\\u0435\\u0440\\u0435\\u043f\\u043b\\u0430\\u0432\\u043a\\u0438 \\u0432 \\u041e\\u0447\\u043a\\u043e \\u041f\\u0440\\u043e\\u043a\\u0430\\u0447\\u043a\\u0438 \\u043d\\u0443\\u0436\\u043d\\u043e 10 \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b\\u043e\\u0432 \\u043d\\u0430 \\u0441\\u043a\\u043b\\u0430\\u0434\\u0435 (\\u0441\\u0435\\u0439\\u0447\\u0430\\u0441: {len(self.base_storage)}/10)!"; return
+            self.wb_msg = f"\u0414\u043b\u044f \u043f\u0435\u0440\u0435\u043f\u043b\u0430\u0432\u043a\u0438 \u0432 \u041e\u0447\u043a\u043e \u041f\u0440\u043e\u043a\u0430\u0447\u043a\u0438 \u043d\u0443\u0436\u043d\u043e 10 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u043e\u0432 \u043d\u0430 \u0441\u043a\u043b\u0430\u0434\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {len(self.base_storage)}/10)!"; return
         seen = set()
         dups, uniq = [], []
         for it in self.base_storage:
@@ -6250,30 +6274,30 @@ class PekapVoyage(QWidget):
         self.wb_sel_idx = 0
         self.sp += 1
         self.wb_flash = 50
-        self.wb_msg = f"\\u041f\\u0415\\u0420\\u0415\\u041f\\u041b\\u0410\\u0412\\u041a\\u0410 \\u0417\\u0410\\u0412\\u0415\\u0420\\u0428\\u0415\\u041d\\u0410! 10 \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b\\u043e\\u0432-\\u0434\\u0443\\u0431\\u043b\\u0438\\u043a\\u0430\\u0442\\u043e\\u0432 \\u043f\\u0435\\u0440\\u0435\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u044b \\u0432 +1 \\u041e\\u0427\\u041a\\u041e \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0418 (SP: {self.sp})!"
+        self.wb_msg = f"\u041f\u0415\u0420\u0415\u041f\u041b\u0410\u0412\u041a\u0410 \u0417\u0410\u0412\u0415\u0420\u0428\u0415\u041d\u0410! 10 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u043e\u0432-\u0434\u0443\u0431\u043b\u0438\u043a\u0430\u0442\u043e\u0432 \u043f\u0435\u0440\u0435\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u044b \u0432 +1 \u041e\u0427\u041a\u041e \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 (SP: {self.sp})!"
         self._sfx("levelup"); self._save_voyage_progress(True)
 
     def _do_in_game_melt(self):
         if not self.wb_my_word or self.wb_my_word not in self.voyage_words:
-            self.wb_msg = "\\u0421\\u043b\\u043e\\u0432\\u043e \\u0447\\u0438\\u0441\\u0442\\u043e\\u0435 \\u2014 \\u043d\\u0435\\u0447\\u0435\\u0433\\u043e \\u0440\\u0430\\u0441\\u043f\\u043b\\u0430\\u0432\\u043b\\u044f\\u0442\\u044c!"; return
+            self.wb_msg = "\u0421\u043b\u043e\u0432\u043e \u0447\u0438\u0441\u0442\u043e\u0435 \u2014 \u043d\u0435\u0447\u0435\u0433\u043e \u0440\u0430\u0441\u043f\u043b\u0430\u0432\u043b\u044f\u0442\u044c!"; return
         fn = self.voyage_words.pop(self.wb_my_word)
         self.base_storage.append({"func": fn, "tmpl": f"{{word}} = {fn}", "rare": False})
         self._sfx("melt"); self._save_voyage_progress(True)
-        self.wb_msg = f"\\u0420\\u0410\\u0421\\u041f\\u041b\\u0410\\u0412\\u041b\\u0415\\u041d\\u041e: [{fn}] \\u0432\\u043e\\u0437\\u0432\\u0440\\u0430\\u0449\\u0435\\u043d\\u043e \\u0432 \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b!"
+        self.wb_msg = f"\u0420\u0410\u0421\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041e: [{fn}] \u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0435\u043d\u043e \u0432 \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b!"
 
     def _change_my_nick(self):
-        nm, ok = QInputDialog.getText(self, "\\u041f\\u043e\\u0437\\u044b\\u0432\\u043d\\u043e\\u0439 \\u0438\\u0433\\u0440\\u043e\\u043a\\u0430", "\\u0412\\u043f\\u0438\\u0448\\u0438 \\u0441\\u0432\\u043e\\u0451 \\u0438\\u043c\\u044f (\\u0447\\u0442\\u043e\\u0431\\u044b \\u043d\\u0435 \\u043f\\u0443\\u0442\\u0430\\u0442\\u044c \\u0438\\u0433\\u0440\\u043e\\u043a\\u043e\\u0432):", text=getattr(self, "my_nick", "\\u0413\\u043e\\u0441\\u043f\\u043e\\u0434\\u0438\\u043d \\u0410\\u043d\\u0443\\u043d\\u0430\\u043a"))
+        nm, ok = QInputDialog.getText(self, "\u041f\u043e\u0437\u044b\u0432\u043d\u043e\u0439 \u0438\u0433\u0440\u043e\u043a\u0430", "\u0412\u043f\u0438\u0448\u0438 \u0441\u0432\u043e\u0451 \u0438\u043c\u044f (\u0447\u0442\u043e\u0431\u044b \u043d\u0435 \u043f\u0443\u0442\u0430\u0442\u044c \u0438\u0433\u0440\u043e\u043a\u043e\u0432):", text=getattr(self, "my_nick", "\u0413\u043e\u0441\u043f\u043e\u0434\u0438\u043d \u0410\u043d\u0443\u043d\u0430\u043a"))
         if ok and nm.strip():
             self.my_nick = nm.strip()[:22]
-            self.ship_log = f"\\u0422\\u0432\\u043e\\u0439 \\u043f\\u043e\\u0437\\u044b\\u0432\\u043d\\u043e\\u0439: {self.my_nick}"
+            self.ship_log = f"\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439: {self.my_nick}"
             self._sfx("click")
 
     def _join_coop_lobby(self):
-        nm, ok0 = QInputDialog.getText(self, "\\u0422\\u0432\\u043e\\u0439 \\u043f\\u043e\\u0437\\u044b\\u0432\\u043d\\u043e\\u0439", "\\u0412\\u043f\\u0438\\u0448\\u0438 \\u0441\\u0432\\u043e\\u0451 \\u0438\\u043c\\u044f:", text=getattr(self, "my_nick", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"))
+        nm, ok0 = QInputDialog.getText(self, "\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439", "\u0412\u043f\u0438\u0448\u0438 \u0441\u0432\u043e\u0451 \u0438\u043c\u044f:", text=getattr(self, "my_nick", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
         if ok0 and nm.strip(): self.my_nick = nm.strip()[:22]
-        url, ok1 = QInputDialog.getText(self, "\\u041f\\u0440\\u0438\\u0441\\u043e\\u0435\\u0434\\u0438\\u043d\\u0438\\u0442\\u044c\\u0441\\u044f \\u043a \\u043b\\u043e\\u0431\\u0431\\u0438", "\\u0412\\u0441\\u0442\\u0430\\u0432\\u044c \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443 \\u0434\\u0440\\u0443\\u0433\\u0430 (https://...trycloudflare.com):")
+        url, ok1 = QInputDialog.getText(self, "\u041f\u0440\u0438\u0441\u043e\u0435\u0434\u0438\u043d\u0438\u0442\u044c\u0441\u044f \u043a \u043b\u043e\u0431\u0431\u0438", "\u0412\u0441\u0442\u0430\u0432\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u0440\u0443\u0433\u0430 (https://...trycloudflare.com):")
         if not ok1 or not url.strip(): return
-        pwd, ok2 = QInputDialog.getText(self, "\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c \\u043b\\u043e\\u0431\\u0431\\u0438", "\\u0412\\u0432\\u0435\\u0434\\u0438 \\u043f\\u0430\\u0440\\u043e\\u043b\\u044c \\u043b\\u043e\\u0431\\u0431\\u0438 \\u0434\\u0440\\u0443\\u0433\\u0430:", QLineEdit.Password)
+        pwd, ok2 = QInputDialog.getText(self, "\u041f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438", "\u0412\u0432\u0435\u0434\u0438 \u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438 \u0434\u0440\u0443\u0433\u0430:", QLineEdit.Password)
         if not ok2: return
         u = url.strip().rstrip("/")
         import urllib.request
@@ -6285,11 +6309,11 @@ class PekapVoyage(QWidget):
                     self.coop_join_url = u
                     self.phase = res.get("host", {}).get("phase", "prologue")
                     self._sfx("levelup")
-                    self.ship_log = f"\\u041f\\u041e\\u0414\\u041a\\u041b\\u042e\\u0427\\u0415\\u041d\\u041e \\u041a \\u041b\\u041e\\u0411\\u0411\\u0418 \\u0414\\u0420\\u0423\\u0413\\u0410: {u}"
+                    self.ship_log = f"\u041f\u041e\u0414\u041a\u041b\u042e\u0427\u0415\u041d\u041e \u041a \u041b\u041e\u0411\u0411\u0418 \u0414\u0420\u0423\u0413\u0410: {u}"
                 else:
-                    self.ship_log = "\\u041d\\u0435\\u0432\\u0435\\u0440\\u043d\\u044b\\u0439 \\u043f\\u0430\\u0440\\u043e\\u043b\\u044c \\u043b\\u043e\\u0431\\u0431\\u0438!"
+                    self.ship_log = "\u041d\u0435\u0432\u0435\u0440\u043d\u044b\u0439 \u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438!"
         except Exception as ex:
-            self.ship_log = f"\\u041e\\u0448\\u0438\\u0431\\u043a\\u0430 \\u043f\\u043e\\u0434\\u043a\\u043b\\u044e\\u0447\\u0435\\u043d\\u0438\\u044f: {ex}"
+            self.ship_log = f"\u041e\u0448\u0438\u0431\u043a\u0430 \u043f\u043e\u0434\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f: {ex}"
 
     def _host_coop_lobby(self):
         import threading, urllib.request, subprocess, re, sys
@@ -6300,46 +6324,46 @@ class PekapVoyage(QWidget):
                 pekap_coop_server.start_bg_server(8765)
                 self._srv_started = True
             except Exception as ex_s:
-                self.ship_log = f"\\u041f\\u043e\\u0440\\u0442 8765: {ex_s}"
+                self.ship_log = f"\u041f\u043e\u0440\u0442 8765: {ex_s}"
 
         self.phase = "menu"
-        self.coop_guest = {"connected": False, "name": "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"}
+        self.coop_guest = {"connected": False, "name": "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"}
         pekap_coop_server.GUEST_STATE["connected"] = False
         self._sync_coop_step()
         dlg = QDialog(self)
-        dlg.setWindowTitle("PEKAP \\u2014 \\u041d\\u0430\\u0441\\u0442\\u0440\\u043e\\u0439\\u043a\\u0430 \\u043b\\u043e\\u0431\\u0431\\u0438 \\u0438 \\u043e\\u0436\\u0438\\u0434\\u0430\\u043d\\u0438\\u0435 \\u043d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a\\u0430")
+        dlg.setWindowTitle("PEKAP \u2014 \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u043b\u043e\u0431\u0431\u0438 \u0438 \u043e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u043d\u0430\u043f\u0430\u0440\u043d\u0438\u043a\u0430")
         dlg.setFixedSize(660, 390)
         dlg.setStyleSheet("QWidget{background:#050505;color:#fff;font-family:Consolas,monospace;font-size:13px}QLineEdit{background:#000;color:#fff;border:1px solid #fff;padding:7px}QPushButton{background:#fff;color:#000;font-weight:bold;padding:8px 12px}")
         lay = QVBoxLayout(dlg)
-        lay.addWidget(QLabel("\\u041f\\u0410\\u0420\\u0410\\u041c\\u0415\\u0422\\u0420\\u042b \\u0421\\u0415\\u0422\\u0415\\u0412\\u041e\\u0413\\u041e \\u041b\\u041e\\u0411\\u0411\\u0418 (\\u041b\\u043e\\u043a\\u0430\\u043b\\u044c\\u043d\\u044b\\u0439 \\u0441\\u0435\\u0440\\u0432\\u0435\\u0440 8765 \\u0417\\u0410\\u041f\\u0423\\u0429\\u0415\\u041d):"))
-        r1 = QHBoxLayout(); r1.addWidget(QLabel("\\u0422\\u0432\\u043e\\u0439 \\u043f\\u043e\\u0437\\u044b\\u0432\\u043d\\u043e\\u0439:")); nick_e = QLineEdit(getattr(self, "my_nick", "\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi")); r1.addWidget(nick_e); lay.addLayout(r1)
-        r2 = QHBoxLayout(); r2.addWidget(QLabel("\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c \\u043b\\u043e\\u0431\\u0431\\u0438:")); pwd_e = QLineEdit("2222"); r2.addWidget(pwd_e); lay.addLayout(r2)
-        url_e = QLineEdit(getattr(self, "coop_url", "")); url_e.setReadOnly(True); url_e.setPlaceholderText("\\u041d\\u0430\\u0436\\u043c\\u0438 \\u043a\\u043d\\u043e\\u043f\\u043a\\u0443 1 \\u043d\\u0438\\u0436\\u0435, \\u0447\\u0442\\u043e\\u0431\\u044b \\u043f\\u043e\\u043b\\u0443\\u0447\\u0438\\u0442\\u044c \\u043f\\u0443\\u0431\\u043b\\u0438\\u0447\\u043d\\u0443\\u044e \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443 \\u0434\\u043b\\u044f \\u0434\\u0440\\u0443\\u0433\\u0430...")
-        lay.addWidget(QLabel("\\u041f\\u0443\\u0431\\u043b\\u0438\\u0447\\u043d\\u0430\\u044f \\u0441\\u0441\\u044b\\u043b\\u043a\\u0430 \\u0434\\u043b\\u044f \\u0434\\u0440\\u0443\\u0433\\u0430 (\\u043f\\u0430\\u0440\\u043e\\u043b\\u044c \\u043b\\u043e\\u0431\\u0431\\u0438: 2222):"))
+        lay.addWidget(QLabel("\u041f\u0410\u0420\u0410\u041c\u0415\u0422\u0420\u042b \u0421\u0415\u0422\u0415\u0412\u041e\u0413\u041e \u041b\u041e\u0411\u0411\u0418 (\u041b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0439 \u0441\u0435\u0440\u0432\u0435\u0440 8765 \u0417\u0410\u041f\u0423\u0429\u0415\u041d):"))
+        r1 = QHBoxLayout(); r1.addWidget(QLabel("\u0422\u0432\u043e\u0439 \u043f\u043e\u0437\u044b\u0432\u043d\u043e\u0439:")); nick_e = QLineEdit(getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi")); r1.addWidget(nick_e); lay.addLayout(r1)
+        r2 = QHBoxLayout(); r2.addWidget(QLabel("\u041f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438:")); pwd_e = QLineEdit("2222"); r2.addWidget(pwd_e); lay.addLayout(r2)
+        url_e = QLineEdit(getattr(self, "coop_url", "")); url_e.setReadOnly(True); url_e.setPlaceholderText("\u041d\u0430\u0436\u043c\u0438 \u043a\u043d\u043e\u043f\u043a\u0443 1 \u043d\u0438\u0436\u0435, \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u043b\u0443\u0447\u0438\u0442\u044c \u043f\u0443\u0431\u043b\u0438\u0447\u043d\u0443\u044e \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430...")
+        lay.addWidget(QLabel("\u041f\u0443\u0431\u043b\u0438\u0447\u043d\u0430\u044f \u0441\u0441\u044b\u043b\u043a\u0430 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430 (\u043f\u0430\u0440\u043e\u043b\u044c \u043b\u043e\u0431\u0431\u0438: 2222):"))
         lay.addWidget(url_e)
-        self._lobby_status = "\\u0421\\u0442\\u0430\\u0442\\u0443\\u0441: \\u0441\\u0435\\u0440\\u0432\\u0435\\u0440 8765 \\u0430\\u043a\\u0442\\u0438\\u0432\\u0435\\u043d! \\u041d\\u0430\\u0436\\u043c\\u0438 \\xab1. \\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443 \\u0434\\u043b\\u044f \\u0434\\u0440\\u0443\\u0433\\u0430\\xbb"
+        self._lobby_status = "\u0421\u0442\u0430\u0442\u0443\u0441: \u0441\u0435\u0440\u0432\u0435\u0440 8765 \u0430\u043a\u0442\u0438\u0432\u0435\u043d! \u041d\u0430\u0436\u043c\u0438 \xab1. \u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430\xbb"
         st_lbl = QLabel(self._lobby_status)
         st_lbl.setWordWrap(True)
         lay.addWidget(st_lbl)
         row_b1 = QHBoxLayout()
-        b_run = QPushButton("1. \\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443 \\u0434\\u043b\\u044f \\u0434\\u0440\\u0443\\u0433\\u0430")
-        b_copy = QPushButton("2. \\u0421\\u043a\\u043e\\u043f\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c \\u0441\\u0441\\u044b\\u043b\\u043a\\u0443")
+        b_run = QPushButton("1. \u0421\u043e\u0437\u0434\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443 \u0434\u043b\u044f \u0434\u0440\u0443\u0433\u0430")
+        b_copy = QPushButton("2. \u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0441\u0441\u044b\u043b\u043a\u0443")
         row_b1.addWidget(b_run); row_b1.addWidget(b_copy)
         row_b2 = QHBoxLayout()
-        b_test_br = QPushButton("3. \\u0422\\u0435\\u0441\\u0442 (\\u043e\\u0442\\u043a\\u0440\\u044b\\u0442\\u044c \\u043e\\u043a\\u043d\\u043e \\u0434\\u0440\\u0443\\u0433\\u0430)")
-        b_go_new = QPushButton("4. \\u041d\\u0410\\u0427\\u0410\\u0422\\u042c \\u0421 \\u041d\\u0410\\u0427\\u0410\\u041b\\u0410 (\\u041f\\u0420\\u041e\\u041b\\u041e\\u0413)")
-        b_go_cont = QPushButton("5. \\u041f\\u0420\\u041e\\u0414\\u041e\\u041b\\u0416\\u0418\\u0422\\u042c \\u0421\\u041b\\u041e\\u0422 #1")
+        b_test_br = QPushButton("3. \u0422\u0435\u0441\u0442 (\u043e\u0442\u043a\u0440\u044b\u0442\u044c \u043e\u043a\u043d\u043e \u0434\u0440\u0443\u0433\u0430)")
+        b_go_new = QPushButton("4. \u041d\u0410\u0427\u0410\u0422\u042c \u0421 \u041d\u0410\u0427\u0410\u041b\u0410 (\u041f\u0420\u041e\u041b\u041e\u0413)")
+        b_go_cont = QPushButton("5. \u041f\u0420\u041e\u0414\u041e\u041b\u0416\u0418\u0422\u042c \u0421\u041b\u041e\u0422 #1")
         row_b2.addWidget(b_test_br); row_b2.addWidget(b_go_new); row_b2.addWidget(b_go_cont)
         lay.addLayout(row_b1); lay.addLayout(row_b2)
 
         def start_srv():
-            self.my_nick = nick_e.text().strip() or "\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi"
+            self.my_nick = nick_e.text().strip() or "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"
             pw = pwd_e.text().strip() or "2222"
             pekap_coop_server.ROOM_PASS = pw
             self.coop_url = "http://26.51.215.167:8765"
             url_e.setText(self.coop_url)
             QApplication.clipboard().setText(self.coop_url)
-            self._lobby_status = "\\u0413\\u041e\\u0422\\u041e\\u0412\\u041e! \\u0421\\u0441\\u044b\\u043b\\u043a\\u0430 Radmin VPN \\u0441\\u043a\\u043e\\u043f\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u0430 \\u0432 \\u0431\\u0443\\u0444\\u0435\\u0440! \\u041f\\u0430\\u0440\\u043e\\u043b\\u044c: " + pw + " \\u2014 \\u041e\\u0436\\u0438\\u0434\\u0430\\u043d\\u0438\\u0435 \\u0434\\u0440\\u0443\\u0433\\u0430..."
+            self._lobby_status = "\u0413\u041e\u0422\u041e\u0412\u041e! \u0421\u0441\u044b\u043b\u043a\u0430 Radmin VPN \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430 \u0432 \u0431\u0443\u0444\u0435\u0440! \u041f\u0430\u0440\u043e\u043b\u044c: " + pw + " \u2014 \u041e\u0436\u0438\u0434\u0430\u043d\u0438\u0435 \u0434\u0440\u0443\u0433\u0430..."
             st_lbl.setText(self._lobby_status)
             self._sfx("levelup")
 
@@ -6352,17 +6376,17 @@ class PekapVoyage(QWidget):
                 url_e.setText(self.coop_url)
                 QApplication.clipboard().setText(self.coop_url)
             if getattr(self, "coop_guest", {}).get("connected") and (time.monotonic() - self.coop_guest.get("ts", time.monotonic()) < 3.5):
-                g_nm = self.coop_guest.get("name", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a")
+                g_nm = self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a")
                 if not getattr(dlg, "_g_notified", False):
                     dlg._g_notified = True
                     self._sfx("levelup")
-                self._lobby_status = f"\\u041f\\u041e\\u0414\\u041a\\u041b\\u042e\\u0427\\u0401\\u041d \\u041d\\u0410\\u041f\\u0410\\u0420\\u041d\\u0418\\u041a: \\xab{g_nm}\\xbb  |  \\u041b\\u043e\\u0431\\u0431\\u0438: {self.my_nick} + {g_nm}"
+                self._lobby_status = f"\u041f\u041e\u0414\u041a\u041b\u042e\u0427\u0401\u041d \u041d\u0410\u041f\u0410\u0420\u041d\u0418\u041a: \xab{g_nm}\xbb  |  \u041b\u043e\u0431\u0431\u0438: {self.my_nick} + {g_nm}"
                 st_lbl.setText(self._lobby_status)
         poll_t.timeout.connect(check_net)
         poll_t.start(350)
 
         b_run.clicked.connect(start_srv)
-        b_copy.clicked.connect(lambda: (QApplication.clipboard().setText(url_e.text()), setattr(self, "_lobby_status", "\\u0421\\u0441\\u044b\\u043b\\u043a\\u0430 \\u0441\\u043a\\u043e\\u043f\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u0430 \\u0432 \\u0431\\u0443\\u0444\\u0435\\u0440 \\u043e\\u0431\\u043c\\u0435\\u043d\\u0430!")) if url_e.text() else None)
+        b_copy.clicked.connect(lambda: (QApplication.clipboard().setText(url_e.text()), setattr(self, "_lobby_status", "\u0421\u0441\u044b\u043b\u043a\u0430 \u0441\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u0430 \u0432 \u0431\u0443\u0444\u0435\u0440 \u043e\u0431\u043c\u0435\u043d\u0430!")) if url_e.text() else None)
         b_test_br.clicked.connect(lambda: __import__("webbrowser").open("http://127.0.0.1:8765"))
         b_go_new.clicked.connect(lambda: (dlg.accept(), self._start_new_game(), self._sync_coop_step()))
         b_go_cont.clicked.connect(lambda: (dlg.accept(), self._load_voyage_save(), setattr(self, "phase", self.saved_phase or "prologue"), self._sync_coop_step()))
@@ -6380,7 +6404,7 @@ class PekapVoyage(QWidget):
                     "y": float(self.astro_y if self.phase == "prologue" else self.sy),
                     "facing": int(self.facing), "thrust": bool(spd_now > 0.45),
                     "light": bool(getattr(self, "light_on", False)),
-                    "nick": getattr(self, "my_nick", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a")
+                    "nick": getattr(self, "my_nick", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a")
                 }
                 req = urllib.request.Request(self.coop_join_url + "/api/sync", data=json.dumps(payload, ensure_ascii=False).encode("utf-8"), headers={"Content-Type": "application/json"})
                 with urllib.request.urlopen(req, timeout=0.2) as resp:
@@ -6389,7 +6413,7 @@ class PekapVoyage(QWidget):
                     if h:
                         if h.get("phase") in ("prologue", "voyage"): self.phase = h["phase"]
                         self.coop_guest = {
-                            "connected": True, "name": h.get("host_name", "\\u0425\\u043e\\u0441\\u0442"),
+                            "connected": True, "name": h.get("host_name", "\u0425\u043e\u0441\u0442"),
                             "x": float(h.get("x", 0.0)), "y": float(h.get("y", 0.0)),
                             "facing": int(h.get("facing", 1)), "thrust": bool(h.get("thrust", False)),
                             "light": bool(h.get("light", False))
@@ -6414,7 +6438,7 @@ class PekapVoyage(QWidget):
             with srv.LOCK:
                 srv.HOST_STATE.update({
                     "ver": "4", "phase": self.phase, "started": (self.phase != "menu"),
-                    "host_name": getattr(self, "my_nick", "\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi"),
+                    "host_name": getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"),
                     "x": float(self.astro_x if self.phase == "prologue" else self.sx),
                     "y": float(self.astro_y if self.phase == "prologue" else self.sy),
                     "facing": int(self.facing), "thrust": bool(spd_now > 0.45),
@@ -6440,7 +6464,7 @@ class PekapVoyage(QWidget):
                 if at == "deposit" and self.cargo:
                     self.scrap_storage.extend(self.cargo)
                     self.cargo.clear()
-                    self.ship_log = "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a \\u0441\\u0434\\u0430\\u043b \\u043c\\u0443\\u0441\\u043e\\u0440 \\u043d\\u0430 \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u0439 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a!"
+                    self.ship_log = "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u0441\u0434\u0430\u043b \u043c\u0443\u0441\u043e\u0440 \u043d\u0430 \u041f\u043e\u043b\u0435\u0432\u043e\u0439 \u0412\u0435\u0440\u0441\u0442\u0430\u043a!"
                 elif at == "clean" and self.scrap_storage:
                     self.wb_sel_idx = int(act_d.get("idx", 0)) % len(self.scrap_storage)
                     self._do_clean_scrap()
@@ -6468,11 +6492,11 @@ class PekapVoyage(QWidget):
                             if item_n.get("is_bp") and item_n.get("bp"):
                                 if not any(x["id"] == item_n["bp"]["id"] for x in self.blueprints):
                                     self.blueprints.append(item_n["bp"])
-                                self.ship_log = f"\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a \\u043f\\u043e\\u0434\\u043e\\u0431\\u0440\\u0430\\u043b \\u0447\\u0435\\u0440\\u0442\\u0451\\u0436: {item_n['bp']['name']}!"
+                                self.ship_log = f"\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u043b \u0447\u0435\u0440\u0442\u0451\u0436: {item_n['bp']['name']}!"
                             else:
                                 item_n["is_scrap"] = True
                                 self.cargo.append(item_n)
-                                self.ship_log = f"\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a \\u043f\\u043e\\u0434\\u043e\\u0431\\u0440\\u0430\\u043b \\u043c\\u0443\\u0441\\u043e\\u0440 \\u0432 \\u043e\\u0431\\u0449\\u0438\\u0439 \\u0438\\u043d\\u0432\\u0435\\u043d\\u0442\\u0430\\u0440\\u044c ({len(self.cargo)})!"
+                                self.ship_log = f"\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u043b \u043c\u0443\u0441\u043e\u0440 \u0432 \u043e\u0431\u0449\u0438\u0439 \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u044c ({len(self.cargo)})!"
                             break
         except Exception:
             pass
@@ -6493,7 +6517,7 @@ class PekapVoyage(QWidget):
             if self.cut_t == 85: self._sfx("absorb")
             if self.cut_t >= 260:
                 self.phase = "prologue"; self.o2 = 100.0
-                self.ship_log = "\\u0411\\u0435\\u043b\\u0430\\u044f \\u0434\\u044b\\u0440\\u0430 \\u0434\\u0430\\u0440\\u0443\\u0435\\u0442 \\u043a\\u0438\\u0441\\u043b\\u043e\\u0440\\u043e\\u0434! \\u0421\\u043e\\u0431\\u0435\\u0440\\u0438 5 \\u043c\\u043e\\u0434\\u0443\\u043b\\u0435\\u0439 [E], \\u0447\\u0442\\u043e\\u0431\\u044b \\u043f\\u043e\\u0441\\u0442\\u0440\\u043e\\u0438\\u0442\\u044c \\u043a\\u043e\\u0441\\u043c\\u043e\\u043b\\u043e\\u0434\\u043a\\u0443!"
+                self.ship_log = "\u0411\u0435\u043b\u0430\u044f \u0434\u044b\u0440\u0430 \u0434\u0430\u0440\u0443\u0435\u0442 \u043a\u0438\u0441\u043b\u043e\u0440\u043e\u0434! \u0421\u043e\u0431\u0435\u0440\u0438 5 \u043c\u043e\u0434\u0443\u043b\u0435\u0439 [E], \u0447\u0442\u043e\u0431\u044b \u043f\u043e\u0441\u0442\u0440\u043e\u0438\u0442\u044c \u043a\u043e\u0441\u043c\u043e\u043b\u043e\u0434\u043a\u0443!"
             self.update(); return
         if self.phase == "prologue":
             self._sync_coop_step()
@@ -6504,7 +6528,7 @@ class PekapVoyage(QWidget):
                     ang_r = rng_r.uniform(0, 6.283)
                     dist_r = rng_r.uniform(290.0, 560.0)
                     pts_r = [(self.math.cos(6.283/7*v)*rng_r.uniform(14, 24), self.math.sin(6.283/7*v)*rng_r.uniform(14, 24)) for v in range(7)]
-                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\\u0412\\u0438\\u043d\\u0442", "tmpl": "{word} = \\u043c\\u0430\\u0440\\u0448\\u0435\\u0432\\u044b\\u0439 \\u0434\\u0432\\u0438\\u0433\\u0430\\u0442\\u0435\\u043b\\u044c \\u0438 \\u0432\\u0438\\u043d\\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
+                    self.pro_debris.append({"x": dist_r*math.cos(ang_r), "y": dist_r*math.sin(ang_r), "func": "\u0412\u0438\u043d\u0442", "tmpl": "{word} = \u043c\u0430\u0440\u0448\u0435\u0432\u044b\u0439 \u0434\u0432\u0438\u0433\u0430\u0442\u0435\u043b\u044c \u0438 \u0432\u0438\u043d\u0442", "zone_lvl": 0, "is_scrap": True, "pts": pts_r, "rot": rng_r.uniform(0, 360), "rot_spd": 0.5})
             for db in self.pro_debris: db["rot"] = (db.get("rot", 0.0) + db.get("rot_spd", 0.4)) % 360.0
             if self.wb_open or getattr(self, "wb_new_mode", False):
                 self.update(); return
@@ -6523,7 +6547,7 @@ class PekapVoyage(QWidget):
                 self.o2 = max(0.0, self.o2 - 0.28)
                 if self.o2 <= 0.0:
                     self.astro_x, self.astro_y = 0.0, 0.0; self.astro_vx = self.astro_vy = 0.0
-                    self.o2 = 100.0; self.ship_log = "\\u041a\\u0438\\u0441\\u043b\\u043e\\u0440\\u043e\\u0434 \\u043a\\u043e\\u043d\\u0447\\u0438\\u043b\\u0441\\u044f \\u2014 \\u0411\\u0435\\u043b\\u0430\\u044f \\u0434\\u044b\\u0440\\u0430 \\u043f\\u0440\\u0438\\u0442\\u044f\\u043d\\u0443\\u043b\\u0430 \\u0442\\u0435\\u0431\\u044f \\u043e\\u0431\\u0440\\u0430\\u0442\\u043d\\u043e \\u0432 \\u043a\\u0443\\u043f\\u043e\\u043b!"
+                    self.o2 = 100.0; self.ship_log = "\u041a\u0438\u0441\u043b\u043e\u0440\u043e\u0434 \u043a\u043e\u043d\u0447\u0438\u043b\u0441\u044f \u2014 \u0411\u0435\u043b\u0430\u044f \u0434\u044b\u0440\u0430 \u043f\u0440\u0438\u0442\u044f\u043d\u0443\u043b\u0430 \u0442\u0435\u0431\u044f \u043e\u0431\u0440\u0430\u0442\u043d\u043e \u0432 \u043a\u0443\u043f\u043e\u043b!"
             self.update(); return
 
         if time.monotonic() - self.last_save_ts >= 300.0:
@@ -6540,7 +6564,7 @@ class PekapVoyage(QWidget):
             self.o2 = max(0.0, self.o2 - 0.018)
             if self.o2 <= 0.0:
                 self.sx, self.sy, self.sz = nb["x"], nb["y"], 0.0; self.vx = self.vy = self.vz = 0.0
-                self.o2 = self._max_o2(); self.ship_log = f"\\u041a\\u0418\\u0421\\u041b\\u041e\\u0420\\u041e\\u0414 \\u0418\\u0421\\u0427\\u0415\\u0420\\u041f\\u0410\\u041d \\u2014 \\u0411\\u0423\\u041a\\u0421\\u0418\\u0420\\u041e\\u0412\\u041a\\u0410 \\u041d\\u0410 {nb['name']}!"
+                self.o2 = self._max_o2(); self.ship_log = f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 \u0418\u0421\u0427\u0415\u0420\u041f\u0410\u041d \u2014 \u0411\u0423\u041a\u0421\u0418\u0420\u041e\u0412\u041a\u0410 \u041d\u0410 {nb['name']}!"
 
         if not (self.wb_open or self.upg_open or self.inv_open or self.ship_cmd_mode or getattr(self, "wb_new_mode", False)):
             pwr = 0.14 + self.stats["speed"] * 0.055
@@ -6557,7 +6581,7 @@ class PekapVoyage(QWidget):
             self.vx = (self.vx + ax) * 0.965; self.vy = (self.vy + ay) * 0.965; self.vz = (self.vz + az) * 0.95
             self.sx += self.vx; self.sy += self.vy; self.sz += self.vz
 
-        # \\u0421\\u0442\\u043e\\u043b\\u043a\\u043d\\u043e\\u0432\\u0435\\u043d\\u0438\\u044f \\u0441\\u043e \\u0441\\u0442\\u0435\\u043d\\u0430\\u043c\\u0438 \\u043b\\u0430\\u0431\\u0438\\u0440\\u0438\\u043d\\u0442\\u0430 \\u0432 \\u0441\\u0435\\u043a\\u0442\\u043e\\u0440\\u0435 \\u041f\\u0435\\u0449\\u0435\\u0440 (18 000 .. 36 000 \\u043c)
+        # \u0421\u0442\u043e\u043b\u043a\u043d\u043e\u0432\u0435\u043d\u0438\u044f \u0441\u043e \u0441\u0442\u0435\u043d\u0430\u043c\u0438 \u043b\u0430\u0431\u0438\u0440\u0438\u043d\u0442\u0430 \u0432 \u0441\u0435\u043a\u0442\u043e\u0440\u0435 \u041f\u0435\u0449\u0435\u0440 (18 000 .. 36 000 \u043c)
         d0 = (self.sx**2 + self.sy**2)**0.5
         if 18000.0 <= d0 < 36000.0:
             for rk in getattr(self, "cave_rocks", []):
@@ -6574,18 +6598,18 @@ class PekapVoyage(QWidget):
                     dmg_wall = max(2.0, (12.0 - self.stats["armor_pierce"] * 1.5))
                     self.hull_hp = max(0.0, self.hull_hp - dmg_wall)
                     self._sfx("melt")
-                    self.ship_log = f"\\u0423\\u0414\\u0410\\u0420 \\u041e \\u0421\\u041a\\u0410\\u041b\\u0423 \\u041f\\u0415\\u0429\\u0415\\u0420\\u042b! \\u0412\\u043a\\u043b\\u044e\\u0447\\u0438 \\u0444\\u043e\\u043d\\u0430\\u0440\\u0438\\u043a [L]! \\u041a\\u043e\\u0440\\u043f\\u0443\\u0441: {int(self.hull_hp)}%"
+                    self.ship_log = f"\u0423\u0414\u0410\u0420 \u041e \u0421\u041a\u0410\u041b\u0423 \u041f\u0415\u0429\u0415\u0420\u042b! \u0412\u043a\u043b\u044e\u0447\u0438 \u0444\u043e\u043d\u0430\u0440\u0438\u043a [L]! \u041a\u043e\u0440\u043f\u0443\u0441: {int(self.hull_hp)}%"
                     if self.hull_hp <= 0.0:
                         self.sx, self.sy, self.sz = nb["x"], nb["y"], 0.0; self.vx = self.vy = self.vz = 0.0
-                        self.hull_hp = 100.0; self.ship_log = f"\\u041a\\u041e\\u0420\\u041f\\u0423\\u0421 \\u041f\\u0420\\u041e\\u0411\\u0418\\u0422 \\u2014 \\u0410\\u0412\\u0410\\u0420\\u0418\\u0419\\u041d\\u042b\\u0419 \\u0420\\u0415\\u041c\\u041e\\u041d\\u0422 \\u041d\\u0410 {nb['name']}!"
+                        self.hull_hp = 100.0; self.ship_log = f"\u041a\u041e\u0420\u041f\u0423\u0421 \u041f\u0420\u041e\u0411\u0418\u0422 \u2014 \u0410\u0412\u0410\u0420\u0418\u0419\u041d\u042b\u0419 \u0420\u0415\u041c\u041e\u041d\u0422 \u041d\u0410 {nb['name']}!"
                     break
 
-        # \\u041c\\u0451\\u0440\\u0442\\u0432\\u0430\\u044f \\u0417\\u043e\\u043d\\u0430 (> 72 000 \\u043c): \\u0430\\u0442\\u0430\\u043a\\u0430 \\u041b\\u0435\\u0432\\u0438\\u0430\\u0444\\u0430\\u043d\\u0430
+        # \u041c\u0451\u0440\u0442\u0432\u0430\u044f \u0417\u043e\u043d\u0430 (> 72 000 \u043c): \u0430\u0442\u0430\u043a\u0430 \u041b\u0435\u0432\u0438\u0430\u0444\u0430\u043d\u0430
         if d0 >= 72000.0:
             if not self.leviathan["active"]:
                 self.leviathan = {"active": True, "x": self.sx + self.facing * 560.0, "y": self.sy - 80.0, "hp": 140}
                 self._sfx("gate")
-                self.ship_log = "\\u0412\\u041d\\u0418\\u041c\\u0410\\u041d\\u0418\\u0415: \\u041c\\u0401\\u0420\\u0422\\u0412\\u0410\\u042f \\u0417\\u041e\\u041d\\u0410! \\u0418\\u0417 \\u0422\\u0415\\u041c\\u041d\\u041e\\u0422\\u042b \\u0412\\u042b\\u041f\\u041b\\u042b\\u0412\\u0410\\u0415\\u0422 \\u0422\\u0412\\u0410\\u0420\\u042c!"
+                self.ship_log = "\u0412\u041d\u0418\u041c\u0410\u041d\u0418\u0415: \u041c\u0401\u0420\u0422\u0412\u0410\u042f \u0417\u041e\u041d\u0410! \u0418\u0417 \u0422\u0415\u041c\u041d\u041e\u0422\u042b \u0412\u042b\u041f\u041b\u042b\u0412\u0410\u0415\u0422 \u0422\u0412\u0410\u0420\u042c!"
             lx, ly = self.leviathan["x"], self.leviathan["y"]
             ang_l = __import__("math").atan2(self.sy - ly, self.sx - lx)
             self.leviathan["x"] += __import__("math").cos(ang_l) * 5.2
@@ -6594,7 +6618,7 @@ class PekapVoyage(QWidget):
                 self.leviathan["active"] = False
                 self.sx, self.sy, self.sz = 63000.0, 0.0, 0.0; self.vx = self.vy = self.vz = 0.0
                 self.hull_hp = 100.0; self._sfx("melt")
-                self.ship_log = "\\u0422\\u0412\\u0410\\u0420\\u042c \\u0421\\u041e\\u0416\\u0420\\u0410\\u041b\\u0410 \\u0421\\u0423\\u0411\\u041c\\u0410\\u0420\\u0418\\u041d\\u0423 \\u0412 \\u041c\\u0401\\u0420\\u0422\\u0412\\u041e\\u0419 \\u0417\\u041e\\u041d\\u0415! \\u0412\\u041e\\u0417\\u0412\\u0420\\u0410\\u0422 \\u041d\\u0410 \\u0421\\u0422\\u0410\\u041d\\u0426\\u0418\\u042e \\u0411\\u0415\\u0417\\u0414\\u041d\\u042b!"
+                self.ship_log = "\u0422\u0412\u0410\u0420\u042c \u0421\u041e\u0416\u0420\u0410\u041b\u0410 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u0423 \u0412 \u041c\u0401\u0420\u0422\u0412\u041e\u0419 \u0417\u041e\u041d\u0415! \u0412\u041e\u0417\u0412\u0420\u0410\u0422 \u041d\u0410 \u0421\u0422\u0410\u041d\u0426\u0418\u042e \u0411\u0415\u0417\u0414\u041d\u042b!"
         else:
             self.leviathan["active"] = False
 
@@ -6609,7 +6633,7 @@ class PekapVoyage(QWidget):
                 pr["life"] = 0; self._sfx("absorb")
                 if self.leviathan["hp"] <= 0:
                     self.leviathan["active"] = False; self.sp += 2; self._sfx("levelup")
-                    self.ship_log = "\\u0422\\u0412\\u0410\\u0420\\u042c \\u041c\\u0401\\u0420\\u0422\\u0412\\u041e\\u0419 \\u0417\\u041e\\u041d\\u042b \\u041f\\u041e\\u0412\\u0415\\u0420\\u0416\\u0415\\u041d\\u0410! \\u041f\\u041e\\u041b\\u0423\\u0427\\u0415\\u041d\\u041e +2 \\u041e\\u0427\\u041a\\u0410 \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0418 [U]!"
+                    self.ship_log = "\u0422\u0412\u0410\u0420\u042c \u041c\u0401\u0420\u0422\u0412\u041e\u0419 \u0417\u041e\u041d\u042b \u041f\u041e\u0412\u0415\u0420\u0416\u0415\u041d\u0410! \u041f\u041e\u041b\u0423\u0427\u0415\u041d\u041e +2 \u041e\u0427\u041a\u0410 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 [U]!"
             if pr["life"] <= 0: self.projectiles.remove(pr)
 
         self.wild_nodes = [w for w in self.wild_nodes if ((w["x"]-self.sx)**2 + (w["y"]-self.sy)**2)**0.5 < 7500]
@@ -6631,14 +6655,14 @@ class PekapVoyage(QWidget):
                             if not any(x["id"] == bp["id"] for x in self.blueprints):
                                 self.blueprints.append(bp)
                             self._sfx("levelup")
-                            self.ship_log = f"\\u041d\\u0410\\u0419\\u0414\\u0415\\u041d \\u0427\\u0415\\u0420\\u0422\\u0401\\u0416: {bp['name']}! \\u041e\\u0442\\u043a\\u0440\\u043e\\u0439 [B] \\u0438\\u043b\\u0438 \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a [F]!"
+                            self.ship_log = f"\u041d\u0410\u0419\u0414\u0415\u041d \u0427\u0415\u0420\u0422\u0401\u0416: {bp['name']}! \u041e\u0442\u043a\u0440\u043e\u0439 [B] \u0438\u043b\u0438 \u0412\u0435\u0440\u0441\u0442\u0430\u043a [F]!"
                             self._save_voyage_progress(False)
                         else:
                             wn["is_scrap"] = True
                             self.cargo.append(wn)
                             self._save_voyage_progress(False)
                             self._sfx("absorb")
-                            self.ship_log = "\\u0412 \\u0448\\u043b\\u044e\\u0437 \\u0437\\u0430\\u0442\\u044f\\u043d\\u0443\\u0442 \\u043a\\u0443\\u0441\\u043e\\u043a \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c\\u0430! \\u041e\\u0442\\u0432\\u0435\\u0437\\u0438 \\u043d\\u0430 \\u0431\\u043b\\u0438\\u0436\\u0430\\u0439\\u0448\\u0443\\u044e \\u0411\\u0430\\u0437\\u0443 [F]."
+                            self.ship_log = "\u0412 \u0448\u043b\u044e\u0437 \u0437\u0430\u0442\u044f\u043d\u0443\u0442 \u043a\u0443\u0441\u043e\u043a \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430! \u041e\u0442\u0432\u0435\u0437\u0438 \u043d\u0430 \u0431\u043b\u0438\u0436\u0430\u0439\u0448\u0443\u044e \u0411\u0430\u0437\u0443 [F]."
         self.update()
 
     def paintEvent(self, e):
@@ -6657,16 +6681,16 @@ class PekapVoyage(QWidget):
                 p.drawEllipse(QPointF(stx % self.width(), sty % self.height()), sr, sr)
             p.setPen(QPen(QColor("#ffffff"), 2)); p.setBrush(Qt.NoBrush)
             p.drawRect(220, 75, 640, 600)
-            p.drawText(QRectF(220, 92, 640, 34), Qt.AlignCenter, "PEKAP \\u2014 \\u041a\\u041e\\u0421\\u041c\\u0418\\u0427\\u0415\\u0421\\u041a\\u0410\\u042f \\u042d\\u041a\\u0421\\u041f\\u0415\\u0414\\u0418\\u0426\\u0418\\u042f")
-            p.drawText(QRectF(220, 124, 640, 24), Qt.AlignCenter, "\\u0427\\u0451\\u0440\\u043d\\u043e-\\u0431\\u0435\\u043b\\u0430\\u044f \\u0432\\u0441\\u0435\\u043b\\u0435\\u043d\\u043d\\u0430\\u044f \\u2022 \\u041a\\u043e\\u043e\\u043f\\u0435\\u0440\\u0430\\u0442\\u0438\\u0432 [\\u041f\\u0430\\u0440\\u043e\\u043b\\u044c: 2222] \\u2022 \\u0411\\u0435\\u0437\\u0434\\u043d\\u0430")
+            p.drawText(QRectF(220, 92, 640, 34), Qt.AlignCenter, "PEKAP \u2014 \u041a\u041e\u0421\u041c\u0418\u0427\u0415\u0421\u041a\u0410\u042f \u042d\u041a\u0421\u041f\u0415\u0414\u0418\u0426\u0418\u042f")
+            p.drawText(QRectF(220, 124, 640, 24), Qt.AlignCenter, "\u0427\u0451\u0440\u043d\u043e-\u0431\u0435\u043b\u0430\u044f \u0432\u0441\u0435\u043b\u0435\u043d\u043d\u0430\u044f \u2022 \u041a\u043e\u043e\u043f\u0435\u0440\u0430\u0442\u0438\u0432 [\u041f\u0430\u0440\u043e\u043b\u044c: 2222] \u2022 \u0411\u0435\u0437\u0434\u043d\u0430")
             p.drawRect(340, 158, 400, 36)
-            p.drawText(QRectF(340, 158, 400, 36), Qt.AlignCenter, f"\\u0422\\u0412\\u041e\\u0419 \\u041f\\u041e\\u0417\\u042b\\u0412\\u041d\\u041e\\u0419: \\xab{getattr(self, 'my_nick', '\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi')}\\xbb  [N / \\u041a\\u041b\\u0418\\u041a]")
+            p.drawText(QRectF(340, 158, 400, 36), Qt.AlignCenter, f"\u0422\u0412\u041e\u0419 \u041f\u041e\u0417\u042b\u0412\u041d\u041e\u0419: \xab{getattr(self, 'my_nick', '\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi')}\xbb  [N / \u041a\u041b\u0418\u041a]")
             opts = [
-                "1. \\u041f\\u0420\\u041e\\u0414\\u041e\\u041b\\u0416\\u0418\\u0422\\u042c \\u0418\\u0413\\u0420\\u0423 (\\u0417\\u0410\\u0413\\u0420\\u0423\\u0417\\u0418\\u0422\\u042c \\u0421\\u041b\\u041e\\u0422)",
-                "2. \\u041d\\u041e\\u0412\\u0410\\u042f \\u0418\\u0413\\u0420\\u0410 (\\u041a\\u0410\\u0422-\\u0421\\u0426\\u0415\\u041d\\u0410 \\u0418 \\u041f\\u0420\\u041e\\u041b\\u041e\\u0413)",
-                "3. \\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0418\\u0422\\u042c \\u0422\\u0415\\u041a\\u0423\\u0429\\u0423\\u042e \\u0418\\u0413\\u0420\\u0423 \\u0412 \\u0421\\u041b\\u041e\\u0422",
-                "4. \\u0421\\u041e\\u0417\\u0414\\u0410\\u0422\\u042c \\u041b\\u041e\\u0411\\u0411\\u0418 \\u0418 \\u0421\\u0421\\u042b\\u041b\\u041a\\u0423 \\u0414\\u0420\\u0423\\u0413\\u0423 [2222]",
-                "5. \\u041f\\u0420\\u0418\\u0421\\u041e\\u0415\\u0414\\u0418\\u041d\\u0418\\u0422\\u042c\\u0421\\u042f \\u041a \\u041b\\u041e\\u0411\\u0411\\u0418 \\u041f\\u041e \\u0421\\u0421\\u042b\\u041b\\u041a\\u0415"
+                "1. \u041f\u0420\u041e\u0414\u041e\u041b\u0416\u0418\u0422\u042c \u0418\u0413\u0420\u0423 (\u0417\u0410\u0413\u0420\u0423\u0417\u0418\u0422\u042c \u0421\u041b\u041e\u0422)",
+                "2. \u041d\u041e\u0412\u0410\u042f \u0418\u0413\u0420\u0410 (\u041a\u0410\u0422-\u0421\u0426\u0415\u041d\u0410 \u0418 \u041f\u0420\u041e\u041b\u041e\u0413)",
+                "3. \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0422\u0415\u041a\u0423\u0429\u0423\u042e \u0418\u0413\u0420\u0423 \u0412 \u0421\u041b\u041e\u0422",
+                "4. \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u041b\u041e\u0411\u0411\u0418 \u0418 \u0421\u0421\u042b\u041b\u041a\u0423 \u0414\u0420\u0423\u0413\u0423 [2222]",
+                "5. \u041f\u0420\u0418\u0421\u041e\u0415\u0414\u0418\u041d\u0418\u0422\u042c\u0421\u042f \u041a \u041b\u041e\u0411\u0411\u0418 \u041f\u041e \u0421\u0421\u042b\u041b\u041a\u0415"
             ]
             for bi, opt_t in enumerate(opts):
                 by = 215 + bi * 54
@@ -6681,7 +6705,7 @@ class PekapVoyage(QWidget):
             if getattr(self, "coop_url", ""):
                 p.fillRect(250, 495, 580, 42, QColor("#ffffff"))
                 p.setPen(QPen(QColor("#000000"), 1.5))
-                p.drawText(QRectF(255, 495, 570, 42), Qt.AlignCenter, f"\\u0421\\u0421\\u042b\\u041b\\u041a\\u0410 \\u0414\\u041b\\u042f \\u0414\\u0420\\u0423\\u0413\\u0410: {self.coop_url}  |  \\u041f\\u0410\\u0420\\u041e\\u041b\\u042c: 2222")
+                p.drawText(QRectF(255, 495, 570, 42), Qt.AlignCenter, f"\u0421\u0421\u042b\u041b\u041a\u0410 \u0414\u041b\u042f \u0414\u0420\u0423\u0413\u0410: {self.coop_url}  |  \u041f\u0410\u0420\u041e\u041b\u042c: 2222")
                 p.setPen(QPen(QColor("#ffffff"), 1.5))
             elif self.ship_log:
                 p.drawText(QRectF(240, 500, 600, 32), Qt.AlignCenter, self.ship_log)
@@ -6692,9 +6716,9 @@ class PekapVoyage(QWidget):
                 z_cur = self._get_zone() + 1
                 g_cnt = self.ship_mods.get("gun_count", 1)
                 nl = chr(10)
-                slot_info = f"\\u0421\\u041b\\u041e\\u0422 #1 [\\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0401\\u041d]  |  \\u0420\\u0435\\u0436\\u0438\\u043c: {'\\u041f\\u0420\\u041e\\u041b\\u041e\\u0413' if self.saved_phase == 'prologue' else f'\\u0421\\u0415\\u041a\\u0422\\u041e\\u0420 {z_cur}'}  |  \\u041a\\u043e\\u0440\\u043f\\u0443\\u0441: {int(self.hull_hp)}%{nl}\\u0421\\u043b\\u043e\\u0432: {len(self.voyage_words)}  |  \\u0410\\u0440\\u0442\\u0435\\u0444\\u0430\\u043a\\u0442\\u043e\\u0432: {self.collected_total}  |  \\u0427\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439: {len(self.blueprints)}  |  \\u041f\\u0443\\u0448\\u0435\\u043a: {g_cnt}/5  |  SP: {self.sp}"
+                slot_info = f"\u0421\u041b\u041e\u0422 #1 [\u0421\u041e\u0425\u0420\u0410\u041d\u0401\u041d]  |  \u0420\u0435\u0436\u0438\u043c: {'\u041f\u0420\u041e\u041b\u041e\u0413' if self.saved_phase == 'prologue' else f'\u0421\u0415\u041a\u0422\u041e\u0420 {z_cur}'}  |  \u041a\u043e\u0440\u043f\u0443\u0441: {int(self.hull_hp)}%{nl}\u0421\u043b\u043e\u0432: {len(self.voyage_words)}  |  \u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u043e\u0432: {self.collected_total}  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439: {len(self.blueprints)}  |  \u041f\u0443\u0448\u0435\u043a: {g_cnt}/5  |  SP: {self.sp}"
             else:
-                slot_info = "\\u0421\\u041b\\u041e\\u0422 #1 [\\u041f\\u0423\\u0421\\u0422\\u041e]  \\u2014  \\u041d\\u0430\\u0436\\u043c\\u0438 \\xab3. \\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0418\\u0422\\u042c \\u0422\\u0415\\u041a\\u0423\\u0429\\u0423\\u042e \\u0418\\u0413\\u0420\\u0423 \\u0412 \\u0421\\u041b\\u041e\\u0422\\xbb, \\u0447\\u0442\\u043e\\u0431\\u044b \\u0437\\u0430\\u043f\\u0438\\u0441\\u0430\\u0442\\u044c \\u043f\\u0440\\u043e\\u0433\\u0440\\u0435\\u0441\\u0441"
+                slot_info = "\u0421\u041b\u041e\u0422 #1 [\u041f\u0423\u0421\u0422\u041e]  \u2014  \u041d\u0430\u0436\u043c\u0438 \xab3. \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0422\u0415\u041a\u0423\u0429\u0423\u042e \u0418\u0413\u0420\u0423 \u0412 \u0421\u041b\u041e\u0422\xbb, \u0447\u0442\u043e\u0431\u044b \u0437\u0430\u043f\u0438\u0441\u0430\u0442\u044c \u043f\u0440\u043e\u0433\u0440\u0435\u0441\u0441"
             p.drawText(QRectF(280, 588, 520, 64), Qt.AlignCenter | Qt.TextWordWrap, slot_info)
             return
 
@@ -6711,7 +6735,7 @@ class PekapVoyage(QWidget):
                 shk = random.uniform(-6, 6) if t > 50 else 0
                 p.setPen(QPen(QColor("#ffffff"), 2.5)); p.setBrush(QColor("#050505"))
                 p.drawPolygon([QPointF(rx+50, cy+shk), QPointF(rx-40, cy-22+shk), QPointF(rx-40, cy+22+shk)])
-                p.drawText(QRectF(140, 90, 800, 40), Qt.AlignCenter, "\\u0422\\u0420\\u0415\\u0412\\u041e\\u0413\\u0410! \\u0410\\u0412\\u0410\\u0420\\u0418\\u042f \\u0420\\u0415\\u0410\\u041a\\u0422\\u041e\\u0420\\u0410 \\u0420\\u0410\\u041a\\u0415\\u0422\\u042b \\u0412 \\u0413\\u041b\\u0423\\u0411\\u041e\\u041a\\u041e\\u041c \\u041a\\u041e\\u0421\\u041c\\u041e\\u0421\\u0415...")
+                p.drawText(QRectF(140, 90, 800, 40), Qt.AlignCenter, "\u0422\u0420\u0415\u0412\u041e\u0413\u0410! \u0410\u0412\u0410\u0420\u0418\u042f \u0420\u0415\u0410\u041a\u0422\u041e\u0420\u0410 \u0420\u0410\u041a\u0415\u0422\u042b \u0412 \u0413\u041b\u0423\u0411\u041e\u041a\u041e\u041c \u041a\u041e\u0421\u041c\u041e\u0421\u0415...")
             else:
                 wh_r = min(130.0, (t - 95) * 1.4)
                 p.setPen(QPen(QColor("#ffffff"), 3)); p.setBrush(QColor("#ffffff"))
@@ -6747,12 +6771,12 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(QColor("#000000"), 1.3)); p.drawLine(QPointF(6, -24), QPointF(8, -20))
                     p.restore()
                     p.setPen(QPen(QColor("#ffffff"), 1))
-                    p.drawText(QRectF(ax_c2 - 70, cy2 - 48, 140, 20), Qt.AlignCenter, self.coop_guest.get("name", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"))
+                    p.drawText(QRectF(ax_c2 - 70, cy2 - 48, 140, 20), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
                 p.setPen(QPen(QColor("#ffffff"), 1))
-                p.drawText(QRectF(ax_c - 70, cy - 48, 140, 20), Qt.AlignCenter, getattr(self, "my_nick", "\\u0412\\u0438\\u043a\\u0442\\u043e\\u0440-_-BesSi"))
-                p.drawText(QRectF(120, 90, 840, 50), Qt.AlignCenter, "\\u0412\\u0410\\u0421 \\u0412\\u042b\\u0411\\u0420\\u041e\\u0421\\u0418\\u041b\\u041e \\u0412 \\u0412\\u0410\\u041a\\u0423\\u0423\\u041c... \\u041d\\u041e \\u0411\\u0415\\u041b\\u0410\\u042f \\u0414\\u042b\\u0420\\u0410 \\u0414\\u0410\\u0420\\u041e\\u0412\\u0410\\u041b\\u0410 \\u0412\\u0410\\u041c \\u041a\\u0423\\u041f\\u041e\\u041b \\u041a\\u0418\\u0421\\u041b\\u041e\\u0420\\u041e\\u0414\\u0410!")
+                p.drawText(QRectF(ax_c - 70, cy - 48, 140, 20), Qt.AlignCenter, getattr(self, "my_nick", "\u0412\u0438\u043a\u0442\u043e\u0440-_-BesSi"))
+                p.drawText(QRectF(120, 90, 840, 50), Qt.AlignCenter, "\u0412\u0410\u0421 \u0412\u042b\u0411\u0420\u041e\u0421\u0418\u041b\u041e \u0412 \u0412\u0410\u041a\u0423\u0423\u041c... \u041d\u041e \u0411\u0415\u041b\u0410\u042f \u0414\u042b\u0420\u0410 \u0414\u0410\u0420\u041e\u0412\u0410\u041b\u0410 \u0412\u0410\u041c \u041a\u0423\u041f\u041e\u041b \u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414\u0410!")
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(240, 640, 600, 30), Qt.AlignCenter, "[\\u041f\\u0420\\u041e\\u0411\\u0415\\u041b / ENTER] \\u2014 \\u041f\\u0420\\u041e\\u041f\\u0423\\u0421\\u0422\\u0418\\u0422\\u042c \\u041a\\u0410\\u0422-\\u0421\\u0426\\u0415\\u041d\\u0423")
+            p.drawText(QRectF(240, 640, 600, 30), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b / ENTER] \u2014 \u041f\u0420\u041e\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u0410\u0422-\u0421\u0426\u0415\u041d\u0423")
             return
 
         if self.phase == "prologue":
@@ -6770,7 +6794,7 @@ class PekapVoyage(QWidget):
             p.setPen(Qt.NoPen); p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(wx, wy), 46 + self.math.sin(anim * 3) * 4, 46 + self.math.sin(anim * 3) * 4)
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(wx - 130, wy + 55, 260, 26), Qt.AlignCenter, "\\u0411\\u0415\\u041b\\u0410\\u042f \\u0414\\u042b\\u0420\\u0410 (\\u041a\\u0423\\u041f\\u041e\\u041b O2)")
+            p.drawText(QRectF(wx - 130, wy + 55, 260, 26), Qt.AlignCenter, "\u0411\u0415\u041b\u0410\u042f \u0414\u042b\u0420\u0410 (\u041a\u0423\u041f\u041e\u041b O2)")
             wx_p, wy_p = getattr(self, "pro_wb_pos", (165.0, -95.0))
             swx, swy = cx + (wx_p - self.astro_x), cy + (wy_p - self.astro_y) + self.math.sin(anim * 1.4) * 3.0
             p.save(); p.translate(swx, swy)
@@ -6784,7 +6808,7 @@ class PekapVoyage(QWidget):
             p.drawLine(QPointF(-10, 5), QPointF(10, 5))
             p.drawEllipse(QPointF(-12, 5), 3, 3)
             p.drawEllipse(QPointF(12, 5), 3, 3)
-            p.drawText(QRectF(-40, 18, 80, 18), Qt.AlignCenter, "\\u0412\\u0415\\u0420\\u0421\\u0422\\u0410\\u041a [F]")
+            p.drawText(QRectF(-40, 18, 80, 18), Qt.AlignCenter, "\u0412\u0415\u0420\u0421\u0422\u0410\u041a [F]")
             p.restore()
 
             for db in getattr(self, "pro_debris", []):
@@ -6828,8 +6852,8 @@ class PekapVoyage(QWidget):
                 p.setPen(QPen(QColor("#000000"), 1.3)); p.drawLine(QPointF(6, -24), QPointF(8, -20))
                 p.restore()
                 p.setPen(QPen(QColor("#ffffff"), 1))
-                p.drawText(QRectF(gx_p - 85, gy_p - 52, 170, 20), Qt.AlignCenter, self.coop_guest.get("name", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"))
-            # \\u0420\\u0435\\u0430\\u043b\\u0438\\u0441\\u0442\\u0438\\u0447\\u043d\\u044b\\u0439 \\u0430\\u043d\\u0438\\u043c\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u043d\\u044b\\u0439 \\u043a\\u043e\\u0441\\u043c\\u043e\\u043d\\u0430\\u0432\\u0442 \\u0441 \\u0440\\u0435\\u0430\\u043a\\u0442\\u0438\\u0432\\u043d\\u044b\\u043c \\u0440\\u0430\\u043d\\u0446\\u0435\\u043c \\u0438 \\u043f\\u043b\\u0430\\u0437\\u043c\\u043e\\u0439
+                p.drawText(QRectF(gx_p - 85, gy_p - 52, 170, 20), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
+            # \u0420\u0435\u0430\u043b\u0438\u0441\u0442\u0438\u0447\u043d\u044b\u0439 \u0430\u043d\u0438\u043c\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0439 \u043a\u043e\u0441\u043c\u043e\u043d\u0430\u0432\u0442 \u0441 \u0440\u0435\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u043c \u0440\u0430\u043d\u0446\u0435\u043c \u0438 \u043f\u043b\u0430\u0437\u043c\u043e\u0439
             spd_a = self.math.hypot(self.astro_vx, self.astro_vy)
             tilt = max(-26.0, min(26.0, self.astro_vx * 4.2))
             limb_sw = self.math.sin(anim * (3.2 if spd_a > 0.6 else 1.3)) * (7.0 if spd_a > 0.6 else 2.5)
@@ -6840,22 +6864,22 @@ class PekapVoyage(QWidget):
                 p.setPen(QPen(QColor("#ffffff"), 1.6)); p.setBrush(QColor(255, 255, 255, 190))
                 p.drawPolygon([QPointF(-15, -4), QPointF(-15 - jet_len, -10), QPointF(-15 - jet_len * 0.7, 0), QPointF(-15 - jet_len, 10), QPointF(-15, 6)])
             p.setPen(QPen(QColor("#ffffff"), 2.0)); p.setBrush(QColor("#080808"))
-            # \\u0420\\u0435\\u0430\\u043a\\u0442\\u0438\\u0432\\u043d\\u044b\\u0439 \\u0440\\u0430\\u043d\\u0435\\u0446 \\u0441 \\u0441\\u043e\\u043f\\u043b\\u0430\\u043c\\u0438
+            # \u0420\u0435\u0430\u043a\u0442\u0438\u0432\u043d\u044b\u0439 \u0440\u0430\u043d\u0435\u0446 \u0441 \u0441\u043e\u043f\u043b\u0430\u043c\u0438
             p.drawRoundedRect(QRectF(-16, -13, 9, 25), 2, 2)
             p.drawLine(-16, -5, -7, -5); p.drawLine(-16, 4, -7, 4)
-            # \\u041d\\u043e\\u0433\\u0438 \\u0432 \\u043d\\u0435\\u0432\\u0435\\u0441\\u043e\\u043c\\u043e\\u0441\\u0442\\u0438 (\\u0431\\u0435\\u0434\\u0440\\u043e + \\u0433\\u043e\\u043b\\u0435\\u043d\\u044c + \\u0431\\u043e\\u0442\\u0438\\u043d\\u043e\\u043a)
+            # \u041d\u043e\u0433\u0438 \u0432 \u043d\u0435\u0432\u0435\u0441\u043e\u043c\u043e\u0441\u0442\u0438 (\u0431\u0435\u0434\u0440\u043e + \u0433\u043e\u043b\u0435\u043d\u044c + \u0431\u043e\u0442\u0438\u043d\u043e\u043a)
             p.drawLine(QPointF(-2, 13), QPointF(-6 - limb_sw * 0.5, 24))
             p.drawLine(QPointF(-6 - limb_sw * 0.5, 24), QPointF(-9 - limb_sw * 0.8, 34))
             p.drawLine(QPointF(4, 13), QPointF(6 + limb_sw * 0.6, 23))
             p.drawLine(QPointF(6 + limb_sw * 0.6, 23), QPointF(4 + limb_sw * 0.9, 34))
-            # \\u0422\\u043e\\u0440\\u0441 \\u0441\\u043a\\u0430\\u0444\\u0430\\u043d\\u0434\\u0440\\u0430 \\u0438 \\u043d\\u0430\\u0433\\u0440\\u0443\\u0434\\u043d\\u044b\\u0439 \\u0431\\u043b\\u043e\\u043a
+            # \u0422\u043e\u0440\u0441 \u0441\u043a\u0430\u0444\u0430\u043d\u0434\u0440\u0430 \u0438 \u043d\u0430\u0433\u0440\u0443\u0434\u043d\u044b\u0439 \u0431\u043b\u043e\u043a
             p.drawRoundedRect(QRectF(-7, -12, 16, 26), 4, 4)
             p.drawRect(QRectF(-1, -7, 7, 9))
             p.drawLine(-7, 6, 9, 6)
-            # \\u0420\\u0443\\u043a\\u0438 (\\u043f\\u043b\\u0435\\u0447\\u043e + \\u043f\\u0440\\u0435\\u0434\\u043f\\u043b\\u0435\\u0447\\u044c\\u0435)
+            # \u0420\u0443\u043a\u0438 (\u043f\u043b\u0435\u0447\u043e + \u043f\u0440\u0435\u0434\u043f\u043b\u0435\u0447\u044c\u0435)
             p.drawLine(QPointF(2, -8), QPointF(10 + limb_sw * 0.4, 1))
             p.drawLine(QPointF(10 + limb_sw * 0.4, 1), QPointF(16 + limb_sw * 0.5, -4))
-            # \\u0413\\u0435\\u0440\\u043c\\u043e\\u0448\\u043b\\u0435\\u043c \\u0441 \\u043f\\u0430\\u043d\\u043e\\u0440\\u0430\\u043c\\u043d\\u044b\\u043c \\u0432\\u0438\\u0437\\u043e\\u0440\\u043e\\u043c \\u0438 \\u0431\\u043b\\u0438\\u043a\\u043e\\u043c
+            # \u0413\u0435\u0440\u043c\u043e\u0448\u043b\u0435\u043c \u0441 \u043f\u0430\u043d\u043e\u0440\u0430\u043c\u043d\u044b\u043c \u0432\u0438\u0437\u043e\u0440\u043e\u043c \u0438 \u0431\u043b\u0438\u043a\u043e\u043c
             p.drawEllipse(QPointF(1, -21), 10, 10)
             p.setBrush(QColor("#ffffff"))
             p.drawEllipse(QPointF(5, -21), 5, 6)
@@ -6863,14 +6887,14 @@ class PekapVoyage(QWidget):
             p.drawLine(QPointF(6, -24), QPointF(8, -20))
             p.restore()
             p.setPen(QPen(QColor("#ffffff"), 1))
-            p.drawText(QRectF(cx - 80, cy - 52, 160, 20), Qt.AlignCenter, getattr(self, "my_nick", "\\u0413\\u043e\\u0441\\u043f\\u043e\\u0434\\u0438\\u043d \\u0410\\u043d\\u0443\\u043d\\u0430\\u043a"))
-            p.drawText(16, 26, f"\\u041f\\u0420\\u041e\\u041b\\u041e\\u0413 \\u0412\\u042b\\u0416\\u0418\\u0412\\u0410\\u041d\\u0418\\u042f \\u0423 \\u0411\\u0415\\u041b\\u041e\\u0419 \\u0414\\u042b\\u0420\\u042b  |  \\u041c\\u0443\\u0441\\u043e\\u0440 \\u0432 \\u0440\\u044e\\u043a\\u0437\\u0430\\u043a\\u0435: {len(self.cargo)}/4  |  \\u0427\\u0435\\u0440\\u0442\\u0435\\u0436\\u0438: {len(self.blueprints)}")
-            p.drawText(16, 48, "WASD: \\u0440\\u0430\\u043d\\u0435\\u0446 | [E]: \\u043f\\u043e\\u0434\\u043e\\u0431\\u0440\\u0430\\u0442\\u044c \\u043c\\u0443\\u0441\\u043e\\u0440/\\u0447\\u0435\\u0440\\u0442\\u0451\\u0436 | [F] \\u0443 \\u041f\\u043e\\u043b\\u0435\\u0432\\u043e\\u0433\\u043e \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a\\u0430: \\u043e\\u0447\\u0438\\u0441\\u0442\\u0438\\u0442\\u044c \\u043c\\u0443\\u0441\\u043e\\u0440 \\u0438 \\u043d\\u0430\\u043f\\u0438\\u0441\\u0430\\u0442\\u044c \\u043a\\u043e\\u0434 \\u043b\\u043e\\u0434\\u043a\\u0438!")
+            p.drawText(QRectF(cx - 80, cy - 52, 160, 20), Qt.AlignCenter, getattr(self, "my_nick", "\u0413\u043e\u0441\u043f\u043e\u0434\u0438\u043d \u0410\u043d\u0443\u043d\u0430\u043a"))
+            p.drawText(16, 26, f"\u041f\u0420\u041e\u041b\u041e\u0413 \u0412\u042b\u0416\u0418\u0412\u0410\u041d\u0418\u042f \u0423 \u0411\u0415\u041b\u041e\u0419 \u0414\u042b\u0420\u042b  |  \u041c\u0443\u0441\u043e\u0440 \u0432 \u0440\u044e\u043a\u0437\u0430\u043a\u0435: {len(self.cargo)}/4  |  \u0427\u0435\u0440\u0442\u0435\u0436\u0438: {len(self.blueprints)}")
+            p.drawText(16, 48, "WASD: \u0440\u0430\u043d\u0435\u0446 | [E]: \u043f\u043e\u0434\u043e\u0431\u0440\u0430\u0442\u044c \u043c\u0443\u0441\u043e\u0440/\u0447\u0435\u0440\u0442\u0451\u0436 | [F] \u0443 \u041f\u043e\u043b\u0435\u0432\u043e\u0433\u043e \u0412\u0435\u0440\u0441\u0442\u0430\u043a\u0430: \u043e\u0447\u0438\u0441\u0442\u0438\u0442\u044c \u043c\u0443\u0441\u043e\u0440 \u0438 \u043d\u0430\u043f\u0438\u0441\u0430\u0442\u044c \u043a\u043e\u0434 \u043b\u043e\u0434\u043a\u0438!")
             p.setBrush(Qt.NoBrush)
             p.drawRect(16, 60, 220, 16)
             p.fillRect(18, 62, int(216.0 * max(0.0, min(1.0, float(self.o2) / 100.0))), 12, QColor("#ffffff"))
-            p.drawText(246, 73, f"\\u041a\\u0418\\u0421\\u041b\\u041e\\u0420\\u041e\\u0414 \\u0421\\u041a\\u0410\\u0424\\u0410\\u041d\\u0414\\u0420\\u0410: {int(self.o2)}%")
-            if self.ship_log: p.drawText(16, self.height() - 16, f"[\\u0411\\u041e\\u0420\\u0422\\u041e\\u0412\\u041e\\u0419 \\u0416\\u0423\\u0420\\u041d\\u0410\\u041b]: {self.ship_log}")
+            p.drawText(246, 73, f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 \u0421\u041a\u0410\u0424\u0410\u041d\u0414\u0420\u0410: {int(self.o2)}%")
+            if self.ship_log: p.drawText(16, self.height() - 16, f"[\u0411\u041e\u0420\u0422\u041e\u0412\u041e\u0419 \u0416\u0423\u0420\u041d\u0410\u041b]: {self.ship_log}")
             if not self.wb_open:
                 return
             bg, fg, panel_bg = QColor("#050505"), QColor("#ffffff"), QColor("#080808")
@@ -6880,7 +6904,7 @@ class PekapVoyage(QWidget):
             w_tab = getattr(self, "wb_tab", 0)
             scrap_lst = getattr(self, "scrap_storage", [])
             t_w = ww / 4.0
-            for ti_i, t_lbl in enumerate([f"1. \\u041e\\u0427\\u0418\\u0421\\u0422\\u041a\\u0410 ({len(scrap_lst)})", f"2. \\u041f\\u041b\\u0410\\u0412\\u041a\\u0410 ({len(self.base_storage)})", f"3. \\u0427\\u0415\\u0420\\u0422\\u0415\\u0416\\u0418 ({len(self.blueprints)})", f"4. \\u0410\\u0420\\u0422\\u0415\\u0424\\u0410\\u041a\\u0422\\u042b ({len(self.voyage_words)})"]):
+            for ti_i, t_lbl in enumerate([f"1. \u041e\u0427\u0418\u0421\u0422\u041a\u0410 ({len(scrap_lst)})", f"2. \u041f\u041b\u0410\u0412\u041a\u0410 ({len(self.base_storage)})", f"3. \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ({len(self.blueprints)})", f"4. \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u042b ({len(self.voyage_words)})"]):
                 tr = QRectF(wx0 + ti_i * t_w, wy0, t_w, 38)
                 if w_tab == ti_i:
                     p.fillRect(tr, fg); p.setPen(QPen(bg, 1.5)); p.drawText(tr, Qt.AlignCenter, t_lbl)
@@ -6888,35 +6912,35 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(fg, 1.5)); p.drawRect(tr); p.drawText(tr, Qt.AlignCenter, t_lbl)
             p.setPen(QPen(fg, 1))
             if w_tab == 0:
-                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\\u0412\\u042b\\u0411\\u0415\\u0420\\u0418 \\u041e\\u0411\\u041b\\u041e\\u041c\\u041e\\u041a \\u041c\\u0423\\u0421\\u041e\\u0420\\u0410 [W/S] \\u0418 \\u041e\\u0427\\u0418\\u0421\\u0422\\u0418 \\u0415\\u0413\\u041e \\u041d\\u0410 \\u0421\\u0422\\u0410\\u041d\\u041a\\u0415 [ENTER]")
+                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\u0412\u042b\u0411\u0415\u0420\u0418 \u041e\u0411\u041b\u041e\u041c\u041e\u041a \u041c\u0423\u0421\u041e\u0420\u0410 [W/S] \u0418 \u041e\u0427\u0418\u0421\u0422\u0418 \u0415\u0413\u041e \u041d\u0410 \u0421\u0422\u0410\u041d\u041a\u0415 [ENTER]")
                 p.drawRect(QRectF(wx0 + 90, wy0 + 88, ww - 180, 185))
                 if not scrap_lst:
-                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\\u0420\\u044e\\u043a\\u0437\\u0430\\u043a \\u043f\\u0443\\u0441\\u0442 \\u2014 \\u0432\\u044b\\u043b\\u0435\\u0442\\u0438 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441 \\u0437\\u0430 \\u043c\\u0443\\u0441\\u043e\\u0440\\u043e\\u043c [E]!")
+                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\u0420\u044e\u043a\u0437\u0430\u043a \u043f\u0443\u0441\u0442 \u2014 \u0432\u044b\u043b\u0435\u0442\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441 \u0437\u0430 \u043c\u0443\u0441\u043e\u0440\u043e\u043c [E]!")
                 else:
                     for i_s, sc_it in enumerate(scrap_lst[:5]):
                         yy = wy0 + 116 + i_s * 28
                         if i_s == self.wb_sel_idx:
                             p.fillRect(QRectF(wx0 + 104, yy - 17, ww - 208, 24), fg)
-                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \\u041a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u043c\\u0443\\u0441\\u043e\\u0440 #{i_s + 1}"); p.setPen(QPen(fg, 1))
+                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0443\u0441\u043e\u0440 #{i_s + 1}"); p.setPen(QPen(fg, 1))
                         else:
-                            p.drawText(wx0 + 116, yy, f"  \\u041a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u043c\\u0443\\u0441\\u043e\\u0440 #{i_s + 1}")
+                            p.drawText(wx0 + 116, yy, f"  \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0443\u0441\u043e\u0440 #{i_s + 1}")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \\u041e\\u0427\\u0418\\u0421\\u0422\\u0418\\u0422\\u042c \\u041c\\u0423\\u0421\\u041e\\u0420   |   [TAB] \\u0412\\u041a\\u041b\\u0410\\u0414\\u041a\\u0410   |   [F / ESC] \\u0417\\u0410\\u041a\\u0420\\u042b\\u0422\\u042c")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u041e\u0427\u0418\u0421\u0422\u0418\u0422\u042c \u041c\u0423\u0421\u041e\u0420   |   [TAB] \u0412\u041a\u041b\u0410\u0414\u041a\u0410   |   [F / ESC] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             elif w_tab == 2:
-                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\\u041d\\u0410\\u0416\\u0418\\u041c\\u0410\\u0419 \\u041d\\u0410 \\u0421\\u0412\\u041e\\u0418 \\u0417\\u0410\\u0420\\u042f\\u0416\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0421\\u041b\\u041e\\u0412\\u0410 [A/D + \\u041f\\u0420\\u041e\\u0411\\u0415\\u041b] \\u0418 \\u0421\\u041e\\u0411\\u0415\\u0420\\u0418 \\u0421\\u0422\\u0420\\u041e\\u041a\\u0423 \\u041a\\u041e\\u0414\\u0410 \\u0421\\u041d\\u0418\\u0417\\u0423")
+                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\u041d\u0410\u0416\u0418\u041c\u0410\u0419 \u041d\u0410 \u0421\u0412\u041e\u0418 \u0417\u0410\u0420\u042f\u0416\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 [A/D + \u041f\u0420\u041e\u0411\u0415\u041b] \u0418 \u0421\u041e\u0411\u0415\u0420\u0418 \u0421\u0422\u0420\u041e\u041a\u0423 \u041a\u041e\u0414\u0410 \u0421\u041d\u0418\u0417\u0423")
                 if not self.blueprints:
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\\u0427\\u0415\\u0420\\u0422\\u0401\\u0416 \\u041d\\u0415 \\u041d\\u0410\\u0419\\u0414\\u0415\\u041d \\u2014 \\u041f\\u043e\\u0434\\u0431\\u0435\\u0440\\u0438 \\u043f\\u0440\\u044f\\u043c\\u043e\\u0443\\u0433\\u043e\\u043b\\u044c\\u043d\\u044b\\u0439 \\u043a\\u043e\\u043d\\u0442\\u0435\\u0439\\u043d\\u0435\\u0440 \\u0441 \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u043e\\u043c \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435 [E]!")
+                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\u0427\u0415\u0420\u0422\u0401\u0416 \u041d\u0415 \u041d\u0410\u0419\u0414\u0415\u041d \u2014 \u041f\u043e\u0434\u0431\u0435\u0440\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0441 \u0447\u0435\u0440\u0442\u0435\u0436\u043e\u043c \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 [E]!")
                 else:
                     bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
                     reqs = bp.get("reqs", [])
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \\u2014   {bp['reward']}")
-                    p.drawText(wx0 + 36, wy0 + 108, "\\u0420\\u0435\\u0446\\u0435\\u043f\\u0442 \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
+                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \u2014   {bp['reward']}")
+                    p.drawText(wx0 + 36, wy0 + 108, "\u0420\u0435\u0446\u0435\u043f\u0442 \u0447\u0435\u0440\u0442\u0435\u0436\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
                 charged = list(self.voyage_words.items())
-                p.drawText(wx0 + 28, wy0 + 136, f"\\u0422\\u0432\\u043e\\u0438 \\u0437\\u0430\\u0440\\u044f\\u0436\\u0435\\u043d\\u043d\\u044b\\u0435 \\u0441\\u043b\\u043e\\u0432\\u0430 ({len(charged)}):")
+                p.drawText(wx0 + 28, wy0 + 136, f"\u0422\u0432\u043e\u0438 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 ({len(charged)}):")
                 if not charged:
-                    p.drawText(wx0 + 28, wy0 + 162, "\\u0421\\u043d\\u0430\\u0447\\u0430\\u043b\\u0430 \\u0432\\u043f\\u043b\\u0430\\u0432\\u044c \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b\\u044b \\u0432 \\u0441\\u0432\\u043e\\u0438 \\u0441\\u043b\\u043e\\u0432\\u0430 \\u0432\\u043e \\u0432\\u043a\\u043b\\u0430\\u0434\\u043a\\u0435 \\xab2. \\u041f\\u041b\\u0410\\u0412\\u041a\\u0410\\xbb!")
+                    p.drawText(wx0 + 28, wy0 + 162, "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u044b \u0432 \u0441\u0432\u043e\u0438 \u0441\u043b\u043e\u0432\u0430 \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \xab2. \u041f\u041b\u0410\u0412\u041a\u0410\xbb!")
                 else:
                     pk = getattr(self, "bp_w_pick", 0) % len(charged)
                     for idx_c, (wk_c, fn_c) in enumerate(charged[:6]):
@@ -6930,19 +6954,19 @@ class PekapVoyage(QWidget):
                             p.drawText(QRectF(cx_b + 4, cy_b, 208, 32), Qt.AlignCenter, f"{wk_c} [{fn_c[:13]}]")
                 code_str = " ".join(getattr(self, "bp_code_line", []))
                 p.drawRect(QRectF(wx0 + 24, wy0 + 228, ww - 48, 48))
-                p.drawText(wx0 + 36, wy0 + 246, "\\u0416\\u0418\\u0412\\u0410\\u042f \\u0421\\u0422\\u0420\\u041e\\u041a\\u0410 \\u041a\\u041e\\u0414\\u0410 PEKAP:")
+                p.drawText(wx0 + 36, wy0 + 246, "\u0416\u0418\u0412\u0410\u042f \u0421\u0422\u0420\u041e\u041a\u0410 \u041a\u041e\u0414\u0410 PEKAP:")
                 p.drawText(wx0 + 36, wy0 + 266, f"> {code_str}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\\u041f\\u0420\\u041e\\u0411\\u0415\\u041b] \\u0414\\u041e\\u0411\\u0410\\u0412\\u0418\\u0422\\u042c \\u0421\\u041b\\u041e\\u0412\\u041e   |   [BACKSPACE] \\u0421\\u0422\\u0415\\u0420\\u0415\\u0422\\u042c   |   [ENTER] \\u0417\\u0410\\u041f\\u0423\\u0421\\u0422\\u0418\\u0422\\u042c \\u041a\\u041e\\u0414")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b] \u0414\u041e\u0411\u0410\u0412\u0418\u0422\u042c \u0421\u041b\u041e\u0412\u041e   |   [BACKSPACE] \u0421\u0422\u0415\u0420\u0415\u0422\u042c   |   [ENTER] \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u041e\u0414")
             else:
                 p.drawRect(QRectF(wx0 + 28, wy0 + 58, 250, 150))
-                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\\u0422\\u0412\\u041e\\u0401 \\u0421\\u041b\\u041e\\u0412\\u041e [A / D]")
+                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\u0422\u0412\u041e\u0401 \u0421\u041b\u041e\u0412\u041e [A / D]")
                 p.drawText(QRectF(wx0 + 28, wy0 + 96, 250, 32), Qt.AlignCenter, f"<  {self.wb_my_word or '---'}  >")
-                p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, self.voyage_words.get(self.wb_my_word, "\\u0447\\u0438\\u0441\\u0442\\u043e\\u0435 (\\u043f\\u0443\\u0441\\u0442\\u043e)"))
-                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \\u2014 \\u0421\\u041e\\u0417\\u0414\\u0410\\u0422\\u042c \\u0421\\u041b\\u041e\\u0412\\u041e")
+                p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, self.voyage_words.get(self.wb_my_word, "\u0447\u0438\u0441\u0442\u043e\u0435 (\u043f\u0443\u0441\u0442\u043e)"))
+                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \u2014 \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u0421\u041b\u041e\u0412\u041e")
                 p.drawText(QRectF(wx0 + 285, wy0 + 115, 70, 30), Qt.AlignCenter, "<<<")
                 p.drawRect(QRectF(wx0 + 362, wy0 + 58, 290, 195))
-                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\\u041a\\u0420\\u0418\\u0421\\u0422\\u0410\\u041b\\u041b\\u042b ({len(self.base_storage)}) [W/S]")
+                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b ({len(self.base_storage)}) [W/S]")
                 for i_b, item in enumerate(self.base_storage[:5]):
                     yy = wy0 + 105 + i_b * 26
                     if i_b == self.wb_sel_idx:
@@ -6953,9 +6977,9 @@ class PekapVoyage(QWidget):
                 if getattr(self, "wb_new_mode", False):
                     p.fillRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44), bg)
                     p.drawRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44))
-                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\\u0412\\u041f\\u0418\\u0428\\u0418 \\u0421\\u041b\\u041e\\u0412\\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
+                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\u0412\u041f\u0418\u0428\u0418 \u0421\u041b\u041e\u0412\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \\u0412\\u041f\\u041b\\u0410\\u0412\\u0418\\u0422\\u042c | [X] \\u0420\\u0410\\u0421\\u041f\\u041b\\u0410\\u0412\\u0418\\u0422\\u042c | [F / ESC] \\u0417\\u0410\\u041a\\u0420\\u042b\\u0422\\u042c")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u0412\u041f\u041b\u0410\u0412\u0418\u0422\u042c | [X] \u0420\u0410\u0421\u041f\u041b\u0410\u0412\u0418\u0422\u042c | [F / ESC] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             if self.wb_msg:
                 p.drawText(QRectF(wx0 + 20, wy0 + 342, ww - 40, 65), Qt.AlignCenter | Qt.TextWordWrap, self.wb_msg)
             return
@@ -7002,8 +7026,8 @@ class PekapVoyage(QWidget):
                 p.save(); p.rotate(ang_h + self.math.sin(anim * 1.4) * 3); p.translate(160, -22)
                 p.drawRect(0, 0, 50, 12); p.drawRect(46, -8, 18, 28); p.restore()
             p.drawRect(-125, -155, 250, 36)
-            p.drawText(QRectF(-125, -155, 250, 36), Qt.AlignCenter, "\\u0411\\u0410\\u0417\\u0410 \\u0411\\u041e\\u041b\\u042c\\u0428\\u0418\\u0425 \\u0420\\u0423\\u041a [O2: 100%]\\
-[F] \\u2014 \\u0412\\u0415\\u0420\\u0421\\u0422\\u0410\\u041a  |  [U] \\u2014 \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0410")
+            p.drawText(QRectF(-125, -155, 250, 36), Qt.AlignCenter, "\u0411\u0410\u0417\u0410 \u0411\u041e\u041b\u042c\u0428\u0418\u0425 \u0420\u0423\u041a [O2: 100%]\
+[F] \u2014 \u0412\u0415\u0420\u0421\u0422\u0410\u041a  |  [U] \u2014 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0410")
             p.restore()
         for wk in getattr(self, "_wake", []):
             wx, wy = cx + (wk["x"] - self.sx), cy + (wk["y"] - self.sy)
@@ -7049,7 +7073,7 @@ class PekapVoyage(QWidget):
             p.drawEllipse(QPointF(112, -18), 8, 8)
             p.restore()
             p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(gx_s - 90, gy_s - 92, 180, 22), Qt.AlignCenter, self.coop_guest.get("name", "\\u041d\\u0430\\u043f\\u0430\\u0440\\u043d\\u0438\\u043a"))
+            p.drawText(QRectF(gx_s - 90, gy_s - 92, 180, 22), Qt.AlignCenter, self.coop_guest.get("name", "\u041d\u0430\u043f\u0430\u0440\u043d\u0438\u043a"))
         bob_y = self.math.sin(anim * 1.6) * 2.5
         p.save(); p.translate(cx, cy + bob_y); p.scale(self.facing, 1.0)
         p.setPen(QPen(fg, 2.5)); p.setBrush(bg)
@@ -7067,7 +7091,7 @@ class PekapVoyage(QWidget):
             p.drawRect(gx, gy_g, 38, 9); p.drawLine(gx + 38, gy_g + 4, gx + 60, gy_g + 4)
         if self.gateway_open:
             p.setPen(QPen(fg, 1.8, Qt.DashLine)); p.drawLine(-45, 44, -85, 165); p.drawLine(35, 44, 75, 165)
-            p.scale(self.facing, 1.0); p.drawText(QRectF(-90, 68, 180, 26), Qt.AlignCenter, "\\u0413\\u0420\\u0410\\u0412\\u0418-\\u041b\\u0423\\u0427 \\u0428\\u041b\\u042e\\u0417\\u0410 [E]")
+            p.scale(self.facing, 1.0); p.drawText(QRectF(-90, 68, 180, 26), Qt.AlignCenter, "\u0413\u0420\u0410\u0412\u0418-\u041b\u0423\u0427 \u0428\u041b\u042e\u0417\u0410 [E]")
         p.restore()
         rx, ry, rrad = self.width() - 105, 105, 82
         p.setPen(QPen(fg, 2)); p.setBrush(panel_bg); p.drawEllipse(QPointF(rx, ry), rrad, rrad)
@@ -7079,8 +7103,8 @@ class PekapVoyage(QWidget):
             dx, dy, dz = near["x"] - self.sx, near["y"] - self.sy, near["z"] - self.sz
             dist = self.math.hypot(dx, dy); ang = math.atan2(dy, dx); pr = min(rrad - 10, (dist / 6500.0) * (rrad - 10))
             p.setBrush(QColor("#ff2222")); p.setPen(Qt.NoPen); p.drawEllipse(QPointF(rx + self.math.cos(ang) * pr, ry + self.math.sin(ang) * pr), 5, 5)
-            h_hint = "\\u0412\\u042b\\u0428\\u0415 [R]" if dz > 6 else ("\\u041d\\u0418\\u0416\\u0415 [C]" if dz < -6 else "\\u041d\\u0410 \\u0423\\u0420\\u041e\\u0412\\u041d\\u0415")
-            p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 18, f"\\u0426\\u0435\\u043b\\u044c: {int(dist)}\\u043c | {h_hint}")
+            h_hint = "\u0412\u042b\u0428\u0415 [R]" if dz > 6 else ("\u041d\u0418\u0416\u0415 [C]" if dz < -6 else "\u041d\u0410 \u0423\u0420\u041e\u0412\u041d\u0415")
+            p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 18, f"\u0426\u0435\u043b\u044c: {int(dist)}\u043c | {h_hint}")
         b_dist = self.math.hypot(-self.sx, -self.sy)
         if b_dist > 140:
             b_ang = math.atan2(-self.sy, -self.sx)
@@ -7088,16 +7112,16 @@ class PekapVoyage(QWidget):
             p.setPen(QPen(fg, 1.5)); p.setBrush(fg)
             p.drawPolygon([QPointF(8, 0), QPointF(-6, -5), QPointF(-3, 0), QPointF(-6, 5)])
             p.restore()
-        bh_hint = "\\u0412\\u042b\\u0428\\u0415 [R]" if self.sz < -8 else ("\\u041d\\u0418\\u0416\\u0415 [C]" if self.sz > 8 else "Z=0")
-        p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 35, f"\\u0421\\u0442\\u0440\\u0435\\u043b\\u043a\\u0430 \\u0411\\u0430\\u0437\\u044b: {int(b_dist)}\\u043c | {bh_hint}")
+        bh_hint = "\u0412\u042b\u0428\u0415 [R]" if self.sz < -8 else ("\u041d\u0418\u0416\u0415 [C]" if self.sz > 8 else "Z=0")
+        p.setPen(QPen(fg, 1)); p.drawText(rx - 95, ry + rrad + 35, f"\u0421\u0442\u0440\u0435\u043b\u043a\u0430 \u0411\u0430\u0437\u044b: {int(b_dist)}\u043c | {bh_hint}")
         p.setPen(QPen(fg, 1)); p.setBrush(Qt.NoBrush)
-        zone_lbl = "\\u0427\\u0401\\u0420\\u041d\\u042b\\u0419 \\u041c\\u0418\\u0420 \\u0411\\u0415\\u0417 \\u0417\\u0412\\u0401\\u0417\\u0414 (3 \\u0423\\u0420\\u041e\\u0412\\u0415\\u041d\\u042c)" if zone == 2 else ("\\u0418\\u041d\\u0412\\u0415\\u0420\\u0421\\u0418\\u0412\\u041d\\u042b\\u0419 \\u0411\\u0415\\u041b\\u042b\\u0419 \\u041a\\u041e\\u0421\\u041c\\u041e\\u0421 (2 \\u0423\\u0420\\u041e\\u0412\\u0415\\u041d\\u042c)" if zone == 1 else "\\u0422\\u0401\\u041c\\u041d\\u042b\\u0419 \\u041a\\u041e\\u0421\\u041c\\u041e\\u0421 (1 \\u0423\\u0420\\u041e\\u0412\\u0415\\u041d\\u042c)")
-        p.drawText(16, 22, f"{zone_lbl}  |  \\u0413\\u043b\\u0443\\u0431\\u0438\\u043d\\u0430 Z: {self.sz:+.1f}  |  \\u0414\\u043e \\u0411\\u0430\\u0437\\u044b: {int(self.math.hypot(self.sx, self.sy))}\\u043c")
-        p.drawText(16, 42, f"\\u0417\\u0410\\u0414\\u0410\\u041d\\u0418\\u0415: \\u0421\\u043e\\u0431\\u0435\\u0440\\u0438 {self.quest_goal} \\u0441\\u043b\\u043e\\u0432 ({self.collected_total}/{self.quest_goal})   |   \\u041e\\u0427\\u041a\\u0418 \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0418 (SP): {self.sp} [U]")
+        zone_lbl = "\u0427\u0401\u0420\u041d\u042b\u0419 \u041c\u0418\u0420 \u0411\u0415\u0417 \u0417\u0412\u0401\u0417\u0414 (3 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)" if zone == 2 else ("\u0418\u041d\u0412\u0415\u0420\u0421\u0418\u0412\u041d\u042b\u0419 \u0411\u0415\u041b\u042b\u0419 \u041a\u041e\u0421\u041c\u041e\u0421 (2 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)" if zone == 1 else "\u0422\u0401\u041c\u041d\u042b\u0419 \u041a\u041e\u0421\u041c\u041e\u0421 (1 \u0423\u0420\u041e\u0412\u0415\u041d\u042c)")
+        p.drawText(16, 22, f"{zone_lbl}  |  \u0413\u043b\u0443\u0431\u0438\u043d\u0430 Z: {self.sz:+.1f}  |  \u0414\u043e \u0411\u0430\u0437\u044b: {int(self.math.hypot(self.sx, self.sy))}\u043c")
+        p.drawText(16, 42, f"\u0417\u0410\u0414\u0410\u041d\u0418\u0415: \u0421\u043e\u0431\u0435\u0440\u0438 {self.quest_goal} \u0441\u043b\u043e\u0432 ({self.collected_total}/{self.quest_goal})   |   \u041e\u0427\u041a\u0418 \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0418 (SP): {self.sp} [U]")
         p.drawRect(16, 52, 220, 16)
         o2_ratio = max(0.0, min(1.0, self.o2 / max(1.0, self._max_o2())))
         p.fillRect(18, 54, int(216 * o2_ratio), 12, fg)
-        p.drawText(246, 65, f"\\u041a\\u0418\\u0421\\u041b\\u041e\\u0420\\u041e\\u0414 O2: {int(self.o2)} / {int(self._max_o2())}")
+        p.drawText(246, 65, f"\u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414 O2: {int(self.o2)} / {int(self._max_o2())}")
 
         max_c = self._max_cargo(); slot_w = 54; hb_w = max_c * (slot_w + 6) + 12
         hb_x = (self.width() - hb_w) / 2.0; hb_y = self.height() - 108
@@ -7106,88 +7130,88 @@ class PekapVoyage(QWidget):
             sx_i = hb_x + 8 + si * (slot_w + 6); p.drawRect(QRectF(sx_i, hb_y + 6, slot_w, 52))
             if si < len(self.cargo):
                 it = self.cargo[si]; p.drawRect(QRectF(sx_i + 17, hb_y + 12, 20, 16))
-                raw_lbl = "\\u041b\\u043e\\u043c" if it.get("is_scrap") else it["func"]
+                raw_lbl = "\u041b\u043e\u043c" if it.get("is_scrap") else it["func"]
                 lbl_s = raw_lbl[:7] + "." if len(raw_lbl) > 7 else raw_lbl
                 p.drawText(QRectF(sx_i + 2, hb_y + 32, slot_w - 4, 24), Qt.AlignCenter, lbl_s)
-        p.drawText(16, self.height() - 28, "WASD: \\u0445\\u043e\\u0434 | E: \\u0448\\u043b\\u044e\\u0437 | \\u041f\\u0420\\u041e\\u0411\\u0415\\u041b: \\u043e\\u0433\\u043e\\u043d\\u044c | I: \\u041e\\u0442\\u0441\\u0435\\u043a | K: \\u0410\\u0440\\u0442\\u0435\\u0444\\u0430\\u043a\\u0442\\u044b | B: \\u0427\\u0435\\u0440\\u0442\\u0435\\u0436\\u0438 | O: \\u041e\\u0442\\u0447\\u0451\\u0442 | U: \\u041f\\u0440\\u043e\\u043a\\u0430\\u0447\\u043a\\u0430 | F: \\u0412\\u0435\\u0440\\u0441\\u0442\\u0430\\u043a | G: \\u041a\\u043e\\u043c\\u0430\\u043d\\u0434\\u0430")
-        if self.ship_log: p.drawText(16, self.height() - 10, f"[\\u0411\\u041e\\u0420\\u0422\\u041e\\u0412\\u041e\\u0419 \\u0416\\u0423\\u0420\\u041d\\u0410\\u041b]: {self.ship_log}")
+        p.drawText(16, self.height() - 28, "WASD: \u0445\u043e\u0434 | E: \u0448\u043b\u044e\u0437 | \u041f\u0420\u041e\u0411\u0415\u041b: \u043e\u0433\u043e\u043d\u044c | I: \u041e\u0442\u0441\u0435\u043a | K: \u0410\u0440\u0442\u0435\u0444\u0430\u043a\u0442\u044b | B: \u0427\u0435\u0440\u0442\u0435\u0436\u0438 | O: \u041e\u0442\u0447\u0451\u0442 | U: \u041f\u0440\u043e\u043a\u0430\u0447\u043a\u0430 | F: \u0412\u0435\u0440\u0441\u0442\u0430\u043a | G: \u041a\u043e\u043c\u0430\u043d\u0434\u0430")
+        if self.ship_log: p.drawText(16, self.height() - 10, f"[\u0411\u041e\u0420\u0422\u041e\u0412\u041e\u0419 \u0416\u0423\u0420\u041d\u0410\u041b]: {self.ship_log}")
         if self.ship_cmd_mode:
             p.fillRect(QRectF(220, self.height() - 165, self.width() - 440, 44), panel_bg)
             p.drawRect(QRectF(220, self.height() - 165, self.width() - 440, 44))
-            p.drawText(232, self.height() - 138, f"\\u041a\\u041e\\u041c\\u0410\\u041d\\u0414\\u0410 \\u041b\\u041e\\u0414\\u041a\\u0415 [ENTER]: {self.ship_cmd_buf}_")
+            p.drawText(232, self.height() - 138, f"\u041a\u041e\u041c\u0410\u041d\u0414\u0410 \u041b\u041e\u0414\u041a\u0415 [ENTER]: {self.ship_cmd_buf}_")
         if self.save_banner_t > 0:
             p.fillRect(QRectF(self.width()/2 - 140, 16, 280, 32), fg); p.setPen(QPen(bg, 1.5))
-            p.drawText(QRectF(self.width()/2 - 140, 16, 280, 32), Qt.AlignCenter, "\\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0415\\u041d\\u0418\\u0415 \\u041f\\u0420\\u041e\\u0413\\u0420\\u0415\\u0421\\u0421\\u0410"); p.setPen(QPen(fg, 1))
+            p.drawText(QRectF(self.width()/2 - 140, 16, 280, 32), Qt.AlignCenter, "\u0421\u041e\u0425\u0420\u0410\u041d\u0415\u041d\u0418\u0415 \u041f\u0420\u041e\u0413\u0420\u0415\u0421\u0421\u0410"); p.setPen(QPen(fg, 1))
         if self.inv_open:
             p.fillRect(QRectF(170, 95, self.width() - 340, self.height() - 220), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(170, 95, self.width() - 340, self.height() - 220)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(180, 108, self.width() - 360, 26), Qt.AlignCenter, f"\\u0413\\u0420\\u0423\\u0417\\u041e\\u0412\\u041e\\u0419 \\u041e\\u0422\\u0421\\u0415\\u041a \\u0421\\u0423\\u0411\\u041c\\u0410\\u0420\\u0418\\u041d\\u042b ({len(self.cargo)} / {max_c} \\u0421\\u041b\\u041e\\u0422\\u041e\\u0412)  [I / ESC]")
+            p.drawText(QRectF(180, 108, self.width() - 360, 26), Qt.AlignCenter, f"\u0413\u0420\u0423\u0417\u041e\u0412\u041e\u0419 \u041e\u0422\u0421\u0415\u041a \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b ({len(self.cargo)} / {max_c} \u0421\u041b\u041e\u0422\u041e\u0412)  [I / ESC]")
             for idx_s in range(max_c):
                 r_i, c_i = idx_s // 6, idx_s % 6; bx_s = 205 + c_i * 112; by_s = 150 + r_i * 88
                 p.drawRect(QRectF(bx_s, by_s, 102, 78))
                 if idx_s < len(self.cargo):
                     item = self.cargo[idx_s]; p.drawRect(QRectF(bx_s + 38, by_s + 10, 26, 20))
-                    p.drawText(QRectF(bx_s + 4, by_s + 34, 94, 40), Qt.AlignCenter | Qt.TextWordWrap, "\\u041c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c" if item.get("is_scrap") else item["func"])
-                else: p.drawText(QRectF(bx_s, by_s, 102, 78), Qt.AlignCenter, "\\u041f\\u0423\\u0421\\u0422\\u041e")
+                    p.drawText(QRectF(bx_s + 4, by_s + 34, 94, 40), Qt.AlignCenter | Qt.TextWordWrap, "\u041c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c" if item.get("is_scrap") else item["func"])
+                else: p.drawText(QRectF(bx_s, by_s, 102, 78), Qt.AlignCenter, "\u041f\u0423\u0421\u0422\u041e")
         if self.upg_open:
             p.fillRect(QRectF(190, 105, self.width() - 380, self.height() - 230), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(190, 105, self.width() - 380, self.height() - 230)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(200, 118, self.width() - 400, 28), Qt.AlignCenter, f"\\u0418\\u041d\\u0416\\u0415\\u041d\\u0415\\u0420\\u041d\\u042b\\u0419 \\u041e\\u0422\\u0421\\u0415\\u041a: \\u041f\\u0420\\u041e\\u041a\\u0410\\u0427\\u041a\\u0410 \\u0421\\u0423\\u0411\\u041c\\u0410\\u0420\\u0418\\u041d\\u042b  |  \\u041e\\u0427\\u041a\\u0418 (SP): {self.sp}")
+            p.drawText(QRectF(200, 118, self.width() - 400, 28), Qt.AlignCenter, f"\u0418\u041d\u0416\u0415\u041d\u0415\u0420\u041d\u042b\u0419 \u041e\u0422\u0421\u0415\u041a: \u041f\u0420\u041e\u041a\u0410\u0427\u041a\u0410 \u0421\u0423\u0411\u041c\u0410\u0420\u0418\u041d\u042b  |  \u041e\u0427\u041a\u0418 (SP): {self.sp}")
             rows_u = [
-                ("[1] \\u0421\\u041a\\u041e\\u0420\\u041e\\u0421\\u0422\\u042c \\u0414\\u0412\\u0418\\u0413\\u0410\\u0422\\u0415\\u041b\\u042f", self.stats["speed"], "\\u0423\\u0432\\u0435\\u043b\\u0438\\u0447\\u0438\\u0432\\u0430\\u0435\\u0442 \\u0442\\u044f\\u0433\\u0443 \\u0438 \\u043a\\u0440\\u0435\\u0439\\u0441\\u0435\\u0440\\u0441\\u043a\\u0443\\u044e \\u0441\\u043a\\u043e\\u0440\\u043e\\u0441\\u0442\\u044c"),
-                ("[2] \\u041f\\u0415\\u0420\\u0415\\u041d\\u041e\\u0421\\u0418\\u041c\\u042b\\u0419 \\u0413\\u0420\\u0423\\u0417", self.stats["cargo"], f"+2 \\u0441\\u043b\\u043e\\u0442\\u0430 \\u0432 \\u0438\\u043d\\u0432\\u0435\\u043d\\u0442\\u0430\\u0440\\u0435 (\\u0441\\u0435\\u0439\\u0447\\u0430\\u0441: {self._max_cargo()})"),
-                ("[3] \\u041a\\u0418\\u0421\\u041b\\u041e\\u0420\\u041e\\u0414\\u041d\\u042b\\u0419 \\u0411\\u0410\\u041a (O2)", self.stats["oxygen"], f"\\u0417\\u0430\\u043f\\u0430\\u0441 \\u0432\\u043e\\u0437\\u0434\\u0443\\u0445\\u0430 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435 (\\u0441\\u0435\\u0439\\u0447\\u0430\\u0441: {int(self._max_o2())})"),
-                ("[4] \\u0411\\u0420\\u041e\\u041d\\u0415\\u0411\\u041e\\u0419\\u041d\\u041e\\u0421\\u0422\\u042c", self.stats["armor_pierce"], "\\u041f\\u0440\\u043e\\u0431\\u0438\\u0442\\u0438\\u0435 \\u0431\\u0440\\u043e\\u043d\\u0438\\u0440\\u043e\\u0432\\u0430\\u043d\\u043d\\u044b\\u0445 \\u0441\\u043b\\u043e\\u0451\\u0432 \\u0438 \\u0446\\u0435\\u043b\\u0435\\u0439"),
-                ("[5] \\u0410\\u0422\\u0410\\u041a\\u0410 (\\u041e\\u0420\\u0423\\u0414\\u0418\\u042f)", self.stats["attack"], f"\\u0423\\u0440\\u043e\\u043d \\u0438\\u043c\\u043f\\u0443\\u043b\\u044c\\u0441\\u043d\\u043e\\u0439 \\u043f\\u0443\\u0448\\u043a\\u0438 [\\u041f\\u0420\\u041e\\u0411\\u0415\\u041b]: {self.stats['attack']*10 + self.stats['armor_pierce']*5}")
+                ("[1] \u0421\u041a\u041e\u0420\u041e\u0421\u0422\u042c \u0414\u0412\u0418\u0413\u0410\u0422\u0415\u041b\u042f", self.stats["speed"], "\u0423\u0432\u0435\u043b\u0438\u0447\u0438\u0432\u0430\u0435\u0442 \u0442\u044f\u0433\u0443 \u0438 \u043a\u0440\u0435\u0439\u0441\u0435\u0440\u0441\u043a\u0443\u044e \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u044c"),
+                ("[2] \u041f\u0415\u0420\u0415\u041d\u041e\u0421\u0418\u041c\u042b\u0419 \u0413\u0420\u0423\u0417", self.stats["cargo"], f"+2 \u0441\u043b\u043e\u0442\u0430 \u0432 \u0438\u043d\u0432\u0435\u043d\u0442\u0430\u0440\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {self._max_cargo()})"),
+                ("[3] \u041a\u0418\u0421\u041b\u041e\u0420\u041e\u0414\u041d\u042b\u0419 \u0411\u0410\u041a (O2)", self.stats["oxygen"], f"\u0417\u0430\u043f\u0430\u0441 \u0432\u043e\u0437\u0434\u0443\u0445\u0430 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 (\u0441\u0435\u0439\u0447\u0430\u0441: {int(self._max_o2())})"),
+                ("[4] \u0411\u0420\u041e\u041d\u0415\u0411\u041e\u0419\u041d\u041e\u0421\u0422\u042c", self.stats["armor_pierce"], "\u041f\u0440\u043e\u0431\u0438\u0442\u0438\u0435 \u0431\u0440\u043e\u043d\u0438\u0440\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0451\u0432 \u0438 \u0446\u0435\u043b\u0435\u0439"),
+                ("[5] \u0410\u0422\u0410\u041a\u0410 (\u041e\u0420\u0423\u0414\u0418\u042f)", self.stats["attack"], f"\u0423\u0440\u043e\u043d \u0438\u043c\u043f\u0443\u043b\u044c\u0441\u043d\u043e\u0439 \u043f\u0443\u0448\u043a\u0438 [\u041f\u0420\u041e\u0411\u0415\u041b]: {self.stats['attack']*10 + self.stats['armor_pierce']*5}")
             ]
             for i_u, (nm, lv, dsc) in enumerate(rows_u):
                 yy = 168 + i_u * 54; p.drawRect(QRectF(215, yy - 18, self.width() - 430, 44))
-                p.drawText(228, yy + 2, f"{nm}  [\\u0423\\u0420. {lv}]   \\u2014   {dsc}")
-            p.drawText(QRectF(200, self.height() - 165, self.width() - 400, 26), Qt.AlignCenter, "\\u041d\\u0430\\u0436\\u043c\\u0438 \\u043a\\u043b\\u0430\\u0432\\u0438\\u0448\\u0443 [1]..[5] \\u0447\\u0442\\u043e\\u0431\\u044b \\u0432\\u043b\\u043e\\u0436\\u0438\\u0442\\u044c \\u043e\\u0447\\u043a\\u043e \\u043f\\u0440\\u043e\\u043a\\u0430\\u0447\\u043a\\u0438  |  [U / ESC] \\u2014 \\u0437\\u0430\\u043a\\u0440\\u044b\\u0442\\u044c")
+                p.drawText(228, yy + 2, f"{nm}  [\u0423\u0420. {lv}]   \u2014   {dsc}")
+            p.drawText(QRectF(200, self.height() - 165, self.width() - 400, 26), Qt.AlignCenter, "\u041d\u0430\u0436\u043c\u0438 \u043a\u043b\u0430\u0432\u0438\u0448\u0443 [1]..[5] \u0447\u0442\u043e\u0431\u044b \u0432\u043b\u043e\u0436\u0438\u0442\u044c \u043e\u0447\u043a\u043e \u043f\u0440\u043e\u043a\u0430\u0447\u043a\u0438  |  [U / ESC] \u2014 \u0437\u0430\u043a\u0440\u044b\u0442\u044c")
         if getattr(self, "rep_open", False):
             p.fillRect(QRectF(120, 80, self.width() - 240, self.height() - 175), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(120, 80, self.width() - 240, self.height() - 175)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(130, 92, self.width() - 260, 26), Qt.AlignCenter, "\\u041e\\u0422\\u0427\\u0401\\u0422 \\u041f\\u041e \\u0418\\u0421\\u0421\\u041b\\u0415\\u0414\\u041e\\u0412\\u0410\\u041d\\u0418\\u042e \\u041a\\u041e\\u0421\\u041c\\u041e\\u0421\\u0410 (\\u0414\\u041b\\u042f \\u041f\\u0415\\u0420\\u0415\\u041d\\u041e\\u0421\\u0410 \\u0412 \\u041e\\u0421\\u041d\\u041e\\u0412\\u041d\\u041e\\u0419 \\u041a\\u041e\\u0414)  [O / ESC]")
+            p.drawText(QRectF(130, 92, self.width() - 260, 26), Qt.AlignCenter, "\u041e\u0422\u0427\u0401\u0422 \u041f\u041e \u0418\u0421\u0421\u041b\u0415\u0414\u041e\u0412\u0410\u041d\u0418\u042e \u041a\u041e\u0421\u041c\u041e\u0421\u0410 (\u0414\u041b\u042f \u041f\u0415\u0420\u0415\u041d\u041e\u0421\u0410 \u0412 \u041e\u0421\u041d\u041e\u0412\u041d\u041e\u0419 \u041a\u041e\u0414)  [O / ESC]")
             rep_lines = self._build_research_report().splitlines()
             for idx_r, rl in enumerate(rep_lines[1:18]):
                 p.drawText(142, 132 + idx_r * 22, rl[:96])
             p.drawLine(135, self.height() - 135, self.width() - 135, self.height() - 135)
-            p.drawText(QRectF(130, self.height() - 128, self.width() - 260, 26), Qt.AlignCenter, "\\u041d\\u0430\\u0436\\u043c\\u0438 [C] \\u2014 \\u0421\\u041a\\u041e\\u041f\\u0418\\u0420\\u041e\\u0412\\u0410\\u0422\\u042c \\u0412\\u0421\\u0401 \\u0412 \\u0411\\u0423\\u0424\\u0415\\u0420 \\u0418 \\u0421\\u041e\\u0425\\u0420\\u0410\\u041d\\u0418\\u0422\\u042c \\u0412 D:/PEKAP_SAFE/research_report.txt")
+            p.drawText(QRectF(130, self.height() - 128, self.width() - 260, 26), Qt.AlignCenter, "\u041d\u0430\u0436\u043c\u0438 [C] \u2014 \u0421\u041a\u041e\u041f\u0418\u0420\u041e\u0412\u0410\u0422\u042c \u0412\u0421\u0401 \u0412 \u0411\u0423\u0424\u0415\u0420 \u0418 \u0421\u041e\u0425\u0420\u0410\u041d\u0418\u0422\u042c \u0412 D:/PEKAP_SAFE/research_report.txt")
 
         if getattr(self, "art_open", False):
             p.fillRect(QRectF(140, 90, self.width() - 280, self.height() - 190), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(140, 90, self.width() - 280, self.height() - 190)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, "\\u0418\\u041d\\u0412\\u0415\\u041d\\u0422\\u0410\\u0420\\u042c \\u0410\\u0420\\u0422\\u0415\\u0424\\u0410\\u041a\\u0422\\u041e\\u0412 \\u0418 \\u0412\\u042b\\u041f\\u041b\\u0410\\u0412\\u041b\\u0415\\u041d\\u041d\\u042b\\u0425 \\u0421\\u041b\\u041e\\u0412  [K / ESC]")
+            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, "\u0418\u041d\u0412\u0415\u041d\u0422\u0410\u0420\u042c \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u041e\u0412 \u0418 \u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0425 \u0421\u041b\u041e\u0412  [K / ESC]")
             if not self.voyage_words:
-                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\\u041f\\u043e\\u043a\\u0430 \\u043d\\u0435\\u0442 \\u0432\\u044b\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u043d\\u044b\\u0445 \\u0441\\u043b\\u043e\\u0432. \\u041e\\u0447\\u0438\\u0441\\u0442\\u0438 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c \\u043d\\u0430 \\u0411\\u0430\\u0437\\u0435 [F] \\u0438 \\u0432\\u043f\\u043b\\u0430\\u0432\\u044c \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b \\u0432 \\u0441\\u043b\\u043e\\u0432\\u043e!")
+                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432. \u041e\u0447\u0438\u0441\u0442\u0438 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c \u043d\u0430 \u0411\u0430\u0437\u0435 [F] \u0438 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0432 \u0441\u043b\u043e\u0432\u043e!")
             else:
                 ex_map = {
-                    "\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442": "G -> Chel Kamen [200 100]",
-                    "\\u0423\\u0434\\u0430\\u043b\\u0438\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442": "G -> Chel Kamen",
-                    "\\u0412\\u044b\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0442\\u0435\\u043a\\u0441\\u0442": "G -> Chel \"\\u041f\\u0440\\u0438\\u0432\\u0435\\u0442 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\" [150 80]",
-                    "\\u0422\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c\\u0441\\u044f \\u0432 [X Y]": "G -> Chel [0 0] (\\u0432\\u043e\\u0437\\u0432\\u0440\\u0430\\u0442 \\u043d\\u0430 \\u0411\\u0430\\u0437\\u0443)",
-                    "\\u0412\\u043e\\u0441\\u043f\\u0440\\u043e\\u0438\\u0437\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0437\\u0432\\u0443\\u043a": "G -> Chel (\\u0430\\u043a\\u0443\\u0441\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u0438\\u043c\\u043f\\u0443\\u043b\\u044c\\u0441)",
-                    "\\u0422\\u0430\\u0439\\u043c\\u0435\\u0440 \\u043e\\u0442\\u0441\\u0447\\u0451\\u0442\\u0430": "G -> Chel 30 [300 200]"
+                    "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen [200 100]",
+                    "\u0423\u0434\u0430\u043b\u0438\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen",
+                    "\u0412\u044b\u0432\u0435\u0441\u0442\u0438 \u0442\u0435\u043a\u0441\u0442": "G -> Chel \"\u041f\u0440\u0438\u0432\u0435\u0442 \u043a\u043e\u0441\u043c\u043e\u0441\" [150 80]",
+                    "\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f \u0432 [X Y]": "G -> Chel [0 0] (\u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043d\u0430 \u0411\u0430\u0437\u0443)",
+                    "\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "G -> Chel (\u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441)",
+                    "\u0422\u0430\u0439\u043c\u0435\u0440 \u043e\u0442\u0441\u0447\u0451\u0442\u0430": "G -> Chel 30 [300 200]"
                 }
                 for idx_w, (w_k, fn_v) in enumerate(list(self.voyage_words.items())[:8]):
                     yy = 148 + idx_w * 44
                     p.drawRect(QRectF(165, yy - 16, self.width() - 330, 36))
-                    ex_s = ex_map.get(fn_v, f"G -> {w_k} (\\u0430\\u043a\\u0442\\u0438\\u0432\\u0430\\u0446\\u0438\\u044f \\u0441\\u043f\\u043e\\u0441\\u043e\\u0431\\u043d\\u043e\\u0441\\u0442\\u0438)")
-                    p.drawText(178, yy + 6, f"\\u0421\\u043b\\u043e\\u0432\\u043e \\xab{w_k}\\xbb  =  [{fn_v}]    |    \\u041f\\u0440\\u0438\\u043c\\u0435\\u0440: {ex_s}")
+                    ex_s = ex_map.get(fn_v, f"G -> {w_k} (\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f \u0441\u043f\u043e\u0441\u043e\u0431\u043d\u043e\u0441\u0442\u0438)")
+                    p.drawText(178, yy + 6, f"\u0421\u043b\u043e\u0432\u043e \xab{w_k}\xbb  =  [{fn_v}]    |    \u041f\u0440\u0438\u043c\u0435\u0440: {ex_s}")
 
         if getattr(self, "bp_open", False):
             p.fillRect(QRectF(140, 90, self.width() - 280, self.height() - 190), panel_bg)
             p.setPen(QPen(fg, 2.5)); p.drawRect(QRectF(140, 90, self.width() - 280, self.height() - 190)); p.setPen(QPen(fg, 1))
-            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, f"\\u041d\\u0410\\u0419\\u0414\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0427\\u0415\\u0420\\u0422\\u0415\\u0416\\u0418 \\u0421\\u0418\\u041d\\u0422\\u0415\\u0417\\u0410 ({len(self.blueprints)})  [B / ESC]")
+            p.drawText(QRectF(150, 104, self.width() - 300, 26), Qt.AlignCenter, f"\u041d\u0410\u0419\u0414\u0415\u041d\u041d\u042b\u0415 \u0427\u0415\u0420\u0422\u0415\u0416\u0418 \u0421\u0418\u041d\u0422\u0415\u0417\u0410 ({len(self.blueprints)})  [B / ESC]")
             if not self.blueprints:
-                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\\u0427\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439 \\u043f\\u043e\\u043a\\u0430 \\u043d\\u0435\\u0442. \\u0418\\u0449\\u0438 \\u043f\\u0440\\u044f\\u043c\\u043e\\u0443\\u0433\\u043e\\u043b\\u044c\\u043d\\u044b\\u0435 \\u043a\\u043e\\u043d\\u0442\\u0435\\u0439\\u043d\\u0435\\u0440\\u044b \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0435\\u0439 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435!")
+                p.drawText(QRectF(160, 220, self.width() - 320, 40), Qt.AlignCenter, "\u0427\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u043f\u043e\u043a\u0430 \u043d\u0435\u0442. \u0418\u0449\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0435 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440\u044b \u0447\u0435\u0440\u0442\u0435\u0436\u0435\u0439 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435!")
             else:
                 for idx_bp, bp_it in enumerate(self.blueprints[:5]):
                     yy = 148 + idx_bp * 68
                     p.drawRect(QRectF(165, yy - 14, self.width() - 330, 58))
-                    p.drawText(178, yy + 6, f"{bp_it['name']}   \\u2014   {bp_it['reward']}")
+                    p.drawText(178, yy + 6, f"{bp_it['name']}   \u2014   {bp_it['reward']}")
                     reqs_str = "  ->  ".join(f"[{r}]" for r in bp_it.get("reqs", [bp_it.get("req1",""), bp_it.get("req2","")]))
-                    p.drawText(178, yy + 28, f"\\u041b\\u043e\\u0433\\u0438\\u0447\\u0435\\u0441\\u043a\\u0430\\u044f \\u0446\\u0435\\u043f\\u044c \\u0441\\u043b\\u043e\\u0432:  {reqs_str}")
+                    p.drawText(178, yy + 28, f"\u041b\u043e\u0433\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0446\u0435\u043f\u044c \u0441\u043b\u043e\u0432:  {reqs_str}")
 
         if self.wb_open:
             wx0, wy0, ww, wh = 180, 115, self.width() - 360, 445
@@ -7196,7 +7220,7 @@ class PekapVoyage(QWidget):
             w_tab = getattr(self, "wb_tab", 0)
             scrap_lst = getattr(self, "scrap_storage", [])
             t_w = ww / 4.0
-            for ti_i, t_lbl in enumerate([f"1. \\u041e\\u0427\\u0418\\u0421\\u0422\\u041a\\u0410 ({len(scrap_lst)})", f"2. \\u041f\\u041b\\u0410\\u0412\\u041a\\u0410 ({len(self.base_storage)})", f"3. \\u0427\\u0415\\u0420\\u0422\\u0415\\u0416\\u0418 ({len(self.blueprints)})", f"4. \\u0410\\u0420\\u0422\\u0415\\u0424\\u0410\\u041a\\u0422\\u042b ({len(self.voyage_words)})"]):
+            for ti_i, t_lbl in enumerate([f"1. \u041e\u0427\u0418\u0421\u0422\u041a\u0410 ({len(scrap_lst)})", f"2. \u041f\u041b\u0410\u0412\u041a\u0410 ({len(self.base_storage)})", f"3. \u0427\u0415\u0420\u0422\u0415\u0416\u0418 ({len(self.blueprints)})", f"4. \u0410\u0420\u0422\u0415\u0424\u0410\u041a\u0422\u042b ({len(self.voyage_words)})"]):
                 tr = QRectF(wx0 + ti_i * t_w, wy0, t_w, 38)
                 if w_tab == ti_i:
                     p.fillRect(tr, fg); p.setPen(QPen(bg, 1.5)); p.drawText(tr, Qt.AlignCenter, t_lbl)
@@ -7204,53 +7228,53 @@ class PekapVoyage(QWidget):
                     p.setPen(QPen(fg, 1.5)); p.drawRect(tr); p.drawText(tr, Qt.AlignCenter, t_lbl)
             p.setPen(QPen(fg, 1))
             if w_tab == 0:
-                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\\u0412\\u042b\\u0411\\u0415\\u0420\\u0418 \\u041e\\u0411\\u041b\\u041e\\u041c\\u041e\\u041a \\u041c\\u0415\\u0422\\u0410\\u041b\\u041b\\u041e\\u041b\\u041e\\u041c\\u0410 [W/S] \\u0418 \\u041e\\u0427\\u0418\\u0421\\u0422\\u0418 \\u0415\\u0413\\u041e \\u041d\\u0410 \\u0421\\u0422\\u0410\\u041d\\u041a\\u0415 [ENTER]")
+                p.drawText(QRectF(wx0 + 20, wy0 + 52, ww - 40, 24), Qt.AlignCenter, "\u0412\u042b\u0411\u0415\u0420\u0418 \u041e\u0411\u041b\u041e\u041c\u041e\u041a \u041c\u0415\u0422\u0410\u041b\u041b\u041e\u041b\u041e\u041c\u0410 [W/S] \u0418 \u041e\u0427\u0418\u0421\u0422\u0418 \u0415\u0413\u041e \u041d\u0410 \u0421\u0422\u0410\u041d\u041a\u0415 [ENTER]")
                 p.drawRect(QRectF(wx0 + 90, wy0 + 88, ww - 180, 185))
                 if not scrap_lst:
-                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\\u041c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c\\u0430 \\u043d\\u0435\\u0442 \\u2014 \\u0441\\u043e\\u0431\\u0435\\u0440\\u0438 \\u043e\\u0431\\u043b\\u043e\\u043c\\u043a\\u0438 \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435 \\u0448\\u043b\\u044e\\u0437\\u043e\\u043c [E]!")
+                    p.drawText(QRectF(wx0 + 90, wy0 + 155, ww - 180, 30), Qt.AlignCenter, "\u041c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c\u0430 \u043d\u0435\u0442 \u2014 \u0441\u043e\u0431\u0435\u0440\u0438 \u043e\u0431\u043b\u043e\u043c\u043a\u0438 \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 \u0448\u043b\u044e\u0437\u043e\u043c [E]!")
                 else:
                     for i_s, sc_it in enumerate(scrap_lst[:5]):
                         yy = wy0 + 116 + i_s * 28
                         if i_s == self.wb_sel_idx:
                             p.fillRect(QRectF(wx0 + 104, yy - 17, ww - 208, 24), fg)
-                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \\u041a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c #{i_s + 1} (\\u041d\\u0435\\u0438\\u0437\\u0443\\u0447\\u0435\\u043d\\u043e)"); p.setPen(QPen(fg, 1))
-                        else: p.drawText(wx0 + 116, yy, f"  \\u041a\\u043e\\u0441\\u043c\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c #{i_s + 1} (\\u041d\\u0435\\u0438\\u0437\\u0443\\u0447\\u0435\\u043d\\u043e)")
+                            p.setPen(QPen(bg, 1)); p.drawText(wx0 + 116, yy, f"> \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c #{i_s + 1} (\u041d\u0435\u0438\u0437\u0443\u0447\u0435\u043d\u043e)"); p.setPen(QPen(fg, 1))
+                        else: p.drawText(wx0 + 116, yy, f"  \u041a\u043e\u0441\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c #{i_s + 1} (\u041d\u0435\u0438\u0437\u0443\u0447\u0435\u043d\u043e)")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \\u041e\\u0427\\u0418\\u0421\\u0422\\u0418\\u0422\\u042c \\u041e\\u0422 \\u041c\\u0415\\u0422\\u0410\\u041b\\u041b\\u0410 (50% \\u041d\\u0410\\u0425\\u041e\\u0414\\u041a\\u0410)     |     [TAB] \\u0412 \\u0421\\u041b\\u0418\\u042f\\u041d\\u0418\\u0415     |     [F] \\u0417\\u0410\\u041a\\u0420\\u042b\\u0422\\u042c")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u041e\u0427\u0418\u0421\u0422\u0418\u0422\u042c \u041e\u0422 \u041c\u0415\u0422\u0410\u041b\u041b\u0410 (50% \u041d\u0410\u0425\u041e\u0414\u041a\u0410)     |     [TAB] \u0412 \u0421\u041b\u0418\u042f\u041d\u0418\u0415     |     [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             elif w_tab == 3:
-                p.drawText(QRectF(wx0 + 20, wy0 + 46, ww - 40, 22), Qt.AlignCenter, "\\u0412\\u042b\\u041f\\u041b\\u0410\\u0412\\u041b\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0421\\u041b\\u041e\\u0412\\u0410, \\u0418\\u0425 \\u0421\\u0418\\u041b\\u042b \\u0418 \\u041f\\u0420\\u0418\\u041c\\u0415\\u0420\\u042b \\u0418\\u0421\\u041f\\u041e\\u041b\\u042c\\u0417\\u041e\\u0412\\u0410\\u041d\\u0418\\u042f \\u0412 PEKAP")
+                p.drawText(QRectF(wx0 + 20, wy0 + 46, ww - 40, 22), Qt.AlignCenter, "\u0412\u042b\u041f\u041b\u0410\u0412\u041b\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410, \u0418\u0425 \u0421\u0418\u041b\u042b \u0418 \u041f\u0420\u0418\u041c\u0415\u0420\u042b \u0418\u0421\u041f\u041e\u041b\u042c\u0417\u041e\u0412\u0410\u041d\u0418\u042f \u0412 PEKAP")
                 if not self.voyage_words:
-                    p.drawText(QRectF(wx0 + 40, wy0 + 145, ww - 80, 34), Qt.AlignCenter, "\\u041f\\u043e\\u043a\\u0430 \\u043d\\u0435\\u0442 \\u0432\\u044b\\u043f\\u043b\\u0430\\u0432\\u043b\\u0435\\u043d\\u043d\\u044b\\u0445 \\u0441\\u043b\\u043e\\u0432. \\u0412\\u043f\\u043b\\u0430\\u0432\\u044c \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b \\u0432 \\u0441\\u043b\\u043e\\u0432\\u043e \\u0432\\u043e \\u0432\\u043a\\u043b\\u0430\\u0434\\u043a\\u0435 \\xab2. \\u041f\\u041b\\u0410\\u0412\\u041a\\u0410\\xbb!")
+                    p.drawText(QRectF(wx0 + 40, wy0 + 145, ww - 80, 34), Qt.AlignCenter, "\u041f\u043e\u043a\u0430 \u043d\u0435\u0442 \u0432\u044b\u043f\u043b\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0445 \u0441\u043b\u043e\u0432. \u0412\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0432 \u0441\u043b\u043e\u0432\u043e \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \xab2. \u041f\u041b\u0410\u0412\u041a\u0410\xbb!")
                 else:
                     ex_map = {
-                        "\\u0421\\u043e\\u0437\\u0434\\u0430\\u0442\\u044c \\u043e\\u0431\\u044a\\u0435\\u043a\\u0442": "G -> Chel Kamen [200 100]",
-                        "\\u0424\\u043e\\u043d\\u0430\\u0440\\u0438\\u043a": "L -> \\u0432\\u043a\\u043b\\u044e\\u0447\\u0438\\u0442\\u044c \\u043f\\u0440\\u043e\\u0436\\u0435\\u043a\\u0442\\u043e\\u0440 Pkoaf",
-                        "\\u041f\\u0443\\u0448\\u043a\\u0430": "\\u041f\\u0440\\u043e\\u0431\\u0435\\u043b -> \\u0437\\u0430\\u043b\\u043f \\u0431\\u043e\\u0440\\u0442\\u043e\\u0432\\u044b\\u0445 \\u043e\\u0440\\u0443\\u0434\\u0438\\u0439",
-                        "\\u0422\\u0435\\u043b\\u0435\\u043f\\u043e\\u0440\\u0442\\u0438\\u0440\\u043e\\u0432\\u0430\\u0442\\u044c\\u0441\\u044f": "G -> Chel [0 0] (\\u043f\\u0440\\u044b\\u0436\\u043e\\u043a \\u043d\\u0430 \\u0411\\u0430\\u0437\\u0443)",
-                        "\\u0412\\u043e\\u0441\\u043f\\u0440\\u043e\\u0438\\u0437\\u0432\\u0435\\u0441\\u0442\\u0438 \\u0437\\u0432\\u0443\\u043a": "G -> Chel (\\u0430\\u043a\\u0443\\u0441\\u0442\\u0438\\u0447\\u0435\\u0441\\u043a\\u0438\\u0439 \\u0438\\u043c\\u043f\\u0443\\u043b\\u044c\\u0441)"
+                        "\u0421\u043e\u0437\u0434\u0430\u0442\u044c \u043e\u0431\u044a\u0435\u043a\u0442": "G -> Chel Kamen [200 100]",
+                        "\u0424\u043e\u043d\u0430\u0440\u0438\u043a": "L -> \u0432\u043a\u043b\u044e\u0447\u0438\u0442\u044c \u043f\u0440\u043e\u0436\u0435\u043a\u0442\u043e\u0440 Pkoaf",
+                        "\u041f\u0443\u0448\u043a\u0430": "\u041f\u0440\u043e\u0431\u0435\u043b -> \u0437\u0430\u043b\u043f \u0431\u043e\u0440\u0442\u043e\u0432\u044b\u0445 \u043e\u0440\u0443\u0434\u0438\u0439",
+                        "\u0422\u0435\u043b\u0435\u043f\u043e\u0440\u0442\u0438\u0440\u043e\u0432\u0430\u0442\u044c\u0441\u044f": "G -> Chel [0 0] (\u043f\u0440\u044b\u0436\u043e\u043a \u043d\u0430 \u0411\u0430\u0437\u0443)",
+                        "\u0412\u043e\u0441\u043f\u0440\u043e\u0438\u0437\u0432\u0435\u0441\u0442\u0438 \u0437\u0432\u0443\u043a": "G -> Chel (\u0430\u043a\u0443\u0441\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0439 \u0438\u043c\u043f\u0443\u043b\u044c\u0441)"
                     }
                     for idx_w, (w_k, fn_v) in enumerate(list(self.voyage_words.items())[:6]):
                         yy = wy0 + 78 + idx_w * 33
                         p.drawRect(QRectF(wx0 + 26, yy, ww - 52, 27))
-                        ex_s = ex_map.get(fn_v, f"G -> {w_k} (\\u0430\\u043a\\u0442\\u0438\\u0432\\u0430\\u0446\\u0438\\u044f \\u0441\\u0438\\u043b\\u044b)")
-                        p.drawText(wx0 + 36, yy + 18, f"\\xab{w_k}\\xbb  =  [{fn_v}]    |    \\u041f\\u0440\\u0438\\u043c\\u0435\\u0440: {ex_s}")
+                        ex_s = ex_map.get(fn_v, f"G -> {w_k} (\u0430\u043a\u0442\u0438\u0432\u0430\u0446\u0438\u044f \u0441\u0438\u043b\u044b)")
+                        p.drawText(wx0 + 36, yy + 18, f"\xab{w_k}\xbb  =  [{fn_v}]    |    \u041f\u0440\u0438\u043c\u0435\u0440: {ex_s}")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[TAB] \\u0421\\u041b\\u0415\\u0414\\u0423\\u042e\\u0429\\u0410\\u042f \\u0412\\u041a\\u041b\\u0410\\u0414\\u041a\\u0410     |     [F] \\u0417\\u0410\\u041a\\u0420\\u042b\\u0422\\u042c \\u0412\\u0415\\u0420\\u0421\\u0422\\u0410\\u041a")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[TAB] \u0421\u041b\u0415\u0414\u0423\u042e\u0429\u0410\u042f \u0412\u041a\u041b\u0410\u0414\u041a\u0410     |     [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c \u0412\u0415\u0420\u0421\u0422\u0410\u041a")
             elif w_tab == 2:
-                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\\u041d\\u0410\\u0416\\u0418\\u041c\\u0410\\u0419 \\u041d\\u0410 \\u0421\\u0412\\u041e\\u0418 \\u0417\\u0410\\u0420\\u042f\\u0416\\u0415\\u041d\\u041d\\u042b\\u0415 \\u0421\\u041b\\u041e\\u0412\\u0410 [A/D + \\u041f\\u0420\\u041e\\u0411\\u0415\\u041b] \\u0418 \\u0421\\u041e\\u0411\\u0415\\u0420\\u0418 \\u0421\\u0422\\u0420\\u041e\\u041a\\u0423 \\u041a\\u041e\\u0414\\u0410 \\u0421\\u041d\\u0418\\u0417\\u0423")
+                p.drawText(QRectF(wx0 + 20, wy0 + 44, ww - 40, 20), Qt.AlignCenter, "\u041d\u0410\u0416\u0418\u041c\u0410\u0419 \u041d\u0410 \u0421\u0412\u041e\u0418 \u0417\u0410\u0420\u042f\u0416\u0415\u041d\u041d\u042b\u0415 \u0421\u041b\u041e\u0412\u0410 [A/D + \u041f\u0420\u041e\u0411\u0415\u041b] \u0418 \u0421\u041e\u0411\u0415\u0420\u0418 \u0421\u0422\u0420\u041e\u041a\u0423 \u041a\u041e\u0414\u0410 \u0421\u041d\u0418\u0417\u0423")
                 if not self.blueprints:
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\\u0427\\u0415\\u0420\\u0422\\u0401\\u0416 \\u041d\\u0415 \\u041d\\u0410\\u0419\\u0414\\u0415\\u041d \\u2014 \\u041f\\u043e\\u0434\\u0431\\u0435\\u0440\\u0438 \\u043f\\u0440\\u044f\\u043c\\u043e\\u0443\\u0433\\u043e\\u043b\\u044c\\u043d\\u044b\\u0439 \\u043a\\u043e\\u043d\\u0442\\u0435\\u0439\\u043d\\u0435\\u0440 \\u0441 \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u043e\\u043c \\u0432 \\u043a\\u043e\\u0441\\u043c\\u043e\\u0441\\u0435 [E]!")
+                    p.drawText(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48), Qt.AlignCenter, "\u0427\u0415\u0420\u0422\u0401\u0416 \u041d\u0415 \u041d\u0410\u0419\u0414\u0415\u041d \u2014 \u041f\u043e\u0434\u0431\u0435\u0440\u0438 \u043f\u0440\u044f\u043c\u043e\u0443\u0433\u043e\u043b\u044c\u043d\u044b\u0439 \u043a\u043e\u043d\u0442\u0435\u0439\u043d\u0435\u0440 \u0441 \u0447\u0435\u0440\u0442\u0435\u0436\u043e\u043c \u0432 \u043a\u043e\u0441\u043c\u043e\u0441\u0435 [E]!")
                 else:
                     bp = self.blueprints[getattr(self, "bp_idx", 0) % len(self.blueprints)]
                     reqs = bp.get("reqs", [])
                     p.drawRect(QRectF(wx0 + 24, wy0 + 68, ww - 48, 48))
-                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \\u2014   {bp['reward']}")
-                    p.drawText(wx0 + 36, wy0 + 108, "\\u0420\\u0435\\u0446\\u0435\\u043f\\u0442 \\u0447\\u0435\\u0440\\u0442\\u0435\\u0436\\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
+                    p.drawText(wx0 + 36, wy0 + 88, f"{bp['name']}   \u2014   {bp['reward']}")
+                    p.drawText(wx0 + 36, wy0 + 108, "\u0420\u0435\u0446\u0435\u043f\u0442 \u0447\u0435\u0440\u0442\u0435\u0436\u0430:   " + "   +   ".join(f"[{r}]" for r in reqs))
                 charged = list(self.voyage_words.items())
-                p.drawText(wx0 + 28, wy0 + 136, f"\\u0422\\u0432\\u043e\\u0438 \\u0437\\u0430\\u0440\\u044f\\u0436\\u0435\\u043d\\u043d\\u044b\\u0435 \\u0441\\u043b\\u043e\\u0432\\u0430 ({len(charged)}):")
+                p.drawText(wx0 + 28, wy0 + 136, f"\u0422\u0432\u043e\u0438 \u0437\u0430\u0440\u044f\u0436\u0435\u043d\u043d\u044b\u0435 \u0441\u043b\u043e\u0432\u0430 ({len(charged)}):")
                 if not charged:
-                    p.drawText(wx0 + 28, wy0 + 162, "\\u0421\\u043d\\u0430\\u0447\\u0430\\u043b\\u0430 \\u0432\\u043f\\u043b\\u0430\\u0432\\u044c \\u043a\\u0440\\u0438\\u0441\\u0442\\u0430\\u043b\\u043b\\u044b \\u0432 \\u0441\\u0432\\u043e\\u0438 \\u0441\\u043b\\u043e\\u0432\\u0430 \\u0432\\u043e \\u0432\\u043a\\u043b\\u0430\\u0434\\u043a\\u0435 \\xab2. \\u041f\\u041b\\u0410\\u0412\\u041a\\u0410\\xbb!")
+                    p.drawText(wx0 + 28, wy0 + 162, "\u0421\u043d\u0430\u0447\u0430\u043b\u0430 \u0432\u043f\u043b\u0430\u0432\u044c \u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b\u044b \u0432 \u0441\u0432\u043e\u0438 \u0441\u043b\u043e\u0432\u0430 \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 \xab2. \u041f\u041b\u0410\u0412\u041a\u0410\xbb!")
                 else:
                     pk = getattr(self, "bp_w_pick", 0) % len(charged)
                     for idx_c, (wk_c, fn_c) in enumerate(charged[:6]):
@@ -7264,22 +7288,22 @@ class PekapVoyage(QWidget):
                             p.drawText(QRectF(cx_b + 4, cy_b, 208, 32), Qt.AlignCenter, f"{wk_c} [{fn_c[:13]}]")
                 code_str = " ".join(getattr(self, "bp_code_line", []))
                 p.drawRect(QRectF(wx0 + 24, wy0 + 228, ww - 48, 48))
-                p.drawText(wx0 + 36, wy0 + 246, "\\u0416\\u0418\\u0412\\u0410\\u042f \\u0421\\u0422\\u0420\\u041e\\u041a\\u0410 \\u041a\\u041e\\u0414\\u0410 PEKAP:")
+                p.drawText(wx0 + 36, wy0 + 246, "\u0416\u0418\u0412\u0410\u042f \u0421\u0422\u0420\u041e\u041a\u0410 \u041a\u041e\u0414\u0410 PEKAP:")
                 p.drawText(wx0 + 36, wy0 + 266, f"> {code_str}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\\u041f\\u0420\\u041e\\u0411\\u0415\\u041b] \\u0414\\u041e\\u0411\\u0410\\u0412\\u0418\\u0422\\u042c \\u0421\\u041b\\u041e\\u0412\\u041e   |   [BACKSPACE] \\u0421\\u0422\\u0415\\u0420\\u0415\\u0422\\u042c   |   [ENTER] \\u0417\\u0410\\u041f\\u0423\\u0421\\u0422\\u0418\\u0422\\u042c \\u041a\\u041e\\u0414")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[\u041f\u0420\u041e\u0411\u0415\u041b] \u0414\u041e\u0411\u0410\u0412\u0418\u0422\u042c \u0421\u041b\u041e\u0412\u041e   |   [BACKSPACE] \u0421\u0422\u0415\u0420\u0415\u0422\u042c   |   [ENTER] \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041a\u041e\u0414")
             else:
                 p.drawRect(QRectF(wx0 + 28, wy0 + 58, 250, 150))
-                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\\u0422\\u0412\\u041e\\u0401 \\u0421\\u041b\\u041e\\u0412\\u041e [A / D]")
+                p.drawText(QRectF(wx0 + 28, wy0 + 66, 250, 22), Qt.AlignCenter, "\u0422\u0412\u041e\u0401 \u0421\u041b\u041e\u0412\u041e [A / D]")
                 p.drawText(QRectF(wx0 + 28, wy0 + 96, 250, 32), Qt.AlignCenter, f"<  {self.wb_my_word or '---'}  >")
-                cur_fn = self.voyage_words.get(self.wb_my_word, "\\u0447\\u0438\\u0441\\u0442\\u043e\\u0435 (\\u043f\\u0443\\u0441\\u0442\\u043e)")
+                cur_fn = self.voyage_words.get(self.wb_my_word, "\u0447\u0438\u0441\u0442\u043e\u0435 (\u043f\u0443\u0441\u0442\u043e)")
                 p.drawText(QRectF(wx0 + 34, wy0 + 132, 238, 34), Qt.AlignCenter | Qt.TextWordWrap, cur_fn)
-                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \\u2014 \\u0421\\u041e\\u0417\\u0414\\u0410\\u0422\\u042c \\u041d\\u041e\\u0412\\u041e\\u0415 \\u0421\\u041b\\u041e\\u0412\\u041e")
+                p.drawText(QRectF(wx0 + 28, wy0 + 174, 250, 22), Qt.AlignCenter, "[N] \u2014 \u0421\u041e\u0417\u0414\u0410\u0422\u042c \u041d\u041e\u0412\u041e\u0415 \u0421\u041b\u041e\u0412\u041e")
                 p.drawText(QRectF(wx0 + 285, wy0 + 115, 70, 30), Qt.AlignCenter, "<<<")
                 p.drawRect(QRectF(wx0 + 362, wy0 + 58, 290, 195))
-                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\\u041e\\u0427\\u0418\\u0429\\u0415\\u041d\\u041d\\u042b\\u0415 \\u041a\\u0420\\u0418\\u0421\\u0422\\u0410\\u041b\\u041b\\u042b ({len(self.base_storage)}) [W/S]")
+                p.drawText(QRectF(wx0 + 362, wy0 + 66, 290, 22), Qt.AlignCenter, f"\u041e\u0427\u0418\u0429\u0415\u041d\u041d\u042b\u0415 \u041a\u0420\u0418\u0421\u0422\u0410\u041b\u041b\u042b ({len(self.base_storage)}) [W/S]")
                 if not self.base_storage:
-                    p.drawText(QRectF(wx0 + 362, wy0 + 135, 290, 30), Qt.AlignCenter, "\\u041e\\u0447\\u0438\\u0441\\u0442\\u0438 \\u043c\\u0435\\u0442\\u0430\\u043b\\u043b\\u043e\\u043b\\u043e\\u043c \\u0432\\u043e \\u0432\\u043a\\u043b\\u0430\\u0434\\u043a\\u0435 1!")
+                    p.drawText(QRectF(wx0 + 362, wy0 + 135, 290, 30), Qt.AlignCenter, "\u041e\u0447\u0438\u0441\u0442\u0438 \u043c\u0435\u0442\u0430\u043b\u043b\u043e\u043b\u043e\u043c \u0432\u043e \u0432\u043a\u043b\u0430\u0434\u043a\u0435 1!")
                 else:
                     for i_b, item in enumerate(self.base_storage[:5]):
                         yy = wy0 + 105 + i_b * 26
@@ -7289,9 +7313,9 @@ class PekapVoyage(QWidget):
                         else: p.drawText(wx0 + 380, yy, f"  {item['func']}")
                 if getattr(self, "wb_new_mode", False):
                     p.fillRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44), bg); p.drawRect(QRectF(wx0 + 110, wy0 + 215, ww - 220, 44))
-                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\\u0412\\u041f\\u0418\\u0428\\u0418 \\u041d\\u041e\\u0412\\u041e\\u0415 \\u0421\\u041b\\u041e\\u0412\\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
+                    p.drawText(QRectF(wx0 + 120, wy0 + 215, ww - 240, 44), Qt.AlignCenter, f"\u0412\u041f\u0418\u0428\u0418 \u041d\u041e\u0412\u041e\u0415 \u0421\u041b\u041e\u0412\u041e [ENTER]: {getattr(self, 'wb_new_buf', '')}_")
                 p.drawLine(wx0 + 20, wy0 + 290, wx0 + ww - 20, wy0 + 290)
-                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \\u0412\\u041f\\u041b\\u0410\\u0412\\u0418\\u0422\\u042c   |   [X] \\u0420\\u0410\\u0421\\u041f\\u041b\\u0410\\u0412\\u0418\\u0422\\u042c   |   [M] 10 \\u041f\\u041e\\u0412\\u0422\\u041e\\u0420\\u041e\\u041a -> +1 SP   |   [F] \\u0417\\u0410\\u041a\\u0420\\u042b\\u0422\\u042c")
+                p.drawText(QRectF(wx0, wy0 + 302, ww, 24), Qt.AlignCenter, "[ENTER] \u0412\u041f\u041b\u0410\u0412\u0418\u0422\u042c   |   [X] \u0420\u0410\u0421\u041f\u041b\u0410\u0412\u0418\u0422\u042c   |   [M] 10 \u041f\u041e\u0412\u0422\u041e\u0420\u041e\u041a -> +1 SP   |   [F] \u0417\u0410\u041a\u0420\u042b\u0422\u042c")
             wfl = getattr(self, "wb_flash", 0)
             if wfl > 0:
                 p.fillRect(QRectF(wx0 + 4, wy0 + 4, ww - 8, wh - 8), QColor(fg.red(), fg.green(), fg.blue(), min(210, wfl * 4)))
@@ -7314,7 +7338,7 @@ class PekapWorld3D(QOpenGLWidget):
         self.setFormat(_fmt_3d)
         import math
         self.math = math
-        self.setWindowTitle("PEKAP 3D \u2014 Unreal Mannequin & ZOGL")
+        self.setWindowTitle("PEKAP 3D — Unreal Mannequin & ZOGL")
         self.resize(1000, 700)
         self.setFocusPolicy(Qt.StrongFocus)
         self.setMouseTracking(True)
@@ -7391,13 +7415,13 @@ class PekapWorld3D(QOpenGLWidget):
                 return str(int(round(random.uniform(min(a, b), max(a, b)))))
             return tl
         def _rep(m):
-            inner = re.sub(r"\\s*->\\s*", "->", re.sub(r"\\s*\\^\\s*", "^", m.group(1).strip()))
+            inner = re.sub(r"\s*->\s*", "->", re.sub(r"\s*\^\s*", "^", m.group(1).strip()))
             toks = [x for x in re.split(r" +", inner) if x]
             return " ".join(_pick(t) for t in toks)
-        res = re.sub(r"Lovilof *\\[ *(#[0-9A-Fa-f]{3,8}(?: *\\^ *#[0-9A-Fa-f]{3,8})+) *\\]", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), txt, flags=re.I)
-        res = re.sub(r"Lovilof *\\[ *([^\\]]+?) *\\]", _rep, res, flags=re.I)
-        res = re.sub(r"Lovilof +(-?[0-9.]+(?: *\\^ *-?[0-9.]+)+|-?[0-9.]+ *-> *-?[0-9.]+)", lambda m: _pick(m.group(1)), res, flags=re.I)
-        res = re.sub(r"Lovilof +(#[0-9A-Fa-f]{3,8}(?: *\\^ *#[0-9A-Fa-f]{3,8})+)", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), res, flags=re.I)
+        res = re.sub(r"Lovilof *\[ *(#[0-9A-Fa-f]{3,8}(?: *\^ *#[0-9A-Fa-f]{3,8})+) *\]", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), txt, flags=re.I)
+        res = re.sub(r"Lovilof *\[ *([^\]]+?) *\]", _rep, res, flags=re.I)
+        res = re.sub(r"Lovilof +(-?[0-9.]+(?: *\^ *-?[0-9.]+)+|-?[0-9.]+ *-> *-?[0-9.]+)", lambda m: _pick(m.group(1)), res, flags=re.I)
+        res = re.sub(r"Lovilof +(#[0-9A-Fa-f]{3,8}(?: *\^ *#[0-9A-Fa-f]{3,8})+)", lambda m: random.choice([x.strip() for x in m.group(1).split("^") if x.strip()]), res, flags=re.I)
         return res
 
     def _extract_block_macros_3d(self, code):
@@ -7417,7 +7441,11 @@ class PekapWorld3D(QOpenGLWidget):
                 else:
                     buf.append(st)
                 continue
-            m_open = re.match(r"^(_[^_\\s][^_]*_)(?:\\s*=\\s*(.*))?$", st)
+            m_open = re.match(r"^(_[^_\s][^_]*_|[A-Za-zА-Яа-я][A-Za-zА-Яа-я0-9_]*)(?:\s*=\s*(.*))?$", st)
+            if m_open and m_open.group(2) is not None and not m_open.group(1).startswith("_"):
+                rhs_chk3 = m_open.group(2).strip()
+                if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Vamz|Seksha|pska|Kropid|Hamal|Reped|fbx|nemig)\b", rhs_chk3, re.I):
+                    m_open = None
             if m_open:
                 m_key = m_open.group(1).strip().lower()
                 tail_o = (m_open.group(2) or "").strip()
@@ -7430,8 +7458,7 @@ class PekapWorld3D(QOpenGLWidget):
             out_lines.append(raw_l)
         if in_mac is not None and buf:
             self.macros[in_mac] = self._join_macro_lines(buf)
-        return "\
-".join(out_lines)
+        return "\n".join(out_lines)
 
     def _parse_3d_code(self, code):
         self.objs.clear()
@@ -7462,7 +7489,7 @@ class PekapWorld3D(QOpenGLWidget):
         cur_rm = None
         cur_rm_lns = []
         for raw_ln in code.splitlines():
-            m_rm3 = re.match(r"^\\s*Psianuna\\s*\\(\\s*([^)]+?)\\s*\\)(.*)$", raw_ln.strip(), re.I)
+            m_rm3 = re.match(r"^\s*Psianuna\s*\(\s*([^)]+?)\s*\)(.*)$", raw_ln.strip(), re.I)
             if m_rm3:
                 if cur_rm is not None:
                     self.rooms_3d[cur_rm.lower()] = (cur_rm, cur_rm_lns)
@@ -7495,7 +7522,7 @@ class PekapWorld3D(QOpenGLWidget):
             return
         self.current_room_3d = orig_nm
         if not combined:
-            # \u041e\u0431\u044b\u0447\u043d\u044b\u0439 \u043f\u0435\u0440\u0435\u0445\u043e\u0434 \u043d\u0430 \u043d\u043e\u0432\u044b\u0439 \u0443\u0440\u043e\u0432\u0435\u043d\u044c: \u0441\u0442\u0430\u0440\u0430\u044f \u043a\u043e\u043c\u043d\u0430\u0442\u0430 \u043e\u0447\u0438\u0449\u0430\u0435\u0442\u0441\u044f, \u043d\u043e \u043f\u0435\u0440\u0435\u043d\u043e\u0441\u0438\u043c \u0448\u0430\u0440\u044b \u0434\u0432\u0435\u0440\u0438 (\u0435\u0441\u043b\u0438 \u0437\u0430\u0434\u0430\u043d\u044b) \u0434\u043b\u044f \u043a\u0440\u0430\u0441\u0438\u0432\u043e\u0433\u043e \u0440\u0430\u0437\u043b\u0451\u0442\u0430!
+            # Обычный переход на новый уровень: старая комната очищается, но переносим шары двери (если заданы) для красивого разлёта!
             door_balls = [o for o in self.objs if o.get("_portal_door_ball") or o.get("_morph_target_obj") is not None]
             keep_chel = self.chel
             self.objs.clear()
@@ -7516,20 +7543,20 @@ class PekapWorld3D(QOpenGLWidget):
         ln = raw_ln.strip()
         if not ln or ln.startswith("//"):
             return
-        m_mac_def3 = re.match(r"^(_[^_]+_)\\s*=\\s*(.+)$", ln)
+        m_mac_def3 = re.match(r"^(_[^_]+_)\s*=\s*(.+)$", ln)
         if m_mac_def3:
             if not hasattr(self, "macros"):
                 self.macros = {}
             self.macros[m_mac_def3.group(1).strip().lower()] = m_mac_def3.group(2).strip()
             return
-        m_mac_call3 = re.match(r"^(?:(?:Ped|Dip)\\s+)?(_[^_]+_)(?:/(\\d+))?(?:\\s+(\\[[^\\]]+\\]))?\\s*$", ln, re.I)
+        m_mac_call3 = re.match(r"^(?:(?:Ped|Dip)\s+)?(_[^_]+_)(?:/(\d+))?(?:\s+(\[[^\]]+\]))?\s*$", ln, re.I)
         if m_mac_call3 and m_mac_call3.group(1).lower() in getattr(self, "macros", {}):
             m_nm3 = m_mac_call3.group(1).lower()
             explicit_idx = int(m_mac_call3.group(2)) if m_mac_call3.group(2) else None
             body_m = self.macros[m_nm3]
             if m_mac_call3.group(3):
                 mx_c, my_c, mz_c = self._parse_3d_xyz(m_mac_call3.group(3), 0.0, 20.0, 0.0)
-                body_m = re.sub(r"\\[\\s*ip\\s+an\\s+k\\s*\\]", f"[ip {int(mx_c)} an {int(mz_c)} K {int(my_c)}]", body_m, flags=re.I)
+                body_m = re.sub(r"\[\s*ip\s+an\s+k\s*\]", f"[ip {int(mx_c)} an {int(mz_c)} K {int(my_c)}]", body_m, flags=re.I)
             self._macro_inst_seq = getattr(self, "_macro_inst_seq", 0) + 1
             inst_id = explicit_idx if explicit_idx is not None else self._macro_inst_seq
             before_cnt = len(self.objs)
@@ -7537,17 +7564,17 @@ class PekapWorld3D(QOpenGLWidget):
             try:
                 t_acc = 0.0
                 now_m = time.monotonic()
-                parts_m = re.split(r"(\\b(?:dipaut|seksha)\\s*\\(\\s*[0-9.]+\\s*\\)|,\\s*(?=(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|_[^_]+_)\\b))", body_m, flags=re.I)
+                parts_m = re.split(r"(\b(?:dipaut|seksha)\s*\(\s*[0-9.]+\s*\)|,\s*(?=(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|_[^_]+_)\b))", body_m, flags=re.I)
                 for pm in parts_m:
                     ps = (pm or "").strip().lstrip(",").strip()
                     if not ps:
                         continue
-                    mp_m = re.match(r"^(dipaut|seksha)\\s*\\(\\s*([0-9.]+)\\s*\\)$", ps, re.I)
+                    mp_m = re.match(r"^(dipaut|seksha)\s*\(\s*([0-9.]+)\s*\)$", ps, re.I)
                     if mp_m:
                         vp = float(mp_m.group(2))
                         t_acc = vp if mp_m.group(1).lower() == "seksha" else (t_acc + vp)
                     elif t_acc <= 0.001:
-                        if re.match(r"^(?:(?:Ped|Dip)\\s+)?_[^_]+_(?:/\\d+)?(?:\\s+\\[[^\\]]+\\])?\\s*$", ps, re.I):
+                        if re.match(r"^(?:(?:Ped|Dip)\s+)?_[^_]+_(?:/\d+)?(?:\s+\[[^\]]+\])?\s*$", ps, re.I):
                             self.schedule_3d_line(ps)
                         else:
                             self._exec_3d_line(ps)
@@ -7562,14 +7589,14 @@ class PekapWorld3D(QOpenGLWidget):
                     _no["x"] += mx_c
                     _no["z"] += mz_c
             return
-        m_mctx = re.match(r"^__MACCTX_(_[^_]+_)_(\\d+)__\\s+(.+)$", ln)
+        m_mctx = re.match(r"^__MACCTX_(_[^_]+_)_(\d+)__\s+(.+)$", ln)
         if m_mctx:
             mc_nm, mc_id = m_mctx.group(1), int(m_mctx.group(2))
             self._cur_macro_ctx = (mc_nm, mc_id)
             b_cnt_t = len(self.objs)
             try:
                 _sub_s = m_mctx.group(3).strip()
-                if re.match(r"^(?:(?:Ped|Dip)\\s+)?_[^_]+_(?:/\\d+)?(?:\\s+\\[[^\\]]+\\])?\\s*$", _sub_s, re.I):
+                if re.match(r"^(?:(?:Ped|Dip)\s+)?_[^_]+_(?:/\d+)?(?:\s+\[[^\]]+\])?\s*$", _sub_s, re.I):
                     self.schedule_3d_line(_sub_s)
                 else:
                     self._exec_3d_line(_sub_s)
@@ -7583,13 +7610,13 @@ class PekapWorld3D(QOpenGLWidget):
         if ln.startswith("__REPED3D__ "):
             is_rep_spawn = True
             ln = ln[12:].strip()
-        m_rep = re.search(r"(?:^|\\s)Reped(?:\\s+(\\d+))?(?:\\s*\\(\\s*([0-9.]+)\\s*\\))?\\s*$", ln, re.I)
+        m_rep = re.search(r"(?:^|\s)Reped(?:\s+(\d+))?(?:\s*\(\s*([0-9.]+)\s*\))?\s*$", ln, re.I)
         if m_rep and m_rep.start() > 0 and "krippped" not in ln.lower():
             rep_cnt = int(m_rep.group(1)) if m_rep.group(1) else 1
-            body = re.sub(r"^Reped\\s*", "", ln[:m_rep.start()].strip(), flags=re.I).strip()
-            m_dp_r = re.search(r"\\b(?:dipaut|seksha)\\s*\\(\\s*([0-9.]+)\\s*\\)", body, re.I)
+            body = re.sub(r"^Reped\s*", "", ln[:m_rep.start()].strip(), flags=re.I).strip()
+            m_dp_r = re.search(r"\b(?:dipaut|seksha)\s*\(\s*([0-9.]+)\s*\)", body, re.I)
             step_d = float(m_rep.group(2)) if m_rep.group(2) else (float(m_dp_r.group(1)) if m_dp_r else 0.06)
-            body = re.sub(r"\\s*\\b(?:dipaut|seksha)\\s*\\(\\s*[0-9.]+\\s*\\)\\s*", " ", body, flags=re.I).strip()
+            body = re.sub(r"\s*\b(?:dipaut|seksha)\s*\(\s*[0-9.]+\s*\)\s*", " ", body, flags=re.I).strip()
             now_t = time.monotonic()
             for idx_r in range(max(1, rep_cnt)):
                 if idx_r == 0 or step_d <= 0.001:
@@ -7598,20 +7625,20 @@ class PekapWorld3D(QOpenGLWidget):
                     self.timeline.append([now_t + idx_r * step_d, f"__REPED3D__ {body}"])
             return
         self._last_raw_3d_ln = ln
-        if re.match(r"^Ped\\s+Chelandgo\\b", ln, re.I):
+        if re.match(r"^Ped\s+Chelandgo\b", ln, re.I):
             self._exec_3d_line(ln, is_rep_spawn=is_rep_spawn)
             return
         if not ln.lower().startswith("pska"):
             ln = self._eval_lovilof_3d(ln)
         else:
-            m_ev = re.match(r"^pska\\s+-(.+)-(?=\\s*(?:Seksha|top\\s*top)\\b)\\s*(?:Seksha\\s*\\(\\s*([^)]+)\\s*\\)\\s*)?top\\s*top\\s+(.+)$", ln, re.I)
+            m_ev = re.match(r"^pska\s+-(.+)-(?=\s*(?:Seksha|top\s*top)\b)\s*(?:Seksha\s*\(\s*([^)]+)\s*\)\s*)?top\s*top\s+(.+)$", ln, re.I)
             if m_ev:
                 ev_c, d_s, act_raw = m_ev.group(1).strip(), m_ev.group(2), m_ev.group(3).strip()
-                parts_v = re.split(r"\\s+varysh\\s+", act_raw, maxsplit=1, flags=re.I)
+                parts_v = re.split(r"\s+varysh\s+", act_raw, maxsplit=1, flags=re.I)
                 act_t = f"Seksha ({d_s}) {parts_v[0].strip()}" if d_s else parts_v[0].strip()
                 act_f = parts_v[1].strip() if len(parts_v) > 1 else ""
-                m_cs_p = re.match(r"^(\\S+)\\s*~>\\s*(\\S+)$", ev_c)
-                m_ks_p = re.search(r"\\bkrippped\\s*:?\\s*(?:\"([^\"]+)\"|'([^']+)'|(\\S+))(?:\\s+(\\d+(?:\\.\\d+)?)\\s*%)?", act_t, re.I)
+                m_cs_p = re.match(r"^(\S+)\s*~>\s*(\S+)$", ev_c)
+                m_ks_p = re.search(r"\bkrippped\s*:?\s*(?:\"([^\"]+)\"|'([^']+)'|(\S+))(?:\s+(\d+(?:\.\d+)?)\s*%)?", act_t, re.I)
                 if m_cs_p and m_ks_p and "chel" not in ev_c.lower():
                     if not hasattr(self, "collision_sounds"): self.collision_sounds = []
                     sp_p = _resolve_pekap_photo((m_ks_p.group(1) or m_ks_p.group(2) or m_ks_p.group(3) or "").strip())
@@ -7623,16 +7650,16 @@ class PekapWorld3D(QOpenGLWidget):
                     if not hasattr(self, "else_hooks_3d"): self.else_hooks_3d = []
                     self.else_hooks_3d.append((ev_c, act_t, act_f))
             return
-        # \u0415\u0434\u0438\u043d\u044b\u0439 \u0440\u0430\u0437\u0431\u043e\u0440 \u0446\u0435\u043f\u043e\u0447\u0435\u043a \u0441 \u0437\u0430\u043f\u044f\u0442\u044b\u043c\u0438 "," \u0438 \u043f\u0430\u0443\u0437\u0430\u043c\u0438 dipaut (N) / Seksha (N) \u0432 3D
-        if re.search(r"\\b(?:dipaut|seksha)\\s*\\(", ln, re.I):
-            toks_d = re.split(r"(\\b(?:dipaut|seksha)\\s*\\(\\s*[0-9.]+\\s*\\)|\\s*,\\s*(?=(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|_[^_]+_)\\b))", ln, flags=re.I)
+        # Единый разбор цепочек с запятыми "," и паузами dipaut (N) / Seksha (N) в 3D
+        if re.search(r"\b(?:dipaut|seksha)\s*\(", ln, re.I):
+            toks_d = re.split(r"(\b(?:dipaut|seksha)\s*\(\s*[0-9.]+\s*\)|\s*,\s*(?=(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|_[^_]+_)\b))", ln, flags=re.I)
             cur_delay = 0.0
             now_d = time.monotonic()
             for tk_d in toks_d:
                 tk_s = (tk_d or "").strip().lstrip(",").strip()
                 if not tk_s:
                     continue
-                m_pause = re.match(r"^(dipaut|seksha)\\s*\\(\\s*([0-9.]+)\\s*\\)$", tk_s, re.I)
+                m_pause = re.match(r"^(dipaut|seksha)\s*\(\s*([0-9.]+)\s*\)$", tk_s, re.I)
                 if m_pause:
                     val_p = float(m_pause.group(2))
                     cur_delay = val_p if m_pause.group(1).lower() == "seksha" else (cur_delay + val_p)
@@ -7642,7 +7669,7 @@ class PekapWorld3D(QOpenGLWidget):
                     else:
                         self.timeline.append([now_d + cur_delay, (f"__MACCTX_{self._cur_macro_ctx[0]}_{self._cur_macro_ctx[1]}__ " + tk_s) if getattr(self, "_cur_macro_ctx", None) else tk_s])
             return
-        parts = [x.lstrip(",").strip() for x in re.split(r"\\s*,\\s*(?=(?:Dip|Ped|Pid|Ako|Vamz|Pektin|Kropid|ReKropid|Re|pska|Seksha|dipaut|_[^_]+_)\\b)|\\s+(?=(?:Dip\\s+)?Ako(?:\\s+\\S+)?\\s*$)", ln, flags=re.I) if x.strip()]
+        parts = [x.lstrip(",").strip() for x in re.split(r"\s*,\s*(?=(?:Dip|Ped|Pid|Ako|Vamz|Pektin|Kropid|ReKropid|Re|pska|Seksha|dipaut|_[^_]+_)\b)|\s+(?=(?:Dip\s+)?Ako(?:\s+\S+)?\s*$)", ln, flags=re.I) if x.strip()]
         for p in parts:
             self._exec_3d_line(p, is_rep_spawn=is_rep_spawn)
 
@@ -7659,7 +7686,7 @@ class PekapWorld3D(QOpenGLWidget):
         for sa in self.objs:
             if sa is sb or sa.get("kind") in ("chel", "lusjura", "raoba", "kovirnez"):
                 continue
-            # \u041d\u0435 \u0441\u0447\u0438\u0442\u0430\u0435\u043c \u0441\u0442\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0441\u0442\u0435\u043d\u044b \u0438 \u043f\u043e\u043b\u044b (\u0441\u0447\u0438\u0442\u0430\u0435\u043c \u0442\u043e\u043b\u044c\u043a\u043e \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u043e\u0431\u044a\u0435\u043a\u0442\u044b/\u0448\u0430\u0440\u044b \u0441 jbou > 0 \u0438\u043b\u0438 \u044f\u0432\u043d\u043e \u0443\u043a\u0430\u0437\u0430\u043d\u043d\u044b\u0439 \u0442\u0435\u0433)
+            # Не считаем статические стены и полы (считаем только физические объекты/шары с jbou > 0 или явно указанный тег)
             if not sf and float(sa.get("jbou", 0.0)) <= 0.0:
                 continue
             if sf and not (sa["tag"].lower() == sf or sa["kind"].lower() == sf):
@@ -7717,7 +7744,7 @@ class PekapWorld3D(QOpenGLWidget):
                             first_hit_t = t_hit
                             first_hit_ob = ob_any
             elif ob_any["kind"] == "pekbatch" and abs(float(ob_any.get("rx", 0.0))) < 1e-4 and abs(float(ob_any.get("rz", 0.0))) < 1e-4:
-                # \u0422\u043e\u0447\u043d\u043e\u0435 \u043f\u0435\u0440\u0435\u0441\u0435\u0447\u0435\u043d\u0438\u0435 \u043b\u0443\u0447\u0430 \u0441 \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u044c\u043d\u044b\u043c \u0446\u0438\u043b\u0438\u043d\u0434\u0440\u043e\u043c (\u043a\u043d\u043e\u043f\u043a\u043e\u0439/\u0431\u043e\u0447\u043a\u043e\u0439 pekbatch)
+                # Точное пересечение луча с вертикальным цилиндром (кнопкой/бочкой pekbatch)
                 rx_c = max(1.0, float(ob_any["w"]) * 0.5)
                 rz_c = max(1.0, float(ob_any["d"]) * 0.5)
                 y0_c, y1_c = float(ob_any["y"]), float(ob_any["y"]) + float(ob_any["h"])
@@ -7745,7 +7772,7 @@ class PekapWorld3D(QOpenGLWidget):
                             zh = (oz_r + dz_r * tc - cz_c) / rz_c
                             if (xh * xh + zh * zh) <= 1.0:
                                 t_cand.append(tc)
-                # \u041f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u0442\u0430\u043a\u0436\u0435, \u043d\u0435 \u043d\u0430\u0445\u043e\u0434\u0438\u0442\u0441\u044f \u043b\u0438 \u0441\u0430\u043c \u0433\u043b\u0430\u0437 \u043a\u0430\u043c\u0435\u0440\u044b \u0432\u043d\u0443\u0442\u0440\u0438 \u044d\u0442\u043e\u0433\u043e \u0446\u0438\u043b\u0438\u043d\u0434\u0440\u0430
+                # Проверяем также, не находится ли сам глаз камеры внутри этого цилиндра
                 in_xz = (((ox_r - cx_c) / rx_c) ** 2 + ((oz_r - cz_c) / rz_c) ** 2) <= 1.0
                 if in_xz and (y0_c <= oy_r <= y1_c):
                     t_cand.append(0.0)
@@ -7781,8 +7808,8 @@ class PekapWorld3D(QOpenGLWidget):
 
         if first_hit_ob is None:
             return None
-        # \u041f\u043e\u0448\u0430\u0433\u043e\u0432\u0430\u044f \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u0430 \u0432\u0441\u0435\u0433\u043e \u043e\u0442\u0440\u0435\u0437\u043a\u0430 \u043b\u0443\u0447\u0430 \u043e\u0442 \u0433\u043b\u0430\u0437 \u0438\u0433\u0440\u043e\u043a\u0430 \u0434\u043e \u0442\u043e\u0447\u043a\u0438 \u043a\u0430\u0441\u0430\u043d\u0438\u044f \u043a\u043d\u043e\u043f\u043a\u0438 (\u0448\u0430\u0433 2.0 \u043f\u0438\u043a\u0441.):
-        # \u0435\u0441\u043b\u0438 \u043d\u0430 \u043f\u0443\u0442\u0438 \u0438\u043b\u0438 \u0432 \u0441\u0430\u043c\u043e\u0439 \u0442\u043e\u0447\u043a\u0435 \u043a\u0430\u0441\u0430\u043d\u0438\u044f \u0435\u0441\u0442\u044c \u043b\u044e\u0431\u043e\u0439 \u0434\u0440\u0443\u0433\u043e\u0439 \u0442\u0432\u0451\u0440\u0434\u044b\u0439 \u0431\u043b\u043e\u043a/\u0446\u0438\u043b\u0438\u043d\u0434\u0440/\u043f\u043e\u043b \u2014 \u043a\u043d\u043e\u043f\u043a\u0430 \u0437\u0430\u043a\u0440\u044b\u0442\u0430!
+        # Пошаговая проверка всего отрезка луча от глаз игрока до точки касания кнопки (шаг 2.0 пикс.):
+        # если на пути или в самой точке касания есть любой другой твёрдый блок/цилиндр/пол — кнопка закрыта!
         steps_m = max(2, int(first_hit_t / 2.0) + 1)
         for st_i in range(1, steps_m + 1):
             t_cur = first_hit_t * (st_i / float(steps_m))
@@ -7819,14 +7846,14 @@ class PekapWorld3D(QOpenGLWidget):
         return [o for o in self.objs if o["tag"].lower().split("/")[0] == tl]
 
     def _parse_3d_xyz(self, txt, def_x=0.0, def_y=0.0, def_z=0.0):
-        m_br = re.search(r"\\[\\s*([^\\]]+?)\\s*\\]", txt)
+        m_br = re.search(r"\[\s*([^\]]+?)\s*\]", txt)
         if not m_br:
             return def_x, def_y, def_z
         inner = m_br.group(1).strip()
         if any(k in inner.lower() for k in ("ip", "an", "k")):
-            mx = re.search(r"(?:^|\\s)ip\\s+(-?[0-9.]+)", inner, re.I)
-            man = re.search(r"(?:^|\\s)an\\s+(-?[0-9.]+)", inner, re.I)
-            mk = re.search(r"(?:^|\\s)k\\s+(-?[0-9.]+)", inner, re.I)
+            mx = re.search(r"(?:^|\s)ip\s+(-?[0-9.]+)", inner, re.I)
+            man = re.search(r"(?:^|\s)an\s+(-?[0-9.]+)", inner, re.I)
+            mk = re.search(r"(?:^|\s)k\s+(-?[0-9.]+)", inner, re.I)
             return (float(mx.group(1)) if mx else def_x,
                     float(mk.group(1)) if mk else def_y,
                     float(man.group(1)) if man else def_z)
@@ -7838,8 +7865,8 @@ class PekapWorld3D(QOpenGLWidget):
 
     def _open_vijma_at_origin(self, origin_xyz=None):
         import sys as _sys_v
-        if r"D:\\PEKAP" not in _sys_v.path:
-            _sys_v.path.insert(0, r"D:\\PEKAP")
+        if r"D:\PEKAP" not in _sys_v.path:
+            _sys_v.path.insert(0, r"D:\PEKAP")
         from pekap_vijma_3d import PekapVijma3D
         ox, oy, oz = origin_xyz if origin_xyz is not None else getattr(self, "_vijma_origin", (0.0, 20.0, 0.0))
         self._vijma_origin = (float(ox), float(oy), float(oz))
@@ -7861,10 +7888,7 @@ class PekapWorld3D(QOpenGLWidget):
             })
             st_win = getattr(self, "studio_win", None)
             if st_win is not None and hasattr(st_win, "code_box"):
-                st_win.code_box.append(f'\
-// \u041c\u043e\u0434\u0435\u043b\u044c \u0438\u0437 Pedmirvijma (\u0422\u043e\u0447\u043a\u0430 0: [ip {int(round(px0))} an {int(round(pz0))} K {int(round(py0))}]):\
-Ped {tag_new} [ip {int(round(px0))} an {int(round(pz0))} K {int(round(py0))}] ip 120 an 120 K 120 zogl\
-Pektin {tag_new} "{fbx_fp}"')
+                st_win.code_box.append(f'\n// Модель из Pedmirvijma (Точка 0: [ip {int(round(px0))} an {int(round(pz0))} K {int(round(py0))}]):\nPed {tag_new} [ip {int(round(px0))} an {int(round(pz0))} K {int(round(py0))}] ip 120 an 120 K 120 zogl\nPektin {tag_new} "{fbx_fp}"')
                 st_win.save_all()
             self.update()
 
@@ -7874,12 +7898,12 @@ Pektin {tag_new} "{fbx_fp}"')
             except Exception:
                 pass
         self._vijma_win = PekapVijma3D(on_export_insert=_on_fbx_in_world)
-        self._vijma_win.setWindowTitle(f"PEKAP VIJMA 3D \u2014 \u0422\u043e\u0447\u043a\u0430 0: [ip {int(round(ox))} | an {int(round(oz))} | K {int(round(oy))}]")
+        self._vijma_win.setWindowTitle(f"PEKAP VIJMA 3D — Точка 0: [ip {int(round(ox))} | an {int(round(oz))} | K {int(round(oy))}]")
         self._vijma_win.show()
 
     def _exec_3d_line(self, cl, is_rep_spawn=False):
         if not cl: return
-        m_pg3 = re.match(r"^(?:Dip\\s+)?(?:Chel\\s+)?pereGrand(?:\\s+(\\S+))?(?:\\s+(?:S|Bomkl)\\s+([+-]?[0-9.]+))?\\s*$", cl, re.I)
+        m_pg3 = re.match(r"^(?:Dip\s+)?(?:Chel\s+)?pereGrand(?:\s+(\S+))?(?:\s+(?:S|Bomkl)\s+([+-]?[0-9.]+))?\s*$", cl, re.I)
         if m_pg3:
             tg_pg = (m_pg3.group(1) or "").strip().lower()
             throw_s = float(m_pg3.group(2)) if m_pg3.group(2) else 0.0
@@ -7888,6 +7912,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     if not tg_pg or ob_pg["tag"].lower() == tg_pg or ob_pg["kind"].lower() == tg_pg:
                         ob_pg.pop("_kropid_to", None)
                         ob_pg.pop("_pekati_cfg", None)
+                        ob_pg.pop("_grand_held_flag", None)
                         ob_pg["solid"] = ob_pg.get("_orig_solid", True)
                         if throw_s > 0.0:
                             yaw_t = self.cam_yaw if getattr(self, "cam_dist", 240.0) < 42.0 else (self.chel.get("yaw", 0.0) if self.chel else self.cam_yaw)
@@ -7900,26 +7925,27 @@ Pektin {tag_new} "{fbx_fp}"')
                             if ob_pg.get("jbou", 0.0) <= 0.0:
                                 ob_pg["jbou"] = 0.45
             return
-        m_kr_g3 = re.match(r"^(?:Dip\\s+)?Kropid\\s+(\\S+)\\s+chel(?:_\\d+)?\\s+Grand(?:\\s+(\\[[^\\]]+\\]))?\\s*$", cl, re.I)
+        m_kr_g3 = re.match(r"^(?:Dip\s+)?Kropid\s+(\S+)\s+chel(?:_\d+)?\s+Grand(?:\s+(\[[^\]]+\]))?\s*$", cl, re.I)
         if m_kr_g3:
             tg_k3 = m_kr_g3.group(1).strip().lower()
             off_k3 = self._parse_3d_xyz(m_kr_g3.group(2), 0.0, -35.0, 185.0) if m_kr_g3.group(2) else (0.0, -35.0, 185.0)
             for ob_k3 in self._find_3d_objs(tg_k3):
                 ob_k3["_orig_solid"] = ob_k3.get("solid", True)
                 ob_k3["_kropid_to"] = "chel_grand"
+                ob_k3["_grand_held_flag"] = True
                 ob_k3["_grand_off"] = off_k3
             return
-        m_pk3_follow = re.match(r"^(?:(?:Dip|Pektin|Ped)\\s+)?(\\S+)\\s+pekati\\s+(?:(zogl|nezogl)\\s+)?(.+)$", cl, re.I)
+        m_pk3_follow = re.match(r"^(?:(?:Dip|Pektin|Ped)\s+)?(\S+)\s+pekati\s+(?:(zogl|nezogl)\s+)?(.+)$", cl, re.I)
         if m_pk3_follow:
             src_pk3 = m_pk3_follow.group(1).strip().lower()
             is_rz = (m_pk3_follow.group(2) or "").lower() == "zogl"
             rest_pk3 = m_pk3_follow.group(3).strip()
-            m_sp_pk3 = re.search(r"\\bBomkl\\s+([0-9.]+)", rest_pk3, re.I)
+            m_sp_pk3 = re.search(r"\bBomkl\s+([0-9.]+)", rest_pk3, re.I)
             spd_pk3 = float(m_sp_pk3.group(1)) if m_sp_pk3 else 6.5
-            clean_tgt = re.sub(r"\\bBomkl\\s+[0-9.]+", "", rest_pk3, flags=re.I).strip()
+            clean_tgt = re.sub(r"\bBomkl\s+[0-9.]+", "", rest_pk3, flags=re.I).strip()
             has_off = "[" in clean_tgt
             off_pk3 = self._parse_3d_xyz(clean_tgt, 0.0, 0.0, 0.0) if has_off else (0.0, 0.0, 0.0)
-            tgt_name3 = re.sub(r"\\[[^\\]]*\\]", "", clean_tgt).strip().lower()
+            tgt_name3 = re.sub(r"\[[^\]]*\]", "", clean_tgt).strip().lower()
             mode_pk3 = "chel_blog" if "chel" in tgt_name3 and "blog" in tgt_name3 else ("chel_grand" if "grand" in tgt_name3 else ("point" if not tgt_name3 and has_off else "obj"))
             for ob_p3 in self._find_3d_objs(src_pk3):
                 ob_p3["_orig_solid"] = ob_p3.get("solid", True)
@@ -7932,12 +7958,12 @@ Pektin {tag_new} "{fbx_fp}"')
                     "rigid_zogl": is_rz,
                 }
             return
-        m_go_rm3 = re.match(r"^(?:Dip\\s+)?Psianuna(?:\\s+(zogl|nezogl))?\\s*\\(\\s*([^)]+?)\\s*\\)$", cl, re.I)
+        m_go_rm3 = re.match(r"^(?:Dip\s+)?Psianuna(?:\s+(zogl|nezogl))?\s*\(\s*([^)]+?)\s*\)$", cl, re.I)
         if m_go_rm3:
             is_comb = ((m_go_rm3.group(1) or "").lower() == "zogl")
             self.enter_3d_room(m_go_rm3.group(2), combined=is_comb)
             return
-        m_dt_spin3 = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+\\[\\s*(?:(ip|an|k)\\s+)?dt\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)\\s*\\](?:\\s+Bomkl\\s+([0-9.]+))?\\s*$", cl, re.I)
+        m_dt_spin3 = re.match(r"^(?:Dip\s+)?(\S+)\s+\[\s*(?:(ip|an|k)\s+)?dt\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)\s*\](?:\s+Bomkl\s+([0-9.]+))?\s*$", cl, re.I)
         if m_dt_spin3 and not cl.lower().startswith("ped "):
             t_sp3 = m_dt_spin3.group(1).strip().lower()
             ax_sp3 = (m_dt_spin3.group(2) or "an").lower()
@@ -7950,7 +7976,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 elif ax_sp3 == "k": ob_s3["rz"] = a0_sp3
                 else: ob_s3["ry"] = a0_sp3
             return
-        m_ako3 = re.match(r"^(?:Dip\\s+)?Ako(?:\\s+(\\S+))?\\s*$", cl, re.I)
+        m_ako3 = re.match(r"^(?:Dip\s+)?Ako(?:\s+(\S+))?\s*$", cl, re.I)
         if m_ako3:
             t_ako = (m_ako3.group(1) or "").strip().lower()
             if t_ako.startswith("kovirnez"):
@@ -7965,7 +7991,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 kc["_ako_applied"] = True
             self.update()
             return
-        m_tp_obj3 = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+(\\[[^\\]]+\\])\\s*$", cl, re.I)
+        m_tp_obj3 = re.match(r"^(?:Dip\s+)?(\S+)\s+(\[[^\]]+\])\s*$", cl, re.I)
         if m_tp_obj3 and not cl.lower().startswith(("ped ", "pska ", "blog")):
             t_tp3 = m_tp_obj3.group(1).strip().lower()
             for ob_tp in self._find_3d_objs(t_tp3):
@@ -7974,7 +8000,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 ob_tp["vx"] = ob_tp["vy"] = ob_tp["vz"] = 0.0
             self.update()
             return
-        m_vij3 = re.match(r"^(?:Dip\\s+)?Pedmirvijma(?:\\s+(\\S+))?(?:\\s+(\\[[^\\]]+\\]))?\\s*$", cl, re.I)
+        m_vij3 = re.match(r"^(?:Dip\s+)?Pedmirvijma(?:\s+(\S+))?(?:\s+(\[[^\]]+\]))?\s*$", cl, re.I)
         if m_vij3:
             self._vijma_pick_mode = True
             t_v3 = (m_vij3.group(1) or "").strip().lower()
@@ -7989,19 +8015,19 @@ Pektin {tag_new} "{fbx_fp}"')
                     orig_pt = (float(fo["x"]), float(fo["y"]) + float(fo["h"]), float(fo["z"]))
             QTimer.singleShot(80, lambda pt=orig_pt: self._open_vijma_at_origin(pt))
             return
-        # \u0421\u0442\u044b\u043a\u043e\u0432\u043a\u0430 \u0441\u043b\u043e\u0451\u0432 \u0438 \u0437\u0430\u0433\u043e\u0442\u043e\u0432\u043e\u043a:
-        #   +  -> \u0447\u0451\u0442\u043a\u043e \u043a \u0446\u0435\u043d\u0442\u0440\u0430\u043c (90\xb0, \u0448\u0430\u0440 \u0432 \u0448\u0430\u0440)
-        #   N  -> \u043c\u0435\u0436\u0434\u0443 \u0448\u0430\u0440\u0438\u043a\u0430\u043c\u0438 (\u0432 \u044f\u043c\u043a\u0438 / \u0432 \u0448\u0430\u0445\u043c\u0430\u0442\u043d\u043e\u043c \u043f\u043e\u0440\u044f\u0434\u043a\u0435)
-        #   -  -> \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u043d\u0438\u0435 \u0434\u0440\u0443\u0433 \u043e\u0442 \u0434\u0440\u0443\u0433\u0430
-        m_mac_dock = re.search(r"^(?:Dip\\s+)?(?:(Re)\\s+)?(?:Vamz\\s+)?(_[^_/\\s]+_)(?:/(\\d+))?\\s*~>\\s*(_[^_/\\s]+_)(?:/(\\d+))?\\s*([+-]|[Nn])?\\s*<~(.*)$", cl.strip(), re.I)
+        # Стыковка слоёв и заготовок:
+        #   +  -> чётко к центрам (90°, шар в шар)
+        #   N  -> между шариками (в ямки / в шахматном порядке)
+        #   -  -> отталкивание друг от друга
+        m_mac_dock = re.search(r"^(?:Dip\s+)?(?:(Re)\s+)?(?:Vamz\s+)?(_[^_/\s]+_)(?:/(\d+))?\s*~>\s*(_[^_/\s]+_)(?:/(\d+))?\s*([+-]|[Nn])?\s*<~(.*)$", cl.strip(), re.I)
         if m_mac_dock:
             if m_mac_dock.group(1):
                 self._macro_dock_rule = None
             else:
                 in_sign = (m_mac_dock.group(6) or "").upper()
                 tail_md = m_mac_dock.group(7) or ""
-                m_smd = re.search(r"\\bS\\s+([0-9.]+)", tail_md, re.I)
-                m_rmd = re.search(r"\\bM\\s*([0-9.]+)[C\u0421c\u0441]", tail_md, re.I)
+                m_smd = re.search(r"\bS\s+([0-9.]+)", tail_md, re.I)
+                m_rmd = re.search(r"\bM\s*([0-9.]+)[CСcс]", tail_md, re.I)
                 pol_kind = "+" if (in_sign == "+" or "+" in tail_md) else ("-" if (in_sign == "-" or "-" in tail_md) else "N")
                 self._macro_dock_rule = {
                     "m1": m_mac_dock.group(2).strip().lower(),
@@ -8016,9 +8042,9 @@ Pektin {tag_new} "{fbx_fp}"')
                     "settled": False,
                 }
             return
-        # \u041c\u0430\u0433\u043d\u0438\u0442\u043d\u0430\u044f \u0441\u0431\u043e\u0440\u043a\u0430 \u0448\u0430\u0440\u043e\u0432 (nezogl -> \u0432\u043d\u0443\u0442\u0440\u044c 1-\u043a-1; zogl -> \u043e\u0431\u043b\u0435\u043f\u043b\u044f\u044e\u0442 \u0441\u043d\u0430\u0440\u0443\u0436\u0438 \u0433\u0440\u043e\u0437\u0434\u044c\u044e; bisete / sfera):
+        # Магнитная сборка шаров (nezogl -> внутрь 1-к-1; zogl -> облепляют снаружи гроздью; bisete / sfera):
         if "~>" in cl and "<~" in cl and "zogl" not in cl.lower() and "kropid" not in cl.lower() and "jbou" not in cl.lower():
-            is_re_m = bool(re.search(r"\\bRe\\b", cl, re.I))
+            is_re_m = bool(re.search(r"\bRe\b", cl, re.I))
             if is_re_m:
                 for _o_rel in self.objs:
                     _o_rel.pop("_morph_target_obj", None)
@@ -8028,21 +8054,21 @@ Pektin {tag_new} "{fbx_fp}"')
                 self._morph_rule = None
                 self._active_door_portal = None
                 return
-            m_arr_m = re.search(r"^(?:(?:Vamz|Dip)\\s+)?(\\S+)\\s*(?:sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})\\s*)?~>\\s*([^\\s+<~-]+)(?:\\s*[+-])?\\s*<~(.*)$", cl, re.I)
+            m_arr_m = re.search(r"^(?:(?:Vamz|Dip)\s+)?(\S+)\s*(?:sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})\s*)?~>\s*([^\s+<~-]+)(?:\s*[+-])?\s*<~(.*)$", cl, re.I)
             if m_arr_m:
                 src_t = m_arr_m.group(1).strip().lower()
                 src_c = (m_arr_m.group(2) or "").strip().lower()
                 dst_t = m_arr_m.group(3).strip().lower()
                 tail_m = m_arr_m.group(4) or ""
-                m_s_v = re.search(r"\\bS\\s+([0-9.]+)", tail_m, re.I)
-                m_dur_v = re.search(r"\\(\\s*([0-9]+(?:[.,][0-9]+)?)\\s*\\)", tail_m)
-                m_b_v = re.search(r"\\bBomkl\\s+([0-9.]+)", tail_m, re.I)
-                m_r_v = re.search(r"\\bbisete\\s+M\\s*([0-9.]+)[C\u0421c\u0441]", tail_m, re.I) or re.search(r"\\bM\\s*([0-9.]+)[C\u0421c\u0441]", tail_m, re.I)
+                m_s_v = re.search(r"\bS\s+([0-9.]+)", tail_m, re.I)
+                m_dur_v = re.search(r"\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)", tail_m)
+                m_b_v = re.search(r"\bBomkl\s+([0-9.]+)", tail_m, re.I)
+                m_r_v = re.search(r"\bbisete\s+M\s*([0-9.]+)[CСcс]", tail_m, re.I) or re.search(r"\bM\s*([0-9.]+)[CСcс]", tail_m, re.I)
                 dur_morph = float(m_dur_v.group(1).replace(",", ".")) if m_dur_v else 0.0
                 spd_m = float(m_s_v.group(1)) if m_s_v else 15.0
                 if m_b_v:
                     spd_m = max(spd_m, float(m_b_v.group(1)) * 2.5)
-                shape_mode = "eiffel" if re.search(r"\\beiffel\\b", tail_m, re.I) else ("bisete" if re.search(r"\\bbisete\\b", tail_m, re.I) else ("sfera" if re.search(r"\\bsfera\\b", tail_m, re.I) else ""))
+                shape_mode = "eiffel" if re.search(r"\beiffel\b", tail_m, re.I) else ("bisete" if re.search(r"\bbisete\b", tail_m, re.I) else ("sfera" if re.search(r"\bsfera\b", tail_m, re.I) else ""))
                 rad_shape = float(m_r_v.group(1)) if m_r_v else 75.0
                 m_ctx = getattr(self, "_cur_macro_ctx", None)
 
@@ -8088,9 +8114,9 @@ Pektin {tag_new} "{fbx_fp}"')
                 elif shape_mode == "eiffel":
                     core_a = anchors[0]
                     n_mv = len(movers)
-                    # \u0421\u0442\u0440\u043e\u0438\u043c \u0442\u043e\u0447\u043d\u044b\u0439 3D-\u0441\u0438\u043b\u0443\u044d\u0442 \u042d\u0439\u0444\u0435\u043b\u0435\u0432\u043e\u0439 \u0431\u0430\u0448\u043d\u0438 \u0438\u0437 N \u0448\u0430\u0440\u043e\u0432 (4 \u043e\u043f\u043e\u0440\u044b -> \u0430\u0440\u043a\u0430 -> 1-\u0439 \u0438 2-\u0439 \u044f\u0440\u0443\u0441 -> \u0448\u043f\u0438\u043b\u044c)
+                    # Строим точный 3D-силуэт Эйфелевой башни из N шаров (4 опоры -> арка -> 1-й и 2-й ярус -> шпиль)
                     pts_eiffel = []
-                    # 1. \u0427\u0435\u0442\u044b\u0440\u0435 \u0438\u0437\u043e\u0433\u043d\u0443\u0442\u044b\u0435 \u043e\u043f\u043e\u0440\u044b (\u043d\u043e\u0433\u0438) \u043e\u0442 \u043e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f \u0434\u043e 1-\u0433\u043e \u044f\u0440\u0443\u0441\u0430 (\u0432\u044b\u0441\u043e\u0442\u0430 0 .. 110)
+                    # 1. Четыре изогнутые опоры (ноги) от основания до 1-го яруса (высота 0 .. 110)
                     legs_n = max(1, int(n_mv * 0.44))
                     per_leg = max(2, legs_n // 4)
                     for lx_s, lz_s in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
@@ -8098,13 +8124,13 @@ Pektin {tag_new} "{fbx_fp}"')
                             t_l = i_l / float(max(1, per_leg - 1))
                             spread = 76.0 * ((1.0 - t_l) ** 1.35) + 28.0
                             pts_eiffel.append((lx_s * spread, t_l * 110.0, lz_s * spread))
-                    # 2. \u041f\u0435\u0440\u0432\u0430\u044f \u0441\u043c\u043e\u0442\u0440\u043e\u0432\u0430\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 + \u0434\u0435\u043a\u043e\u0440\u0430\u0442\u0438\u0432\u043d\u0430\u044f \u0430\u0440\u043a\u0430 (\u0432\u044b\u0441\u043e\u0442\u0430 110)
+                    # 2. Первая смотровая площадка + декоративная арка (высота 110)
                     ring1_n = max(8, int(n_mv * 0.16))
                     side1 = max(2, ring1_n // 4)
                     for i_r in range(side1):
                         u = -30.0 + (60.0 * i_r) / max(1, side1 - 1)
                         pts_eiffel.extend([(u, 110.0, -30.0), (30.0, 110.0, u), (-u, 110.0, 30.0), (-30.0, 110.0, -u)])
-                    # 3. \u0421\u0440\u0435\u0434\u043d\u044f\u044f \u0441\u0443\u0436\u0430\u044e\u0449\u0430\u044f\u0441\u044f \u0441\u0435\u043a\u0446\u0438\u044f (\u0432\u044b\u0441\u043e\u0442\u0430 120 .. 220)
+                    # 3. Средняя сужающаяся секция (высота 120 .. 220)
                     mid_n = max(8, int(n_mv * 0.20))
                     per_mid = max(2, mid_n // 4)
                     for lx_s, lz_s in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
@@ -8112,10 +8138,10 @@ Pektin {tag_new} "{fbx_fp}"')
                             t_m = (i_m + 1) / float(per_mid)
                             sp_m = 28.0 * (1.0 - t_m * 0.52)
                             pts_eiffel.append((lx_s * sp_m, 110.0 + t_m * 110.0, lz_s * sp_m))
-                    # 4. \u0412\u0442\u043e\u0440\u0430\u044f \u0441\u043c\u043e\u0442\u0440\u043e\u0432\u0430\u044f \u043f\u043b\u043e\u0449\u0430\u0434\u043a\u0430 (\u0432\u044b\u0441\u043e\u0442\u0430 220)
+                    # 4. Вторая смотровая площадка (высота 220)
                     for lx_s, lz_s in ((-14.0, -14.0), (14.0, -14.0), (14.0, 14.0), (-14.0, 14.0), (0.0, -14.0), (14.0, 0.0), (0.0, 14.0), (-14.0, 0.0)):
                         pts_eiffel.append((lx_s, 220.0, lz_s))
-                    # 5. \u0412\u0435\u0440\u0445\u043d\u044f\u044f \u0441\u0443\u0436\u0430\u044e\u0449\u0430\u044f\u0441\u044f \u0431\u0430\u0448\u043d\u044f \u0438 \u0448\u043f\u0438\u043b\u044c-\u0430\u043d\u0442\u0435\u043d\u043d\u0430 (\u0432\u044b\u0441\u043e\u0442\u0430 230 .. 390)
+                    # 5. Верхняя сужающаяся башня и шпиль-антенна (высота 230 .. 390)
                     rem_n = max(4, n_mv - len(pts_eiffel))
                     for i_top in range(rem_n):
                         t_tp = i_top / float(max(1, rem_n - 1))
@@ -8175,9 +8201,9 @@ Pektin {tag_new} "{fbx_fp}"')
                             else:
                                 mv.pop("_morph_dur", None)
                             mv["vx"] = mv["vy"] = mv["vz"] = 0.0
-                m_door_ps = re.search(r"\\bPsianuna(?:\\s+(zogl|nezogl))?\\s*\\(\\s*([^)]+?)\\s*\\)", tail_m, re.I)
+                m_door_ps = re.search(r"\bPsianuna(?:\s+(zogl|nezogl))?\s*\(\s*([^)]+?)\s*\)", tail_m, re.I)
                 if m_door_ps and anchors:
-                    # \u0412\u044b\u0447\u0438\u0441\u043b\u044f\u0435\u043c \u0446\u0435\u043d\u0442\u0440 \u0438 \u0433\u0430\u0431\u0430\u0440\u0438\u0442\u044b \u0434\u0432\u0435\u0440\u043d\u043e\u0433\u043e \u043f\u0440\u043e\u0451\u043c\u0430 \u043f\u043e \u043c\u0430\u044f\u0447\u043a\u0430\u043c anchors (\u0438\u043b\u0438 \u043f\u043e \u043f\u0435\u0440\u0432\u043e\u043c\u0443 \u043c\u0430\u044f\u0447\u043a\u0443)
+                    # Вычисляем центр и габариты дверного проёма по маячкам anchors (или по первому маячку)
                     ax_min = min(a["x"] for a in anchors); ax_max = max(a["x"] for a in anchors)
                     ay_min = min(a["y"] for a in anchors); ay_max = max(a["y"] for a in anchors)
                     az_min = min(a["z"] for a in anchors); az_max = max(a["z"] for a in anchors)
@@ -8186,23 +8212,23 @@ Pektin {tag_new} "{fbx_fp}"')
                     dcz = (az_min + az_max) * 0.5
                     door_w = max(84.0, (ax_max - ax_min) if (ax_max - ax_min) > 20.0 else 96.0)
                     door_h = max(125.0, (ay_max - ay_min) if (ay_max - ay_min) > 30.0 else 135.0)
-                    # \u0420\u0430\u0432\u043d\u043e\u043c\u0435\u0440\u043d\u043e \u0440\u0430\u0441\u043f\u0440\u0435\u0434\u0435\u043b\u044f\u0435\u043c \u0412\u0421\u0415 \u0448\u0430\u0440\u044b (6, 8, 12...) \u043f\u043e \u041f-\u043e\u0431\u0440\u0430\u0437\u043d\u043e\u043c\u0443 \u043a\u043e\u043d\u0442\u0443\u0440\u0443 \u0434\u0432\u0435\u0440\u0438 (\u043b\u0435\u0432\u044b\u0439 \u043a\u043e\u0441\u044f\u043a -> \u0432\u0435\u0440\u0445 -> \u043f\u0440\u0430\u0432\u044b\u0439 \u043a\u043e\u0441\u044f\u043a)
+                    # Равномерно распределяем ВСЕ шары (6, 8, 12...) по П-образному контуру двери (левый косяк -> верх -> правый косяк)
                     n_b_door = len(movers)
                     core_anc = anchors[0]
                     for idx_b, mv in enumerate(movers):
                         u_t = idx_b / float(max(1, n_b_door - 1)) if n_b_door > 1 else 0.5
                         if u_t < 0.36:
-                            # \u041b\u0435\u0432\u0430\u044f \u0441\u0442\u043e\u0439\u043a\u0430 \u0441\u043d\u0438\u0437\u0443 \u0432\u0432\u0435\u0440\u0445
+                            # Левая стойка снизу вверх
                             lt = u_t / 0.36
                             px_d = dcx - door_w * 0.5
                             py_d = dcy + lt * door_h
                         elif u_t <= 0.64:
-                            # \u0412\u0435\u0440\u0445\u043d\u044f\u044f \u043f\u0435\u0440\u0435\u043a\u043b\u0430\u0434\u0438\u043d\u0430 \u0441\u043b\u0435\u0432\u0430 \u043d\u0430\u043f\u0440\u0430\u0432\u043e
+                            # Верхняя перекладина слева направо
                             tt = (u_t - 0.36) / 0.28
                             px_d = dcx - door_w * 0.5 + tt * door_w
                             py_d = dcy + door_h
                         else:
-                            # \u041f\u0440\u0430\u0432\u0430\u044f \u0441\u0442\u043e\u0439\u043a\u0430 \u0441\u0432\u0435\u0440\u0445\u0443 \u0432\u043d\u0438\u0437
+                            # Правая стойка сверху вниз
                             rt = (u_t - 0.64) / 0.36
                             px_d = dcx + door_w * 0.5
                             py_d = dcy + (1.0 - rt) * door_h
@@ -8217,7 +8243,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             mv["_morph_t0"] = time.monotonic()
                             mv["_morph_start_xyz"] = (mv["x"], mv["y"], mv["z"])
 
-                    # \u0421\u043e\u0437\u0434\u0430\u0451\u043c \u043d\u0435\u0432\u0438\u0434\u0438\u043c\u044b\u0439 \u043f\u0440\u043e\u0445\u043e\u0434-\u043f\u043e\u0440\u0442\u0430\u043b \u0441\u0442\u0440\u043e\u0433\u043e \u0432\u043d\u0443\u0442\u0440\u0438 \u0441\u043e\u0431\u0440\u0430\u043d\u043d\u043e\u0439 \u0434\u0432\u0435\u0440\u0438 \u0438\u0437 \u0448\u0430\u0440\u043e\u0432!
+                    # Создаём невидимый проход-портал строго внутри собранной двери из шаров!
                     rm_target = m_door_ps.group(2).strip()
                     rm_comb = ((m_door_ps.group(1) or "").lower() == "zogl")
                     self._active_door_portal = {
@@ -8227,11 +8253,11 @@ Pektin {tag_new} "{fbx_fp}"')
                     }
                 self._morph_rule = True
                 return
-        # \u041d\u0430\u0441\u0442\u043e\u044f\u0449\u0430\u044f \u0444\u0438\u0437\u0438\u043a\u0430 \u0434\u0438\u043f\u043e\u043b\u044c\u043d\u043e\u0433\u043e \u043c\u0430\u0433\u043d\u0438\u0442\u0430:
-        #   Vamz bis ~> jbou + <~ S 16  -> \u043f\u0440\u0438\u0442\u044f\u0436\u0435\u043d\u0438\u0435 \u0434\u0440\u0443\u0433 \u043a \u0434\u0440\u0443\u0436\u043a\u0435
-        #   Vamz bis ~> jbou <~ S 16    -> \u0446\u0435\u043f\u043e\u0447\u043a\u0438 / \u0448\u0430\u0440\u043d\u0438\u0440\u044b (\u043c\u0435\u0436\u0434\u0443)
-        #   Vamz bis ~> jbou - <~ S 16  -> \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u043d\u0438\u0435 \u0434\u0440\u0443\u0433 \u043e\u0442 \u0434\u0440\u0443\u0433\u0430
-        m_dip_cmd = re.match(r"^(?:Dip\\s+)?(?:(Re)\\s+)?(?:Vamz\\s+)?(?:(\\S+)\\s+)?(?:sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})\\s+)?~>\\s*jbou(?:\\s*([+-]))?\\s*<[~\\-]([^,]*)$", cl, re.I)
+        # Настоящая физика дипольного магнита:
+        #   Vamz bis ~> jbou + <~ S 16  -> притяжение друг к дружке
+        #   Vamz bis ~> jbou <~ S 16    -> цепочки / шарниры (между)
+        #   Vamz bis ~> jbou - <~ S 16  -> отталкивание друг от друга
+        m_dip_cmd = re.match(r"^(?:Dip\s+)?(?:(Re)\s+)?(?:Vamz\s+)?(?:(\S+)\s+)?(?:sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})\s+)?~>\s*jbou(?:\s*([+-]))?\s*<[~\-]([^,]*)$", cl, re.I)
         if m_dip_cmd:
             if m_dip_cmd.group(1):
                 self._dipole_magnet_rules = []
@@ -8243,19 +8269,19 @@ Pektin {tag_new} "{fbx_fp}"')
                 self._dipole_magnet_rules = [r for r in self._dipole_magnet_rules if r.get("target") != tgt_new]
                 pole_mode = m_dip_cmd.group(4) or "chain"
                 tail_d = m_dip_cmd.group(5) or ""
-                m_sd = re.search(r"\\bS\\s+([0-9.]+)", tail_d, re.I)
-                m_md = re.search(r"\\bM\\s*([0-9.]+)[C\u0421c\u0441]", tail_d, re.I)
+                m_sd = re.search(r"\bS\s+([0-9.]+)", tail_d, re.I)
+                m_md = re.search(r"\bM\s*([0-9.]+)[CСcс]", tail_d, re.I)
                 self._dipole_magnet_rules.append({
                     "target": tgt_new,
                     "color": (m_dip_cmd.group(3) or "").strip().lower(),
                     "mode": pole_mode,
                     "strength": float(m_sd.group(1)) if m_sd else 12.0,
                     "radius": float(m_md.group(1)) if m_md else 0.0,
-                    "ortho_snap": bool(re.search(r"\\bzogl\\b", tail_d, re.I)),
+                    "ortho_snap": bool(re.search(r"\bzogl\b", tail_d, re.I)),
                 })
             return
-        # \u0420\u0435\u0436\u0438\u043c \u041d\u0435\u043e\u043a\u0443\u0431\u0430: Vamz bis [sPektr #HEX] ~> Kropid <~ [S \u0441\u0438\u043b\u0430] (\u0438 \u043e\u0442\u043c\u0435\u043d\u0430: Re Vamz ...)
-        m_neo_cmd = re.match(r"^(?:Dip\\s+)?(?:(Re)\\s+)?(?:Vamz\\s+)?(?:(\\S+)\\s+)?(?:sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})\\s+)?~>\\s*Kropid\\s*<~(?:\\s+S\\s+([0-9.]+))?\\s*$", cl, re.I)
+        # Режим Неокуба: Vamz bis [sPektr #HEX] ~> Kropid <~ [S сила] (и отмена: Re Vamz ...)
+        m_neo_cmd = re.match(r"^(?:Dip\s+)?(?:(Re)\s+)?(?:Vamz\s+)?(?:(\S+)\s+)?(?:sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})\s+)?~>\s*Kropid\s*<~(?:\s+S\s+([0-9.]+))?\s*$", cl, re.I)
         if m_neo_cmd:
             if m_neo_cmd.group(1):
                 self._neocube_rule = None
@@ -8269,9 +8295,9 @@ Pektin {tag_new} "{fbx_fp}"')
                 if not hasattr(self, "_neocube_bonds"):
                     self._neocube_bonds = []
             return
-        # \u0410\u0434\u0440\u0435\u0441\u043d\u043e\u0435 \u043f\u0440\u0438\u0442\u044f\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0446\u0432\u0435\u0442\u0443 (\u0441 Re \u0432\u043f\u0435\u0440\u0435\u0434\u0438 \u0438 \u0431\u0435\u0437 \u0441\u043b\u043e\u0432\u0430 all):
-        # \u041f\u0440\u0438\u043c\u0435\u0440\u044b: Vamz sPektr #FF1234 ~> zogl <~ S 25   |   Vamz bis sPektr #FF1234 ~> zogl <~   |   Re Vamz sPektr #FF1234 ~> zogl <~
-        m_vmz_mag = re.match(r"^(?:Dip\\s+)?(?:(Re)\\s+)?(?:Vamz\\s+)?(?:(\\S+)\\s+)?sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})\\s*~>\\s*zogl\\s*<~(?:\\s+S\\s+([0-9.]+))?\\s*$", cl, re.I)
+        # Адресное притяжение по цвету (с Re впереди и без слова all):
+        # Примеры: Vamz sPektr #FF1234 ~> zogl <~ S 25   |   Vamz bis sPektr #FF1234 ~> zogl <~   |   Re Vamz sPektr #FF1234 ~> zogl <~
+        m_vmz_mag = re.match(r"^(?:Dip\s+)?(?:(Re)\s+)?(?:Vamz\s+)?(?:(\S+)\s+)?sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})\s*~>\s*zogl\s*<~(?:\s+S\s+([0-9.]+))?\s*$", cl, re.I)
         if m_vmz_mag:
             if m_vmz_mag.group(1):
                 self._target_magnet_rule = None
@@ -8282,11 +8308,11 @@ Pektin {tag_new} "{fbx_fp}"')
                     "strength": float(m_vmz_mag.group(4)) if m_vmz_mag.group(4) else 10.0,
                 }
             return
-        m_sp_master3 = re.search(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+.*?sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})\\b", cl, re.I)
+        m_sp_master3 = re.search(r"^(?:(?:Dip|Pektin|Vamz)\s+)?(\S+)\s+.*?sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})\b", cl, re.I)
         if m_sp_master3 and not cl.lower().startswith(("ped ", "pska ")):
             t_cs = m_sp_master3.group(1).strip().lower()
             c_cs = m_sp_master3.group(2).strip()
-            if t_cs in ("pedmir", "pedmirgitik", "pedmirpromt", "dekped", "pedmirvijma", "pedmirbotik", "botik", "pachka", "ii", "cherknut", "all"):
+            if t_cs in ("pedmir", "pedmirgitik", "pedmirpromt", "pedmirpromt", "dekped", "pedmirvijma", "pedmirbotik", "botik", "pachka", "ii", "cherknut", "all"):
                 self.bg_color = c_cs
             else:
                 self.vamz_col[t_cs] = c_cs
@@ -8295,7 +8321,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     ob["color"] = c_cs
                     ob["tex_path"] = ""
             return
-        m_cs_top = re.match(r"^(?:(?:Pektin|Dip|Vamz)\\s+)?(\\S+)\\s*~>\\s*(\\S+)\\s+.*?(?:krippped|kripped)\\s*:?\\s*(?:\"([^\"]+)\"|'([^']+)'|(\\S+))(?:\\s+(\\d+(?:\\.\\d+)?)\\s*%)?\\s*$", cl, re.I)
+        m_cs_top = re.match(r"^(?:(?:Pektin|Dip|Vamz)\s+)?(\S+)\s*~>\s*(\S+)\s+.*?(?:krippped|kripped)\s*:?\s*(?:\"([^\"]+)\"|'([^']+)'|(\S+))(?:\s+(\d+(?:\.\d+)?)\s*%)?\s*$", cl, re.I)
         if m_cs_top:
             a_t = m_cs_top.group(1).strip().lower()
             b_t = m_cs_top.group(2).strip().lower()
@@ -8303,14 +8329,14 @@ Pektin {tag_new} "{fbx_fp}"')
             vm_t = (float(m_cs_top.group(6)) / 100.0) if m_cs_top.group(6) else 1.0
             if not hasattr(self, "collision_sounds"): self.collision_sounds = []
             self.collision_sounds.append((a_t, b_t, sp_t, vm_t))
-            self.setWindowTitle(f"PEKAP 3D \u2014 \u0417\u0412\u0423\u041a: {a_t} ~> {b_t} ({int(vm_t*100)}%)")
+            self.setWindowTitle(f"PEKAP 3D — ЗВУК: {a_t} ~> {b_t} ({int(vm_t*100)}%)")
             return
-        # 1) \u041d\u0430\u0441\u0442\u0440\u043e\u0439\u043a\u0430 \u0434\u0438\u0441\u0442\u0430\u043d\u0446\u0438\u0438 nemig \u0438 \u0441\u043c\u0435\u0449\u0435\u043d\u0438\u044f \u043e\u0442\u043d\u043e\u0441\u0438\u0442\u0435\u043b\u044c\u043d\u043e \u0446\u0435\u043b\u0438: Blog = nemig -15 [ip -100 an 20 K 10]
-        m_blog_wh = re.match(r"^(?:(?:Pektin|Dip|Vamz)\\s+)?(Blog(?:/\\d+)?)(?:\\s+nemig)?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)$", cl, re.I)
-        if m_blog_wh and any(k in m_blog_wh.group(2).lower() for k in ("\u043a\u043e\u043b\u0435\u0441", "\u043a\u043e\u043b\u0451\u0441", "wheel", "scroll")):
+        # 1) Настройка дистанции nemig и смещения относительно цели: Blog = nemig -15 [ip -100 an 20 K 10]
+        m_blog_wh = re.match(r"^(?:(?:Pektin|Dip|Vamz)\s+)?(Blog(?:/\d+)?)(?:\s+nemig)?\s+prepek\s*\(\s*([^)]+)\s*\)$", cl, re.I)
+        if m_blog_wh and any(k in m_blog_wh.group(2).lower() for k in ("колес", "колёс", "wheel", "scroll")):
             self._blog_wheel_zoom = True
             return
-        m_nemig = re.match(r"^(Blog(?:/\\d+)?)\\s*=\\s*nemig(?:\\s*([+-]?\\s*[0-9.]+))?(.*)$", cl, re.I)
+        m_nemig = re.match(r"^(Blog(?:/\d+)?)\s*=\s*nemig(?:\s*([+-]?\s*[0-9.]+))?(.*)$", cl, re.I)
         if m_nemig:
             btag = m_nemig.group(1).lower()
             n_val = float(m_nemig.group(2).replace(" ", "")) if m_nemig.group(2) else 0.0
@@ -8324,24 +8350,24 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.cam_dist = max(0.0, min(900.0, 240.0 - n_val * 10.0))
             return
 
-        # 2) \u041f\u0440\u0438\u0432\u044f\u0437\u043a\u0430 \u043a\u0430\u043c\u0435\u0440\u044b Blog \u043a \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0443/\u043e\u0431\u044a\u0435\u043a\u0442\u0443: Kropid Blog Chel (\u0438\u043b\u0438 Kropid Blog/1 Chel [ip X an Y K Z])
-        m_krop_blog = re.match(r"^(?:Kropid|Pektin)\\s+(Blog(?:/\\d+)?)\\s+(\\S+)(?:\\s+Grand)?(.*)$", cl, re.I)
+        # 2) Привязка камеры Blog к персонажу/объекту: Kropid Blog Chel (или Kropid Blog/1 Chel [ip X an Y K Z])
+        m_krop_blog = re.match(r"^(?:(?:Kropid|Pektin)\s+(?:(?:zogl|nezogl)\s+)?(Blog(?:/\d+)?)|(Blog(?:/\d+)?)\s+(?:(?:zogl|nezogl)\s+)?(?:Kropid|Pektin))\s+(\S+)(?:\s+Grand)?(.*)$", cl, re.I)
         if m_krop_blog:
-            btag = m_krop_blog.group(1).lower()
-            tgt_nm = m_krop_blog.group(2).lower()
-            rest_kb = m_krop_blog.group(3) or ""
+            btag = (m_krop_blog.group(1) or m_krop_blog.group(2)).lower()
+            tgt_nm = m_krop_blog.group(3).lower()
+            rest_kb = m_krop_blog.group(4) or ""
             b_ob = self.blogs.setdefault(btag, {"tag": btag, "x": self.cam_x, "y": self.cam_y, "z": self.cam_z, "yaw": self.cam_yaw, "pitch": self.cam_pitch, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": True})
             b_ob["target"] = tgt_nm
-            m_after_ch = re.search(r"\\bchel\\b(.*)$", cl, re.I)
+            m_after_ch = re.search(r"\bchel\b(.*)$", cl, re.I)
             tail_ch = m_after_ch.group(1).lower() if m_after_ch else ""
             if "zogl" in tail_ch and "nezogl" not in tail_ch:
                 b_ob["show_body"] = True
             elif "nezogl" in tail_ch:
                 b_ob["show_body"] = False
             before_ch = cl[:m_after_ch.start()].lower() if m_after_ch else cl.lower()
-            if re.search(r"\\bzogl\\b", before_ch) and not re.search(r"\\bnezogl\\b", before_ch):
+            if re.search(r"\bzogl\b", before_ch) and not re.search(r"\bnezogl\b", before_ch):
                 b_ob["solid"] = True
-            elif re.search(r"\\bnezogl\\b", before_ch):
+            elif re.search(r"\bnezogl\b", before_ch):
                 b_ob["solid"] = False
             if "[" in rest_kb:
                 ox, oy, oz = self._parse_3d_xyz(rest_kb, 0.0, 0.0, 0.0)
@@ -8352,7 +8378,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.follow_chel = True
             return
 
-        m_blog_follow_soft = re.match(r"^(?:Dip\\s+)?(Blog(?:/\\d+)?)\\s*->\\s*(\\S+)(?:\\s+Bomkl\\s+([0-9.]+))?\\s*$", cl, re.I)
+        m_blog_follow_soft = re.match(r"^(?:Dip\s+)?(Blog(?:/\d+)?)\s*->\s*(\S+)(?:\s+Bomkl\s+([0-9.]+))?\s*$", cl, re.I)
         if m_blog_follow_soft:
             btag_f = m_blog_follow_soft.group(1).lower()
             tgt_f = m_blog_follow_soft.group(2).strip().lower()
@@ -8366,21 +8392,21 @@ Pektin {tag_new} "{fbx_fp}"')
             self.follow_chel = False
             return
 
-        m_ped_blog = re.match(r"^Ped\\s+(Blog(?:/\\d+)?)(.*)$", cl, re.I)
+        m_ped_blog = re.match(r"^Ped\s+(Blog(?:/\d+)?)(.*)$", cl, re.I)
         if m_ped_blog:
             btag = m_ped_blog.group(1).lower()
             rest_pb = m_ped_blog.group(2) or ""
             bx, by, bz = self._parse_3d_xyz(rest_pb, 0.0, 160.0, -360.0)
-            m_dt_y = re.search(r"(?:^|\\s)an(?:\\s+[0-9.]+)?\\s+dt\\s+(-?[0-9.]+)(?!\\s*->)", rest_pb, re.I)
-            m_dt_p = re.search(r"(?:^|\\s)ip(?:\\s+[0-9.]+)?\\s+dt\\s+(-?[0-9.]+)(?!\\s*->)", rest_pb, re.I)
+            m_dt_y = re.search(r"(?:^|\s)an(?:\s+[0-9.]+)?\s+dt\s+(-?[0-9.]+)(?!\s*->)", rest_pb, re.I)
+            m_dt_p = re.search(r"(?:^|\s)ip(?:\s+[0-9.]+)?\s+dt\s+(-?[0-9.]+)(?!\s*->)", rest_pb, re.I)
             byaw = self.math.radians(float(m_dt_y.group(1))) if m_dt_y else 0.0
             bpitch = self.math.radians(float(m_dt_p.group(1))) if m_dt_p else -0.18
-            has_zogl = bool(re.search(r"\\bzogl\\b", rest_pb, re.I) and not re.search(r"\\bnezogl\\b", rest_pb, re.I))
-            has_nezogl = bool(re.search(r"\\bnezogl\\b", rest_pb, re.I))
+            has_zogl = bool(re.search(r"\bzogl\b", rest_pb, re.I) and not re.search(r"\bnezogl\b", rest_pb, re.I))
+            has_nezogl = bool(re.search(r"\bnezogl\b", rest_pb, re.I))
             b_mode = "free" if has_nezogl else ("turret" if has_zogl else "locked")
             yaw_lim = None
             pitch_lim = None
-            m_dt_rng = re.search(r"\\[\\s*(?:(ip|an)\\s+)?dt\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)\\s*\\]", rest_pb, re.I)
+            m_dt_rng = re.search(r"\[\s*(?:(ip|an)\s+)?dt\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)\s*\]", rest_pb, re.I)
             if m_dt_rng:
                 ax_lim = (m_dt_rng.group(1) or "an").lower()
                 a0_r, a1_r = self.math.radians(float(m_dt_rng.group(2))), self.math.radians(float(m_dt_rng.group(3)))
@@ -8390,7 +8416,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 else:
                     yaw_lim = (min(a0_r, a1_r), max(a0_r, a1_r))
                     byaw = max(yaw_lim[0], min(yaw_lim[1], byaw))
-            m_bjb = re.search(r"\\bjbou\\s+([0-9]+(?:\\.[0-9]+)?)", rest_pb, re.I)
+            m_bjb = re.search(r"\bjbou\s+([0-9]+(?:\.[0-9]+)?)", rest_pb, re.I)
             b_jbou = float(m_bjb.group(1)) if m_bjb else 0.0
             b_ob = self.blogs.setdefault(btag, {"tag": btag, "target": None, "nemig": 0.0, "offset": (0.0, 0.0, 0.0), "solid": False, "show_body": True})
             b_ob.update({
@@ -8404,7 +8430,7 @@ Pektin {tag_new} "{fbx_fp}"')
             self.follow_chel = (b_ob.get("target") == "chel" and self.chel is not None)
             return
 
-        m_sw_blog = re.match(r"^(?:Dip|Vamz)\\s+(Blog(?:/\\d+)?)$", cl, re.I)
+        m_sw_blog = re.match(r"^(?:Dip|Vamz)\s+(Blog(?:/\d+)?)$", cl, re.I)
         if m_sw_blog:
             btag = m_sw_blog.group(1).lower()
             if btag in self.blogs:
@@ -8420,8 +8446,8 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.update()
             return
 
-        # 5) \u041f\u043b\u0430\u0432\u043d\u0430\u044f 3D-\u0430\u043d\u0438\u043c\u0430\u0446\u0438\u044f Hamal \u0434\u043b\u044f \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 (pekstand/6 Dip Hamal (...) \u0438\u043b\u0438 Dip Hamal (pekstand/6 ...)) \u0438 \u043a\u0430\u043c\u0435\u0440\u044b Blog
-        m_ham_any3 = re.search(r"^(?:(?!Dip\\b)(\\S+)\\s+)?(?:Dip\\s+)?Hamal\\s*\\(\\s*(.+?)\\s*\\(\\s*([0-9.]+)\\s*\\)\\s*\\)$", cl, re.I)
+        # 5) Плавная 3D-анимация Hamal для объектов (pekstand/6 Dip Hamal (...) или Dip Hamal (pekstand/6 ...)) и камеры Blog
+        m_ham_any3 = re.search(r"^(?:(?!Dip\b)(\S+)\s+)?(?:Dip\s+)?Hamal\s*\(\s*(.+?)\s*\(\s*([0-9.]+)\s*\)\s*\)$", cl, re.I)
         if m_ham_any3:
             pre_tgt = (m_ham_any3.group(1) or "").strip().lower()
             inner_b = m_ham_any3.group(2).strip()
@@ -8441,12 +8467,12 @@ Pektin {tag_new} "{fbx_fp}"')
                 return
             for ob_h3 in self._find_3d_objs(tgt_h3):
                 x1, y1, z1 = self._parse_3d_xyz(params_h3, ob_h3["x"], ob_h3["y"], ob_h3["z"])
-                p_no_br = re.sub(r"\\[[^\\]]*\\]", "", params_h3)
-                m_ip3 = re.search(r"(?:^|\\s)ip\\s+([0-9.]+)", p_no_br, re.I)
-                m_an3 = re.search(r"(?:^|\\s)an\\s+([0-9.]+)", p_no_br, re.I)
-                m_k3 = re.search(r"(?:^|\\s)K\\s+([0-9.]+)", p_no_br, re.I)
-                m_dt3 = re.search(r"(?:^|\\s)dt\\s+(-?[0-9.]+)", p_no_br, re.I)
-                m_al3 = re.search(r"(?:^|\\s)Speklo\\s+([0-9.]+)%?", p_no_br, re.I)
+                p_no_br = re.sub(r"\[[^\]]*\]", "", params_h3)
+                m_ip3 = re.search(r"(?:^|\s)ip\s+([0-9.]+)", p_no_br, re.I)
+                m_an3 = re.search(r"(?:^|\s)an\s+([0-9.]+)", p_no_br, re.I)
+                m_k3 = re.search(r"(?:^|\s)K\s+([0-9.]+)", p_no_br, re.I)
+                m_dt3 = re.search(r"(?:^|\s)dt\s+(-?[0-9.]+)", p_no_br, re.I)
+                m_al3 = re.search(r"(?:^|\s)Speklo\s+([0-9.]+)%?", p_no_br, re.I)
                 w1 = float(m_ip3.group(1)) if m_ip3 else ob_h3["w"]
                 d1 = float(m_an3.group(1)) if m_an3 else ob_h3["d"]
                 h1 = float(m_k3.group(1)) if m_k3 else ob_h3["h"]
@@ -8470,29 +8496,29 @@ Pektin {tag_new} "{fbx_fp}"')
                     "al1": (max(0.0, min(1.0, float(m_al3.group(1)) / 100.0)) if m_al3 else float(ob_h3.get("alpha", 1.0)))
                 })
             return
-        m_prz_req = re.match(r"^(?:Pektin\\s+)?chel(?:_\\d+)?\\s+Bomkl\\s*(?:>=|>|=)?\\s*([0-9.]+)\\s+Prizem\\s+S\\s*$", cl, re.I)
+        m_prz_req = re.match(r"^(?:Pektin\s+)?chel(?:_\d+)?\s+Bomkl\s*(?:>=|>|=)?\s*([0-9.]+)\s+Prizem\s+S\s*$", cl, re.I)
         if m_prz_req:
             self._prizem_min_bomkl = float(m_prz_req.group(1))
             return
-        m_pk3 = re.match(r"^(?:Pektin\\s+)?(chel(?:_\\d+)?)(?:\\s+(.*))?$", cl, re.I)
+        m_pk3 = re.match(r"^(?:Pektin\s+)?(chel(?:_\d+)?)(?:\s+(.*))?$", cl, re.I)
         if m_pk3 and ("prepek" in (m_pk3.group(2) or "").lower() or "defolt" in (m_pk3.group(2) or "").lower() or "bomkl" in (m_pk3.group(2) or "").lower()):
             if not hasattr(self, "_chel_3d_binds"):
                 self._chel_3d_binds = {}
             rest_pk3 = m_pk3.group(2) or ""
-            m_bmk_pk = re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest_pk3, re.I)
+            m_bmk_pk = re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest_pk3, re.I)
             bmk_val = float(m_bmk_pk.group(1)) if m_bmk_pk else None
             if bmk_val is not None:
                 self.vars["Bomkl"] = bmk_val
-            m_s_pk = re.search(r"(?:^|\\s)S\\s+([0-9.]+)", rest_pk3, re.I)
+            m_s_pk = re.search(r"(?:^|\s)S\s+([0-9.]+)", rest_pk3, re.I)
             if m_s_pk and self.chel is not None:
                 self.chel["push_s"] = float(m_s_pk.group(1))
-            if re.search(r"\\bperdia(?:\\s+Bomkl\\s+[0-9.]+)?\\s+prepek\\s*\\(\\s*defolt\\s*\\)", rest_pk3, re.I):
+            if re.search(r"\bperdia(?:\s+Bomkl\s+[0-9.]+)?\s+prepek\s*\(\s*defolt\s*\)", rest_pk3, re.I):
                 lst_p = self._chel_3d_binds.setdefault("perdia_list", [])
                 sp_d = bmk_val if bmk_val is not None else float(self.vars.get("Bomkl", 5.0))
                 for dk in ("w", "s", "a", "d"):
                     lst_p[:] = [x for x in lst_p if x[0] != dk]
                     lst_p.append((dk, sp_d))
-            for mb3 in re.finditer(r"\\b(perdia|vpekrid|prisel|pekjump)(?:\\s+([+-]?[0-9.]+))?\\s+prepek\\s*\\(\\s*([^)]+)\\s*\\)", rest_pk3, re.I):
+            for mb3 in re.finditer(r"\b(perdia|vpekrid|prisel|pekjump)(?:\s+([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", rest_pk3, re.I):
                 act3 = mb3.group(1).lower()
                 val3 = float(mb3.group(2)) if mb3.group(2) else 1.0
                 key3 = mb3.group(3).strip().lower()
@@ -8503,7 +8529,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 else:
                     self._chel_3d_binds[act3] = (key3, val3)
             return
-        m_mir = re.match(r"^PedmirGitik(?:\\s+(?:\\[\\s*ip\\s+(\\d+)\\s+an\\s+(\\d+)\\s*\\]|(\\d+)\\s+(\\d+)))?$", cl, re.I)
+        m_mir = re.match(r"^PedmirGitik(?:\s+(?:\[\s*ip\s+(\d+)\s+an\s+(\d+)\s*\]|(\d+)\s+(\d+)))?$", cl, re.I)
         if m_mir:
             w_m = m_mir.group(1) or m_mir.group(3)
             h_m = m_mir.group(2) or m_mir.group(4)
@@ -8513,7 +8539,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 rh = min(int(h_m), scr.height()) if scr else int(h_m)
                 self.resize(rw, rh)
             return
-        m_jmp3 = re.match(r"^(?:(?:Dip|Pektin)\\s+)?(\\S+\\s+)?pekjump(?:\\s+([0-9.]+))?(?:\\s+bomkl\\s+([0-9.]+))?\\s*$", cl, re.I)
+        m_jmp3 = re.match(r"^(?:(?:Dip|Pektin)\s+)?(\S+\s+)?pekjump(?:\s+([0-9.]+))?(?:\s+bomkl\s+([0-9.]+))?\s*$", cl, re.I)
         if m_jmp3:
             who_j3 = (m_jmp3.group(1) or "chel").strip().lower()
             jmp_v = float(m_jmp3.group(2)) if m_jmp3.group(2) else 2.5
@@ -8531,7 +8557,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     ob_j3["_jump_spd_mul"] = spd_mul_j
                     ob_j3["_in_throw"] = True
             return
-        m_s_obj_any = re.match(r"^(?:(?:Vamz|Dip|Pektin)\\s+)?(\\S+)\\s+S\\s+([0-9.]+)$", cl, re.I)
+        m_s_obj_any = re.match(r"^(?:(?:Vamz|Dip|Pektin)\s+)?(\S+)\s+S\s+([0-9.]+)$", cl, re.I)
         if m_s_obj_any:
             t_so = m_s_obj_any.group(1).strip().lower()
             v_so = float(m_s_obj_any.group(2))
@@ -8542,15 +8568,15 @@ Pektin {tag_new} "{fbx_fp}"')
                 for ob_s in self._find_3d_objs(t_so):
                     ob_s["s_val"] = v_so
             return
-        m_bmk_any = re.match(r"^(?:(?:Vamz|Dip)\\s+)?(?:chel(?:_\\d+)?\\s+)?Bomkl\\s+([0-9.]+)$", cl, re.I)
+        m_bmk_any = re.match(r"^(?:(?:Vamz|Dip)\s+)?(?:chel(?:_\d+)?\s+)?Bomkl\s+([0-9.]+)$", cl, re.I)
         if m_bmk_any:
             self.vars["Bomkl"] = float(m_bmk_any.group(1))
             return
-        m_rs_bind3 = re.match(r'^(?:Pektin|Ped)\\s+(?:redstof|ridstof)(?:\\s+koja)?\\s+"([^"]+)"(?:\\s+kapa\\s+"([^"]+)")?(?:\\s+token\\s+"([^"]+)")?$', cl, re.I)
+        m_rs_bind3 = re.match(r'^(?:Pektin|Ped)\s+(?:redstof|ridstof)(?:\s+koja)?\s+"([^"]+)"(?:\s+kapa\s+"([^"]+)")?(?:\s+token\s+"([^"]+)")?$', cl, re.I)
         if m_rs_bind3:
             self._redstof_cfg = {"on_url": m_rs_bind3.group(1).strip(), "off_url": (m_rs_bind3.group(2) or m_rs_bind3.group(1)).strip(), "token": (m_rs_bind3.group(3) or "").strip()}
             return
-        m_rs_act3 = re.match(r"^(?:Dip\\s+)?(?:redstof|ridstof)(?:\\s+(koja|kapa))?(?:\\s+sPektr\\s+(#[0-9A-Fa-f]{3,8}))?$", cl, re.I)
+        m_rs_act3 = re.match(r"^(?:Dip\s+)?(?:redstof|ridstof)(?:\s+(koja|kapa))?(?:\s+sPektr\s+(#[0-9A-Fa-f]{3,8}))?$", cl, re.I)
         if m_rs_act3:
             mode_r3 = (m_rs_act3.group(1) or "").lower()
             col_r3 = (m_rs_act3.group(2) or "").strip()
@@ -8558,7 +8584,7 @@ Pektin {tag_new} "{fbx_fp}"')
             self._redstof_on = st_r3
             _send_pekap_redstof_signal(getattr(self, "_redstof_cfg", None), st_r3, col_r3)
             return
-        m_vmz = re.match(r"^Vamz\\s+(\\S+)\\s+sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})$", cl, re.I)
+        m_vmz = re.match(r"^Vamz\s+(\S+)\s+sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})$", cl, re.I)
         if m_vmz:
             t_v = m_vmz.group(1).lower()
             if t_v in ("pedmir", "pedmirgitik", "all"): self.bg_color = m_vmz.group(2)
@@ -8584,7 +8610,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 if ob is self.chel: self.chel = None
                 self.objs.remove(ob)
             return
-        m_tex_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+(?:kripek|kriped)\\s*:?\\s*(?:\"([^\"]+)\"|'([^']+)'|(\\S+))$", cl, re.I)
+        m_tex_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\s+)?(\S+)\s+(?:kripek|kriped)\s*:?\s*(?:\"([^\"]+)\"|'([^']+)'|(\S+))$", cl, re.I)
         if m_tex_set:
             t_tx = m_tex_set.group(1).strip().lower()
             p_tx = _resolve_pekap_photo((m_tex_set.group(2) or m_tex_set.group(3) or m_tex_set.group(4) or "").strip())
@@ -8592,7 +8618,7 @@ Pektin {tag_new} "{fbx_fp}"')
             for ob in self._find_3d_objs(t_tx):
                 ob["tex_path"] = p_tx
             return
-        m_col_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})$", cl, re.I)
+        m_col_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\s+)?(\S+)\s+sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})$", cl, re.I)
         if m_col_set:
             t_cs = m_col_set.group(1).strip().lower()
             c_cs = m_col_set.group(2).strip()
@@ -8602,22 +8628,22 @@ Pektin {tag_new} "{fbx_fp}"')
                 ob["color"] = c_cs
                 ob["tex_path"] = ""
             return
-        m_krw3 = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+krowa\\s+([0-9.]+)\\s*%\\s*$", cl, re.I)
+        m_krw3 = re.match(r"^(?:Dip\s+)?(\S+)\s+krowa\s+([0-9.]+)\s*%\s*$", cl, re.I)
         if m_krw3:
             al_k3 = max(0.0, min(1.0, float(m_krw3.group(2)) / 100.0))
             for ob_k3 in self._find_3d_objs(m_krw3.group(1)):
                 ob_k3["shadow_on"] = (al_k3 > 0.005)
             self.update()
             return
-        m_spk_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?(\\S+)\\s+Speklo\\s+([0-9.]+)\\s*%\\s*$", cl, re.I)
+        m_spk_set = re.match(r"^(?:(?:Dip|Pektin|Vamz)\s+)?(\S+)\s+Speklo\s+([0-9.]+)\s*%\s*$", cl, re.I)
         if m_spk_set:
             al_v = max(0.0, min(1.0, float(m_spk_set.group(2)) / 100.0))
             for ob_sp in self._find_3d_objs(m_spk_set.group(1)):
                 ob_sp["alpha"] = al_v
             self.update()
             return
-        # \u0413\u0440\u0443\u043f\u043f\u043e\u0432\u043e\u0439 \u043f\u043e\u0432\u043e\u0440\u043e\u0442 \u0432\u0441\u0435\u0439 \u043b\u0435\u0441\u0442\u043d\u0438\u0446\u044b Chelandgo \u0435\u0434\u0438\u043d\u044b\u043c \u043c\u0430\u0440\u0448\u0435\u043c \u0432\u043e\u043a\u0440\u0443\u0433 \u0435\u0451 \u043f\u0435\u0440\u0432\u043e\u0439 \u0441\u0442\u0443\u043f\u0435\u043d\u044c\u043a\u0438!
-        m_rot_st = re.match(r"^(?:Dip\\s+)?(Chelandgo(?:/\\d+)?)\\s+(?:an\\s+)?dt\\s+(-?[0-9.]+)\\s*$", cl, re.I)
+        # Групповой поворот всей лестницы Chelandgo единым маршем вокруг её первой ступеньки!
+        m_rot_st = re.match(r"^(?:Dip\s+)?(Chelandgo(?:/\d+)?)\s+(?:an\s+)?dt\s+(-?[0-9.]+)\s*$", cl, re.I)
         if m_rot_st:
             st_steps = self._find_3d_objs(m_rot_st.group(1))
             if st_steps:
@@ -8633,11 +8659,11 @@ Pektin {tag_new} "{fbx_fp}"')
                     s_ob["z"] = oz0 + dx_s * sd_r + dz_s * cd_r
                     s_ob["ry"] = new_ry
             return
-        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u044b\u0435 \u043a\u043e\u043c\u0430\u043d\u0434\u044b Pachka \u0438 II Cherknut (\u0440\u0430\u0431\u043e\u0442\u0430\u044e\u0442 \u0432\u043e \u0432\u0441\u0435\u0445 Pedmir: 2D, 3D \u0438 Botik!)
-        # \u041a\u043e\u0440\u043e\u0442\u043a\u0438\u0439 \u0441\u0438\u043d\u0442\u0430\u043a\u0441\u0438\u0441 Pachka/1 + Cherknut \u0432\u043e \u0432\u0441\u0435\u0445 Pedmir (2D \u0438 3D)
+        # Универсальные команды Pachka и II Cherknut (работают во всех Pedmir: 2D, 3D и Botik!)
+        # Короткий синтаксис Pachka/1 + Cherknut во всех Pedmir (2D и 3D)
         if not hasattr(self, "pachka_map"):
             self.pachka_map = {}
-        # \u0424\u043e\u043d\u043e\u0432\u044b\u0439 \u0437\u0430\u043f\u0440\u043e\u0441 \u043a \u0418\u0418 \u0434\u043b\u044f \u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u043d\u044b\u0445 \u0440\u0435\u0430\u043a\u0446\u0438\u0439 _\u0412\u0437\u044f\u043b\u0438_ \u0432 Ped/Dip print
+        # Фоновый запрос к ИИ для именованных реакций _Взяли_ в Ped/Dip print
         if cl.lower().startswith(("ped print ", "dip print ")) and "_" in cl:
             after_pr = cl.split(None, 2)[2].strip()
             m_tag_u = re.match(r'^"?(_[^_]+_)"?(.*)$', after_pr)
@@ -8650,22 +8676,21 @@ Pektin {tag_new} "{fbx_fp}"')
                     return
                 self._ii_active_locks.add(mac_key)
                 mac_body = self.macros[mac_key]
-                m_ip_h = re.search(r"\\bip\\s+(-?[0-9.]+)", tail_pr, re.I)
-                m_an_h = re.search(r"\\ban\\s+(-?[0-9.]+)", tail_pr, re.I)
+                m_ip_h = re.search(r"\bip\s+(-?[0-9.]+)", tail_pr, re.I)
+                m_an_h = re.search(r"\ban\s+(-?[0-9.]+)", tail_pr, re.I)
                 ox_s = float(m_ip_h.group(1)) if m_ip_h else 40.0
                 oz_s = float(m_an_h.group(1)) if m_an_h else 120.0
-                m_ii_m = re.match(r'^(?:(?:Dip|Ped)\\s+)?(?:Cherknut\\s+II|II\\s+(?:Cherknut|print))\\s+"([^"]*)"$', mac_body, re.I)
+                m_ii_m = re.match(r'^(?:(?:Dip|Ped)\s+)?(?:Cherknut\s+II|II\s+(?:Cherknut|print))\s+"([^"]*)"$', mac_body, re.I)
                 if m_ii_m:
-                    prompt_m = m_ii_m.group(1) + " (\u041e\u0442\u0432\u0435\u0442\u044c \u0436\u0438\u0432\u043e \u043e\u0442 \u043f\u0435\u0440\u0432\u043e\u0433\u043e \u043b\u0438\u0446\u0430 \u0432 2-3 \u043f\u0440\u0435\u0434\u043b\u043e\u0436\u0435\u043d\u0438\u044f\u0445)."
+                    prompt_m = m_ii_m.group(1) + " (Ответь живо от первого лица в 2-3 предложениях)."
                     import threading
                     def _bg_ii_speak(mk=mac_key, px=ox_s, py=oz_s):
                         try:
                             import sys as _sb
-                            if r'D:\\PEKAP' not in _sb.path: _sb.path.insert(0, r'D:\\PEKAP')
+                            if r'D:\PEKAP' not in _sb.path: _sb.path.insert(0, r'D:\PEKAP')
                             from pekap_ii import ask_pekap_ii
-                            ans_m = ask_pekap_ii(prompt_m).replace('"', "'").replace("\
-", " ").strip()
-                            sents = [s.strip() for s in re.split(r'(?<=[.!?\u2026])\\s+', ans_m) if s.strip()]
+                            ans_m = ask_pekap_ii(prompt_m).replace('"', "'").replace("\n", " ").strip()
+                            sents = [s.strip() for s in re.split(r'(?<=[.!?…])\s+', ans_m) if s.strip()]
                             if not sents:
                                 sents = [ans_m]
                             t_base = time.monotonic()
@@ -8680,42 +8705,42 @@ Pektin {tag_new} "{fbx_fp}"')
                     threading.Thread(target=_bg_ii_speak, daemon=True).start()
                     return
 
-        # 1. \u0412\u044b\u0437\u043e\u0432 \u0438\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u043d\u043e\u0439 \u0440\u0435\u0430\u043a\u0446\u0438\u0438 _\u041d\u0430\u0437\u0432\u0430\u043d\u0438\u0435_ \u043d\u0430\u043f\u0440\u044f\u043c\u0443\u044e \u043a\u0430\u043a \u043a\u043e\u043c\u0430\u043d\u0434\u044b (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440: pska -Chel ~> Chel_1- top top _\u0422\u043e\u043b\u0447\u0435\u043a \u0432 \u0441\u043f\u0438\u043d\u0443_)
+        # 1. Вызов именованной реакции _Название_ напрямую как команды (например: pska -Chel ~> Chel_1- top top _Толчек в спину_)
         if re.match(r"^_[^_]+_$", cl) and cl.lower() in getattr(self, "macros", {}):
             self.schedule_3d_line(self.macros[cl.lower()])
             return
 
-        # 2. \u041a\u043e\u043c\u0430\u043d\u0434\u0430: Dip Cherknut II Ped print "\u0442\u0435\u043c\u0430/\u0444\u0440\u0430\u0437\u0430" [ip 100 an 100 K 100]
-        m_ii_ped_pr = re.match(r'^(?:Dip\\s+)?(?:Cherknut\\s+II|II\\s+Cherknut)\\s+(Ped\\s+print\\s+)"([^"]*)"(.*)$', cl, re.I)
+        # 2. Команда: Dip Cherknut II Ped print "тема/фраза" [ip 100 an 100 K 100]
+        m_ii_ped_pr = re.match(r'^(?:Dip\s+)?(?:Cherknut\s+II|II\s+Cherknut)\s+(Ped\s+print\s+)"([^"]*)"(.*)$', cl, re.I)
         if m_ii_ped_pr:
             import sys as _sys_ip
-            if r'D:\\PEKAP' not in _sys_ip.path: _sys_ip.path.insert(0, r'D:\\PEKAP')
+            if r'D:\PEKAP' not in _sys_ip.path: _sys_ip.path.insert(0, r'D:\PEKAP')
             from pekap_ii import ask_pekap_ii
             topic_s = m_ii_ped_pr.group(2).strip()
             tail_xyz = m_ii_ped_pr.group(3).strip()
-            ans_ip = ask_pekap_ii(f"\u0421\u043a\u0430\u0436\u0438 \u043a\u043e\u0440\u043e\u0442\u043a\u0443\u044e \u0436\u0438\u0432\u0443\u044e \u0440\u0435\u043f\u043b\u0438\u043a\u0443 \u043f\u0435\u0440\u0441\u043e\u043d\u0430\u0436\u0430 \u0432 \u0438\u0433\u0440\u0435 \u043f\u043e \u0441\u043c\u044b\u0441\u043b\u0443: {topic_s}").replace('"', "'")
+            ans_ip = ask_pekap_ii(f"Скажи короткую живую реплику персонажа в игре по смыслу: {topic_s}").replace('"', "'")
             cmd_ready = f'{m_ii_ped_pr.group(1)}"{ans_ip}" {tail_xyz}'.strip()
             if hasattr(self, "schedule_3d_line"):
                 self.schedule_3d_line(cmd_ready)
             return
-        # \u0418\u043c\u0435\u043d\u043e\u0432\u0430\u043d\u043d\u044b\u0435 \u0440\u0435\u0430\u043a\u0446\u0438\u0438 _\u0418\u043c\u044f_ = ... \u0438 \u043f\u0435\u0440\u0435\u0441\u044b\u043b\u043a\u0430 \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0439 \u0432 Botik \u0438\u0437 2D/3D-\u0438\u0433\u0440\u044b
+        # Именованные реакции _Имя_ = ... и пересылка сообщений в Botik из 2D/3D-игры
         if not hasattr(self, "macros"):
             self.macros = {}
-        m_mac_c = re.match(r"^(_[^_]+_)\\s*=\\s*(.+)$", cl)
+        m_mac_c = re.match(r"^(_[^_]+_)\s*=\s*(.+)$", cl)
         if m_mac_c:
             self.macros[m_mac_c.group(1).strip().lower()] = m_mac_c.group(2).strip()
             return
-        m_bot_from_game = re.match(r'^(?:Dip\\s+)?Botik\\s+(?:print|Cherknut)\\s+(.+)$', cl, re.I)
+        m_bot_from_game = re.match(r'^(?:Dip\s+)?Botik\s+(?:print|Cherknut)\s+(.+)$', cl, re.I)
         if m_bot_from_game:
             raw_bg = m_bot_from_game.group(1).strip()
             if len(raw_bg) >= 2 and raw_bg[0] == '"' and raw_bg[-1] == '"':
                 raw_bg = raw_bg[1:-1]
             if raw_bg.lower() in self.macros:
                 raw_bg = self.macros[raw_bg.lower()]
-            m_ii_bg = re.match(r'^(?:(?:Dip|Ped)\\s+)?(?:Cherknut\\s+II|II\\s+(?:Cherknut|print))\\s+(.+)$', raw_bg, re.I)
+            m_ii_bg = re.match(r'^(?:(?:Dip|Ped)\s+)?(?:Cherknut\s+II|II\s+(?:Cherknut|print))\s+(.+)$', raw_bg, re.I)
             if m_ii_bg:
                 import sys as _sys_bg
-                if r'D:\\PEKAP' not in _sys_bg.path: _sys_bg.path.insert(0, r'D:\\PEKAP')
+                if r'D:\PEKAP' not in _sys_bg.path: _sys_bg.path.insert(0, r'D:\PEKAP')
                 from pekap_ii import ask_pekap_ii
                 q_bg = m_ii_bg.group(1).strip().strip('"')
                 ans_bg = ask_pekap_ii(q_bg)
@@ -8723,14 +8748,14 @@ Pektin {tag_new} "{fbx_fp}"')
                 ans_bg = raw_bg
             for _vk, _vv in self.vars.items():
                 ans_bg = ans_bg.replace("{" + _vk + "}", str(_vv))
-            # \u0421\u043e\u0445\u0440\u0430\u043d\u044f\u0435\u043c \u0432 \u043e\u0431\u0449\u0438\u0439 \u043a\u0430\u043d\u0430\u043b D:\\PEKAP\x08otik_bridge.txt, \u0435\u0441\u043b\u0438 \u0437\u0430\u043f\u0443\u0449\u0435\u043d PedmirBotik
-            os.makedirs(r"D:\\PEKAP", exist_ok=True)
-            open(r"D:\\PEKAP\\botik_bridge.txt", "w", encoding="utf-8").write(ans_bg)
+            # Сохраняем в общий канал D:\PEKAPotik_bridge.txt, если запущен PedmirBotik
+            os.makedirs(r"D:\PEKAP", exist_ok=True)
+            open(r"D:\PEKAP\botik_bridge.txt", "w", encoding="utf-8").write(ans_bg)
             return
-        m_var_ii = re.match(r'^([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\\d+)?)\\s*=\\s*(?:(?:Dip|Ped)\\s+)?(?:Cherknut\\s+II|II\\s+(?:Cherknut|print))\\s+(.+)$', cl, re.I)
+        m_var_ii = re.match(r'^([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?)\s*=\s*(?:(?:Dip|Ped)\s+)?(?:Cherknut\s+II|II\s+(?:Cherknut|print))\s+(.+)$', cl, re.I)
         if m_var_ii:
             import sys as _sys_ii3
-            if r'D:\\PEKAP' not in _sys_ii3.path: _sys_ii3.path.insert(0, r'D:\\PEKAP')
+            if r'D:\PEKAP' not in _sys_ii3.path: _sys_ii3.path.insert(0, r'D:\PEKAP')
             from pekap_ii import ask_pekap_ii
             vn_c = m_var_ii.group(1).strip()
             q_c = m_var_ii.group(2).strip()
@@ -8740,7 +8765,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 q_c = q_c.replace("{" + _vk + "}", str(_vv))
             self.vars[vn_c] = ask_pekap_ii(q_c)
             return
-        m_pk_c_id = re.match(r'^Ped\\s+(Pachka(?:/\\d+)?)\\s+"([^"]+)"(?:\\s+(?:print|Cherknut)\\s+"([^"]*)")?$', cl, re.I)
+        m_pk_c_id = re.match(r'^Ped\s+(Pachka(?:/\d+)?)\s+"([^"]+)"(?:\s+(?:print|Cherknut)\s+"([^"]*)")?$', cl, re.I)
         if m_pk_c_id:
             tp_c = m_pk_c_id.group(1).lower()
             fp_c = m_pk_c_id.group(2)
@@ -8751,28 +8776,26 @@ Pektin {tag_new} "{fbx_fp}"')
             os.makedirs(os.path.dirname(os.path.abspath(fp_c)), exist_ok=True)
             self.pachka_map[tp_c] = fp_c
             self.pachka_map["last"] = fp_c
-            open(fp_c, "w", encoding="utf-8").write(tw_c + ("\
-" if tw_c else ""))
+            open(fp_c, "w", encoding="utf-8").write(tw_c + ("\n" if tw_c else ""))
             return
-        m_pk_c_sh = re.match(r'^(?:Dip\\s+)?(?:(Pachka(?:/\\d+)?)\\s+)?(?:print|Cherknut)\\s+"([^"]*)"$', cl, re.I)
+        m_pk_c_sh = re.match(r'^(?:Dip\s+)?(?:(Pachka(?:/\d+)?)\s+)?(?:print|Cherknut)\s+"([^"]*)"$', cl, re.I)
         if m_pk_c_sh:
             tp_c = (m_pk_c_sh.group(1) or "last").lower()
             fp_c = self.pachka_map.get(tp_c) or self.pachka_map.get("last")
             if fp_c:
                 ta_c = m_pk_c_sh.group(2)
                 for _vk, _vv in self.vars.items():
-                    ta_c = re.sub(rf"(?<![A-Za-z\u0410-\u042f\u0430-\u044f0-9_/]){re.escape(_vk)}(?![A-Za-z\u0410-\u042f\u0430-\u044f0-9_/])", lambda _m, _v=str(_vv): _v, ta_c.replace("[" + _vk + "]", str(_vv)).replace("{" + _vk + "}", str(_vv)))
+                    ta_c = re.sub(rf"(?<![A-Za-zА-Яа-я0-9_/]){re.escape(_vk)}(?![A-Za-zА-Яа-я0-9_/])", lambda _m, _v=str(_vv): _v, ta_c.replace("[" + _vk + "]", str(_vv)).replace("{" + _vk + "}", str(_vv)))
                 with open(fp_c, "a", encoding="utf-8") as _fc:
-                    _fc.write(ta_c + "\
-")
+                    _fc.write(ta_c + "\n")
             return
-        m_pk_c_del = re.match(r'^Pid\\s+(Pachka(?:/\\d+)?)$', cl, re.I)
+        m_pk_c_del = re.match(r'^Pid\s+(Pachka(?:/\d+)?)$', cl, re.I)
         if m_pk_c_del:
             fp_c = self.pachka_map.get(m_pk_c_del.group(1).lower())
             if fp_c and os.path.exists(fp_c):
                 os.remove(fp_c)
             return
-        m_pk3_cr = re.match(r'^Ped\\s+Pachka\\s+"([^"]+)"(?:\\s+(?:print|Cherknut)\\s+"([^"]*)")?$', cl, re.I)
+        m_pk3_cr = re.match(r'^Ped\s+Pachka\s+"([^"]+)"(?:\s+(?:print|Cherknut)\s+"([^"]*)")?$', cl, re.I)
         if m_pk3_cr:
             fp_3 = m_pk3_cr.group(1)
             tw_3 = m_pk3_cr.group(2) or ""
@@ -8780,10 +8803,9 @@ Pektin {tag_new} "{fbx_fp}"')
                 fp_3 = fp_3.replace("{" + _vk + "}", str(_vv))
                 tw_3 = tw_3.replace("{" + _vk + "}", str(_vv))
             os.makedirs(os.path.dirname(os.path.abspath(fp_3)), exist_ok=True)
-            open(fp_3, "w", encoding="utf-8").write(tw_3 + ("\
-" if tw_3 else ""))
+            open(fp_3, "w", encoding="utf-8").write(tw_3 + ("\n" if tw_3 else ""))
             return
-        m_pk3_wr = re.match(r'^(?:Dip\\s+)?Pachka\\s+"([^"]+)"\\s+(?:print|Cherknut)\\s+"([^"]*)"$', cl, re.I)
+        m_pk3_wr = re.match(r'^(?:Dip\s+)?Pachka\s+"([^"]+)"\s+(?:print|Cherknut)\s+"([^"]*)"$', cl, re.I)
         if m_pk3_wr:
             fp_3 = m_pk3_wr.group(1)
             ta_3 = m_pk3_wr.group(2)
@@ -8792,10 +8814,9 @@ Pektin {tag_new} "{fbx_fp}"')
                 ta_3 = ta_3.replace("{" + _vk + "}", str(_vv))
             os.makedirs(os.path.dirname(os.path.abspath(fp_3)), exist_ok=True)
             with open(fp_3, "a", encoding="utf-8") as _f3:
-                _f3.write(ta_3 + "\
-")
+                _f3.write(ta_3 + "\n")
             return
-        m_pk3_del = re.match(r'^Pid\\s+Pachka\\s+"([^"]+)"$', cl, re.I)
+        m_pk3_del = re.match(r'^Pid\s+Pachka\s+"([^"]+)"$', cl, re.I)
         if m_pk3_del:
             fp_3 = m_pk3_del.group(1)
             for _vk, _vv in self.vars.items():
@@ -8803,45 +8824,45 @@ Pektin {tag_new} "{fbx_fp}"')
             if os.path.exists(fp_3):
                 os.remove(fp_3)
             return
-        m_ii_g = re.match(r'^(?:Dip\\s+)?II\\s+(?:print|Cherknut)\\s+"([^"]*)"(?:\\s*->\\s*([A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\\d+)?))?$', cl, re.I)
+        m_ii_g = re.match(r'^(?:Dip\s+)?II\s+(?:print|Cherknut)\s+"([^"]*)"(?:\s*->\s*([A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?))?$', cl, re.I)
         if m_ii_g:
             import sys as _sys_ii
-            if r'D:\\PEKAP' not in _sys_ii.path: _sys_ii.path.insert(0, r'D:\\PEKAP')
+            if r'D:\PEKAP' not in _sys_ii.path: _sys_ii.path.insert(0, r'D:\PEKAP')
             from pekap_ii import ask_pekap_ii
             q_g = m_ii_g.group(1)
             for _vk, _vv in self.vars.items():
-                q_g = re.sub(rf"(?<![A-Za-z\u0410-\u042f\u0430-\u044f0-9_/]){re.escape(_vk)}(?![A-Za-z\u0410-\u042f\u0430-\u044f0-9_/])", lambda _m, _v=str(_vv): _v, q_g.replace("[" + _vk + "]", str(_vv)).replace("{" + _vk + "}", str(_vv)))
+                q_g = re.sub(rf"(?<![A-Za-zА-Яа-я0-9_/]){re.escape(_vk)}(?![A-Za-zА-Яа-я0-9_/])", lambda _m, _v=str(_vv): _v, q_g.replace("[" + _vk + "]", str(_vv)).replace("{" + _vk + "}", str(_vv)))
             v_g = (m_ii_g.group(2) or "otvet").strip()
             self.vars[v_g] = ask_pekap_ii(q_g)
             return
-        m_rot_set = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+(.*\\bdt\\s+-?[0-9.]+.*)$", cl, re.I)
+        m_rot_set = re.match(r"^(?:Dip\s+)?(\S+)\s+(.*\bdt\s+-?[0-9.]+.*)$", cl, re.I)
         if m_rot_set and not cl.lower().startswith(("ped ", "pska ")):
             r_str = m_rot_set.group(2)
             for ob in self._find_3d_objs(m_rot_set.group(1)):
-                for m_dt in re.finditer(r"(?:^|\\s)dt\\s+(-?[0-9.]+)", r_str, re.I):
+                for m_dt in re.finditer(r"(?:^|\s)dt\s+(-?[0-9.]+)", r_str, re.I):
                     val_dt = float(m_dt.group(1))
                     before_dt = r_str[:m_dt.start()].lower()
-                    if re.search(r"(?:^|\\s)k(?:\\s|$)", before_dt): ob["rz"] = val_dt
-                    elif re.search(r"(?:^|\\s)an(?:\\s|$)", before_dt): ob["ry"] = val_dt
-                    elif re.search(r"(?:^|\\s)ip(?:\\s|$)", before_dt): ob["rx"] = val_dt
+                    if re.search(r"(?:^|\s)k(?:\s|$)", before_dt): ob["rz"] = val_dt
+                    elif re.search(r"(?:^|\s)an(?:\s|$)", before_dt): ob["ry"] = val_dt
+                    elif re.search(r"(?:^|\s)ip(?:\s|$)", before_dt): ob["rx"] = val_dt
                     else: ob["ry"] = val_dt
             return
-        m_hp3 = re.match(r"^Ped\\s+ChelHP\\s+H([0-9.]+)P(.*)$", cl, re.I)
+        m_hp3 = re.match(r"^Ped\s+ChelHP\s+H([0-9.]+)P(.*)$", cl, re.I)
         if m_hp3:
             self.vars["hp"] = float(m_hp3.group(1))
             self.hud_prints.append({"text": f"HP: {int(self.vars['hp'])}%", "x": 20.0, "y": 40.0, "color": "#4ade80"})
             return
-        m_tb3 = re.match(r"^Ped\\s+TikBis\\s+([0-9.]+)(-?)(.*)$", cl, re.I)
+        m_tb3 = re.match(r"^Ped\s+TikBis\s+([0-9.]+)(-?)(.*)$", cl, re.I)
         if m_tb3:
-            self.hud_prints.append({"text": f"\u0422\u0410\u0419\u041c\u0415\u0420: {m_tb3.group(1)} \u0441\u0435\u043a", "x": 20.0, "y": 70.0, "color": "#38bdf8"})
+            self.hud_prints.append({"text": f"ТАЙМЕР: {m_tb3.group(1)} сек", "x": 20.0, "y": 70.0, "color": "#38bdf8"})
             return
-        m_koj3 = re.match(r"^(?:Ped\\s+)?(Kojacha(?:/\\d+)?)\\s+(?:\\x22([^\\x22]*)\\x22|\\x27([^\\x27]*)\\x27|(\\S+))(.*)$", cl, re.I)
+        m_koj3 = re.match(r"^(?:Ped\s+)?(Kojacha(?:/\d+)?)\s+(?:\x22([^\x22]*)\x22|\x27([^\x27]*)\x27|(\S+))(.*)$", cl, re.I)
         if m_koj3:
             k_tag3 = m_koj3.group(1).strip().lower()
             k_txt3 = (m_koj3.group(2) if m_koj3.group(2) is not None else (m_koj3.group(3) if m_koj3.group(3) is not None else (m_koj3.group(4) or ""))).strip()
             k_rest3 = m_koj3.group(5) or ""
-            m_xy3 = re.search(r"\\[\\s*(-?[0-9.]+)\\s+(-?[0-9.]+)\\s*\\]", k_rest3)
-            m_col3 = re.search(r"(?:^|\\s)sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})(?:\\s+(#[0-9A-Fa-f]{3,8}))?", k_rest3, re.I)
+            m_xy3 = re.search(r"\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]", k_rest3)
+            m_col3 = re.search(r"(?:^|\s)sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})(?:\s+(#[0-9A-Fa-f]{3,8}))?", k_rest3, re.I)
             if not hasattr(self, "hud_buttons"):
                 self.hud_buttons = []
             self.hud_buttons = [b for b in self.hud_buttons if b["tag"] != k_tag3 and b["text"].lower() != k_txt3.lower()]
@@ -8856,29 +8877,29 @@ Pektin {tag_new} "{fbx_fp}"')
                 "fg": (m_col3.group(2) if (m_col3 and m_col3.group(2)) else "#ffffff"),
             })
             return
-        m_pr = re.match(r'^(?:Ped\\s+)?print\\s+"([^"]*)"(.*)$', cl, re.I)
+        m_pr = re.match(r'^(?:Ped\s+)?print\s+"([^"]*)"(.*)$', cl, re.I)
         if m_pr:
             txt_p = m_pr.group(1)
             rest_p = m_pr.group(2) or ""
-            m_xy = re.search(r"\\[\\s*(?:ip\\s+)?(-?[0-9.]+)\\s+(?:an\\s+)?(-?[0-9.]+)(?:\\s+K\\s+-?[0-9.]+)?\\s*\\]", rest_p, re.I)
-            m_col = re.search(r"(?:^|\\s)sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})", rest_p, re.I)
-            m_dp3 = re.search(r"(?:^|\\s)Dipant\\s+([0-9.]+)", rest_p, re.I)
+            m_xy = re.search(r"\[\s*(?:ip\s+)?(-?[0-9.]+)\s+(?:an\s+)?(-?[0-9.]+)(?:\s+K\s+-?[0-9.]+)?\s*\]", rest_p, re.I)
+            m_col = re.search(r"(?:^|\s)sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})", rest_p, re.I)
+            m_dp3 = re.search(r"(?:^|\s)Dipant\s+([0-9.]+)", rest_p, re.I)
             sc_p3 = float(m_dp3.group(1)) if m_dp3 else 1.0
             self.hud_prints = [{"text": txt_p, "x": float(m_xy.group(1)) if m_xy else 20.0, "y": float(m_xy.group(2)) if m_xy else 60.0, "color": m_col.group(1) if m_col else "#ffffff", "scale": sc_p3, "until": time.monotonic() + 8.0}]
-            _ps_p, _ps_v = getattr(self, "_print_sound_cfg", (r"D:\\PEKAP\\PEKAP_Sounds\\print_blip.wav", 0.50))
+            _ps_p, _ps_v = getattr(self, "_print_sound_cfg", (r"D:\PEKAP\PEKAP_Sounds\print_blip.wav", 0.50))
             _play_pekap_sound_pooled(_ps_p, _ps_v)
             return
-        # === \u041a\u041e\u041c\u0410\u041d\u0414\u042b \u041d\u0415-\u0424\u0418\u0417\u0418\u041a\u0418 ===
-        # 1. \u0426\u0432\u0435\u0442\u043e\u0432\u043e\u0439 \u043c\u0430\u0433\u043d\u0435\u0442\u0438\u0437\u043c: Vamz sPektr zogl (\u0438\u043b\u0438 Re \u0434\u043b\u044f \u043e\u0442\u043a\u043b\u044e\u0447\u0435\u043d\u0438\u044f)
-        if re.match(r"^(?:Vamz|Dip)\\s+sPektr\\s+zogl$", cl, re.I):
+        # === КОМАНДЫ НЕ-ФИЗИКИ ===
+        # 1. Цветовой магнетизм: Vamz sPektr zogl (или Re для отключения)
+        if re.match(r"^(?:Vamz|Dip)\s+sPektr\s+zogl$", cl, re.I):
             self._color_magnet_on = True
             return
-        if re.match(r"^(?:Vamz|Dip)\\s+sPektr\\s+zogl\\s+Re$", cl, re.I):
+        if re.match(r"^(?:Vamz|Dip)\s+sPektr\s+zogl\s+Re$", cl, re.I):
             self._color_magnet_on = False
             return
 
-        # 2. \u041f\u0435\u0440\u0435\u0441\u0435\u043b\u0435\u043d\u0438\u0435 \u0441\u043e\u0437\u043d\u0430\u043d\u0438\u044f: Dip Chel Kropid pekstand/5 (\u0438 \u0432\u043e\u0437\u0432\u0440\u0430\u0442 \u043e\u0431\u0440\u0430\u0442\u043d\u043e: Dip Chel Kropid Re)
-        m_poss = re.match(r"^(?:Dip\\s+)?Chel\\s+Kropid\\s+(\\S+)$", cl, re.I)
+        # 2. Переселение сознания: Dip Chel Kropid pekstand/5 (и возврат обратно: Dip Chel Kropid Re)
+        m_poss = re.match(r"^(?:Dip\s+)?Chel\s+Kropid\s+(\S+)$", cl, re.I)
         if m_poss:
             pt = m_poss.group(1).strip().lower()
             if pt == "re":
@@ -8889,8 +8910,8 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.follow_chel = False
             return
 
-        # 3. \u041b\u0438\u0447\u043d\u0430\u044f \u0433\u0440\u0430\u0432\u0438\u0442\u0430\u0446\u0438\u044f \u043f\u043e \u043e\u0441\u044f\u043c: Dip pekstand/5 jbou [K +] \u0438\u043b\u0438 [ip -] \u0438\u043b\u0438 [an +]
-        m_grav_ax = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+jbou\\s*\\[\\s*(ip|an|k)\\s*([+-])\\s*\\]$", cl, re.I)
+        # 3. Личная гравитация по осям: Dip pekstand/5 jbou [K +] или [ip -] или [an +]
+        m_grav_ax = re.match(r"^(?:Dip\s+)?(\S+)\s+jbou\s*\[\s*(ip|an|k)\s*([+-])\s*\]$", cl, re.I)
         if m_grav_ax:
             gt = m_grav_ax.group(1).strip().lower()
             ax_n = m_grav_ax.group(2).lower()
@@ -8900,26 +8921,26 @@ Pektin {tag_new} "{fbx_fp}"')
                 ob_ga["_grav_axis"] = g_vec
                 if ob_ga.get("jbou", 0.0) <= 0.0: ob_ga["jbou"] = 0.3
             return
-        m_pole_set = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+jbou\\s*([+-])\\s*$", cl, re.I)
+        m_pole_set = re.match(r"^(?:Dip\s+)?(\S+)\s+jbou\s*([+-])\s*$", cl, re.I)
         if m_pole_set:
             pt_o = m_pole_set.group(1).strip().lower()
             pol_s = 1 if m_pole_set.group(2) == "+" else -1
             for ob_p in self._find_3d_objs(pt_o):
                 ob_p["_mag_mono_pole"] = pol_s
             return
-        m_djb3 = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+jbou\\s+(.+)$", cl, re.I)
+        m_djb3 = re.match(r"^(?:Dip\s+)?(\S+)\s+jbou\s+(.+)$", cl, re.I)
         if m_djb3 and not cl.lower().startswith("ped "):
             t_jb3 = m_djb3.group(1).strip().lower()
             raw_jb3 = m_djb3.group(2).strip()
             for ob_j in self._find_3d_objs(t_jb3):
-                m_br_j = re.search(r"\\[([^\\]]+)\\]", raw_jb3)
+                m_br_j = re.search(r"\[([^\]]+)\]", raw_jb3)
                 if m_br_j:
                     in_j = m_br_j.group(1)
                     tx_j, ty_j, tz_j = ob_j["x"], ob_j["y"], ob_j["z"]
                     if any(k in in_j.lower() for k in ("ip", "an", "k")):
-                        mx_j = re.search(r"(?:^|\\s)ip\\s+(-?[0-9.]+)", in_j, re.I)
-                        man_j = re.search(r"(?:^|\\s)an\\s+(-?[0-9.]+)", in_j, re.I)
-                        mk_j = re.search(r"(?:^|\\s)k\\s+(-?[0-9.]+)", in_j, re.I)
+                        mx_j = re.search(r"(?:^|\s)ip\s+(-?[0-9.]+)", in_j, re.I)
+                        man_j = re.search(r"(?:^|\s)an\s+(-?[0-9.]+)", in_j, re.I)
+                        mk_j = re.search(r"(?:^|\s)k\s+(-?[0-9.]+)", in_j, re.I)
                         if mx_j: tx_j = float(mx_j.group(1))
                         if mk_j: ty_j = float(mk_j.group(1))
                         if man_j: tz_j = float(man_j.group(1))
@@ -8942,35 +8963,40 @@ Pektin {tag_new} "{fbx_fp}"')
                     ob_j["vz"] = (tz_j - ob_j["z"]) / t_air
                     ob_j["_jbou_land_target"] = (tx_j, ty_j, tz_j)
                 else:
-                    ob_j["jbou"] = float(raw_jb3)
+                    m_s_in_jb = re.search(r"\bS\s+([0-9.]+)", raw_jb3, re.I)
+                    if m_s_in_jb:
+                        ob_j["s_val"] = float(m_s_in_jb.group(1))
+                    m_num_jb = re.match(r"^([0-9]+(?:\.[0-9]+)?)", raw_jb3.strip())
+                    if m_num_jb:
+                        ob_j["jbou"] = float(m_num_jb.group(1))
             return
 
-        m_pct_only3 = re.match(r"^(?:(?:Dip|Pektin|Vamz)\\s+)?((?:lusjura|raoba)(?:/\\d+)?)\\s+(\\d+(?:\\.\\d+)?)\\s*%$", cl, re.I)
+        m_pct_only3 = re.match(r"^(?:(?:Dip|Pektin|Vamz)\s+)?((?:lusjura|raoba)(?:/\d+)?)\s+(\d+(?:\.\d+)?)\s*%$", cl, re.I)
         if m_pct_only3:
             t_l3 = m_pct_only3.group(1).lower()
             br_l3 = float(m_pct_only3.group(2)) / 100.0
             for ob in self._find_3d_objs(t_l3):
                 ob["brightness"] = br_l3
             return
-        # \u041d\u043e\u0432\u044b\u0439 3D-\u043e\u0431\u044a\u0435\u043a\u0442: \u043f\u043e\u0434\u044a\u0435\u0437\u0434\u043d\u0430\u044f \u043b\u0435\u0441\u0442\u043d\u0438\u0446\u0430 Chelandgo (\u043f\u043e\u0434\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u0442 Lovilof \u0434\u043b\u044f \u043a\u0430\u0436\u0434\u043e\u0439 \u0441\u0442\u0443\u043f\u0435\u043d\u044c\u043a\u0438 \u0438 \u043f\u043e\u0432\u043e\u0440\u043e\u0442 an dt)
-        m_stair3 = re.match(r"^Ped\\s+(Chelandgo)(?:/(\\d+))?(.*)$", cl, re.I)
+        # Новый 3D-объект: подъездная лестница Chelandgo (поддерживает Lovilof для каждой ступеньки и поворот an dt)
+        m_stair3 = re.match(r"^Ped\s+(Chelandgo)(?:/(\d+))?(.*)$", cl, re.I)
         if m_stair3:
             st_num = m_stair3.group(2)
             st_tag = f"chelandgo/{st_num}" if st_num else "chelandgo"
             raw_rest = getattr(self, "_last_raw_3d_ln", cl)
-            m_raw_st = re.search(r"\\bChelandgo(?:/\\d+)?(.*)$", raw_rest, re.I)
+            m_raw_st = re.search(r"\bChelandgo(?:/\d+)?(.*)$", raw_rest, re.I)
             rest_st = m_raw_st.group(1) if m_raw_st else (m_stair3.group(3) or "")
 
-            m_cnt_front = re.match(r"^\\s*(\\d+)\\b(.*)$", rest_st, re.I)
+            m_cnt_front = re.match(r"^\s*(\d+)\b(.*)$", rest_st, re.I)
             if m_cnt_front:
                 n_steps = max(1, min(120, int(m_cnt_front.group(1))))
                 rest_body = m_cnt_front.group(2).strip()
             else:
-                m_cnt_st = re.search(r"(?:\\bReped\\s+|\\]\\s+|\\s+)(\\d+)\\s*$", rest_st, re.I)
+                m_cnt_st = re.search(r"(?:\bReped\s+|\]\s+|\s+)(\d+)\s*$", rest_st, re.I)
                 n_steps = max(1, min(120, int(m_cnt_st.group(1)))) if m_cnt_st else 10
                 rest_body = rest_st[:m_cnt_st.start()].strip() if m_cnt_st else rest_st.strip()
 
-            m_pos_br = re.search(r"^\\s*(?:(?:zogl|nezogl)\\s+)?(\\[[^\\]]+\\])", rest_body, re.I)
+            m_pos_br = re.search(r"^\s*(?:(?:zogl|nezogl)\s+)?(\[[^\]]+\])", rest_body, re.I)
             if m_pos_br:
                 pos_eval = self._eval_lovilof_3d(m_pos_br.group(1))
                 sx0, sy0, sz0 = self._parse_3d_xyz(pos_eval, 0.0, 20.0, 0.0)
@@ -8980,23 +9006,23 @@ Pektin {tag_new} "{fbx_fp}"')
                 params_tpl = rest_body
 
             is_solid_st = ("nezogl" not in rest_body.lower())
-            m_ry_st = re.search(r"(?:^|\\s)(?:an\\s+)?dt\\s+(-?[0-9.]+)", params_tpl, re.I)
+            m_ry_st = re.search(r"(?:^|\s)(?:an\s+)?dt\s+(-?[0-9.]+)", params_tpl, re.I)
             yaw_deg_st = float(m_ry_st.group(1)) if m_ry_st else 0.0
             yaw_rad_st = self.math.radians(yaw_deg_st)
             fx_st = -self.math.sin(yaw_rad_st)
             fz_st = self.math.cos(yaw_rad_st)
 
-            m_tex_st = re.search(r"(?:^|\\s)(?:kripek|kriped)\\s*:?\\s*\"([^\"]+)\"", params_tpl, re.I)
+            m_tex_st = re.search(r"(?:^|\s)(?:kripek|kriped)\s*:?\s*\"([^\"]+)\"", params_tpl, re.I)
             tex_st = _resolve_pekap_photo(m_tex_st.group(1).strip()) if m_tex_st else (self.vamz_tex.get(st_tag) or self.vamz_tex.get("chelandgo", ""))
 
             cur_x_st, cur_y_st, cur_z_st = sx0, sy0, sz0
             for step_i in range(n_steps):
                 step_str = self._eval_lovilof_3d(params_tpl)
-                m_ip_s = re.search(r"(?:^|\\s)ip\\s+([0-9.]+)", step_str, re.I)
-                m_an_s = re.search(r"(?:^|\\s)an\\s+([0-9.]+)(?!\\s*dt)", step_str, re.I)
-                m_k_s = re.search(r"(?:^|\\s)K\\s+([0-9.]+)(?!\\s*dt)", step_str, re.I)
-                m_col_s = re.search(r"(?:^|\\s)sPektr\\s*:?\\s*\\[?\\s*(#[0-9A-Fa-f]{3,8})\\s*\\]?", step_str, re.I)
-                m_spk_s = re.search(r"(?:^|\\s)Speklo\\s+([0-9.]+)%?", step_str, re.I)
+                m_ip_s = re.search(r"(?:^|\s)ip\s+([0-9.]+)", step_str, re.I)
+                m_an_s = re.search(r"(?:^|\s)an\s+([0-9.]+)(?!\s*dt)", step_str, re.I)
+                m_k_s = re.search(r"(?:^|\s)K\s+([0-9.]+)(?!\s*dt)", step_str, re.I)
+                m_col_s = re.search(r"(?:^|\s)sPektr\s*:?\s*\[?\s*(#[0-9A-Fa-f]{3,8})\s*\]?", step_str, re.I)
+                m_spk_s = re.search(r"(?:^|\s)Speklo\s+([0-9.]+)%?", step_str, re.I)
 
                 sw_i = float(m_ip_s.group(1)) if m_ip_s else 140.0
                 sd_i = float(m_an_s.group(1)) if m_an_s else 34.0
@@ -9019,18 +9045,18 @@ Pektin {tag_new} "{fbx_fp}"')
                 cur_z_st += fz_st * sd_i
                 cur_y_st += sh_i
             return
-        m_ped_cnt = re.match(r"^Ped\\s+((?:bis|pekstand|pekbatch)(?:/\\d+)?)\\s+(\\d+)\\b(.*)$", cl, re.I)
+        m_ped_cnt = re.match(r"^Ped\s+((?:bis|pekstand|pekbatch)(?:/\d+)?)\s+(\d+)\b(.*)$", cl, re.I)
         if m_ped_cnt:
             obj_head = m_ped_cnt.group(1)
             cnt_n = max(1, min(500, int(m_ped_cnt.group(2))))
             raw_full = getattr(self, "_last_raw_3d_ln", cl)
-            m_raw_tail = re.search(rf"\\b{re.escape(obj_head)}\\s+{cnt_n}\\b(.*)$", raw_full, re.I)
+            m_raw_tail = re.search(rf"\b{re.escape(obj_head)}\s+{cnt_n}\b(.*)$", raw_full, re.I)
             tail_tpl = m_raw_tail.group(1) if m_raw_tail else m_ped_cnt.group(3)
-            m_bis_grid = re.search(r"\\bBisete\\s+(\\d+)\\s+(\\d+)\\s+(\\d+)(?:\\s+M\\s*([0-9.]+)[C\u0421c\u0441])?", tail_tpl, re.I)
-            m_bis_r = None if m_bis_grid else re.search(r"\\bBisete\\s+M\\s*([0-9.]+)[C\u0421c\u0441]", tail_tpl, re.I)
+            m_bis_grid = re.search(r"\bBisete\s+(\d+)\s+(\d+)\s+(\d+)(?:\s+M\s*([0-9.]+)[CСcс])?", tail_tpl, re.I)
+            m_bis_r = None if m_bis_grid else re.search(r"\bBisete\s+M\s*([0-9.]+)[CСcс]", tail_tpl, re.I)
             bis_rad = float(m_bis_r.group(1)) if m_bis_r else 0.0
-            m_ve_spin = re.search(r"\\bve\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)", tail_tpl, re.I)
-            m_bmk_sp = re.search(r"\\bBomkl\\s+([0-9.]+)", tail_tpl, re.I)
+            m_ve_spin = re.search(r"\bve\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)", tail_tpl, re.I)
+            m_bmk_sp = re.search(r"\bBomkl\s+([0-9.]+)", tail_tpl, re.I)
             spin_spd = float(m_bmk_sp.group(1)) if m_bmk_sp else 4.0
             cx_b, cy_b, cz_b = self._parse_3d_xyz(self._eval_lovilof_3d(tail_tpl), 0.0, 30.0, 0.0) if (bis_rad > 0 or m_bis_grid) else (0.0, 30.0, 0.0)
             for idx_i in range(cnt_n):
@@ -9044,13 +9070,13 @@ Pektin {tag_new} "{fbx_fp}"')
                             a, b = [float(v.strip()) for v in tok.split("->", 1)]
                             return str(int(round(random.uniform(min(a, b), max(a, b)))))
                         return tok
-                    inn_c = re.sub(r"\\s*->\\s*", "->", re.sub(r"\\s*\\^\\s*", "^", inn))
+                    inn_c = re.sub(r"\s*->\s*", "->", re.sub(r"\s*\^\s*", "^", inn))
                     return " ".join(_pk_seq(t) for t in re.split(r" +", inn_c) if t)
                 def _seq_bare(m_b, idx_cur=idx_i):
                     pts = [v.strip() for v in m_b.group(1).split("^") if v.strip()]
                     return pts[idx_cur % len(pts)] if pts else "0"
-                line_i = re.sub(r"Lovilof\\s*\\[\\s*([^\\]]+?)\\s*\\]", _seq_lov, f"Ped {obj_head}{tail_tpl}", flags=re.I)
-                line_i = re.sub(r"Lovilof\\s+(-?[0-9.]+(?:\\s*\\^\\s*-?[0-9.]+)+)", _seq_bare, line_i, flags=re.I)
+                line_i = re.sub(r"Lovilof\s*\[\s*([^\]]+?)\s*\]", _seq_lov, f"Ped {obj_head}{tail_tpl}", flags=re.I)
+                line_i = re.sub(r"Lovilof\s+(-?[0-9.]+(?:\s*\^\s*-?[0-9.]+)+)", _seq_bare, line_i, flags=re.I)
                 line_i = self._eval_lovilof_3d(line_i)
                 self._exec_3d_line(line_i, is_rep_spawn=True)
                 if m_bis_grid and self.objs:
@@ -9082,7 +9108,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             "spd": spin_spd, "anchor": None
                         }
             return
-        m_ped = re.match(r"^Ped\\s+(pekstand|pekbatch|bis|chel|lusjura|raoba|kovirnez)(?:/(\\d+))?(.*)$", cl, re.I)
+        m_ped = re.match(r"^Ped\s+(pekstand|pekbatch|bis|chel|lusjura|raoba|kovirnez)(?:/(\d+))?(.*)$", cl, re.I)
         if m_ped:
             kind = m_ped.group(1).lower()
             num_s = m_ped.group(2)
@@ -9097,15 +9123,15 @@ Pektin {tag_new} "{fbx_fp}"')
                     x += self.math.cos(_ang_sym) * 6.0
                     z += self.math.sin(_ang_sym) * 6.0
                 else:
-                    _bmk_sp = float(re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest, re.I).group(1)) if re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest, re.I) else 1.0
+                    _bmk_sp = float(re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest, re.I).group(1)) if re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest, re.I) else 1.0
                     _j_rng = 5.0 * max(1.0, _bmk_sp * 0.45)
                     x += random.uniform(-_j_rng, _j_rng)
                     z += random.uniform(-_j_rng, _j_rng)
-            rest_no_xyz = re.sub(r"\\[[^\\]]*\\]", "", rest)
-            m_ip = re.search(r"(?:^|\\s)ip\\s+([0-9.]+)", rest_no_xyz, re.I)
-            m_an = re.search(r"(?:^|\\s)an\\s+([0-9.]+)", rest_no_xyz, re.I)
-            m_k = re.search(r"(?:^|\\s)K\\s+([0-9.]+)", rest_no_xyz, re.I)
-            m_dip = re.search(r"(?:^|\\s)dipant\\s+([0-9.]+)", rest_no_xyz, re.I)
+            rest_no_xyz = re.sub(r"\[[^\]]*\]", "", rest)
+            m_ip = re.search(r"(?:^|\s)ip\s+([0-9.]+)", rest_no_xyz, re.I)
+            m_an = re.search(r"(?:^|\s)an\s+([0-9.]+)", rest_no_xyz, re.I)
+            m_k = re.search(r"(?:^|\s)K\s+([0-9.]+)", rest_no_xyz, re.I)
+            m_dip = re.search(r"(?:^|\s)dipant\s+([0-9.]+)", rest_no_xyz, re.I)
             sc = float(m_dip.group(1)) if m_dip else 1.0
             def_sz3 = 280.0 if kind == "lusjura" else (85.0 if kind == "raoba" else (42.0 if kind == "chel" else (44.0 if kind == "bis" else 140.0)))
             raw_w3 = (float(m_ip.group(1)) if m_ip else def_sz3) * sc
@@ -9114,35 +9140,35 @@ Pektin {tag_new} "{fbx_fp}"')
             d = 26.0 if kind in ("lusjura", "raoba") else raw_d3
             raw_h3 = (float(m_k.group(1)) if m_k else (88.0 if kind == "chel" else (120.0 if kind == "kovirnez" else (def_sz3 if kind in ("bis", "lusjura", "raoba") else 30.0)))) * sc
             h = 26.0 if kind in ("lusjura", "raoba") else raw_h3
-            m_tex_p = re.search(r"(?:^|\\s)(?:kripek|kriped)\\s*:?\\s*(?:\"([^\"]+)\"|'([^']+)'|(\\S+))", rest, re.I)
+            m_tex_p = re.search(r"(?:^|\s)(?:kripek|kriped)\s*:?\s*(?:\"([^\"]+)\"|'([^']+)'|(\S+))", rest, re.I)
             tex_p = _resolve_pekap_photo((m_tex_p.group(1) or m_tex_p.group(2) or m_tex_p.group(3) or "").strip()) if m_tex_p else (self.vamz_tex.get(tag) or self.vamz_tex.get(kind, ""))
-            m_col = re.search(r"(?:^|\\s)sPektr\\s*:?\\s*(#[0-9A-Fa-f]{3,8})", rest, re.I)
+            m_col = re.search(r"(?:^|\s)sPektr\s*:?\s*(#[0-9A-Fa-f]{3,8})", rest, re.I)
             def_c3 = "#ef4444" if kind == "kovirnez" else ("#fff3b0" if kind == "raoba" else ("#ffdd88" if kind == "lusjura" else ("#f8fafc" if kind == "chel" else ("#cbd5e1" if kind == "bis" else "#94a3b8"))))
             col = m_col.group(1) if m_col else (self.vamz_col.get(tag) or self.vamz_col.get(kind, def_c3))
-            m_br_p = re.search(r"(?:^|\\s|sPektr\\s+)(\\d+(?:\\.\\d+)?)\\s*%", rest_no_xyz, re.I)
+            m_br_p = re.search(r"(?:^|\s|sPektr\s+)(\d+(?:\.\d+)?)\s*%", rest_no_xyz, re.I)
             br_val = (float(m_br_p.group(1)) / 100.0) if m_br_p else 1.0
-            m_spk = re.search(r"(?:^|\\s)Speklo\\s+([0-9.]+)%?", rest, re.I)
+            m_spk = re.search(r"(?:^|\s)Speklo\s+([0-9.]+)%?", rest, re.I)
             alpha = max(0.0, min(1.0, float(m_spk.group(1)) / 100.0)) if m_spk else 1.0
-            m_jb_br = re.search(r"(?:^|\\s)jbou\\s*\\[([^\\]]+)\\]", rest, re.I)
-            m_jb = re.search(r"(?:^|\\s)jbou\\s+([0-9]+(?:\\.[0-9]+)?)", rest, re.I)
+            m_jb_br = re.search(r"(?:^|\s)jbou\s*\[([^\]]+)\]", rest, re.I)
+            m_jb = re.search(r"(?:^|\s)jbou\s+([0-9]+(?:\.[0-9]+)?)", rest, re.I)
             jbou = float(m_jb.group(1)) if m_jb else (1.0 if m_jb_br else 0.0)
             jbou_cap_y = None
             if m_jb_br:
-                m_an_j = re.search(r"(?:^|\\s)k\\s+(-?[0-9.]+)", m_jb_br.group(1), re.I)
+                m_an_j = re.search(r"(?:^|\s)k\s+(-?[0-9.]+)", m_jb_br.group(1), re.I)
                 if m_an_j: jbou_cap_y = float(m_an_j.group(1))
                 else:
                     nums_j = re.findall(r"-?[0-9.]+", m_jb_br.group(1))
                     jbou_cap_y = float(nums_j[1]) if len(nums_j) >= 2 else (float(nums_j[0]) if nums_j else None)
-                m_ip_j = re.search(r"(?:^|\\s)ip\\s+(-?[0-9.]+)", m_jb_br.group(1), re.I)
+                m_ip_j = re.search(r"(?:^|\s)ip\s+(-?[0-9.]+)", m_jb_br.group(1), re.I)
                 if m_ip_j:
                     jbou_cap_y = None
             rx_d, ry_d, rz_d = 0.0, 0.0, 0.0
-            for m_dt in re.finditer(r"(?:^|\\s)dt\\s+(-?[0-9.]+)", rest_no_xyz, re.I):
+            for m_dt in re.finditer(r"(?:^|\s)dt\s+(-?[0-9.]+)", rest_no_xyz, re.I):
                 val_dt = float(m_dt.group(1))
                 before_dt = rest_no_xyz[:m_dt.start()].lower()
-                has_ip = bool(re.search(r"(?:^|\\s)ip(?:\\s|$)", before_dt))
-                has_an = bool(re.search(r"(?:^|\\s)an(?:\\s|$)", before_dt))
-                has_k = bool(re.search(r"(?:^|\\s)k(?:\\s|$)", before_dt))
+                has_ip = bool(re.search(r"(?:^|\s)ip(?:\s|$)", before_dt))
+                has_an = bool(re.search(r"(?:^|\s)an(?:\s|$)", before_dt))
+                has_k = bool(re.search(r"(?:^|\s)k(?:\s|$)", before_dt))
                 if has_k:
                     rz_d = val_dt
                 elif has_an:
@@ -9156,10 +9182,10 @@ Pektin {tag_new} "{fbx_fp}"')
                 "w": w, "h": h, "d": d, "color": col, "tex_path": tex_p, "alpha": alpha,
                 "rx": rx_d, "ry": ry_d, "rz": rz_d,
                 "solid": (False if kind in ("lusjura", "raoba", "kovirnez") else ("nezogl" not in rest.lower())), "show_box": (kind == "kovirnez" and ("nezogl" not in rest.lower())), "keep_solid": ("zogl" in rest.lower() and "nezogl" not in rest.lower()), "brightness": br_val, "light_radius": max(raw_w3, raw_d3, raw_h3), "vx": 0.0, "vy": 0.0, "vz": 0.0,
-                "shadow_on": (not bool(re.search(r"\\bkrowa\\s+0+(?:\\.0+)?\\s*%", rest, re.I))),
-                "jbou": jbou, "jbou_cap_y": jbou_cap_y, "s_val": (float(re.search(r"(?:^|\\s)S\\s+([0-9.]+)", rest_no_xyz, re.I).group(1)) if re.search(r"(?:^|\\s)S\\s+([0-9.]+)", rest_no_xyz, re.I) else 1.0), "bomkl": float(re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest_no_xyz, re.I).group(1)) if re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest_no_xyz, re.I) else 1.0, "walk_phase": 0.0, "yaw": 0.0
+                "shadow_on": (not bool(re.search(r"\bkrowa\s+0+(?:\.0+)?\s*%", rest, re.I))),
+                "jbou": jbou, "jbou_cap_y": jbou_cap_y, "s_val": (float(re.search(r"(?:^|\s)S\s+([0-9.]+)", rest_no_xyz, re.I).group(1)) if re.search(r"(?:^|\s)S\s+([0-9.]+)", rest_no_xyz, re.I) else 1.0), "bomkl": float(re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest_no_xyz, re.I).group(1)) if re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest_no_xyz, re.I) else 1.0, "walk_phase": 0.0, "yaw": 0.0
             }
-            m_ped_dts = re.search(r"\\[\\s*(?:(ip|an|k)\\s+)?dt\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)\\s*\\]", rest, re.I)
+            m_ped_dts = re.search(r"\[\s*(?:(ip|an|k)\s+)?dt\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)\s*\]", rest, re.I)
             if m_ped_dts:
                 ax_ps = (m_ped_dts.group(1) or "an").lower()
                 a0_ps = float(m_ped_dts.group(2))
@@ -9170,7 +9196,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 else: obj["ry"] = a0_ps
             self.objs.append(obj)
             if kind == "kovirnez":
-                m_krop_ch = re.search(r"\\bKropid\\s+(chel(?:_\\d+)?)\\b", rest, re.I)
+                m_krop_ch = re.search(r"\bKropid\s+(chel(?:_\d+)?)\b", rest, re.I)
                 if m_krop_ch:
                     obj["invisible"] = True
                     obj["solid"] = False
@@ -9179,18 +9205,18 @@ Pektin {tag_new} "{fbx_fp}"')
                         self.chel["_kovirnez_head_cut_y"] = float(obj["y"])
                 else:
                     obj["solid"] = False
-                    m_kv_shp = re.match(r"^\\s*(pekbatch|bis)\\b", rest, re.I)
+                    m_kv_shp = re.match(r"^\s*(pekbatch|bis)\b", rest, re.I)
                     obj["_kovirnez_shape"] = m_kv_shp.group(1).lower() if m_kv_shp else "box"
                     rest_after_shp = rest[m_kv_shp.end():] if m_kv_shp else rest
-                    m_kv_tgt = re.search(r"\\b(pekstand(?:/\\d+)?|pekbatch(?:/\\d+)?)\\b", rest_after_shp, re.I)
+                    m_kv_tgt = re.search(r"\b(pekstand(?:/\d+)?|pekbatch(?:/\d+)?)\b", rest_after_shp, re.I)
                     obj["_kovirnez_target"] = m_kv_tgt.group(1) if m_kv_tgt else ""
             if kind == "chel":
                 self.chel = obj
-                m_s_c = re.search(r"(?:^|\\s)S\\s+([0-9.]+)", rest_no_xyz, re.I)
+                m_s_c = re.search(r"(?:^|\s)S\s+([0-9.]+)", rest_no_xyz, re.I)
                 obj["push_s"] = float(m_s_c.group(1)) if m_s_c else 20.0
                 if getattr(self, "_pending_kovirnez_head_cut", None) is not None:
                     obj["_kovirnez_head_cut_y"] = self._pending_kovirnez_head_cut
-                m_b_c = re.search(r"(?:^|\\s)Bomkl\\s+([0-9.]+)", rest_no_xyz, re.I)
+                m_b_c = re.search(r"(?:^|\s)Bomkl\s+([0-9.]+)", rest_no_xyz, re.I)
                 if m_b_c: self.vars["Bomkl"] = float(m_b_c.group(1))
 
     def wheelEvent(self, e):
@@ -9240,7 +9266,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         if ev_l in (f'kojacha "{b_act["text"].lower()}"', f"kojacha {b_act['text'].lower()}", b_act["tag"]):
                             self.schedule_3d_line(act_c)
 
-                # \u0415\u0441\u043b\u0438 \u043f\u0440\u0435\u0434\u043c\u0435\u0442 \u0441\u0435\u0439\u0447\u0430\u0441 \u0432 \u0440\u0443\u043a\u0435/\u043f\u0435\u0440\u0435\u0434 \u043a\u0430\u043c\u0435\u0440\u043e\u0439 \u0438 \u0435\u0441\u0442\u044c dimple prepek(E) -> \u043d\u0430 2-\u0435 \u043d\u0430\u0436\u0430\u0442\u0438\u0435 \u0422\u041e\u041b\u042c\u041a\u041e \u043e\u0442\u043f\u0443\u0441\u043a\u0430\u0435\u043c (pereGrand)!
+                # Если предмет сейчас в руке/перед камерой и есть dimple prepek(E) -> на 2-е нажатие ТОЛЬКО отпускаем (pereGrand)!
                 is_holding_now = any(
                     o_h.get("_kropid_to") == "chel_grand" or (o_h.get("_pekati_cfg") and o_h["_pekati_cfg"].get("mode") == "chel_blog")
                     for o_h in self.objs
@@ -9250,7 +9276,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     for act_d in dimple_hooks:
                         self.schedule_3d_line(act_d)
 
-                # 1-\u0435 \u043d\u0430\u0436\u0430\u0442\u0438\u0435 E: \u043f\u0440\u043e\u0432\u0435\u0440\u044f\u0435\u043c \u043e\u0431\u044b\u0447\u043d\u044b\u0435 prepek(E) \u0438 \u043d\u0430\u043f\u0440\u0430\u0432\u043b\u0435\u043d\u043d\u044b\u0435 prepek(E) ~> \u043e\u0431\u044a\u0435\u043a\u0442 M...K
+                # 1-е нажатие E: проверяем обычные prepek(E) и направленные prepek(E) ~> объект M...K
                 for ev_c, act_c in list(self.event_hooks):
                     ev_l = ev_c.strip().lower()
                     if ev_l == f"prepek({kn3})":
@@ -9267,7 +9293,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         elif ev_l.startswith("dimple") and step_s == 1:
                             self.schedule_3d_line(act_c)
                         continue
-                    m_near_k = re.match(rf"^(?:(popit|dimple)\\s+)?(?:(chel|blog)(?:_\\d+)?\\s+)?prepek\\({re.escape(kn3)}\\)\\s*~>\\s*(\\S+)(?:\\s+(\\[[^\\]]+\\]))?(?:\\s+M([0-9.]+)[C\u0421c\u0441])?(?:\\s+S\\s*(>=|<=|>|<|==|=)?\\s*([0-9.]+))?$", ev_c.strip(), re.I)
+                    m_near_k = re.match(rf"^(?:(popit|dimple)\s+)?(?:(chel|blog)(?:_\d+)?\s+)?prepek\({re.escape(kn3)}\)\s*~>\s*(\S+)(?:\s+(\[[^\]]+\]))?(?:\s+M([0-9.]+)[CСcс])?(?:\s+S\s*(>=|<=|>|<|==|=)?\s*([0-9.]+))?$", ev_c.strip(), re.I)
                     if m_near_k:
                         mode_pd = (m_near_k.group(1) or "").strip().lower()
                         if not hasattr(self, "_pd_step_3d"):
@@ -9316,7 +9342,7 @@ Pektin {tag_new} "{fbx_fp}"')
                                 continue
                             ob_nk = first_hit_ob
                             if req_br_k:
-                                m_ky_chk = re.search(r"\\bk\\s+(-?[0-9.]+)", req_br_k, re.I)
+                                m_ky_chk = re.search(r"\bk\s+(-?[0-9.]+)", req_br_k, re.I)
                                 if m_ky_chk and abs(float(ob_nk["y"]) - float(m_ky_chk.group(1))) > 4.0:
                                     continue
                             if req_s_k is not None:
@@ -9330,13 +9356,13 @@ Pektin {tag_new} "{fbx_fp}"')
         if not self.isVisible():
             self.timeline.clear(); _stop_all_pekap_sounds(); self.timer.stop(); return
         now_t3 = time.monotonic()
-        if len(self.objs) > 650:
-            # \u0410\u0432\u0430\u0440\u0438\u0439\u043d\u044b\u0439 \u043f\u0440\u0435\u0434\u043e\u0445\u0440\u0430\u043d\u0438\u0442\u0435\u043b\u044c: \u043d\u0435 \u0434\u0430\u0451\u043c \u043b\u0430\u0432\u0438\u043d\u0435 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 \u0437\u0430\u0431\u0438\u0442\u044c \u043f\u0430\u043c\u044f\u0442\u044c \u0438 GPU!
+        if len(self.objs) > 1500:
+            # Аварийный предохранитель: не даём лавине объектов забить память и GPU!
             keep_core = [o for o in self.objs if o["kind"] in ("chel", "pekstand", "pekbatch", "lusjura", "raoba", "kovirnez")][:250]
-            keep_balls = [o for o in self.objs if o["kind"] == "bis"][:250]
+            keep_balls = [o for o in self.objs if o["kind"] == "bis"][:950]
             self.objs[:] = keep_core + keep_balls
             self.timeline.clear()
-            self.setWindowTitle("PEKAP 3D \u2014 [\u0417\u0410\u0429\u0418\u0422\u0410 FPS: \u043e\u0441\u0442\u0430\u043d\u043e\u0432\u043b\u0435\u043d\u0430 \u043b\u0430\u0432\u0438\u043d\u0430 \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u0432 > 650!]")
+            self.setWindowTitle("PEKAP 3D — [ЗАЩИТА FPS: остановлена лавина объектов > 1500!]")
         if getattr(self, "_slow_frames_cnt", 0) >= 5:
             self._slow_frames_cnt = 0
             self.timeline.clear()
@@ -9345,7 +9371,7 @@ Pektin {tag_new} "{fbx_fp}"')
             for _ob_s in self.objs:
                 _ob_s.pop("_morph_target_obj", None)
                 _ob_s["vx"] = _ob_s["vy"] = _ob_s["vz"] = 0.0
-            self.setWindowTitle("PEKAP 3D \u2014 [\u0417\u0410\u0429\u0418\u0422\u0410 FPS: \u0446\u0438\u043a\u043b \u0441\u0431\u0440\u043e\u0448\u0435\u043d \u0434\u043b\u044f \u0437\u0430\u0449\u0438\u0442\u044b \u0441\u0438\u0441\u0442\u0435\u043c\u044b!]")
+            self.setWindowTitle("PEKAP 3D — [ЗАЩИТА FPS: цикл сброшен для защиты системы!]")
         for ha3 in list(self.hamal_anims):
             pr3 = min(1.0, max(0.0, (now_t3 - ha3["t0"]) / ha3["dur"]))
             if ha3["kind"] == "obj3d":
@@ -9494,7 +9520,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 ch["_grounded"] = False
             ch["vy"] -= 0.55
             ch["_grounded"] = self._move_with_3d_collisions(ch, dx, ch["vy"], dz)
-            # \u041e\u0442\u0441\u043b\u0435\u0436\u0438\u0432\u0430\u0435\u043c \u043f\u0430\u0434\u0435\u043d\u0438\u0435 \u0438 \u0443\u0434\u0430\u0440 \u043f\u0440\u0438\u0437\u0435\u043c\u043b\u0435\u043d\u0438\u044f (Prizem S) \u0434\u043b\u044f \u0440\u0430\u0437\u0440\u0443\u0448\u0435\u043d\u0438\u044f \u0431\u043b\u043e\u043a\u043e\u0432 \u043f\u0440\u0438 \u0432\u044b\u0441\u043e\u043a\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438 Bomkl!
+            # Отслеживаем падение и удар приземления (Prizem S) для разрушения блоков при высокой скорости Bomkl!
             prev_vy_c = float(ch.get("_prev_vy_3d", 0.0))
             was_gnd_c = bool(ch.get("_was_grounded_3d", True))
             now_gnd_c = bool(ch.get("_grounded", False))
@@ -9560,8 +9586,8 @@ Pektin {tag_new} "{fbx_fp}"')
                         ch["_grounded"] = self._move_with_3d_collisions(ch, dx_s, ch["vy"], dz_s)
 
 
-        # === \u0417\u0410\u041a\u041e\u041d\u042b \u041d\u0415-\u0424\u0418\u0417\u0418\u041a\u0418 PEKAP (\u041a\u0432\u0430\u043d\u0442\u043e\u0432\u044b\u0439 \u0432\u0437\u0433\u043b\u044f\u0434, \u041f\u0435\u0440\u0435\u0441\u0435\u043b\u0435\u043d\u0438\u0435 \u0441\u043e\u0437\u043d\u0430\u043d\u0438\u044f, \u041b\u0438\u0447\u043d\u0430\u044f \u0433\u0440\u0430\u0432\u0438\u0442\u0430\u0446\u0438\u044f, \u0426\u0432\u0435\u0442\u043e\u0432\u043e\u0439 \u043c\u0430\u0433\u043d\u0435\u0442\u0438\u0437\u043c) ===
-        # 1. \u041b\u0438\u0447\u043d\u0430\u044f \u0433\u0440\u0430\u0432\u0438\u0442\u0430\u0446\u0438\u044f \u043f\u043e \u043e\u0441\u044f\u043c (jbou [K +], jbou [ip -], jbou [an +])
+        # === ЗАКОНЫ НЕ-ФИЗИКИ PEKAP (Квантовый взгляд, Переселение сознания, Личная гравитация, Цветовой магнетизм) ===
+        # 1. Личная гравитация по осям (jbou [K +], jbou [ip -], jbou [an +])
         for ob_g in self.objs:
             gv = ob_g.get("_grav_axis")
             if gv and not ob_g.get("_kropid_to") and not ob_g.get("_pekati_cfg"):
@@ -9572,7 +9598,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 if ob_g is not self.chel:
                     self._move_with_3d_collisions(ob_g, ob_g["vx"], ob_g["vy"], ob_g["vz"])
 
-        # 2. \u0426\u0432\u0435\u0442\u043e\u0432\u043e\u0439 \u043c\u0430\u0433\u043d\u0435\u0442\u0438\u0437\u043c (Vamz sPektr zogl \u2014 \u043e\u0434\u0438\u043d\u0430\u043a\u043e\u0432\u044b\u0435 \u0446\u0432\u0435\u0442\u0430 \u043f\u0440\u0438\u0442\u044f\u0433\u0438\u0432\u0430\u044e\u0442\u0441\u044f, \u0440\u0430\u0437\u043d\u044b\u0435 \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u044e\u0442\u0441\u044f!)
+        # 2. Цветовой магнетизм (Vamz sPektr zogl — одинаковые цвета притягиваются, разные отталкиваются!)
         if getattr(self, "_color_magnet_on", False):
             mag_objs = [o for o in self.objs if o["kind"] in ("pekstand", "pekbatch", "bis") and float(o.get("jbou", 0.0)) > 0.0 and not o.get("_kropid_to")]
             for i_m in range(len(mag_objs)):
@@ -9587,7 +9613,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         oa["vx"] += nx_m * f_mag; oa["vy"] += ny_m * f_mag * 0.5; oa["vz"] += nz_m * f_mag
                         ob["vx"] -= nx_m * f_mag; ob["vy"] -= ny_m * f_mag * 0.5; ob["vz"] -= nz_m * f_mag
 
-        # 3. \u041f\u0435\u0440\u0435\u0441\u0435\u043b\u0435\u043d\u0438\u0435 \u0441\u043e\u0437\u043d\u0430\u043d\u0438\u044f (Dip Chel Kropid \u043e\u0431\u044a\u0435\u043a\u0442 -> \u043a\u0430\u043c\u0435\u0440\u0430 \u0438 WASD \u0443\u043f\u0440\u0430\u0432\u043b\u044f\u044e\u0442 \u0432\u044b\u0431\u0440\u0430\u043d\u043d\u044b\u043c \u043e\u0431\u044a\u0435\u043a\u0442\u043e\u043c!)
+        # 3. Переселение сознания (Dip Chel Kropid объект -> камера и WASD управляют выбранным объектом!)
         poss_tag = getattr(self, "_possessed_tag", "")
         if poss_tag:
             p_list = self._find_3d_objs(poss_tag)
@@ -9606,7 +9632,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.cam_x = po["x"] - fwd_x * self.cam_dist
                 self.cam_y = po["y"] + po["h"] + 65.0 - self.math.sin(self.cam_pitch) * self.cam_dist
                 self.cam_z = po["z"] - fwd_z * self.cam_dist
-        # === \u0412\u0420\u0410\u0429\u0415\u041d\u0418\u0415 \u041e\u0411\u042a\u0415\u041a\u0422\u0410 \u041f\u041e DT (Dip bis/1 [dt 1 -> 361] Bomkl 8) \u0412\u041c\u0415\u0421\u0422\u0415 \u0421 \u041f\u0420\u0418\u041c\u0410\u0413\u041d\u0418\u0427\u0415\u041d\u041d\u042b\u041c\u0418 \u0428\u0410\u0420\u0410\u041c\u0418 ===
+        # === ВРАЩЕНИЕ ОБЪЕКТА ПО DT (Dip bis/1 [dt 1 -> 361] Bomkl 8) ВМЕСТЕ С ПРИМАГНИЧЕННЫМИ ШАРАМИ ===
         for ob_rt in self.objs:
             dsc = ob_rt.get("_dt_spin_cfg")
             if not dsc:
@@ -9639,9 +9665,9 @@ Pektin {tag_new} "{fbx_fp}"')
         for _o_pf0 in self.objs:
             if "_prev_frame_xyz" not in _o_pf0:
                 _o_pf0["_prev_frame_xyz"] = (_o_pf0["x"], _o_pf0["y"], _o_pf0["z"])
-        # === \u041c\u0410\u0413\u041d\u0418\u0422\u041d\u0410\u042f \u0421\u0411\u041e\u0420\u041a\u0410 \u041a\u0410\u0420\u0422\u0418\u041d\u042b \u041f\u041e \u041c\u0410\u042f\u0427\u041a\u0410\u041c (nezogl -> \u0432\u043d\u0443\u0442\u0440\u044c; zogl -> \u0441\u043d\u0430\u0440\u0443\u0436\u0438 \u0433\u0440\u043e\u0437\u0434\u044c\u044e; jbou > 0 -> \u0441 \u0440\u0430\u0437\u043c\u0430\u0445\u043e\u043c) ===
+        # === МАГНИТНАЯ СБОРКА КАРТИНЫ ПО МАЯЧКАМ (nezogl -> внутрь; zogl -> снаружи гроздью; jbou > 0 -> с размахом) ===
         if getattr(self, "_morph_rule", False):
-            # \u041c\u043d\u043e\u0433\u043e\u0443\u0440\u043e\u0432\u043d\u0435\u0432\u0430\u044f \u0441\u0446\u0435\u043f\u043a\u0430: \u0437\u0430\u043f\u043e\u043c\u0438\u043d\u0430\u0435\u043c \u0441\u0442\u0430\u0440\u044b\u0435 \u043a\u043e\u043e\u0440\u0434\u0438\u043d\u0430\u0442\u044b \u0432\u0441\u0435\u0445 \u044f\u043a\u043e\u0440\u0435\u0439 \u0434\u043e \u0441\u0434\u0432\u0438\u0433\u0430
+            # Многоуровневая сцепка: запоминаем старые координаты всех якорей до сдвига
             _anc_before = {id(o): (o["x"], o["y"], o["z"]) for o in self.objs}
             surf_movers = []
             for mv in self.objs:
@@ -9705,7 +9731,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         pr_m = min(1.0, max(0.0, (now_t3 - mv["_morph_t0"]) / max(0.05, float(mv["_morph_dur"]))))
                         sx_m, sy_m, sz_m = mv.get("_morph_start_xyz", (mv["x"], mv["y"], mv["z"]))
                         if jb_m > 0.01:
-                            # \u0423\u043f\u0440\u0443\u0433\u0438\u0439 \u0440\u0430\u0437\u043c\u0430\u0445 (overshoot) + \u0437\u0430\u043a\u0440\u0443\u0447\u0438\u0432\u0430\u043d\u0438\u0435 \u0432 \u0441\u043f\u0438\u0440\u0430\u043b\u044c\u043d\u044b\u0439 \u0432\u0438\u0445\u0440\u044c \u043f\u0440\u043e\u043f\u043e\u0440\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u043e jbou!
+                            # Упругий размах (overshoot) + закручивание в спиральный вихрь пропорционально jbou!
                             swirl_env = self.math.sin(self.math.pi * pr_m) * ((1.0 - pr_m) ** 0.75)
                             swirl_ang = pr_m * (3.2 + jb_m * 3.5) * self.math.pi + (id(mv) % 17) * 0.37
                             swirl_r = (65.0 + jb_m * 115.0) * swirl_env
@@ -9756,7 +9782,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             mv["y"] = max(0.0, mv["y"] + mv["vy"])
                             mv["z"] += mv["vz"]
 
-            # \u041f\u0435\u0440\u0435\u0434\u0430\u0451\u043c \u0441\u0434\u0432\u0438\u0433 \u0440\u043e\u0434\u0438\u0442\u0435\u043b\u044c\u0441\u043a\u043e\u0433\u043e \u0448\u0430\u0440\u0430 (\u043d\u0430\u043f\u0440\u0438\u043c\u0435\u0440 bis/3 -> bis/1) \u0432\u0441\u0435\u043c \u043f\u0440\u0438\u0446\u0435\u043f\u043b\u0435\u043d\u043d\u044b\u043c \u043a \u043d\u0435\u043c\u0443 \u0448\u0430\u0440\u0430\u043c (bis/4)!
+            # Передаём сдвиг родительского шара (например bis/3 -> bis/1) всем прицепленным к нему шарам (bis/4)!
             for _pass_tr in range(3):
                 for _ch_m in surf_movers:
                     _p_anc = _ch_m.get("_morph_target_obj")
@@ -9789,7 +9815,7 @@ Pektin {tag_new} "{fbx_fp}"')
                                 sb["vx"] = sb["vy"] = sb["vz"] = 0.0
                                 sa["x"] -= nx_p * ov * w_a; sa["y"] = max(0.0, sa["y"] - ny_p * ov * w_a); sa["z"] -= nz_p * ov * w_a
                                 sb["x"] += nx_p * ov * w_b; sb["y"] = max(0.0, sb["y"] + ny_p * ov * w_b); sb["z"] += nz_p * ov * w_b
-        # === \u0427\u0418\u0421\u0422\u0410\u042f \u0421\u0422\u042b\u041a\u041e\u0412\u041a\u0410 \u0417\u0410\u0413\u041e\u0422\u041e\u0412\u041e\u041a \u041b\u042e\u0411\u042b\u0425 \u0420\u0410\u0417\u041c\u0415\u0420\u041e\u0412 (+ \u043a \u0446\u0435\u043d\u0442\u0440\u0430\u043c | N \u0440\u043e\u0432\u043d\u043e \u043d\u0430 \u043f\u043e\u043b\u0448\u0430\u0440\u0430 \u0432 \u044f\u043c\u043a\u0443 | - \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u043d\u0438\u0435) ===
+        # === ЧИСТАЯ СТЫКОВКА ЗАГОТОВОК ЛЮБЫХ РАЗМЕРОВ (+ к центрам | N ровно на полшара в ямку | - отталкивание) ===
         md_r = getattr(self, "_macro_dock_rule", None)
         if md_r:
             m1_n, m2_n, md_str = md_r["m1"], md_r["m2"], float(md_r["strength"])
@@ -9805,7 +9831,7 @@ Pektin {tag_new} "{fbx_fp}"')
             else:
                 a_grp = b_grp = []
             if a_grp and b_grp:
-                # \u0414\u0435\u0440\u0436\u0438\u043c \u043e\u0431\u0430 \u0441\u043b\u043e\u044f \u0432\u043d\u0435 \u043f\u0430\u0434\u0430\u044e\u0449\u0435\u0439 \u0433\u0440\u0430\u0432\u0438\u0442\u0430\u0446\u0438\u0438, \u0447\u0442\u043e\u0431\u044b \u0444\u0438\u0437\u0438\u043a\u0430 \u043d\u0435 \u0440\u0430\u0437\u0432\u0430\u043b\u0438\u0432\u0430\u043b\u0430 \u0438\u0445!
+                # Держим оба слоя вне падающей гравитации, чтобы физика не разваливала их!
                 for _og in (a_grp + b_grp):
                     _og["vx"] = _og["vy"] = _og["vz"] = 0.0
                     if _og.get("_morph_target_obj") is None:
@@ -9819,7 +9845,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     src_a_g = a_poles if (a_poles and b_poles) else a_grp
                     src_b_g = b_poles if (a_poles and b_poles) else b_grp
 
-                    # \u0413\u0435\u043e\u043c\u0435\u0442\u0440\u0438\u0447\u0435\u0441\u043a\u0438\u0435 \u0446\u0435\u043d\u0442\u0440\u044b \u043e\u0431\u043e\u0438\u0445 \u0440\u044f\u0434\u043e\u0432 (\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0434\u043b\u044f \u043b\u044e\u0431\u043e\u0433\u043e \u043a\u043e\u043b\u0438\u0447\u0435\u0441\u0442\u0432\u0430 \u0438 \u043b\u044e\u0431\u043e\u0433\u043e \u0440\u0430\u0437\u043c\u0435\u0440\u0430 \u0448\u0430\u0440\u0438\u043a\u043e\u0432!)
+                    # Геометрические центры обоих рядов (работает для любого количества и любого размера шариков!)
                     ax_c = (min(o["x"] for o in src_a_g) + max(o["x"] for o in src_a_g)) * 0.5
                     ay_c = (min(o["y"] for o in src_a_g) + max(o["y"] for o in src_a_g)) * 0.5
                     az_c = (min(o["z"] for o in src_a_g) + max(o["z"] for o in src_a_g)) * 0.5
@@ -9851,8 +9877,8 @@ Pektin {tag_new} "{fbx_fp}"')
                                 o_mv["x"] += rx_s; o_mv["y"] = max(12.0, o_mv["y"] + ry_s); o_mv["z"] += rz_s
                                 o_mv["_morph_target_obj"] = o_mv
                     else:
-                        # \u0414\u043b\u044f "N" (\u043c\u0435\u0436\u0434\u0443): \u0435\u0441\u043b\u0438 \u0443 \u043e\u0431\u043e\u0438\u0445 \u0440\u044f\u0434\u043e\u0432 \u043e\u0434\u0438\u043d\u0430\u043a\u043e\u0432\u0430\u044f \u0447\u0451\u0442\u043d\u043e\u0441\u0442\u044c (\u043e\u0431\u0430 \u043d\u0435\u0447\u0451\u0442\u043d\u044b\u0435 \u0438\u043b\u0438 \u043e\u0431\u0430 \u0447\u0451\u0442\u043d\u044b\u0435) -> \u0441\u0434\u0432\u0438\u0433\u0430\u0435\u043c \u0440\u043e\u0432\u043d\u043e \u043d\u0430 1 \u0440\u0430\u0434\u0438\u0443\u0441 (\u043f\u043e\u043b\u0448\u0430\u0440\u0430),
-                        # \u0435\u0441\u043b\u0438 \u043e\u0434\u0438\u043d \u0447\u0451\u0442\u043d\u044b\u0439 (4), \u0430 \u0434\u0440\u0443\u0433\u043e\u0439 \u043d\u0435\u0447\u0451\u0442\u043d\u044b\u0439 (3) -> \u0438\u0445 \u0446\u0435\u043d\u0442\u0440\u044b \u0423\u0416\u0415 \u0441\u043c\u0435\u0449\u0435\u043d\u044b \u043d\u0430 \u043f\u043e\u043b\u0448\u0430\u0440\u0430 (\u0441\u0434\u0432\u0438\u0433 = 0)!
+                        # Для "N" (между): если у обоих рядов одинаковая чётность (оба нечётные или оба чётные) -> сдвигаем ровно на 1 радиус (полшара),
+                        # если один чётный (4), а другой нечётный (3) -> их центры УЖЕ смещены на полшара (сдвиг = 0)!
                         same_parity = ((len(src_a_g) % 2) == (len(src_b_g) % 2))
                         nest_off = (avg_r if same_parity else 0.0) if md_r.get("nest_between", False) else (0.0 if same_parity else avg_r)
                         if adx >= ady and adx >= adz:
@@ -9866,7 +9892,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             self.math.hypot((ob["x"] + al_x) - oa["x"], (ob["y"] + al_y) - oa["y"], (ob["z"] + al_z) - oa["z"]) - (oa["w"] + ob["w"]) * 0.5
                             for oa in src_a_g for ob in src_b_g
                         )
-                        # \u0413\u043b\u0443\u0431\u0438\u043d\u0430 \u043f\u043e\u0441\u0430\u0434\u043a\u0438 \u0432 \u044f\u043c\u043a\u0443 \u043f\u0440\u043e\u043f\u043e\u0440\u0446\u0438\u043e\u043d\u0430\u043b\u044c\u043d\u0430 \u0440\u0430\u0434\u0438\u0443\u0441\u0443 \u0448\u0430\u0440\u043e\u0432 (\u0440\u0430\u0431\u043e\u0442\u0430\u0435\u0442 \u0434\u043b\u044f \u043b\u044e\u0431\u043e\u0433\u043e \u0434\u0438\u0430\u043c\u0435\u0442\u0440\u0430!)
+                        # Глубина посадки в ямку пропорциональна радиусу шаров (работает для любого диаметра!)
                         target_gap = 0.05
                         fwd_rem = pred_gap - target_gap
                         if adx >= ady and adx >= adz:
@@ -9890,7 +9916,7 @@ Pektin {tag_new} "{fbx_fp}"')
                                 o_mv["x"] += tot_x * rat; o_mv["y"] = max(12.0, o_mv["y"] + tot_y * rat); o_mv["z"] += tot_z * rat
                                 o_mv["_morph_target_obj"] = o_mv
 
-        # === \u0414\u0418\u041f\u041e\u041b\u042c\u041d\u0410\u042f \u0424\u0418\u0417\u0418\u041a\u0410 \u041d\u0415\u041e\u041a\u0423\u0411\u0410 (+ \u043f\u0440\u0438\u0442\u044f\u0436\u0435\u043d\u0438\u0435 | chain \u0448\u0430\u0440\u043d\u0438\u0440 | - \u0436\u0451\u0441\u0442\u043a\u043e\u0435 \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u043d\u0438\u0435 \u0431\u043b\u0438\u0437\u043a\u0438\u0445 \u0448\u0430\u0440\u043e\u0432 \u043d\u0430 \u0441\u0438\u043b\u0443 S) ===
+        # === ДИПОЛЬНАЯ ФИЗИКА НЕОКУБА (+ притяжение | chain шарнир | - жёсткое отталкивание близких шаров на силу S) ===
         for dip_r in list(getattr(self, "_dipole_magnet_rules", []) or []):
             dt_tag = dip_r["target"]
             dt_col = dip_r["color"]
@@ -9945,7 +9971,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     else:
                         sign_f = 1.0
 
-                    # \u0416\u0451\u0441\u0442\u043a\u043e\u0435 \u043e\u0442\u0442\u0430\u043b\u043a\u0438\u0432\u0430\u043d\u0438\u0435 \u043f\u0440\u0438 \u0441\u0431\u043b\u0438\u0436\u0435\u043d\u0438\u0438 \u043d\u0430 \u0441\u0438\u043b\u0443 S (\u0440\u0435\u0436\u0438\u043c "-" \u0438\u043b\u0438 \u043e\u0434\u043d\u043e\u0438\u043c\u0451\u043d\u043d\u044b\u0435 \u043f\u043e\u043b\u044e\u0441\u0430)
+                    # Жёсткое отталкивание при сближении на силу S (режим "-" или одноимённые полюса)
                     if sign_f < 0.0:
                         repel_zone = dt_rad if dt_rad > 0.0 else (min_touch * 2.6)
                         if dist <= repel_zone:
@@ -9992,7 +10018,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             ob["vy"] = float(ob.get("vy", 0.0)) - uy * f_base * 0.7
                             ob["vz"] = float(ob.get("vz", 0.0)) - uz * f_base
 
-            # \u0423\u0434\u0435\u0440\u0436\u0438\u0432\u0430\u0435\u043c \u0448\u0430\u0440\u043d\u0438\u0440\u043d\u044b\u0435 \u0441\u0432\u044f\u0437\u0438 \u041d\u0435\u043e\u043a\u0443\u0431\u0430 (\u0434\u043e 4 \u0441\u0432\u044f\u0437\u0435\u0439 \u043d\u0430 \u0448\u0430\u0440 \u0434\u043b\u044f 3D-\u0440\u0435\u0448\u0451\u0442\u043a\u0438)
+            # Удерживаем шарнирные связи Неокуба (до 4 связей на шар для 3D-решётки)
             for _ in range(3):
                 for oa, ob, rest_d in self._dipole_bonds:
                     if oa not in self.objs or ob not in self.objs: continue
@@ -10005,7 +10031,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         oa["x"] += dx_b * diff_b; oa["y"] = max(0.0, oa["y"] + dy_b * diff_b); oa["z"] += dz_b * diff_b
                         ob["x"] -= dx_b * diff_b; ob["y"] = max(0.0, ob["y"] - dy_b * diff_b); ob["z"] -= dz_b * diff_b
 
-        # \u0410\u0434\u0440\u0435\u0441\u043d\u043e\u0435 \u043f\u0440\u0438\u0442\u044f\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u043f\u0440\u0430\u0432\u0438\u043b\u0443 Vamz <\u043e\u0431\u044a\u0435\u043a\u0442> sPektr #HEX ~> zogl <~ S <\u0441\u0438\u043b\u0430>
+        # Адресное притяжение по правилу Vamz <объект> sPektr #HEX ~> zogl <~ S <сила>
         tm_rule = getattr(self, "_target_magnet_rule", None)
         if tm_rule:
             t_tag = tm_rule["target"]
@@ -10031,7 +10057,7 @@ Pektin {tag_new} "{fbx_fp}"')
         for _o_pf in self.objs:
             _o_pf["_prev_frame_xyz"] = (_o_pf["x"], _o_pf["y"], _o_pf["z"])
         self._step_balls_physics_fast()
-        # \u0424\u0438\u0437\u0438\u043a\u0430 \u0434\u0438\u043d\u0430\u043c\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u043a\u0443\u0431\u043e\u0432/\u0431\u043e\u0447\u0435\u043a (pekstand / pekbatch \u0441 jbou > 0) \u0438 \u0441\u0438\u043d\u0445\u0440\u043e\u043d\u0438\u0437\u0430\u0446\u0438\u044f \u043f\u0440\u0435\u0434\u043c\u0435\u0442\u043e\u0432 \u0432 \u0440\u0443\u043a\u0435 (Kropid ... Chel Grand / _kropid_to)
+        # Физика динамических кубов/бочек (pekstand / pekbatch с jbou > 0) и синхронизация предметов в руке (Kropid ... Chel Grand / _kropid_to)
         for ob_dyn in self.objs:
             if ob_dyn["kind"] in ("pekstand", "pekbatch") and float(ob_dyn.get("jbou", 0.0)) <= 0.0 and not ob_dyn.get("_in_throw", False):
                 ob_dyn["vx"] = ob_dyn["vy"] = ob_dyn["vz"] = 0.0
@@ -10052,7 +10078,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     ob_dyn["y"] = 20.5
                     ob_dyn["vy"] = 0.0
 
-        # \u0421\u0438\u043d\u0445\u0440\u043e\u043d\u043d\u043e\u0435 \u0441\u043b\u0435\u0434\u043e\u0432\u0430\u043d\u0438\u0435 pekati: \u043f\u043e\u0432\u0442\u043e\u0440\u044f\u0435\u0442 \u0448\u0430\u0433 \u0438 \u043f\u0440\u044b\u0436\u043e\u043a \u0446\u0435\u043b\u0438 (Chel / Chel blog / Chel Grand / \u043e\u0431\u044a\u0435\u043a\u0442 / \u0442\u043e\u0447\u043a\u0430)
+        # Синхронное следование pekati: повторяет шаг и прыжок цели (Chel / Chel blog / Chel Grand / объект / точка)
         for ob_pk in self.objs:
             pk_cfg = ob_pk.get("_pekati_cfg")
             if not pk_cfg: continue
@@ -10094,7 +10120,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 self._move_with_3d_collisions(ob_pk, dx_cb, 0.0, 0.0)
                 self._move_with_3d_collisions(ob_pk, 0.0, 0.0, dz_cb)
                 self._move_with_3d_collisions(ob_pk, 0.0, dy_cb, 0.0)
-                # \u041e\u043f\u0443\u0441\u043a\u0430\u0435\u043c \u0434\u043e \u0441\u0430\u043c\u043e\u0439 \u043f\u043e\u0432\u0435\u0440\u0445\u043d\u043e\u0441\u0442\u0438 \u043f\u043e\u043b\u0430 \u0431\u0435\u0437 \u0437\u0430\u0437\u043e\u0440\u0430 \u0438 \u043d\u0435 \u0434\u0430\u0451\u043c \u043f\u0440\u043e\u0432\u0430\u043b\u0438\u0442\u044c\u0441\u044f \u0441\u043a\u0432\u043e\u0437\u044c \u043f\u043e\u043b
+                # Опускаем до самой поверхности пола без зазора и не даём провалиться сквозь пол
                 for pl_f in self.objs:
                     if pl_f is not ob_pk and pl_f.get("solid", True) and pl_f["kind"] in ("pekstand", "pekbatch"):
                         top_f = float(pl_f["y"]) + float(pl_f["h"])
@@ -10164,7 +10190,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     if ob_pk["y"] < 0.0:
                         ob_pk["y"] = 20.5
                         ob_pk["vy"] = 0.0
-                    # \u0415\u0441\u043b\u0438 \u0437\u0430\u0434\u0430\u043d\u043e "pekati zogl Chel" \u2014 \u0443\u043f\u043e\u0440 \u0431\u043b\u043e\u043a\u0430 \u0432 \u0441\u0442\u0435\u043d\u0443 \u0438\u043b\u0438 \u043f\u043e\u0442\u043e\u043b\u043e\u043a \u0436\u0451\u0441\u0442\u043a\u043e \u043e\u0441\u0442\u0430\u043d\u0430\u0432\u043b\u0438\u0432\u0430\u0435\u0442 \u0441\u0430\u043c\u043e\u0433\u043e Chel!
+                    # Если задано "pekati zogl Chel" — упор блока в стену или потолок жёстко останавливает самого Chel!
                     if pk_cfg.get("rigid_zogl") and self.chel is not None:
                         rem_x = (ox_prev + vx_p) - ob_pk["x"]
                         rem_z = (oz_prev + vz_p) - ob_pk["z"]
@@ -10215,13 +10241,13 @@ Pektin {tag_new} "{fbx_fp}"')
                 tx_g = base_x_g + rx_g * ox_g + fx_g * cp_g * oz_g
                 ty_g = max(0.0, base_y_g + oy_g + sp_g * oz_g)
                 tz_g = base_z_g + rz_g * ox_g + fz_g * cp_g * oz_g
-                # \u041f\u043b\u0430\u0432\u043d\u0430\u044f \u0444\u0438\u0437\u0438\u0447\u0435\u0441\u043a\u0430\u044f \u0442\u044f\u0433\u0430 \u043a \u0442\u043e\u0447\u043a\u0435 \u043f\u0435\u0440\u0435\u0434 \u0432\u0437\u0433\u043b\u044f\u0434\u043e\u043c \u0441 \u043f\u0440\u043e\u0432\u0435\u0440\u043a\u043e\u0439 \u0441\u0442\u0435\u043d, \u043f\u043e\u043b\u0430 \u0438 \u043a\u043e\u043b\u043b\u0438\u0437\u0438\u0438 \u0441 \u0441\u0430\u043c\u0438\u043c Chel!
+                # Плавная физическая тяга к точке перед взглядом с проверкой стен, пола и коллизии с самим Chel!
                 dx_g = (tx_g - ob_kr["x"]) * 0.35
                 dy_g = (ty_g - ob_kr["y"]) * 0.35
                 dz_g = (tz_g - ob_kr["z"]) * 0.35
                 ob_kr["solid"] = ob_kr.get("_orig_solid", True)
                 self._move_with_3d_collisions(ob_kr, dx_g, dy_g, dz_g)
-                # \u041d\u0435 \u0434\u0430\u0451\u043c \u043a\u0443\u0431\u0443 \u0432\u043e\u0439\u0442\u0438 \u0432\u043d\u0443\u0442\u0440\u044c \u0441\u0430\u043c\u043e\u0433\u043e Chel (\u0438\u0433\u0440\u043e\u043a \u0434\u043b\u044f \u043a\u0443\u0431\u0430 \u0442\u043e\u0436\u0435 zogl!)
+                # Не даём кубу войти внутрь самого Chel (игрок для куба тоже zogl!)
                 min_sep_x = max(18.0, ch_g["w"] * 0.25) + ob_kr["w"] * 0.5
                 min_sep_z = max(18.0, ch_g["d"] * 0.25) + ob_kr["d"] * 0.5
                 if (ob_kr["y"] + ob_kr["h"] > ch_g["y"] + 4.0) and (ob_kr["y"] < ch_g["y"] + ch_g["h"] - 4.0):
@@ -10247,11 +10273,11 @@ Pektin {tag_new} "{fbx_fp}"')
 
 
         if not hasattr(self, "_cd_3d"): self._cd_3d = {}
-        # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u044b\u0439 \u043e\u0431\u0440\u0430\u0431\u043e\u0442\u0447\u0438\u043a \u0441\u043e\u0441\u0442\u0430\u0432\u043d\u044b\u0445 \u0443\u0441\u043b\u043e\u0432\u0438\u0439 pska -\u0423\u0441\u043b\u043e\u0432\u0438\u04351 \u0423\u0441\u043b\u043e\u0432\u0438\u04352 ...- \u0432 3D (\u0432\u044b\u043f\u043e\u043b\u043d\u044f\u044e\u0442\u0441\u044f \u0412\u0421\u0415 \u0443\u0441\u043b\u043e\u0432\u0438\u044f \u043e\u0434\u043d\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u043e!)
+        # Универсальный обработчик составных условий pska -Условие1 Условие2 ...- в 3D (выполняются ВСЕ условия одновременно!)
         for ev_c, act_c in list(self.event_hooks):
             ev_s = ev_c.strip()
-            if "~>" not in ev_s and "[" not in ev_s and re.match(r"^chel(?:_\\d+)?\\b", ev_s, re.I) and self.chel is not None:
-                tokens_cond = re.findall(r"Bomkl\\s*(?:>=|>|<=|<|=|==)\\s*[0-9.]+|Prizem\\s+S\\s*(?:>=|>|<=|<|=|==)\\s*[0-9.]+|pekjump|perdia|vpekrid|prisel|dipma", ev_s, re.I)
+            if "~>" not in ev_s and "[" not in ev_s and re.match(r"^chel(?:_\d+)?\b", ev_s, re.I) and self.chel is not None:
+                tokens_cond = re.findall(r"Bomkl\s*(?:>=|>|<=|<|=|==)\s*[0-9.]+|Prizem\s+S\s*(?:>=|>|<=|<|=|==)\s*[0-9.]+|pekjump|perdia|vpekrid|prisel|dipma", ev_s, re.I)
                 if tokens_cond:
                     all_ok = True
                     for tc in tokens_cond:
@@ -10272,13 +10298,13 @@ Pektin {tag_new} "{fbx_fp}"')
                             if (not self.chel.get("_grounded", True)) or abs(float(self.chel.get("walk_phase", 0.0)) - float(self.chel.get("_prev_wp_pska", 0.0))) > 1e-4:
                                 all_ok = False; break
                         elif tcl.startswith("bomkl"):
-                            mb_m = re.match(r"^bomkl\\s*(>=|>|<=|<|=|==)\\s*([0-9.]+)$", tcl)
+                            mb_m = re.match(r"^bomkl\s*(>=|>|<=|<|=|==)\s*([0-9.]+)$", tcl)
                             if mb_m:
                                 cb = float(self.vars.get("Bomkl", 5.0)); rb = float(mb_m.group(2)); opb = mb_m.group(1)
                                 okb = (cb >= rb) if opb == ">=" else ((cb > rb) if opb == ">" else ((cb <= rb) if opb == "<=" else ((cb < rb) if opb == "<" else abs(cb - rb) < 0.01)))
                                 if not okb: all_ok = False; break
                         elif tcl.startswith("prizem"):
-                            mp_m = re.match(r"^prizem\\s+s\\s*(>=|>|<=|<|=|==)\\s*([0-9.]+)$", tcl)
+                            mp_m = re.match(r"^prizem\s+s\s*(>=|>|<=|<|=|==)\s*([0-9.]+)$", tcl)
                             if mp_m:
                                 cs = float(self.chel.get("_last_prizem_s", 0.0)) if now_t3 <= float(self.chel.get("_prizem_s_until", 0.0)) else 0.0
                                 ts = float(mp_m.group(2)); opp = mp_m.group(1)
@@ -10296,14 +10322,14 @@ Pektin {tag_new} "{fbx_fp}"')
                         for ev_el, act_el_true, act_el in list(getattr(self, "else_hooks_3d", [])):
                             if ev_el == ev_c and act_el_true == act_c:
                                 _act_fix = act_el.strip()
-                                if re.match(r"^(?:jbou|sPektr|Speklo|pekjump|pekati|Kropid)\\b", _act_fix, re.I):
-                                    _m_subj = re.match(r"^(?:Dip\\s+)?(\\S+)\\s+", act_el_true.strip(), re.I)
+                                if re.match(r"^(?:jbou|sPektr|Speklo|pekjump|pekati|Kropid)\b", _act_fix, re.I):
+                                    _m_subj = re.match(r"^(?:Dip\s+)?(\S+)\s+", act_el_true.strip(), re.I)
                                     if _m_subj:
                                         _act_fix = f"{_m_subj.group(1)} {_act_fix}"
                                 self.schedule_3d_line(_act_fix)
                     continue
-            # 4. \u041a\u0432\u0430\u043d\u0442\u043e\u0432\u044b\u0439 \u0432\u0437\u0433\u043b\u044f\u0434: pska -Blog ~> \u043e\u0431\u044a\u0435\u043a\u0442- top top \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_1 varysh \u0414\u0435\u0439\u0441\u0442\u0432\u0438\u0435_2
-            m_gaze = re.match(r"^Blog(?:_\\d+)?\\s*~>\\s*(\\S+)$", ev_c.strip(), re.I)
+            # 4. Квантовый взгляд: pska -Blog ~> объект- top top Действие_1 varysh Действие_2
+            m_gaze = re.match(r"^Blog(?:_\d+)?\s*~>\s*(\S+)$", ev_c.strip(), re.I)
             if m_gaze:
                 gt_obj = m_gaze.group(1).strip().lower()
                 cp_g = self.math.cos(self.cam_pitch)
@@ -10327,7 +10353,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         if ev_el == ev_c and act_el_t == act_c:
                             self.schedule_3d_line(act_el_f)
                 continue
-            m_pr_cond = re.match(r'^print\\s+"([^"]*)"$', ev_c.strip(), re.I)
+            m_pr_cond = re.match(r'^print\s+"([^"]*)"$', ev_c.strip(), re.I)
             if m_pr_cond:
                 want_txt = m_pr_cond.group(1).strip().lower()
                 now_pc = time.monotonic()
@@ -10342,7 +10368,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 elif not has_pr_now and self._cd_3d.get(cd_pc, False):
                     self._cd_3d[cd_pc] = False
                 continue
-            m_dist_nm = re.match(r"^(\\S+)\\s+M([0-9.]+)[C\u0421c\u0441]\\s+nemig\\s+(\\S+)$", ev_s, re.I)
+            m_dist_nm = re.match(r"^(\S+)\s+M([0-9.]+)[CСcс]\s+nemig\s+(\S+)$", ev_s, re.I)
             if m_dist_nm:
                 rad_nm = float(m_dist_nm.group(2))
                 objs_a = self._find_3d_objs(m_dist_nm.group(1))
@@ -10365,30 +10391,30 @@ Pektin {tag_new} "{fbx_fp}"')
                         if ev_el == ev_c and act_el_t == act_c:
                             self.schedule_3d_line(act_el_f)
                 continue
-            m_ev_xyz3 = re.match(r"^(\\S+)\\s+\\[([^\\]]+)\\]$", ev_c.strip(), re.I)
+            m_ev_xyz3 = re.match(r"^(\S+)\s+\[([^\]]+)\]$", ev_c.strip(), re.I)
             if m_ev_xyz3 and "~>" not in ev_c:
                 t_nm3 = m_ev_xyz3.group(1).strip().lower()
                 in_c3 = m_ev_xyz3.group(2)
                 tx3 = ty3 = tz3 = None
                 op_x = op_y = op_z = "="
                 if any(k in in_c3.lower() for k in ("ip", "an", "k")):
-                    mx_rng = re.search(r"(?:^|\\s)ip\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)", in_c3, re.I)
-                    man_rng = re.search(r"(?:^|\\s)an\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)", in_c3, re.I)
-                    mk_rng = re.search(r"(?:^|\\s)k\\s+(-?[0-9.]+)\\s*->\\s*(-?[0-9.]+)", in_c3, re.I)
+                    mx_rng = re.search(r"(?:^|\s)ip\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)", in_c3, re.I)
+                    man_rng = re.search(r"(?:^|\s)an\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)", in_c3, re.I)
+                    mk_rng = re.search(r"(?:^|\s)k\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)", in_c3, re.I)
                     if mx_rng:
                         op_x = "range"; tx3 = (min(float(mx_rng.group(1)), float(mx_rng.group(2))), max(float(mx_rng.group(1)), float(mx_rng.group(2))))
                     else:
-                        mx3 = re.search(r"(?:^|\\s)ip\\s*(>=|<=|>|<|==|=)?\\s*(-?[0-9.]+)", in_c3, re.I)
+                        mx3 = re.search(r"(?:^|\s)ip\s*(>=|<=|>|<|==|=)?\s*(-?[0-9.]+)", in_c3, re.I)
                         if mx3: op_x = mx3.group(1) or "="; tx3 = float(mx3.group(2))
                     if mk_rng:
                         op_y = "range"; ty3 = (min(float(mk_rng.group(1)), float(mk_rng.group(2))), max(float(mk_rng.group(1)), float(mk_rng.group(2))))
                     else:
-                        mk3 = re.search(r"(?:^|\\s)k\\s*(>=|<=|>|<|==|=)?\\s*(-?[0-9.]+)", in_c3, re.I)
+                        mk3 = re.search(r"(?:^|\s)k\s*(>=|<=|>|<|==|=)?\s*(-?[0-9.]+)", in_c3, re.I)
                         if mk3: op_y = mk3.group(1) or "="; ty3 = float(mk3.group(2))
                     if man_rng:
                         op_z = "range"; tz3 = (min(float(man_rng.group(1)), float(man_rng.group(2))), max(float(man_rng.group(1)), float(man_rng.group(2))))
                     else:
-                        man3 = re.search(r"(?:^|\\s)an\\s*(>=|<=|>|<|==|=)?\\s*(-?[0-9.]+)", in_c3, re.I)
+                        man3 = re.search(r"(?:^|\s)an\s*(>=|<=|>|<|==|=)?\s*(-?[0-9.]+)", in_c3, re.I)
                         if man3: op_z = man3.group(1) or "="; tz3 = float(man3.group(2))
                 else:
                     nums3 = re.findall(r"-?[0-9.]+", in_c3)
@@ -10424,13 +10450,13 @@ Pektin {tag_new} "{fbx_fp}"')
                             else:
                                 self.schedule_3d_line(act_el)
                 continue
-            m_grand_c = re.match(r"^(?:(popit|dimple)\\s+)?(\\S+)\\s*~>\\s*chel(?:_\\d+)?\\s+grand$", ev_c.strip(), re.I)
+            m_grand_c = re.match(r"^(?:(popit|dimple)\s+)?(\S+)\s*~>\s*chel(?:_\d+)?\s+grand$", ev_c.strip(), re.I)
             if m_grand_c:
                 mode_gr = (m_grand_c.group(1) or "").strip().lower()
                 t_gr = m_grand_c.group(2).strip().lower()
                 is_held_gr = any(
                     (o_g["tag"].lower() == t_gr or o_g["kind"].lower() == t_gr) and
-                    (o_g.get("_kropid_to") in ("chel", "chel_grand") or (o_g.get("_pekati_cfg") and o_g["_pekati_cfg"].get("mode") in ("chel_blog", "chel_grand")))
+                    (o_g.get("_grand_held_flag") or o_g.get("_kropid_to") in ("chel", "chel_grand") or (o_g.get("_pekati_cfg") and o_g["_pekati_cfg"].get("mode") in ("chel_blog", "chel_grand")))
                     for o_g in self.objs
                 )
                 if not hasattr(self, "_grand_step_3d"): self._grand_step_3d = {}
@@ -10445,10 +10471,10 @@ Pektin {tag_new} "{fbx_fp}"')
                             self._grand_dimple_idx[t_gr] = 0
                             self.schedule_3d_line(act_c)
                         elif mode_gr == "dimple" and st_gr >= 1:
-                            dimple_hooks = [(i_h, a_h) for i_h, (e_h, a_h) in enumerate(self.event_hooks) if re.match(rf"^dimple\\s+{re.escape(t_gr)}\\s*~>\\s*chel(?:_\\d+)?\\s+grand$", e_h.strip(), re.I)]
+                            dimple_hooks = [(i_h, a_h) for i_h, (e_h, a_h) in enumerate(self.event_hooks) if re.match(rf"^dimple\s+{re.escape(t_gr)}\s*~>\s*chel(?:_\d+)?\s+grand$", e_h.strip(), re.I)]
                             cur_di = self._grand_dimple_idx.get(t_gr, 0)
                             if dimple_hooks:
-                                target_idx, target_act = dimple_hooks[min(cur_di, len(dimple_hooks) - 1)]
+                                target_idx, target_act = dimple_hooks[cur_di % len(dimple_hooks)]
                                 if act_c == target_act:
                                     self._grand_hold_lock[t_gr] = True
                                     self._grand_dimple_idx[t_gr] = cur_di + 1
@@ -10461,12 +10487,12 @@ Pektin {tag_new} "{fbx_fp}"')
                 continue
             if "~>" in ev_c and "prepek(" not in ev_c.lower():
                 ls, rs = [x.strip() for x in ev_c.split("~>", 1)]
-                m_ls_s = re.match(r"^(?:(\\S+)\\s+)?S\\s*(>=|<=|>|<|==|=)?\\s*([0-9.]+)$", ls, re.I)
-                m_rs_spk = re.search(r"\\bSpeklo\\s*(>=|<=|>|<|==|=)?\\s*([0-9.]+)%?", rs, re.I)
+                m_ls_s = re.match(r"^(?:(\S+)\s+)?S\s*(>=|<=|>|<|==|=)?\s*([0-9.]+)$", ls, re.I)
+                m_rs_spk = re.search(r"\bSpeklo\s*(>=|<=|>|<|==|=)?\s*([0-9.]+)%?", rs, re.I)
                 req_spk_op = (m_rs_spk.group(1) or ">=") if m_rs_spk else None
                 req_spk_val = (float(m_rs_spk.group(2)) / 100.0) if m_rs_spk else None
-                rs_no_spk = re.sub(r"\\s*\\bSpeklo\\s*(?:>=|<=|>|<|==|=)?\\s*[0-9.]+%?", "", rs, flags=re.I).strip()
-                m_rs_s = re.match(r"^(\\S+)(?:\\s+S\\s*(>=|<=|>|<|==|=)?\\s*([0-9.]+))?$", rs_no_spk, re.I)
+                rs_no_spk = re.sub(r"\s*\bSpeklo\s*(?:>=|<=|>|<|==|=)?\s*[0-9.]+%?", "", rs, flags=re.I).strip()
+                m_rs_s = re.match(r"^(\S+)(?:\s+S\s*(>=|<=|>|<|==|=)?\s*([0-9.]+))?$", rs_no_spk, re.I)
                 rs_clean = m_rs_s.group(1) if m_rs_s else rs_no_spk
                 if m_ls_s:
                     src_flt_s = (m_ls_s.group(1) or "").strip()
@@ -10562,8 +10588,10 @@ Pektin {tag_new} "{fbx_fp}"')
         self.update()
 
     def live_reload_3d(self, code):
-        self._grand_step_3d = {}
-        self._grand_dimple_idx = {}
+        if not hasattr(self, "_grand_step_3d"):
+            self._grand_step_3d = {}
+        if not hasattr(self, "_grand_dimple_idx"):
+            self._grand_dimple_idx = {}
         if not hasattr(self, "macros"):
             self.macros = {}
         code = self._extract_block_macros_3d(code)
@@ -10594,7 +10622,8 @@ Pektin {tag_new} "{fbx_fp}"')
         if self.active_blog is None:
             self.cam_x, self.cam_y, self.cam_z, self.cam_yaw, self.cam_pitch, self.cam_dist, self.follow_chel = _old_cx, _old_cy, _old_cz, _old_cyaw, _old_cpitch, _old_cdist, _old_fchel
         else:
-            self.follow_chel = (self.active_blog.get("target") == "chel" and self.chel is not None)
+            self.follow_chel = _old_fchel if not _old_fchel else (self.active_blog.get("target") == "chel" and self.chel is not None)
+            self.cam_dist = max(0.0, min(900.0, 240.0 - float(self.active_blog.get("nemig", 0.0)) * 10.0))
             if not self.follow_chel:
                 self.cam_x = float(self.active_blog.get("x", _old_cx))
                 self.cam_y = float(self.active_blog.get("y", _old_cy))
@@ -10603,8 +10632,8 @@ Pektin {tag_new} "{fbx_fp}"')
                 self.cam_pitch = float(self.active_blog.get("pitch", _old_cpitch))
         if getattr(self, "chel", None) is not None:
             for _ln_c in code.splitlines():
-                if re.match(r"^Ped\\s+Chel\\b", _ln_c.strip(), re.I):
-                    _m_sc = re.search(r"(?:^|\\s)S\\s+([0-9.]+)", _ln_c, re.I)
+                if re.match(r"^Ped\s+Chel\b", _ln_c.strip(), re.I):
+                    _m_sc = re.search(r"(?:^|\s)S\s+([0-9.]+)", _ln_c, re.I)
                     self.chel["push_s"] = float(_m_sc.group(1)) if _m_sc else 20.0
                     break
         if save_chel is not None and getattr(self, "chel", None) is not None:
@@ -10718,7 +10747,7 @@ Pektin {tag_new} "{fbx_fp}"')
             ]
             smooth_ring_objs = []
             if kv_shape == "pekbatch":
-                # \u0421\u0442\u0430\u0432\u0438\u043c \u0435\u0434\u0438\u043d\u044b\u0439 \u0433\u043b\u0430\u0434\u043a\u0438\u0439 \u0431\u043b\u043e\u043a \u0441 \u043a\u0440\u0443\u0433\u043b\u044b\u043c \u043e\u0442\u0432\u0435\u0440\u0441\u0442\u0438\u0435\u043c (64-\u0433\u0440\u0430\u043d\u043d\u044b\u0439 \u043c\u0435\u0448 \u0431\u0435\u0437 \u0442\u043e\u0440\u0447\u0430\u0449\u0438\u0445 \u0443\u0433\u043b\u043e\u0432!)
+                # Ставим единый гладкий блок с круглым отверстием (64-гранный меш без торчащих углов!)
                 ring_ob = dict(ob)
                 ring_ob["x"] = ox + lhx * self.math.cos(ry_rad) + lhz * self.math.sin(ry_rad)
                 ring_ob["z"] = oz - lhx * self.math.sin(ry_rad) + lhz * self.math.cos(ry_rad)
@@ -10852,9 +10881,9 @@ Pektin {tag_new} "{fbx_fp}"')
                     if dist_s < min_r and dist_s > 1e-4:
                         ov_s = min_r - dist_s
                         nx_s, ny_s, nz_s = ddx / dist_s, ddy / dist_s, ddz / dist_s
-                        if ob["y"] + hh * 0.45 >= scy and ob["vy"] <= 0.5:
+                        if ob["y"] >= scy + r_sph * 0.25 and ob["vy"] <= 0.5:
                             horiz_d2 = ddx * ddx + ddz * ddz
-                            if horiz_d2 < (r_sph + body_r * 0.5) ** 2:
+                            if horiz_d2 < (r_sph + body_r * 0.45) ** 2:
                                 surf_h = self.math.sqrt(max(0.0, r_sph * r_sph - horiz_d2))
                                 ob["y"] = scy + surf_h
                                 ob["vy"] = 0.0
@@ -10928,7 +10957,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             ob["vz"] = -ob["vz"] * ob.get("jbou", 0.3)
                 continue
             if abs(rx) < 1e-4 and abs(ry) < 1e-4 and abs(rz) < 1e-4:
-                # \u041e\u0431\u044b\u0447\u043d\u044b\u0439 \u043d\u0435\u043f\u043e\u0432\u0451\u0440\u043d\u0443\u0442\u044b\u0439 \u0431\u043b\u043e\u043a
+                # Обычный неповёрнутый блок
                 if pl.get("_round_hole") is not None:
                     rhx, rhz = pl["_round_hole"]
                     if ((ob["x"] - pl["x"]) / max(1.0, rhx - hw * 0.4)) ** 2 + ((ob["z"] - pl["z"]) / max(1.0, rhz - hd * 0.4)) ** 2 < 1.0:
@@ -10966,7 +10995,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         jb_pl = float(pl.get("jbou", 0.0))
                         if ob["kind"] == "chel" and jb_pl > 0.0 and not pl.get("_kropid_to") and not pl.get("_pekati_cfg"):
                             chel_s = float(ob.get("push_s", 20.0))
-                            # \u0423\u0447\u0438\u0442\u044b\u0432\u0430\u0435\u043c \u043e\u0431\u044a\u0451\u043c/\u043c\u0430\u0441\u0441\u0443 \u0431\u043b\u043e\u043a\u0430 (100x100x100 = \u0431\u0430\u0437\u043e\u0432\u0430\u044f \u043c\u0430\u0441\u0441\u0430 1.0; \u043e\u0433\u0440\u043e\u043c\u043d\u044b\u0439 \u0431\u043b\u043e\u043a \u0442\u044f\u0436\u0435\u043b\u0435\u0435, \u043c\u0430\u043b\u0435\u043d\u044c\u043a\u0438\u0439 \u043b\u0435\u0433\u0447\u0435!)
+                            # Учитываем объём/массу блока (100x100x100 = базовая масса 1.0; огромный блок тяжелее, маленький легче!)
                             block_mass = max(0.15, (float(pl["w"]) * float(pl["h"]) * float(pl["d"])) / 1000000.0)
                             eff_ratio = chel_s / block_mass
                             if chel_s <= 0.0:
@@ -11003,7 +11032,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             if ob["kind"] in ("pekstand", "pekbatch") and ob["vy"] > 0.0:
                                 ob["vy"] *= 0.35
             else:
-                # \u041f\u043e\u0432\u0451\u0440\u043d\u0443\u0442\u044b\u0439 \u0431\u043b\u043e\u043a (OBB): \u043f\u0435\u0440\u0435\u0432\u043e\u0434\u0438\u043c \u0446\u0435\u043d\u0442\u0440 \u043e\u0431\u044a\u0435\u043a\u0442\u0430 \u0432 \u043b\u043e\u043a\u0430\u043b\u044c\u043d\u044b\u0435 \u043e\u0441\u0438 \u0431\u043b\u043e\u043a\u0430
+                # Повёрнутый блок (OBB): переводим центр объекта в локальные оси блока
                 ocx, ocy, ocz = ob["x"], ob["y"] + hh * 0.5, ob["z"]
                 lx, ly, lz = _inv_rot_vec(ocx - pcx, ocy - pcy, ocz - pcz, rx, ry, rz)
                 r_hor = (hw + hd) * 0.5
@@ -11086,7 +11115,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     self._vijma_origin = self._last_hit_xyz
                 if getattr(self, "_vijma_win", None) is not None and getattr(self, "_vijma_origin", None) is not None:
                     ox, oy, oz = self._vijma_origin
-                    self._vijma_win.setWindowTitle(f"PEKAP VIJMA 3D \u2014 \u0422\u043e\u0447\u043a\u0430 0: [ip {int(round(ox))} | an {int(round(oz))} | K {int(round(oy))}]")
+                    self._vijma_win.setWindowTitle(f"PEKAP VIJMA 3D — Точка 0: [ip {int(round(ox))} | an {int(round(oz))} | K {int(round(oy))}]")
             self.update()
             return
         if getattr(self, "_ignore_warp_mv", False):
@@ -11144,7 +11173,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 continue
             if not res_s:
                 res_s = s
-            elif re.match(r"^(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|pska|Seksha|_[^_]+_)\\b", s, re.I) and not res_s.endswith(","):
+            elif re.match(r"^(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Kropid|pska|Seksha|_[^_]+_)\b", s, re.I) and not res_s.endswith(","):
                 res_s += " ," + s
             else:
                 res_s += " " + s
@@ -11288,7 +11317,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     if abs(b["vx"]) < 0.08: b["vx"] = 0.0
                     if abs(b["vz"]) < 0.08: b["vz"] = 0.0
 
-        # \u0411\u044b\u0441\u0442\u0440\u0430\u044f \u043f\u0440\u043e\u0441\u0442\u0440\u0430\u043d\u0441\u0442\u0432\u0435\u043d\u043d\u0430\u044f \u0441\u0435\u0442\u043a\u0430 O(N) \u0434\u043b\u044f 500+ \u0448\u0430\u0440\u043e\u0432
+        # Быстрая пространственная сетка O(N) для 500+ шаров
         anchored_ids = {id(o.get("_morph_target_obj")) for o in self.objs if o.get("_morph_target_obj") is not None}
         cell_sz = max(22.0, max_r * 2.2)
         inv_c = 1.0 / cell_sz
@@ -11338,7 +11367,7 @@ Pektin {tag_new} "{fbx_fp}"')
                             rel_imp = self.math.hypot(bi["vx"] - bj["vx"], bi["vy"] - bj["vy"], bi["vz"] - bj["vz"])
                             if rel_imp > 0.75:
                                 self._trigger_3d_impact_sound(bi["tag"], bj["tag"], rel_imp)
-                            # \u0415\u0441\u0442\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0435 \u0441\u043a\u0430\u0442\u044b\u0432\u0430\u043d\u0438\u0435 \u0432\u0435\u0440\u0445\u043d\u0435\u0433\u043e \u0448\u0430\u0440\u0430 \u0441 \u043d\u0438\u0436\u043d\u0435\u0433\u043e (\u0447\u0442\u043e\u0431\u044b \u0448\u0430\u0440\u044b \u043d\u0435 \u0437\u0430\u0441\u0442\u044b\u0432\u0430\u043b\u0438 \u043f\u0438\u0440\u0430\u043c\u0438\u0434\u043a\u043e\u0439 \u0432 \u0432\u043e\u0437\u0434\u0443\u0445\u0435)
+                            # Естественное скатывание верхнего шара с нижнего (чтобы шары не застывали пирамидкой в воздухе)
                             if abs(ny) > 0.22:
                                 sx_sl, sz_sl = (nx, nz) if ny > 0 else (-nx, -nz)
                                 h_sl = self.math.hypot(sx_sl, sz_sl)
@@ -11461,7 +11490,7 @@ Pektin {tag_new} "{fbx_fp}"')
         fbo_fmt = QOpenGLFramebufferObjectFormat()
         fbo_fmt.setAttachment(QOpenGLFramebufferObject.Attachment.Depth)
         fbo_fmt.setInternalTextureFormat(0x8814)
-        self._shadow_fbo = QOpenGLFramebufferObject(2048, 2048, fbo_fmt)
+        self._shadow_fbo = QOpenGLFramebufferObject(1024, 1024, fbo_fmt)
 
         prog = QOpenGLShaderProgram(self)
         vs = """
@@ -11555,7 +11584,7 @@ Pektin {tag_new} "{fbx_fp}"')
             }
             float bias = max(0.0028 * (1.0 - dot(N, L)), 0.0011);
             float shadow = 0.0;
-            vec2 texelSize = vec2(1.0 / 2048.0);
+            vec2 texelSize = vec2(1.0 / 1024.0);
             float ang = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) * 6.283185;
             float sa = sin(ang), ca = cos(ang);
             mat2 rotM = mat2(ca, -sa, sa, ca);
@@ -11687,12 +11716,12 @@ Pektin {tag_new} "{fbx_fp}"')
             c1, s1 = 0.5 * self.math.cos(a1), 0.5 * self.math.sin(a1)
             n0 = (self.math.cos(a0), 0.0, self.math.sin(a0))
             n1 = (self.math.cos(a1), 0.0, self.math.sin(a1))
-            # \u0411\u043e\u043a\u043e\u0432\u0430\u044f \u0441\u0442\u0435\u043d\u043a\u0430 \u0446\u0438\u043b\u0438\u043d\u0434\u0440\u0430
+            # Боковая стенка цилиндра
             cyl_v.extend((c0, 0.0, s0, *n0, c1, 0.0, s1, *n1, c1, 1.0, s1, *n1))
             cyl_v.extend((c0, 0.0, s0, *n0, c1, 1.0, s1, *n1, c0, 1.0, s0, *n0))
-            # \u0412\u0435\u0440\u0445\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430
+            # Верхняя крышка
             cyl_v.extend((0.0, 1.0, 0.0, 0.0, 1.0, 0.0, c1, 1.0, s1, 0.0, 1.0, 0.0, c0, 1.0, s0, 0.0, 1.0, 0.0))
-            # \u041d\u0438\u0436\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430
+            # Нижняя крышка
             cyl_v.extend((0.0, 0.0, 0.0, 0.0, -1.0, 0.0, c0, 0.0, s0, 0.0, -1.0, 0.0, c1, 0.0, s1, 0.0, -1.0, 0.0))
         self._cyl_cnt = len(cyl_v) // 6
         buf_c = struct.pack(f"{len(cyl_v)}f", *cyl_v)
@@ -11730,7 +11759,7 @@ Pektin {tag_new} "{fbx_fp}"')
         self._vbo_grd = QOpenGLBuffer(QOpenGLBuffer.Type.VertexBuffer)
         self._vbo_grd.create(); self._vbo_grd.bind(); self._vbo_grd.allocate(buf_g, len(buf_g)); self._vbo_grd.release()
 
-        # \u0413\u043b\u0430\u0434\u043a\u0438\u0439 64-\u0433\u0440\u0430\u043d\u043d\u044b\u0439 \u043c\u0435\u0448 \u043a\u0432\u0430\u0434\u0440\u0430\u0442\u043d\u043e\u0439 \u043f\u043b\u0438\u0442\u044b \u0441 \u043a\u0440\u0443\u0433\u043b\u044b\u043c \u043e\u0442\u0432\u0435\u0440\u0441\u0442\u0438\u0435\u043c \u0432\u043d\u0443\u0442\u0440\u0438 (_vbo_ring)
+        # Гладкий 64-гранный меш квадратной плиты с круглым отверстием внутри (_vbo_ring)
         ring_v = []
         n_seg = 64
         for i in range(n_seg):
@@ -11738,21 +11767,21 @@ Pektin {tag_new} "{fbx_fp}"')
             a1 = 2.0 * self.math.pi * ((i + 1) / n_seg)
             c0, s0 = self.math.cos(a0), self.math.sin(a0)
             c1, s1 = self.math.cos(a1), self.math.sin(a1)
-            # \u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u0438\u0439 \u043a\u0440\u0443\u0433 \u0440\u0430\u0434\u0438\u0443\u0441\u0430 0.5 \u0438 \u0432\u043d\u0435\u0448\u043d\u0438\u0439 \u043a\u0432\u0430\u0434\u0440\u0430\u0442 [-0.5 .. 0.5]
+            # Внутренний круг радиуса 0.5 и внешний квадрат [-0.5 .. 0.5]
             ix0_r, iz0_r = 0.5 * c0, 0.5 * s0
             ix1_r, iz1_r = 0.5 * c1, 0.5 * s1
             m0 = max(abs(c0), abs(s0), 1e-5)
             m1 = max(abs(c1), abs(s1), 1e-5)
             ox0_r, oz0_r = 0.5 * c0 / m0, 0.5 * s0 / m0
             ox1_r, oz1_r = 0.5 * c1 / m1, 0.5 * s1 / m1
-            # \u0412\u0435\u0440\u0445\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430 (Y=1) \u0438 \u043d\u0438\u0436\u043d\u044f\u044f \u043a\u0440\u044b\u0448\u043a\u0430 (Y=0)
+            # Верхняя крышка (Y=1) и нижняя крышка (Y=0)
             for p_t in ((ix0_r, 1.0, iz0_r), (ox0_r, 1.0, oz0_r), (ox1_r, 1.0, oz1_r),
                         (ix0_r, 1.0, iz0_r), (ox1_r, 1.0, oz1_r), (ix1_r, 1.0, iz1_r)):
                 ring_v.extend((*p_t, 0.0, 1.0, 0.0))
             for p_b in ((ix0_r, 0.0, iz0_r), (ox1_r, 0.0, oz1_r), (ox0_r, 0.0, oz0_r),
                         (ix0_r, 0.0, iz0_r), (ix1_r, 0.0, iz1_r), (ox1_r, 0.0, oz1_r)):
                 ring_v.extend((*p_b, 0.0, -1.0, 0.0))
-            # \u0412\u043d\u0443\u0442\u0440\u0435\u043d\u043d\u044f\u044f \u0433\u043b\u0430\u0434\u043a\u0430\u044f \u0441\u0442\u0435\u043d\u043a\u0430 \u043a\u043e\u043b\u043e\u0434\u0446\u0430 (\u043d\u043e\u0440\u043c\u0430\u043b\u044c \u0432\u043d\u0443\u0442\u0440\u044c \u043a \u0446\u0435\u043d\u0442\u0440\u0443)
+            # Внутренняя гладкая стенка колодца (нормаль внутрь к центру)
             in_n0 = (-c0, 0.0, -s0)
             in_n1 = (-c1, 0.0, -s1)
             ring_v.extend((ix0_r, 0.0, iz0_r, *in_n0, ix1_r, 0.0, iz1_r, *in_n1, ix1_r, 1.0, iz1_r, *in_n1))
@@ -11789,7 +11818,7 @@ Pektin {tag_new} "{fbx_fp}"')
             tex_obj.setMagnificationFilter(QOpenGLTexture.Filter.Linear)
             tex_obj.setWrapMode(QOpenGLTexture.WrapMode.Repeat)
             self._gl_tex_cache[key] = tex_obj
-            self.setWindowTitle(f"PEKAP 3D \u2014 \u0422\u0415\u041a\u0421\u0422\u0423\u0420\u0410 \u0410\u041a\u0422\u0418\u0412\u041d\u0410: {os.path.basename(tex_path)}")
+            self.setWindowTitle(f"PEKAP 3D — ТЕКСТУРА АКТИВНА: {os.path.basename(tex_path)}")
         tex_obj.bind(1)
         gl.glUniform1i(shader_prog.uniformLocation("uTexMap"), 1)
         gl.glUniform1f(loc_ut, 1.0)
@@ -11865,7 +11894,7 @@ Pektin {tag_new} "{fbx_fp}"')
                     if loc_ub_f >= 0: gl.glUniform1f(loc_ub_f, 0.0)
                     vbo_f.release()
                     continue
-            if is_shadow_pass and not ob.get("shadow_on", True): continue
+            if is_shadow_pass and (not ob.get("shadow_on", True) or ob.get("invisible", False) or float(ob.get("alpha", 1.0)) <= 0.01): continue
             if (ob["kind"] == "pekstand" and not ob.get("invisible", False)) or (ob["kind"] == "kovirnez" and ob.get("_kovirnez_shape", "box") == "box" and ob.get("show_box", False) and not is_shadow_pass):
                 is_fl = (ob["w"] >= 160.0 and ob["d"] >= 160.0 and ob["h"] <= 60.0)
                 if is_shadow_pass and is_fl:
@@ -12173,7 +12202,7 @@ Pektin {tag_new} "{fbx_fp}"')
             eye = QVector3D(tx, ty, tz)
             center = QVector3D(tx + fx, ty + fy, tz + fz)
 
-        # \u041f\u0420\u041e\u0425\u041e\u0414 1: \u0420\u0435\u043d\u0434\u0435\u0440 \u043a\u0430\u0440\u0442\u044b \u0442\u0435\u043d\u0435\u0439 Shadow Map 2048x2048 \u0441 \u0442\u043e\u0447\u043a\u0438 \u0437\u0440\u0435\u043d\u0438\u044f \u0441\u043e\u043b\u043d\u0446\u0430 (RTX 3060)
+        # ПРОХОД 1: Рендер карты теней Shadow Map 2048x2048 с точки зрения солнца (RTX 3060)
         light_mvp = QMatrix4x4()
         light_mvp.ortho(-2200.0, 2200.0, -2200.0, 2200.0, 50.0, 5500.0)
         raoba_ob = next((o for o in self.objs if o["kind"] == "raoba"), None)
@@ -12208,7 +12237,7 @@ Pektin {tag_new} "{fbx_fp}"')
         light_mvp.lookAt(sun_eye, sun_focus, QVector3D(0.0, 1.0, 0.0))
 
         self._shadow_fbo.bind()
-        gl.glViewport(0, 0, 2048, 2048)
+        gl.glViewport(0, 0, 1024, 1024)
         gl.glDepthMask(True)
         gl.glClearColor(1.0, 1.0, 1.0, 1.0)
         gl.glClearDepthf(1.0)
@@ -12221,7 +12250,7 @@ Pektin {tag_new} "{fbx_fp}"')
         d_prog.release()
         self._shadow_fbo.release()
 
-        # \u041f\u0420\u041e\u0425\u041e\u0414 2: \u041e\u0441\u043d\u043e\u0432\u043d\u043e\u0439 \u0440\u0435\u043d\u0434\u0435\u0440 \u0441\u0446\u0435\u043d\u044b \u0441 \u043d\u0430\u043b\u043e\u0436\u0435\u043d\u0438\u0435\u043c \u043c\u044f\u0433\u043a\u0438\u0445 PCF-\u0442\u0435\u043d\u0435\u0439
+        # ПРОХОД 2: Основной рендер сцены с наложением мягких PCF-теней
         self.makeCurrent()
         gl.glViewport(0, 0, vw, vh)
         gl.glEnable(0x809D)
@@ -12261,7 +12290,7 @@ Pektin {tag_new} "{fbx_fp}"')
         gl.glTexParameteri(0x0DE1, 0x2803, 0x812F)  # GL_CLAMP_TO_EDGE
         gl.glUniform1i(prog.uniformLocation("uShadowMap"), 0)
 
-        # \u0421\u0435\u0442\u043a\u0430 \u043f\u043e\u043b\u0430
+        # Сетка пола
         p_loc = prog.attributeLocation("aPos")
         n_loc = prog.attributeLocation("aNorm")
         self._vbo_grd.bind()
@@ -12306,7 +12335,7 @@ Pektin {tag_new} "{fbx_fp}"')
                 br_s = min(2.0, float(raoba_ob.get("brightness", 1.0)))
                 rad_px = max(90.0, float(raoba_ob.get("w", 85.0)) * 2.6)
                 qc_sun_glow = QColor(raoba_ob.get("color") or "#ffe8a3")
-                # \u0421\u043c\u0435\u0448\u0438\u0432\u0430\u0435\u043c \u0446\u0432\u0435\u0442 \u0441 \u0442\u0451\u043f\u043b\u044b\u043c \u0441\u043e\u043b\u043d\u0435\u0447\u043d\u044b\u043c \u043e\u0442\u0442\u0435\u043d\u043a\u043e\u043c, \u0447\u0442\u043e\u0431\u044b \u0432\u044b\u0433\u043b\u044f\u0434\u0435\u043b\u043e \u043a\u0430\u043a \u043c\u044f\u0433\u043a\u043e\u0435 \u0435\u0441\u0442\u0435\u0441\u0442\u0432\u0435\u043d\u043d\u043e\u0435 \u0441\u0438\u044f\u043d\u0438\u0435
+                # Смешиваем цвет с тёплым солнечным оттенком, чтобы выглядело как мягкое естественное сияние
                 r_g = min(255, int(qc_sun_glow.red() * 0.75 + 64))
                 g_g = min(255, int(qc_sun_glow.green() * 0.75 + 56))
                 b_g = min(255, int(qc_sun_glow.blue() * 0.70 + 36))
@@ -12319,9 +12348,9 @@ Pektin {tag_new} "{fbx_fp}"')
                 p.setBrush(grad)
                 p.drawEllipse(QPointF(sx_sun, sy_sun), rad_px, rad_px * 0.88)
         p.setPen(QPen(QColor("#ffffff"), 1.2))
-        mode_s = "\u041a\u0410\u041c\u0415\u0420\u0410: \u0421\u0412\u041e\u0411\u041e\u0414\u041d\u042b\u0419 \u041f\u041e\u041b\u0401\u0422 (WASD + Space/Shift)" if not self.follow_chel else ("\u041a\u0410\u041c\u0415\u0420\u0410: 1-\u0415 \u041b\u0418\u0426\u041e (\u041a\u043e\u043b\u0451\u0441\u0438\u043a\u043e \u043d\u0430\u0437\u0430\u0434 \u2014 3-\u0435 \u043b\u0438\u0446\u043e | F2 \u2014 \u043f\u043e\u043b\u0451\u0442)" if getattr(self, "cam_dist", 240.0) < 42.0 else "\u041a\u0410\u041c\u0415\u0420\u0410: 3-\u0415 \u041b\u0418\u0426\u041e \u0417\u0410 CHEL (\u041a\u043e\u043b\u0451\u0441\u0438\u043a\u043e \u0432\u043f\u0435\u0440\u0451\u0434 \u2014 1-\u0435 \u043b\u0438\u0446\u043e | F2 \u2014 \u043f\u043e\u043b\u0451\u0442)")
-        cur_s = "\u041c\u044b\u0448\u044c: \u043e\u0431\u0437\u043e\u0440 360\xb0 [F1 \u2014 \u043f\u043e\u043a\u0430\u0437\u0430\u0442\u044c \u043a\u0443\u0440\u0441\u043e\u0440]" if self.cursor_locked else "\u041a\u0443\u0440\u0441\u043e\u0440 \u0441\u0432\u043e\u0431\u043e\u0434\u0435\u043d [F1 \u2014 \u0432\u0435\u0440\u043d\u0443\u0442\u044c\u0441\u044f \u0432 \u043e\u0431\u0437\u043e\u0440]"
-        sel_lbl = f"  |  \u0412\u042b\u0411\u0420\u0410\u041d: {self.selected_3d_obj['tag']}" if getattr(self, "selected_3d_obj", None) in self.objs else ""
+        mode_s = "КАМЕРА: СВОБОДНЫЙ ПОЛЁТ (WASD + Space/Shift)" if not self.follow_chel else ("КАМЕРА: 1-Е ЛИЦО (Колёсико назад — 3-е лицо | F2 — полёт)" if getattr(self, "cam_dist", 240.0) < 42.0 else "КАМЕРА: 3-Е ЛИЦО ЗА CHEL (Колёсико вперёд — 1-е лицо | F2 — полёт)")
+        cur_s = "Мышь: обзор 360° [F1 — показать курсор]" if self.cursor_locked else "Курсор свободен [F1 — вернуться в обзор]"
+        sel_lbl = f"  |  ВЫБРАН: {self.selected_3d_obj['tag']}" if getattr(self, "selected_3d_obj", None) in self.objs else ""
         p.drawText(14, 24, f"PEKAP 3D GPU (PedmirGitik)  |  S={self.chel.get('push_s', 20.0) if self.chel else 20.0:g}  |  XYZ: [{int(self.cam_x)} {int(self.cam_y)} {int(self.cam_z)}]  |  {mode_s}  |  {cur_s}{sel_lbl}")
 
         if not self.cursor_locked:
@@ -12337,14 +12366,14 @@ Pektin {tag_new} "{fbx_fp}"')
                         lc_q = QColor(lo_g.get("color") or "#ffdd88")
                         br_pct = int(round(float(lo_g.get("brightness", 1.0)) * 100.0))
                         rad_w = float(lo_g.get("light_radius", 400.0))
-                        # \u041f\u0440\u043e\u0435\u0446\u0438\u0440\u0443\u0435\u043c \u043a\u0440\u0430\u0439 \u0440\u0430\u0434\u0438\u0443\u0441\u0430 \u0441\u0432\u0435\u0442\u0430 \u043d\u0430 \u044d\u043a\u0440\u0430\u043d
+                        # Проецируем край радиуса света на экран
                         p_edge = _proj_lgt(float(lo_g["x"]) + rad_w, float(lo_g["y"]), float(lo_g["z"]))
                         if p_edge is not None:
                             r_px = max(18.0, min(650.0, self.math.hypot(p_edge.x() - p_c.x(), p_edge.y() - p_c.y())))
                             p.setPen(QPen(QColor(lc_q.red(), lc_q.green(), lc_q.blue(), 130), 1.4, Qt.DashLine))
                             p.setBrush(Qt.NoBrush)
                             p.drawEllipse(p_c, r_px, r_px)
-                        # \u0420\u0438\u0441\u0443\u0435\u043c \u0437\u043d\u0430\u0447\u043e\u043a \u043b\u0430\u043c\u043f\u044b/\u0441\u043e\u043b\u043d\u0446\u0430 \u0432 \u0446\u0435\u043d\u0442\u0440\u0435
+                        # Рисуем значок лампы/солнца в центре
                         p.setPen(QPen(QColor("#ffffff"), 2.0))
                         p.setBrush(QColor(lc_q.red(), lc_q.green(), lc_q.blue(), 220))
                         p.drawEllipse(p_c, 9.0, 9.0)
@@ -12418,7 +12447,7 @@ Pektin {tag_new} "{fbx_fp}"')
                         t_g = -ro[1] / rd[1]
                         if t_g > 1.0:
                             hit_xyz = (ro[0] + rd[0] * t_g, 0.0, ro[2] + rd[2] * t_g)
-                            hit_tag = "\u041f\u043e\u043b Y=0"
+                            hit_tag = "Пол Y=0"
             self._last_hit_tag = hit_tag
             self._last_hit_xyz = hit_xyz
             if hit_xyz is not None:
@@ -12563,12 +12592,12 @@ Pektin {tag_new} "{fbx_fp}"')
                 p.setPen(QPen(QColor("#ffffff"), 1.6, Qt.DashLine))
                 p.drawLine(QPointF(cx_o - 22, cy_o), QPointF(cx_o + 22, cy_o))
                 p.drawLine(QPointF(cx_o, cy_o - 22), QPointF(cx_o, cy_o + 22))
-                p.drawText(int(cx_o) + 18, int(cy_o) - 8, f"\u0422\u041e\u0427\u041a\u0410 0 (VIJMA): [ip {int(round(vx0))} an {int(round(vz0))} K {int(round(vy0))}]")
+                p.drawText(int(cx_o) + 18, int(cy_o) - 8, f"ТОЧКА 0 (VIJMA): [ip {int(round(vx0))} an {int(round(vz0))} K {int(round(vy0))}]")
         if getattr(self, "cam_dist", 240.0) < 42.0 and self.chel is not None:
             cx_sc, cy_sc = self.width() // 2, self.height() // 2
             aimed_btn = False
             for ev_ch, _ in getattr(self, "event_hooks", []):
-                m_ch = re.search(r"prepek\\([^)]+\\)\\s*~>\\s*(\\S+)(?:\\s+M([0-9.]+)[C\u0421c\u0441])?", ev_ch, re.I)
+                m_ch = re.search(r"prepek\([^)]+\)\s*~>\s*(\S+)(?:\s+M([0-9.]+)[CСcс])?", ev_ch, re.I)
                 if m_ch:
                     t_ch = m_ch.group(1).strip().lower()
                     d_ch = float(m_ch.group(2)) if m_ch.group(2) else 140.0
@@ -12589,9 +12618,9 @@ Pektin {tag_new} "{fbx_fp}"')
 import base64 as _b64_mod
 from PySide6.QtWidgets import QPlainTextEdit, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QApplication
 ACTUAL_RULES = _b64_mod.b64decode('UGVkbWlyIHt3fSB7aH0gPSDRgdC+0LfQtNCw0YLRjCDQvtC60L3QviDRiNC40YDQuNC90L7QuSB7d30g0Lgg0LLRi9GB0L7RgtC+0Lkge2h9ClBlZCBjaGVsID0g0YHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QutCwINCyIFsxNTAgMF0KUGVkIGNoZWwgW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QutCwINCyIFt7eH0ge3l9XQpQZWQgQ2hlbCB7bn0gPSDRgdC+0LfQtNCw0YLRjCB7bn0g0LjQs9GA0L7QutC+0LIKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0L/QvtC70L7RgdC60YMg0LfQtNC+0YDQvtCy0YzRjyDRgSB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnLiAqKtCS0L7Qt9Cy0YDQsNGCINC+0LHRi9GH0L3Ri9GFINGB0L/RgNCw0LnRgtC+0LIg0L/QvtGB0LvQtSAxLdCz0L4g0YPQtNCw0YDQsCDQv9C+0LTQsNGH0LggKNC/0YDQvtGB0YLQviDQv9C+INGD0YHQu9C+0LLQuNGOINC90LDQttCw0YLQuNGPIGBGYCAvIGBEcmFrYCwg0LrQvtCz0LTQsCDRgyDQvdC10LPQviDRgdGC0L7QuNGCINC/0L7QtNCw0YfQsCBgcmVhbF9zZXJ2ZV8xLnBuZ2ApOioqYGBgcGVrYXAgcHNrYSAtQ2hlbCBEcmFrIGtyaXBlayAiRDpcUEVLQVBcUEVLQVBfUmVhbF9DaGVsXHJlYWxfc2VydmVfMS5wbmciLSB0b3AgdG9wIENoZWwgRGlwbWEga3JpcGVrICJEOlxQRUtBKGJpcy8xIFs1ODAgMjkwXSBpcCAxNSBhbiAxNSAoMC41NSkpIGRpcGF1dCAoMC41KSBEaXAgSGFtYWwgKGJpcy8xIFs2NTAgMzczXSBpcCAxMCBhbiAxMCAoMC41NSkpIGRpcGF1dCAoMC41KSBiaXMvMSBQYXNsb3AgezN9IGRpcGF1dCAoMC41KSBEaXAgSGFtYWwgKGJpcy8xIFtpcCAyMDBdIGlwIDEwIGFuIDEwICgxKSkKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCBDaGVsSFAgPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IENoZWxIcCDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QID0g0YHQvtC30LTQsNGC0Ywg0L/QvtC70L7RgdC60YMg0LfQtNC+0YDQvtCy0YzRjyDRgSB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgWzI1MCAxNTBdCkRpcCBDaGVsSFAgSHtocH1QID0g0LjQt9C80LXQvdC40YLRjCDQv9C+0LvQvtGB0LrRgyDQt9C00L7RgNC+0LLRjNGPINC90LAge2hwfSDQtdC00LjQvdC40YYKUGlkIHtuYW1lfSA9INGD0LTQsNC70LjRgtGMINC+0LHRitC10LrRgiB7bmFtZX0KcHJpbnQge3RleHR9ID0g0LLRi9Cy0LXRgdGC0Lgg0L3QsCDRjdC60YDQsNC9IHt0ZXh0fQpQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApwZWtudXR5ID0g0JTQtdC50YHRgtCy0LjQtTog0JLQvtGB0L/RgNC+0LjQt9Cy0LXRgdGC0Lgg0LfQstGD0LogKFNvdW5kKQpnbmF0eSA9INCU0LXQudGB0YLQstC40LU6INCU0LLQuNCz0LDRgtGMINC+0LHRitC10LrRgiAoTW92ZSkKcGlkID0g0JTQtdC50YHRgtCy0LjQtTog0KPQtNCw0LvQuNGC0Ywg0L7QsdGK0LXQutGCIChEZXN0cm95KQpwcmludCA9INCS0YvQstC10YHRgtC4INGC0LXQutGB0YIg0LIg0LrQvtC90YHQvtC70YwgKFByaW50KQpwZWtqdW1wID0g0JTQtdC50YHRgtCy0LjQtTog0J/RgNGL0LbQvtC6IC8g0JjQvNC/0YPQu9GM0YEgKEp1bXApCnBlZG1pciA9INCc0LjRgDog0KHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QstC+0LUg0L7QutC90L4gKENyZWF0ZSBXaW5kb3cpCmNlaGNoYSA9INCf0YDQtdC00LzQtdGCOiDQr9Cx0LvQvtC60L4gKEFwcGxlKQpidWxpcGFjY2h1YSA9INCf0YDQtdC00LzQtdGCOiDQkdCw0L3QsNC9IChCYW5hbmEpCnR1cGVkID0g0J/RgNC10LTQvNC10YI6INCS0LjRiNC90Y8gKENoZXJyeSkKcGVrc3RhbmQgPSDQntCx0YrQtdC60YI6INCf0LvQsNGC0YTQvtGA0LzQsCAoUGxhdGZvcm0pCnBlZHZlcmEgPSDQn9GA0LXQtNC80LXRgjog0JPRgNGD0YjQsCAoUGVhcikKcGVkcmFkID0g0J/RgNC10LTQvNC10YI6INCS0LjQvdC+0LPRgNCw0LQgKEdyYXBlKQpnbGlta2EgPSDQn9GA0LXQtNC80LXRgjog0J/QtdGA0YHQuNC6IChQZWFjaCkKcG9uZWx0aWJ5YSA9INCf0YDQtdC00LzQtdGCOiDQk9C+0LvRg9Cx0LjQutCwIChCbHVlYmVycnkpCmxla3JvbCA9INCf0YDQtdC00LzQtdGCOiDQnNCw0L3Qs9C+IChNYW5nbykKRGInbCA9INCf0YDQtdC00LzQtdGCOiDQkNC/0LXQu9GM0YHQuNC9IChPcmFuZ2UpCmR1cmFrID0g0J/RgNC10LTQvNC10YI6INCa0L7QutC+0YEgKENvY29udXQpCmNoZWwgPSDQn9C10YDRgdC+0L3QsNC2OiDQmNCz0YDQvtC6IC8g0KHRgtC40LrQvNC10L0gKFBsYXllcikKdHVzYSA9INCi0YDRj9GB0LrQsCDQutCw0LzQtdGA0Ysg0LjQu9C4INC+0YLQtNC10LvRjNC90L7Qs9C+INC+0LHRitC10LrRgtCwL9GC0LXQutGB0YLQsCAoU2hha2UpCmxvZmEgPSDQmNCz0YDQsDog0J/RgNC40LHQsNCy0LjRgtGMINC+0YfQutC4IC8g0LfQtNC+0YDQvtCy0YzQtSAoQWRkIFN0YXQpClNla3NoYSA9INCU0LXQudGB0YLQstC40LU6INCW0LTQsNGC0YwgTiDRgdC10LrRg9C90LQgKFdhaXQpClBlZCA9INCU0LXQudGB0YLQstC40LU6INCh0L7Qt9C00LDRgtGMINC+0LHRitC10LrRgiAoU3Bhd24pCkRpcGF1dCA9INCU0LXQudGB0YLQstC40LU6INCf0LDRg9C30LAg0LIg0YbQtdC/0L7Rh9C60LUgKENoYWluIFBhdXNlKQpDaGVsSFAgPSDQmNC90YLQtdGA0YTQtdC50YE6INCf0L7Qu9C+0YHQutCwINC30LTQvtGA0L7QstGM0Y8gKEhQIEJhcikKQm9ta2wgPSDQodC60L7RgNC+0YHRgtGMINC00LLQuNC20LXQvdC40Y8gLyDRgtC10LzQvyAoU3BlZWQpClBla3RpayA9INCh0L7QsdGL0YLQuNC1OiDQn9GA0Lgg0L3QsNC20LDRgtC40Lgg0LrQu9Cw0LLQuNGI0LggKE9uIEtleSkKcHNrYSA9INCj0YHQu9C+0LLQuNC1OiDQldCh0JvQmCAoSWYpCnRvcHRvcCA9INCj0YHQu9C+0LLQuNC1OiDQotCeIChUaGVuKQp6b2dsID0g0KTQuNC30LjQutCwOiDQmtC+0LvQu9C40LfQuNGPINC/0YDQtdC00LzQtdGC0LAgKENvbGxpc2lvbikKbmV6b2dsID0g0KTQuNC30LjQutCwOiDQo9Cx0YDQsNGC0Ywg0LrQvtC70LvQuNC30LjRjiAoVW5jb2xsaWRlKQptdGEgPSDQnNC40YA6INCb0LjQvNC40YIg0L7QsdGK0LXQutGC0L7QsiAoT2JqZWN0IExpbWl0KQptaWRpcGVrID0g0J7QsdGK0LXQutGCOiDQnNGD0LfRi9C60LDQu9GM0L3QsNGPINC60LvQsNCy0LjQsNGC0YPRgNCwIC8g0J/QuNCw0L3QuNC90L4gKFBpYW5vKQpvbSA9INCX0LLRg9C6OiDQndC+0YLQsCDQlNC+IChOb3RlIERvKQpEaXAgPSDQlNC10LnRgdGC0LLQuNC1OiDQndCw0YfQsNGC0YwgLyDQt9Cw0L/Rg9GB0YLQuNGC0Ywg0YHQvtCx0YvRgtC40LUgKFN0YXJ0IEFjdGlvbikKcGUgPSDQl9Cy0YPQujog0J3QvtGC0LAg0JzQuCAoTm90ZSBNaSkKbGkgPSDQl9Cy0YPQujog0J3QvtGC0LAg0KTQsCAoTm90ZSBGYSkKbW8gPSDQl9Cy0YPQujog0J3QvtGC0LAg0KHQvtC70YwgKE5vdGUgU29sKQp0dSA9INCX0LLRg9C6OiDQndC+0YLQsCDQm9GPIChOb3RlIExhKQpqZSA9INCX0LLRg9C6OiDQndC+0YLQsCDQodC4IChOb3RlIFNpKQpTa3JpcGVkID0g0JfQstGD0Lo6INCh0YvQs9GA0LDRgtGMINC90L7RgtGDIChOb3RlKQpSZXBlZCA9INCb0L7Qs9C40LrQsDog0J/QvtCy0YLQvtGA0LjRgtGMINGB0YLRgNC+0LrRgyDRgSDQv9C10YDQstC+0LPQviBQZWQgKFJlcGVhdCBMaW5lKQpEcmFrYXcgPSDQnNC40YAgLyDQn9C10YDRgdC+0L3QsNC2OiDQndCw0YDQuNGB0L7QstCw0YLRjCDRgdCy0L7QtdCz0L4g0L/QtdGA0YHQvtC90LDQttCwIChDdXN0b20gSGVybykKRGlwYW50ID0g0KDQsNC30LzQtdGAOiDQv9C+0LTQvNC10L3QsCDQs9Cw0LHQsNGA0LjRgtC+0LIg0LrQvtGA0L7QsdC60LgKaXAgPSDQqNC40YDQuNC90LA6INC/0LDRgNCw0LzQtdGC0YAg0YjQuNGA0LjQvdGLIChpcD0xNjAwKQphbiA9INCS0YvRgdC+0YLQsDog0L/QsNGA0LDQvNC10YLRgCDQstGL0YHQvtGC0YsgKGFuPTcwMCkKa29qYWNoYSA9INCa0L7RgNC+0LHQutCwOiDQvNC10LvQvtC00LjRjyDQgdC70L7Rh9C60LAgKNC/0YDQuNC80LXRgCkKUGVrYmF0Y2ggPSDQntCx0YrQtdC60YI6INCS0LXRgNGC0LjQutCw0LvRjNC90LDRjyDRgdGC0LXQvdC60LAgKFdhbGwpCktyb2xQZWMgPSDQktC40LTQtdC+0YDQtdC00LDQutGC0L7RgCDQuCDQt9Cw0L/QuNGB0Ywg0Y3QutGA0LDQvdCwIChQZWQgS3JvbFBlYykKVmFteiA9INCe0L/QtdGA0LDRgtC+0YA6INCf0YDQuNC80LXQvdC40YLRjCDQvdCwINCy0YHQtSAoQXBwbHkgQWxsKQpUaWtCaXMgPSDQotCw0LnQvNC10YA6INCe0LHRgNCw0YLQvdGL0Lkg0L7RgtGB0YfRkdGCIChDb3VudGRvd24pCmtyaXBwZWQgPSDQmtC+0YDQvtCx0LrQsDog0YHQutGA0LjQvNC10YAg0LjQu9C4INC60LDRgNGC0LjQvdC60LAgKEJveCkKUGtvYWYgPSDQntCx0YrQtdC60YI6INCk0L7QvdCw0YDQuNC6INC30LAg0LrRg9GA0YHQvtGA0L7QvCAoRmxhc2hsaWdodCkKc1Bla3RyID0g0KHRgtC40LvRjDog0JjQt9C80LXQvdC40YLRjCDRhtCy0LXRgiAoQ29sb3IpCktrID0g0JzQvtC00LjRhNC40LrQsNGC0L7RgDog0JIg0YLQtdC60YPRidC10Lkg0YHRgtGA0L7QutC1IChMaW5lIFNjb3BlKQpQYXNsb3AgPSDQodC70L7QuTogMkQt0L/QvtGA0Y/QtNC+0Log0L7RgtGA0LjRgdC+0LLQutC4IChMYXllcikKZHQgPSDQn9C+0LLQvtGA0L7Rgjog0YPQs9C+0Lsg0L3QsNC60LvQvtC90LAg0L7QsdGK0LXQutGC0LAg0LIg0LPRgNCw0LTRg9GB0LDRhQpQYWNoa2EgPSDQmtC+0L3RgtC10LnQvdC10YAg0LrQvtC00LA6INGB0LrRgNGL0LLQsNC10YIg0LHQvtC70YzRiNC+0Lkg0LHQu9C+0Log0LrQvtC80LDQvdC0INCy0L3Rg9GC0YDQuCDRj9GA0LvRi9C60LAgUGVkIFBhY2hrYQpIYW1hbCA9INCQ0L3QuNC80LDRhtC40Y86INCf0LvQsNCy0L3QvtC1INC40LfQvNC10L3QtdC90LjQtSDRgNCw0LfQvNC10YDQsCDQtNC+IFtpcCBhbl0g0Lgg0L/QvtC30LjRhtC40LgKUGVrdGluID0g0JTQvtCx0LDQstC40YLRjCAvINCf0YDQuNCx0LDQstC40YLRjCAoQWRkKQprcm9scGVkID0g0KTQvtC9IC8g0JbQuNCy0L7QuSDQmNCYOiDQo9C80L3Ri9C1INCw0L3QuNC80LjRgNC+0LLQsNC90L3Ri9C1INCy0L7RgNC+0L3RiyAoQUkgQmlyZHMpCmRpcGF1dCA9INCf0LDRg9C30LAg0LIg0YbQtdC/0L7Rh9C60LUg0LrQvtC80LDQvdC0IChXYWl0IC8gRGVsYXkpCmx5c2luYSA9INCX0LDQutGA0YPQs9C70LXQvdC40LU6INC/0LDRgNCw0LzQtdGC0YAg0YDQsNC00LjRg9GB0LAg0YPQs9C70L7QsiAoQmV2ZWwpClJlY1BlayA9INCc0LXQtNC40LA6INCU0L7QsdCw0LLQuNGC0Ywg0LrQsNGA0YLQuNC90LrRgyAvINCy0LjQtNC10L4gKEFkZCBNZWRpYSkKZGkgPSDQl9Cy0YPQujog0J3QvtGC0LAg0KDQtSAoTm90ZSBSZSkKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0CkRpcCBEZWtwZWQgdHVzYSB7cG93ZXJ9ICh7c2VjfSkgPSDRgtGA0Y/RgdC60LAg0LLRgdC10LPQviDQvtC60L3QsCDQvdCwINGN0LrRgNCw0L3QtSDQvNC+0YnQvdC+0YHRgtGM0Y4ge3Bvd2VyfSDQsiDRgtC10YfQtdC90LjQtSAoe3NlY30pINGB0LXQutGD0L3QtApEaXAgdHVzYSB7dGFyZ2V0fSB7cG93ZXJ9ICh7c2VjfSkgPSDRgtGA0Y/RgdC60LAg0L7QsdGK0LXQutGC0LAge3RhcmdldH0g0LzQvtGJ0L3QvtGB0YLRjNGOIHtwb3dlcn0g0LIg0YLQtdGH0LXQvdC40LUgKHtzZWN9KSDRgdC10LrRg9C90LQKRGlwIHR1c2Ege3Bvd2VyfSAoe3NlY30pID0g0YLRgNGP0YHQutCwINC80LjRgNCwINC80L7RidC90L7RgdGC0YzRjiB7cG93ZXJ9INCyINGC0LXRh9C10L3QuNC1ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBUaWtCaXMge3NlY30gW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0L/RgNGP0LzQvtC5INGB0LXQutGD0L3QtNC+0LzQtdGAINC+0YIgMCDQtNC+IHtzZWN9INCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClBlZCBUaWtCaXMge3NlY30tIFt7eH0ge3l9XSA9INGB0L7Qt9C00LDRgtGMINC+0LHRgNCw0YLQvdGL0Lkg0L7RgtGB0YfRkdGCINC+0YIge3NlY30g0LTQviAwINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClNla3NoYSAoNykgUGVkIENoZWxIcCBIe2hwfVAgW3t4fSB7eX1dIHBza2EgUGVkIENoZWwgMjAgdG9wIHRvcCAtQ2hlbEhQIEg4MFAtIFBlZG1pciBQZWQgQ2hlbCBEaXAgU2Vrc2hhICgxMCkgdHVzYSA0ICg1KSBEZWtwZWQgdHVzYSBDaGVya251dCBTZWtzaGEgKDEwKSBEaXAgdHVzYSA0ICg1KSBkaXBhdXQgKDMpIERpcCBEZWtwZWQgdHVzYSA0ICg2KSBQZWQgVGlrQmlzIDYwIFt7eH0ge3l9XSA2MC0gUGVkIENoZWwgRGlwYW50IGlwIDYwIGFuIDkwIGR0IDE1ID0g0JHQsNC30LAuINC60L7QvtGA0LTQuNC90LDRgtGLLiDRgdC+0LfQtNCw0L3QuNC1INGA0LDQt9C80LXRgNGC0YDRj9GB0LrQsCDRjdC60YDQsNC90LAg0Lgg0YDQuNGB0L7QstCw0L3QuNC1INGH0LXQu9C+0LIKU2Vrc2hhID0g0JbQtNCw0YLRjCAoTikg0L/QtdGA0LXQtCDQv9C+0Y/QstC70LXQvdC40LXQvAoyMCA9INC60L7Qu9C40YfQtdGB0YLQstC+INGH0LXQu9C+0LIg0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQv9C+0YHQu9C1IENoZWwKVGlrQmlzID0g0LTQvtCx0LDQstC70Y/QtdGCINGC0LDQudC80LXRgCDQuNC70Lgg0L7QsdGA0LDRgtC90YvQuSDQvtGC0YHRh9C10YIg0LIg0LjQs9GA0L7QstC+0LUg0L7QutC90L4uCnBla3N0YW5kID0g0L/Qu9Cw0YLRhNC+0YDQvNCwICjQs9C+0YDQuNC30L7QvdGC0LDQu9GM0L3QsNGPKQpQaWQgPSDRg9C00LDQu9C40YLRjCDQvtCx0YrQtdC60YIKYW4gPSDQstGL0YHQvtGC0LAKMTUgPSDQtdGB0LvQuCDQv9C+0YHQu9C1IGR0INGC0L4g0LfQvdCw0LzQtdC90YPQtdGCINGD0LPQvtC7INC90LDQutC70L7QvdCwCkRpcCA9INCd0LDRh9C40L3QsNC10YIsINC30LDQv9GD0YHQutCw0LXRgiDQtNC10LnRgdGC0LLQuNC1ICjQv9GA0L7RhtC10YHRgSkKUGVkbWlyID0g0YHQvtC30LTQsNC10YIg0LzQuNGALiDQvtCx0YvRh9C90L4g0L/QvtGB0LvQtSDQvdC10LPQviDQv9C40YjRg9GCINGA0LDQt9C80LXRgCDQvNC40YDQsCDQvdCw0L/RgNC40LzQtdGAIFBlZG1pciAyNTAgMTUwCnBza2EgPSDQo9GB0LvQvtCy0LjQtSAo0JXRgdC70LgpCmR0ID0g0YPQs9C+0Lsg0L3QsNC60LvQvtC90LAKUGVkID0g0YHQvtC30LTQsNGC0Ywg0L7QsdGK0LXQutGCCkNoZWwgPSDQodC+0LfQtNCw0LXRgiDQsiBQZWRtaXIg0YfQtdC70L7QstC10YfQutCwCnBla2JhdGNoID0g0L/Qu9Cw0YLRhNC+0YDQvNCwICjQstC10YDRgtC40LrQsNC70YzQvdCw0Y8pClsyNTAgMTUwXSA9INC60L7QvtGA0LTQuNC90LDRgtGLIFtYIFldCjYwID0g0YLQsNC50LzQtdGAINC+0YIgMCDQtNC+IDYwINGB0LXQutGD0L3QtApEZWtwZWQgPSDRgtGA0Y/RgdC60LAg0Y3QutGA0LDQvdCwIFdpbmRvd3MKNjAtID0g0L7QsdGA0LDRgtC90YvQuSDQvtGC0YHRh9C10YIg0L7RgiA2MCDQtNC+IDAg0YHQtdC60YPQvdC0Ckg4MFAgPSDQmtC+0LvQuNGH0LXRgdGC0LLQviDQt9C00L7RgNC+0LLRjNGPIDgwCjQgPSDQtdGB0LvQuCDQv9C40YjQtdGC0YzRgdGPINC/0L7RgdC70LUgdHVzYSDRgtC+INC+0LfQvdCw0YfQsNC10YIg0LzQvtGJ0L3QvtGB0YLRjCDRgSDQutC+0YLQvtGA0L7QuSDRgtGA0Y/RgdC10YLRjNGB0Y8g0Y3QutGA0LDQvQppcCA9INGI0LjRgNC40L3QsAp0dXNhID0g0KLRgNGP0YHQutCwINGN0LrRgNCw0L3QsCDQuNC70Lgg0L7Qv9GA0LXQtNC10LvQtdC90L3QvtCz0L4g0L7QsdGM0LXQutGC0LAgKNC+0LHRjNC10LrRgtC+0LIpCkNoZWxIUCA9INC/0L7Qu9C+0YHQutCwINC30LTQvtGA0L7QstGM0Y8KZGlwYXV0ID0g0LLRgNC10LzQtdC90L3QsNGPINC/0LDRg9C30LAg0LIg0YHRgtGA0L7QutC1Cig1KSA9INCy0YDQtdC80Y8g0LTQtdC50YHRgtCy0LjRjyDRjdGE0YTQtdC60YLQsAotQ2hlbEhQIEg4MFAtID0g0KPRgdC70L7QstC40LU6INC10YHQu9C4INCy0L3Rg9GC0YDQuCAtLi4uLSDRgdGA0LDQsdC+0YLQsNC70L4sINCy0YvQv9C+0LvQvdC40YLRjCDRgtC+INGH0YLQviDQv9C+0YHQu9C1IHRvcCB0b3AKQ2hlbEhwID0g0L/QvtC70L7RgdC60LAg0LfQtNC+0YDQvtCy0YzRjwo5MCA9INC10YHQu9C4INC/0L7RgdC70LUgYW4g0YLQviDQvtCx0L7Qt9C90LDRh9Cw0LXRgiDQutCw0LrQsNGPINCy0YvRgdC+0YLQsApuZXpvZ2wgPSDQvtGC0LrQu9GO0YfQsNC10YIg0LrQvtC70LvQuNC30LjRjiDQv9GA0LXQtNC80LXRgtCwICjQv9GA0LXQtNC80LXRgiDRgdGC0LDQvdC+0LLQuNGC0YzRgdGPINC/0YDQvtC30YDQsNGH0L3Ri9C8KQpbMzUwIDI2MF0gPSDQsiDRgdC70YPRh9Cw0LUg0LXRgdC70LggVGlrYmlzINGC0L4g0Y3RgtC+INC60L7QvtGA0LTQuNC90LDRgtGLINCz0LTQsCDQsdGD0LTQtdGCINGC0LDQudC80LXRgCDQvdCw0YXQvtC00LjRgtGM0YHRjyDQsiBQZWRtaXIKem9nbCA9INC60L7Qu9C70LjQt9C40Y8gKNC/0YDQtdC00LzQtdGCINGB0YLQsNC90L7QstC40YLRjNGB0Y8g0L3QtdC/0YDQvtGF0L7QtNC40LzRi9C8KQpEaXBhbnQgPSDRgNCw0LfQvNC10YAg0YfQtdCz0L4g0LvQuNCx0L4uINC10YHQu9C4INC/0LjRiNC10YLRjNGB0Y8gRGlwYW50IDUg0YLQviDQt9C90LDRh9C40YIgNSDRgNCw0LfQvNC10YAg0LXRgdC70Lgg0L/RgNC+0YHRgtC+IERpcGFudCDRgtC+IDEg0YDQsNC30LzQtdGACnRvcCB0b3AgPSDRg9GB0LvQvtCy0LjQtSAo0KLQnikg0L/QuNGI0LXRgtGM0YHRjyDQsiDRgdCy0Y/Qt9C60LUg0YEgUHNrYSAo0LXRgdC70LgpCkgxMDBQID0g0LfQvdCw0YfQtdC90LjQtSDQt9C00L7RgNC+0LLRjNGPCig3KSA9INGB0LrQvtC70YzQutC+INGB0LXQutGD0L3QtCDQttC00LDRgtGMLiDQsiDRgdC70YPRh9Cw0LUg0LXRgdC70Lgg0L/QvtGB0LvQtSBkaXBhdXQKbG9mYSA9INCX0LTQvtGA0L7QstGM0LUg0LjQs9GA0L7QutCwLiDQt9C00L7RgNC+0LLRjNC1INGH0LXQs9C+INGC0L4g0LXRidC1Ci00NSA9INC10YHQu9C4INC/0LjRiNC10YLRjNGB0Y8g0L/QvtGB0LvQtSBsb2ZhINGC0L4g0L7RgtC90LjQvNCw0LXRgiAtNDUg0LfQtNC+0YDQvtCy0YzRjyDQsiDQtNCw0L3QvdC+0Lwg0YHQu9GD0YfQsNC1INGDIGNoZWwKKzIwID0g0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQv9C+0YHQu9C1IGxvZmEg0YLQviDQtNC+0LHQsNCy0LvRj9C10YIg0L/QtdGA0YHQvtC90LDQttGDICsyMCDQuiDQt9C00L7RgNC+0LLRjNGOClBla3RpbiA9INC00L7QsdCw0LLQuNGC0YwuINC00L7QsdCw0LLQu9GP0LXRgiDRh9GC0L4g0YLQviDQuiDRh9C10LzRgyDRgtC+LiDQuNC70Lgg0L/RgNC+0YHRgtC+INC00L7QsdCw0LLQu9GP0LXRggpwZWtzdGFuZCBwZWtiYXRjaCBQZWQgUGVkIHpvZ2wgbmV6b2dsIGtyaXBlayBrcmlwZWsgPSDQmtC+0LvQu9C40LfQuNGPCnBlcmRpYSA9INCY0LTRgtC4INCy0L/QtdGA0LXQtC4g0LXRgdC70Lgg0LIgMtCUINC90L4g0L3QsNC/0YDQsNCy0L4uINC10YHQu9C4IDPQlCDRgtC+INCy0L/QtdGA0LXQtAp2cGVrcmlkID0g0LjQtNGC0Lgg0L3QsNC30LDQtC4g0LXRgdC70LggMtC0INGC0L4g0L3QsNC70LXQstC+LiDQtdGB0LvQuCAz0LQg0YLQviDQvdCw0LfQsNC0CnByaXNlbCA9INC/0YDQuNGB0LXRgdGC0YwuINC/0LXRgNGB0L7QvdCw0LYg0YHQsNC00LjRgtGM0YHRjyDQvdCwINC60L7RgNGC0L7Rh9C60LguINC40LvQuCDQsiDQtNGA0YPQs9GD0Y4g0L/QvtC30YMg0LTQu9GPINC/0YDQuNGB0LXQstCwCmJpcyA9INGI0LDRgC4g0LrRgNGD0LMKVmFteiA9INC90LDQutC70LDQtNGL0LLQsNC10YIg0L/QsNGA0LDQvNC10YLRgCDQvdCwINCS0KHQgS4g0L7QsdGM0LXQutGC0Ysg0LrQvtGC0L7RgNGL0LUg0L/QuNGI0LDRgtGM0YHRjyDQv9C+0YHQu9C1INGN0YLQvtCz0L4g0YHQu9C+0LLQsC4g0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQsiDRgdGC0YDQvtC60LUuINGC0L7QtdGB0YLRjCAyINGA0LDQty4g0YLQviDQv9GA0LjQtNCw0LXRgiDQv9Cw0YDQsNC80LXRgtGAINGC0L7Qu9GM0LrQviDQsiDRjdGC0L7QuSDRgdGC0YDQvtC60LUKc1Bla3RyID0g0LTQvtCx0LDQstC40YLRjCDRhtCy0LXRgi4g0L7QsdGP0LfQsNGC0LXQu9GM0L3QviDQv9C40YjQtdGC0YzRgdGPINGC0L7Qu9GM0LrQviDRgtCw0Logc1Bla3RyINC4INC90LjQutCw0Log0LjQvdCw0YfQtQptYWdwZWR5ID0g0LTQsNC10YIg0LLQvtC30LzQvtC20L3QvtGB0YLRjCDQv9C+0LTQvtCx0YDQsNGC0YwuINC90LDQv9GA0LjQvNC10YAg0L/RgNC10LTQvNC10YIg0YEg0L/QvtC70LAKcGtvYWYgPSDRhNC+0L3QsNGA0LjQui4g0L7RgdCy0LXRidCw0LXRgiDRgtC10YDRgNC40YLQvtGA0LjRjgprYXBhID0g0LLRi9C60LvRjtGH0LjRgtGMCmtvamEgPSDQstC60LvRjtGH0LjRgtGML09OCnJpZHN0b2YgPSDRgdCy0LXRggpwb3BpdCA9INC/0YDQuCDQvdCw0LbQsNGC0LjQuCDQutC70LDQstC40YjQuApkaW1wbGUgPSDQv9GA0Lgg0L/QvtCy0YLQvtGA0L3QvtC8INC90LDQttCw0YLQuNC4INC60LvQsNCy0LjRiNC4CnBla2p1bXAgNCBDaGVsIFBla3RpbiBwZWtqdW1wIChTcGFzZSkgKCBQZWt0aW4gcGVyZGlhIHZwZWtyaWQgcHJpc2VsIENoZWwgUGVrdGluIHByaXNlbCBQZWt0aW4gKCApIHBlcmRpYSBQZWt0aW4gKCApIHZwZWtyaWQgUGVrdGluICggKCApIFBla3RpbiBDaGVsIHBlcmRpYSBwZXJkaWEgUGVrdGluICggKSApIFBla3RpbiBDaGVsIHZwZWtyaWQgUGVrdGluICggKCApIG1hZ3BlZHkgQ2hlbCBQZWt0aW4gUGVrdGluICggKSBQZWQgcGtvYWYgW3t4fSB7eX1dIHBrb2FmIHBrb2FmIFBla3RpbiAoICkga2FwYSBrb2phIHJpZHN0b2YgKEYpIHBrb2FmIGtvamEga2FwYSBwb3BpdCBkaW1wbGUgcHNrYSA9INCj0L/RgNCw0LLQu9C10L3QuNC1INC/0LXRgNGB0L7QvdCw0LbQtdC8CkdyYW5kID0g0YDRg9C60LAg0L/QtdGA0YHQvtC90LDQttCwICjRgtC+0YfQutCwINC60YDQtdC/0LvQtdC90LjRjyDQv9GA0LXQtNC80LXRgtC+0LIpCktyb3BpZCA9INC/0YDQuNC60YDQtdC/0LjRgtGMINC+0LHRitC10LrRgiDQuiDRgNGD0LrQtSDQuNC70Lgg0LTRgNGD0LPQvtC80YMg0L7QsdGK0LXQutGC0YMKLVBla3RpbiBwa29hZi0gPSDQv9C+0LTQvtCx0YDQsNC9INGE0L7QvdCw0YDQuNC6Ci1DaGVsIG1hZ3BlZHkgcGtvYWYgWzIwMCAxMF0tID0g0L/QtdGA0YHQvtC90LDQtiDQv9C+0LTQvtCx0YDQsNC7INGE0L7QvdCw0YDQuNC6INC90LAg0Y3RgtC40YUg0LrQvtC+0YDQtNC40L3QsNGC0LDRhQpLcm9waWQgPSDQutGA0LXQv9C40YIg0Log0YfQtdC80YMg0LvQuNCx0L4KR3JhbmQgPSDRgNGD0LrQsCAo0L/RgNCw0LLQsNGPKQ==').decode('utf-8')
-DEFAULT_CODE = 'Pedmir 900 600\\
-Ped Chel [100 60] Dipant 1 Bomkl 5\\
-Ped bis/1 [450 400] ip 20 an 20 jbou [ip 550] RChed 14 (sPektr #f97316)\\
+DEFAULT_CODE = 'Pedmir 900 600\
+Ped Chel [100 60] Dipant 1 Bomkl 5\
+Ped bis/1 [450 400] ip 20 an 20 jbou [ip 550] RChed 14 (sPektr #f97316)\
 '
 
 class PekapSyntaxHighlighter(QSyntaxHighlighter):
@@ -12602,7 +12631,7 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
         "an", "k", "s", "dt", "paslop", "bomkl", "prepek", "perdia", "vpekrid",
         "prisel", "pekjump", "prizem", "dipma", "drak", "lofa", "magpedy",
         "kripek", "kriped", "krippped", "kropid", "grand", "peregrand", "pekati", "repekati", "rekropid", "recpek", "speklo", "psianuna", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof", "redstof", "token",
-        "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "\u043c\u044b\u0448\u044c",
+        "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "мышь",
         "space", "shift", "ctrl", "alt", "enter", "esc", "tab"
     }
 
@@ -12644,15 +12673,20 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
     def _valid(self):
         words = set(self.KNOWN_WORDS)
         for pat, _ in self.studio.get_rules():
-            for w in re.findall(r"[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*", pat):
+            for w in re.findall(r"[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*", pat):
                 words.add(w.lower())
         for w in getattr(getattr(self.studio, "linker", None), "word_memory", {}).keys():
             words.add(w.lower())
+        for ln_cw in getattr(self.studio, "_custom_words_text", "").splitlines():
+            if "=" in ln_cw and not ln_cw.strip().startswith("//"):
+                w_cw = ln_cw.split("=", 1)[0].strip().split("/")[0].strip()
+                if w_cw:
+                    words.add(w_cw.lower())
         return words
 
     def highlightBlock(self, text):
         s = text.strip()
-        if s.startswith("\u2550\u2550\u2550"):
+        if s.startswith("═══"):
             self.setFormat(0, len(text), self.sec_fmt)
             return
         if s.startswith("//"):
@@ -12663,23 +12697,19 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
             self.setFormat(0, len(text), self.macro_fmt)
             self.setCurrentBlockState(0 if s == "_" else 1)
             return
-        if s == "_" or re.match(r"^_[A-Za-z\u0410-\u042f\u0430-\u044f0-9_ ]+_(?:\\s*=.*)?$", s):
+        if s == "_" or re.match(r"^_[A-Za-zА-Яа-я0-9_ ]+_(?:\s*=.*)?$", s):
             self.setFormat(0, len(text), self.macro_fmt)
-            has_closing_in_doc = bool(self.document() and "\
-_\
-" in ("\
-" + self.document().toPlainText() + "\
-"))
+            has_closing_in_doc = bool(self.document() and "\n_\n" in ("\n" + self.document().toPlainText() + "\n"))
             has_inline_body = bool("=" in s and s.split("=", 1)[1].strip() and not has_closing_in_doc)
             self.setCurrentBlockState(0 if (s == "_" or has_inline_body) else 1)
             return
         self.setCurrentBlockState(0)
-        if re.match(r"^Psianuna\\b", s, re.I):
+        if re.match(r"^Psianuna\b", s, re.I):
             self.setFormat(0, len(text), self.room_fmt)
             return
-        if not s or re.match(r"^(?:&|Skriped\\s+)\\s*[A-Za-z\u0410-\u042f\u0430-\u044f0-9_#]+\\s*=", s, re.I) or re.match(r"^Dip\\s+Psianuna\\b", s, re.I) or re.match(r"^[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_]*(?:/\\d+)?\\s*=", s):
+        if not s or re.match(r"^(?:&|Skriped\s+)\s*[A-Za-zА-Яа-я0-9_#]+\s*=", s, re.I) or re.match(r"^Dip\s+Psianuna\b", s, re.I) or re.match(r"^[A-Za-zА-Яа-я_][A-Za-zА-Яа-я0-9_]*(?:/\d+)?\s*=", s):
             return
-        # \u041c\u0430\u0441\u043a\u0438\u0440\u0443\u0435\u043c \u0432\u0441\u0451 \u0432 \u043a\u0430\u0432\u044b\u0447\u043a\u0430\u0445 \u0438 \u0446\u0432\u0435\u0442\u0430 #HEX \u0431\u0435\u0437 \u0440\u0435\u0433\u0443\u043b\u044f\u0440\u043d\u044b\u0445 \u0432\u044b\u0440\u0430\u0436\u0435\u043d\u0438\u0439 \u0441\u043e \u0441\u043b\u0435\u0448\u0430\u043c\u0438
+        # Маскируем всё в кавычках и цвета #HEX без регулярных выражений со слешами
         chars = list(text)
         in_q = None
         for idx, ch in enumerate(chars):
@@ -12690,19 +12720,19 @@ _\
             elif in_q is not None:
                 chars[idx] = " "
         masked = "".join(chars)
-        masked = re.sub(r"\\([^()]*\\)", lambda m: " " * len(m.group(0)), masked)
+        masked = re.sub(r"\([^()]*\)", lambda m: " " * len(m.group(0)), masked)
         masked = re.sub(r"#[0-9A-Fa-f]+", lambda m: " " * len(m.group(0)), masked)
 
-        # \u0421\u0442\u0440\u043e\u0433\u043e\u0435 \u043f\u0440\u0430\u0432\u0438\u043b\u043e \u0437\u0430\u043f\u044f\u0442\u044b\u0445: \u0437\u0430\u043f\u044f\u0442\u0430\u044f \u0441\u0442\u0430\u0432\u0438\u0442\u0441\u044f \u0442\u043e\u043b\u044c\u043a\u043e \u0432\u043f\u043b\u043e\u0442\u043d\u0443\u044e \u043f\u0435\u0440\u0435\u0434 \u043e\u043f\u0435\u0440\u0430\u0442\u043e\u0440\u043e\u043c (,Ped ,Pid ,Dip ,Pektin \u0438 \u0442.\u0434.)
+        # Строгое правило запятых: запятая ставится только вплотную перед оператором (,Ped ,Pid ,Dip ,Pektin и т.д.)
         for m_cm in re.finditer(r",", masked):
             after_cm = masked[m_cm.end():]
-            if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Seksha|Kropid|pska|Reped)\\b", after_cm):
+            if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Ako|Vamz|Seksha|Kropid|pska|Reped)\b", after_cm):
                 self.setFormat(0, len(text), self.err_fmt)
                 return
 
-        # \u0417\u0430\u043f\u0440\u0435\u0442 \u043f\u043e\u0432\u0442\u043e\u0440\u043d\u043e\u0433\u043e \u043e\u0434\u0438\u043d\u0430\u043a\u043e\u0432\u043e\u0433\u043e Ped \u0438\u043b\u0438 Pid \u0432 \u043e\u0434\u043d\u043e\u0439 \u0441\u0442\u0440\u043e\u043a\u0435 \u0431\u0435\u0437 \u0437\u0430\u043f\u044f\u0442\u043e\u0439 (,Ped / ,Pid)
+        # Запрет повторного одинакового Ped или Pid в одной строке без запятой (,Ped / ,Pid)
         for _kw_pp in ("Ped", "Pid"):
-            _pp_hits = list(re.finditer(rf"\\b{_kw_pp}\\b", masked))
+            _pp_hits = list(re.finditer(rf"\b{_kw_pp}\b", masked))
             if len(_pp_hits) > 1:
                 for m_pp in _pp_hits[1:]:
                     if m_pp.start() == 0 or masked[m_pp.start() - 1] != ",":
@@ -12713,11 +12743,11 @@ _\
             self.setFormat(0, len(text), self.err_fmt)
             return
 
-        if re.search(r"\\bhamal\\b", masked, re.I) and not re.search(r"\\bDip\\b[\\s\\S]*?\\bhamal\\b", masked, re.I):
+        if re.search(r"\bhamal\b", masked, re.I) and not re.search(r"\bDip\b[\s\S]*?\bhamal\b", masked, re.I):
             self.setFormat(0, len(text), self.err_fmt)
             return
 
-        if re.search(r"\\bpaslop\\b", masked, re.I) and self.document() and re.search(r"^\\s*PedmirGitik\\b", self.document().toPlainText(), re.I | re.M):
+        if re.search(r"\bpaslop\b", masked, re.I) and self.document() and re.search(r"^\s*PedmirGitik\b", self.document().toPlainText(), re.I | re.M):
             self.setFormat(0, len(text), self.err_fmt)
             return
 
@@ -12743,7 +12773,7 @@ _\
                     elif wl == "spektr" and w != "sPektr":
                         self.setFormat(i, len(w), self.err_fmt)
 
-                    elif len(wl) > 1 and wl not in valid and not re.match(r"^chel_\\d+$", wl) and not re.match(r"^m\\d+(?:\\.\\d+)?[c\u0441]$", wl) and not (wl.startswith("h") and wl.endswith("p") and wl[1:-1].isdigit()):
+                    elif len(wl) > 1 and wl not in valid and not re.match(r"^chel_\d+$", wl) and not re.match(r"^m\d+(?:\.\d+)?[cс]$", wl) and not (wl.startswith("h") and wl.endswith("p") and wl[1:-1].isdigit()):
                         self.setFormat(i, len(w), self.err_fmt)
                     elif wl in ("pska", "top", "varysh"):
                         self.setFormat(i, len(w), self.cond_fmt)
@@ -12756,7 +12786,7 @@ _\
                     elif wl in ("ped", "pid", "dip", "fbx", "pektin", "lusjura", "raoba", "rekropid", "pedmirgitik", "pedmirvijma", "ako", "seksha", "dipaut", "vamz", "kropid", "grand", "pekati", "re", "kripek", "kriped", "krippped", "kojacha", "psianuna", "recpek", "rched", "krowa", "lovilof", "s"):
                         self.setFormat(i, len(w), self.op_fmt)
                     elif wl in ("pekstand", "pekbatch", "bis"):
-                        if wl in ("pekbatch", "bis") and re.search(r"\\bkovirnez(?:/\\d+)?\\s*$", masked[:i], re.I):
+                        if wl in ("pekbatch", "bis") and re.search(r"\bkovirnez(?:/\d+)?\s*$", masked[:i], re.I):
                             self.setFormat(i, len(w), self.kovirnez_fmt)
                         end_tok = j
                         while end_tok < n and (masked[end_tok].isdigit() or masked[end_tok] == "/"):
@@ -12766,7 +12796,7 @@ _\
                         if not in_rep_here and s.lower().startswith("pska") and self.document():
                             doc_txt_l = self.document().toPlainText().lower()
                             for d_ln in doc_txt_l.splitlines():
-                                if "reped" in d_ln and re.search(rf"\\b{re.escape(full_tok_l)}\\b", d_ln):
+                                if "reped" in d_ln and re.search(rf"\b{re.escape(full_tok_l)}\b", d_ln):
                                     in_rep_here = True
                                     break
                         if in_rep_here:
@@ -12778,9 +12808,9 @@ _\
             else:
                 i += 1
         if s.lower().startswith("pska"):
-            for _m_or in re.finditer(r"-(.+)-(?=\\s*(?:Seksha|top\\s*top)\\b)", masked, re.I):
+            for _m_or in re.finditer(r"-(.+)-(?=\s*(?:Seksha|top\s*top)\b)", masked, re.I):
                 self.setFormat(_m_or.start() + 1, max(0, _m_or.end() - _m_or.start() - 2), self.orange_fmt)
-        for _m_mc in re.finditer(r"_[A-Za-z\u0410-\u042f\u0430-\u044f0-9_]+_", masked):
+        for _m_mc in re.finditer(r"_[A-Za-zА-Яа-я0-9_]+_", masked):
             self.setFormat(_m_mc.start(), _m_mc.end() - _m_mc.start(), self.macro_fmt)
 
 class PekapSecondKeyboardPad:
@@ -12859,10 +12889,7 @@ class PekapSecondKeyboardPad:
 import base64 as _b64_mod
 from PySide6.QtWidgets import QPlainTextEdit, QWidget, QVBoxLayout, QHBoxLayout, QPushButton, QApplication
 ACTUAL_RULES = _b64_mod.b64decode('UGVkbWlyIHt3fSB7aH0gPSDRgdC+0LfQtNCw0YLRjCDQvtC60L3QviDRiNC40YDQuNC90L7QuSB7d30g0Lgg0LLRi9GB0L7RgtC+0Lkge2h9ClBlZCBjaGVsID0g0YHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QutCwINCyIFsxNTAgMF0KUGVkIGNoZWwgW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QutCwINCyIFt7eH0ge3l9XQpQZWQgQ2hlbCB7bn0gPSDRgdC+0LfQtNCw0YLRjCB7bn0g0LjQs9GA0L7QutC+0LIKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0L/QvtC70L7RgdC60YMg0LfQtNC+0YDQvtCy0YzRjyDRgSB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnLiAqKtCS0L7Qt9Cy0YDQsNGCINC+0LHRi9GH0L3Ri9GFINGB0L/RgNCw0LnRgtC+0LIg0L/QvtGB0LvQtSAxLdCz0L4g0YPQtNCw0YDQsCDQv9C+0LTQsNGH0LggKNC/0YDQvtGB0YLQviDQv9C+INGD0YHQu9C+0LLQuNGOINC90LDQttCw0YLQuNGPIGBGYCAvIGBEcmFrYCwg0LrQvtCz0LTQsCDRgyDQvdC10LPQviDRgdGC0L7QuNGCINC/0L7QtNCw0YfQsCBgcmVhbF9zZXJ2ZV8xLnBuZ2ApOioqYGBgcGVrYXAgcHNrYSAtQ2hlbCBEcmFrIGtyaXBlayAiRDpcUEVLQVBcUEVLQVBfUmVhbF9DaGVsXHJlYWxfc2VydmVfMS5wbmciLSB0b3AgdG9wIENoZWwgRGlwbWEga3JpcGVrICJEOlxQRUtBKGJpcy8xIFs1ODAgMjkwXSBpcCAxNSBhbiAxNSAoMC41NSkpIGRpcGF1dCAoMC41KSBEaXAgSGFtYWwgKGJpcy8xIFs2NTAgMzczXSBpcCAxMCBhbiAxMCAoMC41NSkpIGRpcGF1dCAoMC41KSBiaXMvMSBQYXNsb3AgezN9IGRpcGF1dCAoMC41KSBEaXAgSGFtYWwgKGJpcy8xIFtpcCAyMDBdIGlwIDEwIGFuIDEwICgxKSkKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCBDaGVsSFAgPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IENoZWxIcCDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QID0g0YHQvtC30LTQsNGC0Ywg0L/QvtC70L7RgdC60YMg0LfQtNC+0YDQvtCy0YzRjyDRgSB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgWzI1MCAxNTBdCkRpcCBDaGVsSFAgSHtocH1QID0g0LjQt9C80LXQvdC40YLRjCDQv9C+0LvQvtGB0LrRgyDQt9C00L7RgNC+0LLRjNGPINC90LAge2hwfSDQtdC00LjQvdC40YYKUGlkIHtuYW1lfSA9INGD0LTQsNC70LjRgtGMINC+0LHRitC10LrRgiB7bmFtZX0KcHJpbnQge3RleHR9ID0g0LLRi9Cy0LXRgdGC0Lgg0L3QsCDRjdC60YDQsNC9IHt0ZXh0fQpQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBDaGVsSFAgSHtocH1QIFt7eH0ge3l9XSBkaXBhdXQgKHtzZWN9KSBQaWQge3RhcmdldH0gPSDQodC+0LfQtNCw0L3QuNC1IENoZWxIUCDRgdC+IHtocH0g0LXQtNC40L3QuNGG0LDQvNC4INC30LTQvtGA0L7QstGM0Y8g0L/QviDQutC+0L7RgNC00LjQvdCw0YLQsNC8IFt7eH0ge3l9XSDQuCDRg9C00LDQu9C10L3QuNC1IHt0YXJnZXR9INGH0LXRgNC10LcgKHtzZWN9KSDRgdC10LrRg9C90LQKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApwZWtudXR5ID0g0JTQtdC50YHRgtCy0LjQtTog0JLQvtGB0L/RgNC+0LjQt9Cy0LXRgdGC0Lgg0LfQstGD0LogKFNvdW5kKQpnbmF0eSA9INCU0LXQudGB0YLQstC40LU6INCU0LLQuNCz0LDRgtGMINC+0LHRitC10LrRgiAoTW92ZSkKcGlkID0g0JTQtdC50YHRgtCy0LjQtTog0KPQtNCw0LvQuNGC0Ywg0L7QsdGK0LXQutGCIChEZXN0cm95KQpwcmludCA9INCS0YvQstC10YHRgtC4INGC0LXQutGB0YIg0LIg0LrQvtC90YHQvtC70YwgKFByaW50KQpwZWtqdW1wID0g0JTQtdC50YHRgtCy0LjQtTog0J/RgNGL0LbQvtC6IC8g0JjQvNC/0YPQu9GM0YEgKEp1bXApCnBlZG1pciA9INCc0LjRgDog0KHQvtC30LTQsNGC0Ywg0LjQs9GA0L7QstC+0LUg0L7QutC90L4gKENyZWF0ZSBXaW5kb3cpCmNlaGNoYSA9INCf0YDQtdC00LzQtdGCOiDQr9Cx0LvQvtC60L4gKEFwcGxlKQpidWxpcGFjY2h1YSA9INCf0YDQtdC00LzQtdGCOiDQkdCw0L3QsNC9IChCYW5hbmEpCnR1cGVkID0g0J/RgNC10LTQvNC10YI6INCS0LjRiNC90Y8gKENoZXJyeSkKcGVrc3RhbmQgPSDQntCx0YrQtdC60YI6INCf0LvQsNGC0YTQvtGA0LzQsCAoUGxhdGZvcm0pCnBlZHZlcmEgPSDQn9GA0LXQtNC80LXRgjog0JPRgNGD0YjQsCAoUGVhcikKcGVkcmFkID0g0J/RgNC10LTQvNC10YI6INCS0LjQvdC+0LPRgNCw0LQgKEdyYXBlKQpnbGlta2EgPSDQn9GA0LXQtNC80LXRgjog0J/QtdGA0YHQuNC6IChQZWFjaCkKcG9uZWx0aWJ5YSA9INCf0YDQtdC00LzQtdGCOiDQk9C+0LvRg9Cx0LjQutCwIChCbHVlYmVycnkpCmxla3JvbCA9INCf0YDQtdC00LzQtdGCOiDQnNCw0L3Qs9C+IChNYW5nbykKRGInbCA9INCf0YDQtdC00LzQtdGCOiDQkNC/0LXQu9GM0YHQuNC9IChPcmFuZ2UpCmR1cmFrID0g0J/RgNC10LTQvNC10YI6INCa0L7QutC+0YEgKENvY29udXQpCmNoZWwgPSDQn9C10YDRgdC+0L3QsNC2OiDQmNCz0YDQvtC6IC8g0KHRgtC40LrQvNC10L0gKFBsYXllcikKdHVzYSA9INCi0YDRj9GB0LrQsCDQutCw0LzQtdGA0Ysg0LjQu9C4INC+0YLQtNC10LvRjNC90L7Qs9C+INC+0LHRitC10LrRgtCwL9GC0LXQutGB0YLQsCAoU2hha2UpCmxvZmEgPSDQmNCz0YDQsDog0J/RgNC40LHQsNCy0LjRgtGMINC+0YfQutC4IC8g0LfQtNC+0YDQvtCy0YzQtSAoQWRkIFN0YXQpClNla3NoYSA9INCU0LXQudGB0YLQstC40LU6INCW0LTQsNGC0YwgTiDRgdC10LrRg9C90LQgKFdhaXQpClBlZCA9INCU0LXQudGB0YLQstC40LU6INCh0L7Qt9C00LDRgtGMINC+0LHRitC10LrRgiAoU3Bhd24pCkRpcGF1dCA9INCU0LXQudGB0YLQstC40LU6INCf0LDRg9C30LAg0LIg0YbQtdC/0L7Rh9C60LUgKENoYWluIFBhdXNlKQpDaGVsSFAgPSDQmNC90YLQtdGA0YTQtdC50YE6INCf0L7Qu9C+0YHQutCwINC30LTQvtGA0L7QstGM0Y8gKEhQIEJhcikKQm9ta2wgPSDQodC60L7RgNC+0YHRgtGMINC00LLQuNC20LXQvdC40Y8gLyDRgtC10LzQvyAoU3BlZWQpClBla3RpayA9INCh0L7QsdGL0YLQuNC1OiDQn9GA0Lgg0L3QsNC20LDRgtC40Lgg0LrQu9Cw0LLQuNGI0LggKE9uIEtleSkKcHNrYSA9INCj0YHQu9C+0LLQuNC1OiDQldCh0JvQmCAoSWYpCnRvcHRvcCA9INCj0YHQu9C+0LLQuNC1OiDQotCeIChUaGVuKQp6b2dsID0g0KTQuNC30LjQutCwOiDQmtC+0LvQu9C40LfQuNGPINC/0YDQtdC00LzQtdGC0LAgKENvbGxpc2lvbikKbmV6b2dsID0g0KTQuNC30LjQutCwOiDQo9Cx0YDQsNGC0Ywg0LrQvtC70LvQuNC30LjRjiAoVW5jb2xsaWRlKQptdGEgPSDQnNC40YA6INCb0LjQvNC40YIg0L7QsdGK0LXQutGC0L7QsiAoT2JqZWN0IExpbWl0KQptaWRpcGVrID0g0J7QsdGK0LXQutGCOiDQnNGD0LfRi9C60LDQu9GM0L3QsNGPINC60LvQsNCy0LjQsNGC0YPRgNCwIC8g0J/QuNCw0L3QuNC90L4gKFBpYW5vKQpvbSA9INCX0LLRg9C6OiDQndC+0YLQsCDQlNC+IChOb3RlIERvKQpEaXAgPSDQlNC10LnRgdGC0LLQuNC1OiDQndCw0YfQsNGC0YwgLyDQt9Cw0L/Rg9GB0YLQuNGC0Ywg0YHQvtCx0YvRgtC40LUgKFN0YXJ0IEFjdGlvbikKcGUgPSDQl9Cy0YPQujog0J3QvtGC0LAg0JzQuCAoTm90ZSBNaSkKbGkgPSDQl9Cy0YPQujog0J3QvtGC0LAg0KTQsCAoTm90ZSBGYSkKbW8gPSDQl9Cy0YPQujog0J3QvtGC0LAg0KHQvtC70YwgKE5vdGUgU29sKQp0dSA9INCX0LLRg9C6OiDQndC+0YLQsCDQm9GPIChOb3RlIExhKQpqZSA9INCX0LLRg9C6OiDQndC+0YLQsCDQodC4IChOb3RlIFNpKQpTa3JpcGVkID0g0JfQstGD0Lo6INCh0YvQs9GA0LDRgtGMINC90L7RgtGDIChOb3RlKQpSZXBlZCA9INCb0L7Qs9C40LrQsDog0J/QvtCy0YLQvtGA0LjRgtGMINGB0YLRgNC+0LrRgyDRgSDQv9C10YDQstC+0LPQviBQZWQgKFJlcGVhdCBMaW5lKQpEcmFrYXcgPSDQnNC40YAgLyDQn9C10YDRgdC+0L3QsNC2OiDQndCw0YDQuNGB0L7QstCw0YLRjCDRgdCy0L7QtdCz0L4g0L/QtdGA0YHQvtC90LDQttCwIChDdXN0b20gSGVybykKRGlwYW50ID0g0KDQsNC30LzQtdGAOiDQv9C+0LTQvNC10L3QsCDQs9Cw0LHQsNGA0LjRgtC+0LIg0LrQvtGA0L7QsdC60LgKaXAgPSDQqNC40YDQuNC90LA6INC/0LDRgNCw0LzQtdGC0YAg0YjQuNGA0LjQvdGLIChpcD0xNjAwKQphbiA9INCS0YvRgdC+0YLQsDog0L/QsNGA0LDQvNC10YLRgCDQstGL0YHQvtGC0YsgKGFuPTcwMCkKa29qYWNoYSA9INCa0L7RgNC+0LHQutCwOiDQvNC10LvQvtC00LjRjyDQgdC70L7Rh9C60LAgKNC/0YDQuNC80LXRgCkKUGVrYmF0Y2ggPSDQntCx0YrQtdC60YI6INCS0LXRgNGC0LjQutCw0LvRjNC90LDRjyDRgdGC0LXQvdC60LAgKFdhbGwpCktyb2xQZWMgPSDQktC40LTQtdC+0YDQtdC00LDQutGC0L7RgCDQuCDQt9Cw0L/QuNGB0Ywg0Y3QutGA0LDQvdCwIChQZWQgS3JvbFBlYykKVmFteiA9INCe0L/QtdGA0LDRgtC+0YA6INCf0YDQuNC80LXQvdC40YLRjCDQvdCwINCy0YHQtSAoQXBwbHkgQWxsKQpUaWtCaXMgPSDQotCw0LnQvNC10YA6INCe0LHRgNCw0YLQvdGL0Lkg0L7RgtGB0YfRkdGCIChDb3VudGRvd24pCmtyaXBwZWQgPSDQmtC+0YDQvtCx0LrQsDog0YHQutGA0LjQvNC10YAg0LjQu9C4INC60LDRgNGC0LjQvdC60LAgKEJveCkKUGtvYWYgPSDQntCx0YrQtdC60YI6INCk0L7QvdCw0YDQuNC6INC30LAg0LrRg9GA0YHQvtGA0L7QvCAoRmxhc2hsaWdodCkKc1Bla3RyID0g0KHRgtC40LvRjDog0JjQt9C80LXQvdC40YLRjCDRhtCy0LXRgiAoQ29sb3IpCktrID0g0JzQvtC00LjRhNC40LrQsNGC0L7RgDog0JIg0YLQtdC60YPRidC10Lkg0YHRgtGA0L7QutC1IChMaW5lIFNjb3BlKQpQYXNsb3AgPSDQodC70L7QuTogMkQt0L/QvtGA0Y/QtNC+0Log0L7RgtGA0LjRgdC+0LLQutC4IChMYXllcikKZHQgPSDQn9C+0LLQvtGA0L7Rgjog0YPQs9C+0Lsg0L3QsNC60LvQvtC90LAg0L7QsdGK0LXQutGC0LAg0LIg0LPRgNCw0LTRg9GB0LDRhQpQYWNoa2EgPSDQmtC+0L3RgtC10LnQvdC10YAg0LrQvtC00LA6INGB0LrRgNGL0LLQsNC10YIg0LHQvtC70YzRiNC+0Lkg0LHQu9C+0Log0LrQvtC80LDQvdC0INCy0L3Rg9GC0YDQuCDRj9GA0LvRi9C60LAgUGVkIFBhY2hrYQpIYW1hbCA9INCQ0L3QuNC80LDRhtC40Y86INCf0LvQsNCy0L3QvtC1INC40LfQvNC10L3QtdC90LjQtSDRgNCw0LfQvNC10YDQsCDQtNC+IFtpcCBhbl0g0Lgg0L/QvtC30LjRhtC40LgKUGVrdGluID0g0JTQvtCx0LDQstC40YLRjCAvINCf0YDQuNCx0LDQstC40YLRjCAoQWRkKQprcm9scGVkID0g0KTQvtC9IC8g0JbQuNCy0L7QuSDQmNCYOiDQo9C80L3Ri9C1INCw0L3QuNC80LjRgNC+0LLQsNC90L3Ri9C1INCy0L7RgNC+0L3RiyAoQUkgQmlyZHMpCmRpcGF1dCA9INCf0LDRg9C30LAg0LIg0YbQtdC/0L7Rh9C60LUg0LrQvtC80LDQvdC0IChXYWl0IC8gRGVsYXkpCmx5c2luYSA9INCX0LDQutGA0YPQs9C70LXQvdC40LU6INC/0LDRgNCw0LzQtdGC0YAg0YDQsNC00LjRg9GB0LAg0YPQs9C70L7QsiAoQmV2ZWwpClJlY1BlayA9INCc0LXQtNC40LA6INCU0L7QsdCw0LLQuNGC0Ywg0LrQsNGA0YLQuNC90LrRgyAvINCy0LjQtNC10L4gKEFkZCBNZWRpYSkKZGkgPSDQl9Cy0YPQujog0J3QvtGC0LAg0KDQtSAoTm90ZSBSZSkKUGVkIENoZWxIUCBIe2hwfVAgW3t4fSB7eX1dIGRpcGF1dCAoe3NlY30pIFBpZCB7dGFyZ2V0fSA9INCh0L7Qt9C00LDQvdC40LUgQ2hlbEhQINGB0L4ge2hwfSDQtdC00LjQvdC40YbQsNC80Lgg0LfQtNC+0YDQvtCy0YzRjyDQv9C+INC60L7QvtGA0LTQuNC90LDRgtCw0LwgW3t4fSB7eX1dINC4INGD0LTQsNC70LXQvdC40LUge3RhcmdldH0g0YfQtdGA0LXQtyAoe3NlY30pINGB0LXQutGD0L3QtApQZWQgQ2hlbEhQIEh7aHB9UCBbe3h9IHt5fV0gZGlwYXV0ICh7c2VjfSkgUGlkIHt0YXJnZXR9ID0g0KHQvtC30LTQsNC90LjQtSBDaGVsSFAg0YHQviB7aHB9INC10LTQuNC90LjRhtCw0LzQuCDQt9C00L7RgNC+0LLRjNGPINC/0L4g0LrQvtC+0YDQtNC40L3QsNGC0LDQvCBbe3h9IHt5fV0g0Lgg0YPQtNCw0LvQtdC90LjQtSB7dGFyZ2V0fSDRh9C10YDQtdC3ICh7c2VjfSkg0YHQtdC60YPQvdC0CkRpcCBEZWtwZWQgdHVzYSB7cG93ZXJ9ICh7c2VjfSkgPSDRgtGA0Y/RgdC60LAg0LLRgdC10LPQviDQvtC60L3QsCDQvdCwINGN0LrRgNCw0L3QtSDQvNC+0YnQvdC+0YHRgtGM0Y4ge3Bvd2VyfSDQsiDRgtC10YfQtdC90LjQtSAoe3NlY30pINGB0LXQutGD0L3QtApEaXAgdHVzYSB7dGFyZ2V0fSB7cG93ZXJ9ICh7c2VjfSkgPSDRgtGA0Y/RgdC60LAg0L7QsdGK0LXQutGC0LAge3RhcmdldH0g0LzQvtGJ0L3QvtGB0YLRjNGOIHtwb3dlcn0g0LIg0YLQtdGH0LXQvdC40LUgKHtzZWN9KSDRgdC10LrRg9C90LQKRGlwIHR1c2Ege3Bvd2VyfSAoe3NlY30pID0g0YLRgNGP0YHQutCwINC80LjRgNCwINC80L7RidC90L7RgdGC0YzRjiB7cG93ZXJ9INCyINGC0LXRh9C10L3QuNC1ICh7c2VjfSkg0YHQtdC60YPQvdC0ClBlZCBUaWtCaXMge3NlY30gW3t4fSB7eX1dID0g0YHQvtC30LTQsNGC0Ywg0L/RgNGP0LzQvtC5INGB0LXQutGD0L3QtNC+0LzQtdGAINC+0YIgMCDQtNC+IHtzZWN9INCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClBlZCBUaWtCaXMge3NlY30tIFt7eH0ge3l9XSA9INGB0L7Qt9C00LDRgtGMINC+0LHRgNCw0YLQvdGL0Lkg0L7RgtGB0YfRkdGCINC+0YIge3NlY30g0LTQviAwINCyINC60L7QvtGA0LTQuNC90LDRgtCw0YUgW3t4fSB7eX1dClNla3NoYSAoNykgUGVkIENoZWxIcCBIe2hwfVAgW3t4fSB7eX1dIHBza2EgUGVkIENoZWwgMjAgdG9wIHRvcCAtQ2hlbEhQIEg4MFAtIFBlZG1pciBQZWQgQ2hlbCBEaXAgU2Vrc2hhICgxMCkgdHVzYSA0ICg1KSBEZWtwZWQgdHVzYSBDaGVya251dCBTZWtzaGEgKDEwKSBEaXAgdHVzYSA0ICg1KSBkaXBhdXQgKDMpIERpcCBEZWtwZWQgdHVzYSA0ICg2KSBQZWQgVGlrQmlzIDYwIFt7eH0ge3l9XSA2MC0gUGVkIENoZWwgRGlwYW50IGlwIDYwIGFuIDkwIGR0IDE1ID0g0JHQsNC30LAuINC60L7QvtGA0LTQuNC90LDRgtGLLiDRgdC+0LfQtNCw0L3QuNC1INGA0LDQt9C80LXRgNGC0YDRj9GB0LrQsCDRjdC60YDQsNC90LAg0Lgg0YDQuNGB0L7QstCw0L3QuNC1INGH0LXQu9C+0LIKU2Vrc2hhID0g0JbQtNCw0YLRjCAoTikg0L/QtdGA0LXQtCDQv9C+0Y/QstC70LXQvdC40LXQvAoyMCA9INC60L7Qu9C40YfQtdGB0YLQstC+INGH0LXQu9C+0LIg0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQv9C+0YHQu9C1IENoZWwKVGlrQmlzID0g0LTQvtCx0LDQstC70Y/QtdGCINGC0LDQudC80LXRgCDQuNC70Lgg0L7QsdGA0LDRgtC90YvQuSDQvtGC0YHRh9C10YIg0LIg0LjQs9GA0L7QstC+0LUg0L7QutC90L4uCnBla3N0YW5kID0g0L/Qu9Cw0YLRhNC+0YDQvNCwICjQs9C+0YDQuNC30L7QvdGC0LDQu9GM0L3QsNGPKQpQaWQgPSDRg9C00LDQu9C40YLRjCDQvtCx0YrQtdC60YIKYW4gPSDQstGL0YHQvtGC0LAKMTUgPSDQtdGB0LvQuCDQv9C+0YHQu9C1IGR0INGC0L4g0LfQvdCw0LzQtdC90YPQtdGCINGD0LPQvtC7INC90LDQutC70L7QvdCwCkRpcCA9INCd0LDRh9C40L3QsNC10YIsINC30LDQv9GD0YHQutCw0LXRgiDQtNC10LnRgdGC0LLQuNC1ICjQv9GA0L7RhtC10YHRgSkKUGVkbWlyID0g0YHQvtC30LTQsNC10YIg0LzQuNGALiDQvtCx0YvRh9C90L4g0L/QvtGB0LvQtSDQvdC10LPQviDQv9C40YjRg9GCINGA0LDQt9C80LXRgCDQvNC40YDQsCDQvdCw0L/RgNC40LzQtdGAIFBlZG1pciAyNTAgMTUwCnBza2EgPSDQo9GB0LvQvtCy0LjQtSAo0JXRgdC70LgpCmR0ID0g0YPQs9C+0Lsg0L3QsNC60LvQvtC90LAKUGVkID0g0YHQvtC30LTQsNGC0Ywg0L7QsdGK0LXQutGCCkNoZWwgPSDQodC+0LfQtNCw0LXRgiDQsiBQZWRtaXIg0YfQtdC70L7QstC10YfQutCwCnBla2JhdGNoID0g0L/Qu9Cw0YLRhNC+0YDQvNCwICjQstC10YDRgtC40LrQsNC70YzQvdCw0Y8pClsyNTAgMTUwXSA9INC60L7QvtGA0LTQuNC90LDRgtGLIFtYIFldCjYwID0g0YLQsNC50LzQtdGAINC+0YIgMCDQtNC+IDYwINGB0LXQutGD0L3QtApEZWtwZWQgPSDRgtGA0Y/RgdC60LAg0Y3QutGA0LDQvdCwIFdpbmRvd3MKNjAtID0g0L7QsdGA0LDRgtC90YvQuSDQvtGC0YHRh9C10YIg0L7RgiA2MCDQtNC+IDAg0YHQtdC60YPQvdC0Ckg4MFAgPSDQmtC+0LvQuNGH0LXRgdGC0LLQviDQt9C00L7RgNC+0LLRjNGPIDgwCjQgPSDQtdGB0LvQuCDQv9C40YjQtdGC0YzRgdGPINC/0L7RgdC70LUgdHVzYSDRgtC+INC+0LfQvdCw0YfQsNC10YIg0LzQvtGJ0L3QvtGB0YLRjCDRgSDQutC+0YLQvtGA0L7QuSDRgtGA0Y/RgdC10YLRjNGB0Y8g0Y3QutGA0LDQvQppcCA9INGI0LjRgNC40L3QsAp0dXNhID0g0KLRgNGP0YHQutCwINGN0LrRgNCw0L3QsCDQuNC70Lgg0L7Qv9GA0LXQtNC10LvQtdC90L3QvtCz0L4g0L7QsdGM0LXQutGC0LAgKNC+0LHRjNC10LrRgtC+0LIpCkNoZWxIUCA9INC/0L7Qu9C+0YHQutCwINC30LTQvtGA0L7QstGM0Y8KZGlwYXV0ID0g0LLRgNC10LzQtdC90L3QsNGPINC/0LDRg9C30LAg0LIg0YHRgtGA0L7QutC1Cig1KSA9INCy0YDQtdC80Y8g0LTQtdC50YHRgtCy0LjRjyDRjdGE0YTQtdC60YLQsAotQ2hlbEhQIEg4MFAtID0g0KPRgdC70L7QstC40LU6INC10YHQu9C4INCy0L3Rg9GC0YDQuCAtLi4uLSDRgdGA0LDQsdC+0YLQsNC70L4sINCy0YvQv9C+0LvQvdC40YLRjCDRgtC+INGH0YLQviDQv9C+0YHQu9C1IHRvcCB0b3AKQ2hlbEhwID0g0L/QvtC70L7RgdC60LAg0LfQtNC+0YDQvtCy0YzRjwo5MCA9INC10YHQu9C4INC/0L7RgdC70LUgYW4g0YLQviDQvtCx0L7Qt9C90LDRh9Cw0LXRgiDQutCw0LrQsNGPINCy0YvRgdC+0YLQsApuZXpvZ2wgPSDQvtGC0LrQu9GO0YfQsNC10YIg0LrQvtC70LvQuNC30LjRjiDQv9GA0LXQtNC80LXRgtCwICjQv9GA0LXQtNC80LXRgiDRgdGC0LDQvdC+0LLQuNGC0YzRgdGPINC/0YDQvtC30YDQsNGH0L3Ri9C8KQpbMzUwIDI2MF0gPSDQsiDRgdC70YPRh9Cw0LUg0LXRgdC70LggVGlrYmlzINGC0L4g0Y3RgtC+INC60L7QvtGA0LTQuNC90LDRgtGLINCz0LTQsCDQsdGD0LTQtdGCINGC0LDQudC80LXRgCDQvdCw0YXQvtC00LjRgtGM0YHRjyDQsiBQZWRtaXIKem9nbCA9INC60L7Qu9C70LjQt9C40Y8gKNC/0YDQtdC00LzQtdGCINGB0YLQsNC90L7QstC40YLRjNGB0Y8g0L3QtdC/0YDQvtGF0L7QtNC40LzRi9C8KQpEaXBhbnQgPSDRgNCw0LfQvNC10YAg0YfQtdCz0L4g0LvQuNCx0L4uINC10YHQu9C4INC/0LjRiNC10YLRjNGB0Y8gRGlwYW50IDUg0YLQviDQt9C90LDRh9C40YIgNSDRgNCw0LfQvNC10YAg0LXRgdC70Lgg0L/RgNC+0YHRgtC+IERpcGFudCDRgtC+IDEg0YDQsNC30LzQtdGACnRvcCB0b3AgPSDRg9GB0LvQvtCy0LjQtSAo0KLQnikg0L/QuNGI0LXRgtGM0YHRjyDQsiDRgdCy0Y/Qt9C60LUg0YEgUHNrYSAo0LXRgdC70LgpCkgxMDBQID0g0LfQvdCw0YfQtdC90LjQtSDQt9C00L7RgNC+0LLRjNGPCig3KSA9INGB0LrQvtC70YzQutC+INGB0LXQutGD0L3QtCDQttC00LDRgtGMLiDQsiDRgdC70YPRh9Cw0LUg0LXRgdC70Lgg0L/QvtGB0LvQtSBkaXBhdXQKbG9mYSA9INCX0LTQvtGA0L7QstGM0LUg0LjQs9GA0L7QutCwLiDQt9C00L7RgNC+0LLRjNC1INGH0LXQs9C+INGC0L4g0LXRidC1Ci00NSA9INC10YHQu9C4INC/0LjRiNC10YLRjNGB0Y8g0L/QvtGB0LvQtSBsb2ZhINGC0L4g0L7RgtC90LjQvNCw0LXRgiAtNDUg0LfQtNC+0YDQvtCy0YzRjyDQsiDQtNCw0L3QvdC+0Lwg0YHQu9GD0YfQsNC1INGDIGNoZWwKKzIwID0g0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQv9C+0YHQu9C1IGxvZmEg0YLQviDQtNC+0LHQsNCy0LvRj9C10YIg0L/QtdGA0YHQvtC90LDQttGDICsyMCDQuiDQt9C00L7RgNC+0LLRjNGOClBla3RpbiA9INC00L7QsdCw0LLQuNGC0YwuINC00L7QsdCw0LLQu9GP0LXRgiDRh9GC0L4g0YLQviDQuiDRh9C10LzRgyDRgtC+LiDQuNC70Lgg0L/RgNC+0YHRgtC+INC00L7QsdCw0LLQu9GP0LXRggpwZWtzdGFuZCBwZWtiYXRjaCBQZWQgUGVkIHpvZ2wgbmV6b2dsIGtyaXBlayBrcmlwZWsgPSDQmtC+0LvQu9C40LfQuNGPCnBlcmRpYSA9INCY0LTRgtC4INCy0L/QtdGA0LXQtC4g0LXRgdC70Lgg0LIgMtCUINC90L4g0L3QsNC/0YDQsNCy0L4uINC10YHQu9C4IDPQlCDRgtC+INCy0L/QtdGA0LXQtAp2cGVrcmlkID0g0LjQtNGC0Lgg0L3QsNC30LDQtC4g0LXRgdC70LggMtC0INGC0L4g0L3QsNC70LXQstC+LiDQtdGB0LvQuCAz0LQg0YLQviDQvdCw0LfQsNC0CnByaXNlbCA9INC/0YDQuNGB0LXRgdGC0YwuINC/0LXRgNGB0L7QvdCw0LYg0YHQsNC00LjRgtGM0YHRjyDQvdCwINC60L7RgNGC0L7Rh9C60LguINC40LvQuCDQsiDQtNGA0YPQs9GD0Y4g0L/QvtC30YMg0LTQu9GPINC/0YDQuNGB0LXQstCwCmJpcyA9INGI0LDRgC4g0LrRgNGD0LMKVmFteiA9INC90LDQutC70LDQtNGL0LLQsNC10YIg0L/QsNGA0LDQvNC10YLRgCDQvdCwINCS0KHQgS4g0L7QsdGM0LXQutGC0Ysg0LrQvtGC0L7RgNGL0LUg0L/QuNGI0LDRgtGM0YHRjyDQv9C+0YHQu9C1INGN0YLQvtCz0L4g0YHQu9C+0LLQsC4g0LXRgdC70Lgg0L/QuNGI0LXRgtGM0YHRjyDQsiDRgdGC0YDQvtC60LUuINGC0L7QtdGB0YLRjCAyINGA0LDQty4g0YLQviDQv9GA0LjQtNCw0LXRgiDQv9Cw0YDQsNC80LXRgtGAINGC0L7Qu9GM0LrQviDQsiDRjdGC0L7QuSDRgdGC0YDQvtC60LUKc1Bla3RyID0g0LTQvtCx0LDQstC40YLRjCDRhtCy0LXRgi4g0L7QsdGP0LfQsNGC0LXQu9GM0L3QviDQv9C40YjQtdGC0YzRgdGPINGC0L7Qu9GM0LrQviDRgtCw0Logc1Bla3RyINC4INC90LjQutCw0Log0LjQvdCw0YfQtQptYWdwZWR5ID0g0LTQsNC10YIg0LLQvtC30LzQvtC20L3QvtGB0YLRjCDQv9C+0LTQvtCx0YDQsNGC0YwuINC90LDQv9GA0LjQvNC10YAg0L/RgNC10LTQvNC10YIg0YEg0L/QvtC70LAKcGtvYWYgPSDRhNC+0L3QsNGA0LjQui4g0L7RgdCy0LXRidCw0LXRgiDRgtC10YDRgNC40YLQvtGA0LjRjgprYXBhID0g0LLRi9C60LvRjtGH0LjRgtGMCmtvamEgPSDQstC60LvRjtGH0LjRgtGML09OCnJpZHN0b2YgPSDRgdCy0LXRggpwb3BpdCA9INC/0YDQuCDQvdCw0LbQsNGC0LjQuCDQutC70LDQstC40YjQuApkaW1wbGUgPSDQv9GA0Lgg0L/QvtCy0YLQvtGA0L3QvtC8INC90LDQttCw0YLQuNC4INC60LvQsNCy0LjRiNC4CnBla2p1bXAgNCBDaGVsIFBla3RpbiBwZWtqdW1wIChTcGFzZSkgKCBQZWt0aW4gcGVyZGlhIHZwZWtyaWQgcHJpc2VsIENoZWwgUGVrdGluIHByaXNlbCBQZWt0aW4gKCApIHBlcmRpYSBQZWt0aW4gKCApIHZwZWtyaWQgUGVrdGluICggKCApIFBla3RpbiBDaGVsIHBlcmRpYSBwZXJkaWEgUGVrdGluICggKSApIFBla3RpbiBDaGVsIHZwZWtyaWQgUGVrdGluICggKCApIG1hZ3BlZHkgQ2hlbCBQZWt0aW4gUGVrdGluICggKSBQZWQgcGtvYWYgW3t4fSB7eX1dIHBrb2FmIHBrb2FmIFBla3RpbiAoICkga2FwYSBrb2phIHJpZHN0b2YgKEYpIHBrb2FmIGtvamEga2FwYSBwb3BpdCBkaW1wbGUgcHNrYSA9INCj0L/RgNCw0LLQu9C10L3QuNC1INC/0LXRgNGB0L7QvdCw0LbQtdC8CkdyYW5kID0g0YDRg9C60LAg0L/QtdGA0YHQvtC90LDQttCwICjRgtC+0YfQutCwINC60YDQtdC/0LvQtdC90LjRjyDQv9GA0LXQtNC80LXRgtC+0LIpCktyb3BpZCA9INC/0YDQuNC60YDQtdC/0LjRgtGMINC+0LHRitC10LrRgiDQuiDRgNGD0LrQtSDQuNC70Lgg0LTRgNGD0LPQvtC80YMg0L7QsdGK0LXQutGC0YMKLVBla3RpbiBwa29hZi0gPSDQv9C+0LTQvtCx0YDQsNC9INGE0L7QvdCw0YDQuNC6Ci1DaGVsIG1hZ3BlZHkgcGtvYWYgWzIwMCAxMF0tID0g0L/QtdGA0YHQvtC90LDQtiDQv9C+0LTQvtCx0YDQsNC7INGE0L7QvdCw0YDQuNC6INC90LAg0Y3RgtC40YUg0LrQvtC+0YDQtNC40L3QsNGC0LDRhQpLcm9waWQgPSDQutGA0LXQv9C40YIg0Log0YfQtdC80YMg0LvQuNCx0L4KR3JhbmQgPSDRgNGD0LrQsCAo0L/RgNCw0LLQsNGPKQpQZWt0aW4gbG9mYSArMjAgLTQ1IFZhbXogcGVrc3RhbmQgc1Bla3RyICNGRkE1MDAgcGVrc3RhbmQgem9nbCBWYW16IEJvbWtsIEJvbWtsIENoZWwgNSBIYW1hbCBIYW1hbCBDaGVsIEJvbWtsIDUgKENoZWwgQm9ta2wgMTUgKDUpKSBQZWtiYXRjaCBEaXBhbnQgaXAgMTAwIGFuIDIwMCBIYW1hbCBQZWQgKFBla2JhdGNoIERpcGFudCAyIGlwIDIwMCBhbiAzMDAgKDEwKSkgcHNrYSAtcGVyZGlhIFBla3RpbihEKS0gQ2hlbCBbe3h9IHt5fV0gQm9ta2wgNSBIYW1hbCAoQ2hlbCBCb21rbCAxNSAoMikgKSB0b3AgdG9wIEdyb3cgR3Jvdy8xID0gMCBwc2thIC1iaXMvMSBbMTQwMCA0OV0tIEdyb3cvMSA9IEdyb3cvMSArIDEgZGlwYXV0ICgwLjEpIFBpZCBwcmludCBkaXBhdXQgKDAuMSkgUGVkIHByaW50ICJHcm93LzE6R3Jvdy8yIiBbe3h9IHt5fV0gRGlwYW50IDE1IFBhc2xvcCB7NH0gZGlwYXV0ICgwLjUpIFBlZCBiaXMvMSB6b2dsIFt7eH0ge3l9XSBEaXBhbnQgaXAgMjUgYW4gMjUgUGFzbG9wIHsyfSB0b3AgdG9wIHBza2EgLUNoZWwgcGVyZGlhIERyYWsgfj4gYmlzLzEtIERpcCBiaXMvMSBwZXJkaWEgQm9ta2wgNSB0b3AgdG9wIH4+IGpib3UgW3t4fSB7eX1dIFZhbXogcHJpbnQgRGlwYW50IDQgc1Bla3RyICNGRjAwMDAgU3Bla2xvIEhhbWFsIChSZWNwZWsgWzY1MCAzNzNdIFNwZWtsbyAxMDAlICgyKSApIFBzaWFudW5hIChNZW51KSBwc2thIC1Lb2phY2hhICLQmNCT0KDQkNCi0KwiLSBEaXAgUHNpYW51bmEgKNCX0LDQs9GA0YPQt9C60LApIHRvcCB0b3AgS29qYWNoYSBrcm93YSBSQ2hlZCBSQ2hlZCBTcGVrbG8gNTAlIFJDaGVkIDE1IExvdmlsb2YgcHNrYSAtcGVrc3RhbmQvMSB+PiBiaXMvMS0gYmlzLzEgamJvdSBMb3ZpbG9mIFt7eH0ge3l9XSB0b3AgdG9wIDEgMiBeIExvdmlsb2YgPSDQpNC40LfQuNC60LAuINCd0LDRh9Cw0LvQviDQv9C+0LvQvtC20LXQvdC+CnBza2EgLXBlcmRpYSBQZWt0aW4oRCkga29qYS0gc2Vrc2hhICgyKSB2YW16IGNoZWwgQm9ta2wgMTUgdmFyeXNoIHZhbXogY2hlbCBCb21rbCA1IHRvcCB0b3AgcHNrYSAtcGVyZGlhIFBla3RpbihEKSBrb2phLSBIYW1hbCAodmFteiBjaGVsIEJvbWtsIDE1ICgyKSApIHZhcnlzaCB2YW16IGNoZWwgQm9ta2wgNSB0b3AgdG9wIEJvbWtsIDUgUGVrdGluIENoZWwgbWFncGVkeSBQZWt0aW4oTE1CKSBwZWtzdGFuZC80IHBza2EgLVBla3RpbihMTUIpIHBla3N0YW5kLzQtIFBpZCBwZWtzdGFuZC80IHBza2EgLVBla3RpbihMTUIpIHBla3N0YW5kLzQtIERpcG1hIGtyaXBlayB0b3AgdG9wIHRvcCB0b3AgcHNrYSAtUGVrdGluKExNQikgcGVrc3RhbmQvNC0gcGVyZGlhIGtyaXBlayBwc2thIC1QZWt0aW4oTE1CKSBwZWtzdGFuZC80LSB2cGVrcmlkIHRvcCB0b3AgdG9wIHRvcCA9INCU0L7QsdCw0LLQu9C10L3QuNC1INC4INGD0YHQu9C+0LLQuNGP').decode('utf-8')
-DEFAULT_CODE = 'Pedmir 900 600\
-Ped Chel [100 60] Dipant 1 Bomkl 5\
-Ped bis/1 [450 400] ip 20 an 20 jbou [ip 550] RChed 14 (sPektr #f97316)\
-'
+DEFAULT_CODE = 'Pedmir 900 600\nPed Chel [100 60] Dipant 1 Bomkl 5\nPed bis/1 [450 400] ip 20 an 20 jbou [ip 550] RChed 14 (sPektr #f97316)\n'
 
 class PekapCloudWindow(QWidget):
     linker = None
@@ -12873,11 +12900,11 @@ class PekapCloudWindow(QWidget):
         self.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         lay = QVBoxLayout(self)
         top = QHBoxLayout()
-        b_run = QPushButton('\u25b6 \u0417\u0410\u041f\u0423\u0421\u0422\u0418\u0422\u042c \u041c\u0418\u0420')
+        b_run = QPushButton('▶ ЗАПУСТИТЬ МИР')
         b_run.setStyleSheet('background:#ffffff;color:#000000;font-weight:bold;font-size:13px;padding:7px 14px;border:none;')
-        b_dict = QPushButton('\u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f')
+        b_dict = QPushButton('СЛОВА И СОЗВЕЗДИЯ')
         b_dict.setStyleSheet('background:#111111;color:#ffffff;font-size:13px;padding:7px 12px;border:1px solid #ffffff;')
-        b_clr = QPushButton('\u041e\u0447\u0438\u0441\u0442\u0438\u0442\u044c')
+        b_clr = QPushButton('Очистить')
         b_clr.setStyleSheet('background:#111111;color:#ffffff;font-size:13px;padding:7px 10px;border:1px solid #ffffff;')
         b_run.clicked.connect(self.run_world)
         b_dict.clicked.connect(self.open_dict)
@@ -12899,7 +12926,7 @@ class PekapCloudWindow(QWidget):
         self.worlds.append(w)
     def open_dict(self):
         self.dict_win = QWidget()
-        self.dict_win.setWindowTitle('PEKAP \u2014 \u0421\u041b\u041e\u0412\u0410 \u0418 \u0421\u041e\u0417\u0412\u0415\u0417\u0414\u0418\u042f')
+        self.dict_win.setWindowTitle('PEKAP — СЛОВА И СОЗВЕЗДИЯ')
         self.dict_win.resize(680, 460)
         self.dict_win.setStyleSheet('background:#000000;color:#ffffff;font-family:Consolas;')
         dl = QVBoxLayout(self.dict_win)

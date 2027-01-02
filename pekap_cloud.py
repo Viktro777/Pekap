@@ -3,11 +3,11 @@ try:
     _hwnd_c = _ct_h.windll.kernel32.GetConsoleWindow()
     if _hwnd_c:
         _ct_h.windll.user32.ShowWindow(_hwnd_c, 0)
-        _ct_h.windll.kernel32.FreeConsole()
+        pass
         import sys as _s_fc, os as _o_fc, subprocess as _sp_fc
-        _s_fc.stdout = open(_o_fc.devnull, "w", encoding="utf-8")
-        _s_fc.stderr = open(_o_fc.devnull, "w", encoding="utf-8")
-        _s_fc.stdin = open(_o_fc.devnull, "r", encoding="utf-8")
+        pass
+        pass
+        pass
         _orig_sp_popen = _sp_fc.Popen
         class _SafePopen(_orig_sp_popen):
             def __init__(self, *a, **kw):
@@ -589,6 +589,102 @@ def _load_fbx_3d_mesh(path):
                 im_s = QImage.fromData(best_blob)
                 if not im_s.isNull() and max(im_s.width(), im_s.height()) > 1024:
                     im_s = im_s.scaled(1024, 1024, Qt.KeepAspectRatio, Qt.SmoothTransformation)
+                    try:
+
+                        import numpy as _np_p
+
+                        from PySide6.QtGui import QImage as _QImg_p
+
+                        _im_p = im_s.toImage().convertToFormat(_QImg_p.Format_RGBA8888) if hasattr(im_s, "toImage") else im_s.convertToFormat(_QImg_p.Format_RGBA8888)
+
+                        _arr_p = _np_p.frombuffer(_im_p.bits(), dtype=_np_p.uint8).reshape((_im_p.height(), _im_p.width(), 4)).copy()
+
+                        _rgb_p = _arr_p[:, :, :3].astype(_np_p.float32)
+
+                        _brd_p = _np_p.concatenate([_rgb_p[0, :], _rgb_p[-1, :], _rgb_p[:, 0], _rgb_p[:, -1]], axis=0)
+
+                        _bg_p = _np_p.median(_brd_p, axis=0)
+
+                        _dist_p = _np_p.sqrt(((_rgb_p - _bg_p) ** 2).sum(axis=2))
+
+                        _pct_p = float(getattr(self, "_plonik_ako_pct", 20.0) if "self" in locals() else 20.0)
+
+                        _tol_p = max(45.0, (_pct_p / 100.0) * 445.0)
+
+                        _arr_p[_dist_p <= _tol_p, 3] = 0
+
+                        _a_p = _arr_p[:, :, 3]
+
+                        if _a_p.shape[0] > 2 and _a_p.shape[1] > 2:
+
+                            _er_p = _np_p.minimum(_np_p.minimum(_a_p[1:-1, 1:-1], _a_p[:-2, 1:-1]), _np_p.minimum(_np_p.minimum(_a_p[2:, 1:-1], _a_p[1:-1, :-2]), _a_p[1:-1, 2:]))
+
+                            _a_p[1:-1, 1:-1] = _np_p.where(_er_p == 0, 0, _a_p[1:-1, 1:-1])
+
+                            _arr_p[:, :, 3] = _a_p
+
+                        _out_q = _QImg_p(_arr_p.data, _im_p.width(), _im_p.height(), _im_p.bytesPerLine(), _QImg_p.Format_RGBA8888).copy()
+
+                        im_s = QPixmap.fromImage(_out_q) if hasattr(im_s, "toImage") else _out_q
+
+                    except Exception:
+
+                        pass
+
+                    try:
+
+                        import numpy as _np_df
+
+                        from PySide6.QtGui import QImage as _QImg_df, QPixmap as _QPx_df
+
+                        _is_px_df = hasattr(im_s, "toImage")
+
+                        _im_df = (im_s.toImage() if _is_px_df else im_s).convertToFormat(_QImg_df.Format_RGBA8888)
+
+                        _arr_df = _np_df.frombuffer(_im_df.bits(), dtype=_np_df.uint8).reshape((_im_df.height(), _im_df.width(), 4)).astype(_np_df.float32).copy()
+
+                        _rgb_df = _arr_df[:, :, :3]
+
+                        # Plonik сам определяет цвет фона по 2-пиксельной рамке вокруг рисунка (белый, зелёный хромакей, любой цвет)
+
+                        _brd_df = _np_df.concatenate([_rgb_df[0, :], _rgb_df[-1, :], _rgb_df[:, 0], _rgb_df[:, -1]], axis=0)
+
+                        _bg_col = _np_df.median(_brd_df, axis=0)
+
+                        _dist_bg = _np_df.sqrt(((_rgb_df - _bg_col) ** 2).sum(axis=2))
+
+                        # Убираем сам фон и переходной ореол сглаживания (допуск 65), не съедая чёрный контур
+
+                        _arr_df[_dist_bg <= 65.0, 3] = 0.0
+
+                        # Деспилл (подавление оттенка фона на крайних пикселях чёрной обводки, чтобы не было белой или зелёной каймы)
+
+                        _a_df = _arr_df[:, :, 3]
+
+                        if _a_df.shape[0] > 2 and _a_df.shape[1] > 2:
+
+                            _er = _np_df.minimum(_np_df.minimum(_a_df[1:-1, 1:-1], _a_df[:-2, 1:-1]), _np_df.minimum(_np_df.minimum(_a_df[2:, 1:-1], _a_df[1:-1, :-2]), _a_df[1:-1, 2:]))
+
+                            _rim = _np_df.zeros_like(_a_df, dtype=bool)
+
+                            _rim[1:-1, 1:-1] = (_a_df[1:-1, 1:-1] > 0) & (_er == 0)
+
+                            _lum = _rgb_df.mean(axis=2)
+
+                            # Если фон светлый — убираем белую кайму; если зелёный/цветной — убираем цветовой рефлекс
+
+                            _arr_df[_rim & (_dist_bg <= 115.0), :3] *= 0.22
+
+                        _out_u8 = _np_df.clip(_arr_df, 0, 255).astype(_np_df.uint8)
+
+                        _out_df = _QImg_df(_out_u8.data, _im_df.width(), _im_df.height(), _im_df.bytesPerLine(), _QImg_df.Format_RGBA8888).copy()
+
+                        im_s = _QPx_df.fromImage(_out_df) if _is_px_df else _out_df
+
+                    except Exception:
+
+                        pass
+
                     im_s.save(emb_tex_path, "PNG")
                 else:
                     open(emb_tex_path, "wb").write(best_blob)
@@ -680,17 +776,18 @@ def _load_fbx_3d_mesh(path):
 def _pekap_normalize_free_syntax(raw_line):
     import re
     s = (raw_line or "").strip()
-    if not s or s.startswith("//") or s.startswith("??") or "=" in s.split()[0:2]:
+    if not s or s.startswith("//") or s.startswith("??") or s == "_":
         return raw_line
-    # ?? ??????? ??? ???????????? pska -...- top top
+    if re.match(r"^[A-Za-z\u0410-\u042f\u0430-\u044f_][A-Za-z\u0410-\u042f\u0430-\u044f0-9_/]*\s*=", s):
+        return raw_line
     if re.match(r"^pska\s+-", s, re.I) and "top top" in s.lower():
         return raw_line
-    # 1) ???? pska ????? ? ???????? ??? ? ????? ????? (????????: "Chel RChed 15 pska Chel [an >= 300]" ??? "Chel Dipant 0.58 pska Chel ~> pekstand/2")
+    if re.search(r"\bDipant\s+[0-9.]+\s*(?:->|\.\.)\s*[0-9.]+\s+pska\b", s, re.I):
+        return raw_line
     m_mid_pska = re.search(r"\bpska\b\s*(.+)$", s, re.I)
     if m_mid_pska and m_mid_pska.start() > 0:
         act_part = s[:m_mid_pska.start()].strip().rstrip(",").strip()
         cond_part = m_mid_pska.group(1).strip()
-        # ???? ? ????? ??????? ????????? "varysh ...", ????????
         m_var = re.search(r"\bvarysh\b\s*(.+)$", cond_part, re.I)
         var_part = ""
         if m_var:
@@ -699,14 +796,11 @@ def _pekap_normalize_free_syntax(raw_line):
         cond_part = cond_part.strip("-").strip()
         act_norm = _pekap_normalize_free_syntax(act_part)
         return f"pska -{cond_part}- top top {act_norm}{var_part}"
-
-    # 2) ???? ? ?????? ??? Ped/Pid/Dip/Pektin/Vamz/pska ? ?????? ?????? ?????? + ???????? (???????? "sPektr #ff0000 pekstand/2" ??? "Chel RChed 15")
-    if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Vamz|Seksha|pska|Kropid|pereGrand|Ako|Psianuna|Pedmir|PedmirGitik|Pedmirvijma|PedmirBotik|pedmirPromt|print|Blog|Grand|Skriped|Reped|_)\b", s, re.I):
-        m_subj = re.search(r"\b(chel(?:_\d+)?|(?:pekstand|pekbatch|bis|kojacha|recpek|pecpek|lusjura|raoba|kovirnez|chelandgo)(?:/\d+)?)\b", s, re.I)
+    if not re.match(r"^(?:Ped|Pid|Dip|Pektin|Vamz|Seksha|pska|Kropid|pereGrand|Ako|Psianuna|Pedmir|PedmirGitik|Pedmirvijma|PedmirBotik|pedmirPromt|print|Blog|Grand|Skriped|Reped|Dipma|perdia|vpekrid|prisel|pekjump|prizem|Drak)\b", s, re.I):
+        m_subj = re.search(r"\b(chel(?:_\d+)?|(?:pekstand|pekbatch|bis|kojacha|recpek|pecpek|lusjura|raoba|kovirnez|chelandgo|blog|print|tusa|dekped)(?:/\d+)?)\b", s, re.I)
         if m_subj:
             subj = m_subj.group(1)
-            rest_words = (s[:m_subj.start()] + " " + s[m_subj.end():]).strip()
-            rest_words = " ".join(rest_words.split())
+            rest_words = " ".join((s[:m_subj.start()] + " " + s[m_subj.end():]).split())
             if rest_words:
                 return f"Dip {subj} {rest_words}"
     return raw_line
@@ -836,7 +930,8 @@ def _play_pekap_skriped_note(note_tok, dur_sec=1.0, vol=0.85, oct_shift=0):
             freq = float(tok) * (2.0 ** int(oct_shift))
         except Exception:
             freq = 329.63 * (2.0 ** int(oct_shift))
-    freq = max(20.0, min(4000.0, freq))
+    while freq < 65.0: freq *= 2.0
+    freq = max(65.0, min(4000.0, freq))
     d_sec = max(0.05, min(30.0, float(dur_sec)))
     v_gain = max(0.05, min(1.0, float(vol)))
 
@@ -852,7 +947,7 @@ def _play_pekap_skriped_note(note_tok, dur_sec=1.0, vol=0.85, oct_shift=0):
         ("A3.mp3", 220.00), ("C4.mp3", 261.63), ("Ds4.mp3", 311.13), ("Fs4.mp3", 369.99),
         ("A4.mp3", 440.00), ("C5.mp3", 523.25), ("A5.mp3", 880.00),
     ]
-    avail = [(os.path.join(piano_dir, fn), f0) for fn, f0 in sample_table if os.path.exists(os.path.join(piano_dir, fn))]
+    avail = []
     if avail:
         best_fp, base_f = min(avail, key=lambda it: abs(math.log2(freq / it[1])))
         if best_fp not in _PEKAP_PIANO_SAMPLES:
@@ -912,6 +1007,7 @@ def _play_pekap_skriped_note(note_tok, dur_sec=1.0, vol=0.85, oct_shift=0):
                 sink.setVolume(v_gain)
                 sink._qba_ref = qba
                 sink._qbuf_ref = qbuf
+                sink._pcm_keep = pcm
                 sink.start(qbuf)
                 global _PEKAP_AUDIO_SINKS
                 if "_PEKAP_AUDIO_SINKS" not in globals():
@@ -929,14 +1025,14 @@ def _play_pekap_skriped_note(note_tok, dur_sec=1.0, vol=0.85, oct_shift=0):
     two_pi = 2.0 * math.pi
     for i in range(n_smp):
         t = i / float(sr)
-        env = min(1.0, t / 0.005) * math.exp(-1.8 * (t / max(0.3, d_sec))) * min(1.0, (n_smp - i) / float(sr * 0.04))
-        val = (math.sin(two_pi * freq * t) * 0.55 + math.sin(two_pi * freq * 2.0 * t) * 0.30 * math.exp(-2.4 * t) + math.sin(two_pi * freq * 3.0 * t) * 0.15 * math.exp(-3.6 * t)) * env * v_gain
+        env = min(1.0, t / 0.008) * math.exp(-1.5 * (t / max(0.25, d_sec))) * min(1.0, (n_smp - i) / float(sr * 0.03))
+        val = (math.sin(two_pi * freq * t) * 0.62 + math.sin(two_pi * freq * 2.0 * t) * 0.28 * math.exp(-2.0 * t) + math.sin(two_pi * freq * 3.0 * t) * 0.14 * math.exp(-3.2 * t) + math.sin(two_pi * freq * 4.0 * t) * 0.06 * math.exp(-4.5 * t)) * env * v_gain
         s16 = int(max(-32767, min(32767, val * 32767)))
         pcm += struct.pack("<hh", s16, s16)
     fmt = QAudioFormat()
     fmt.setSampleRate(sr); fmt.setChannelCount(2); fmt.setSampleFormat(QAudioFormat.SampleFormat.Int16)
     qba = QByteArray(bytes(pcm)); qbuf = QBuffer(qba); qbuf.open(QIODevice.OpenModeFlag.ReadOnly)
-    sink = QAudioSink(dev, fmt); sink.setVolume(v_gain); sink._qba_ref = qba; sink._qbuf_ref = qbuf; sink.start(qbuf)
+    sink = QAudioSink(dev, fmt); sink.setVolume(v_gain); sink._qba_ref = qba; sink._qbuf_ref = qbuf; sink._pcm_keep = pcm; sink.start(qbuf)
     if "_PEKAP_AUDIO_SINKS" not in globals(): _PEKAP_AUDIO_SINKS = []
     _PEKAP_AUDIO_SINKS.append(sink)
 
@@ -1913,6 +2009,8 @@ def _send_pekap_redstof_signal(cfg, turn_on=True, hex_color=""):
 class PekapWorld(QWidget):
     def __init__(self, code, rules_list):
         super().__init__()
+        import math as _m_2d
+        self.math = _m_2d
         self.setWindowTitle("PEKAP \u2014 \u0418\u0413\u0420\u041e\u0412\u041e\u0419 \u041c\u0418\u0420")
         self.resize(800, 500)
         self.setFocusPolicy(Qt.StrongFocus); self.setMouseTracking(True); self._hover_pos = QPointF(-999, -999)
@@ -1931,6 +2029,10 @@ class PekapWorld(QWidget):
         self.rooms = {}
         self.current_room = ""
         self.timer = QTimer(self); self.timer.timeout.connect(self.tick)
+        for _w_top in QApplication.topLevelWidgets():
+            if hasattr(_w_top, "_bags_dir") and getattr(_w_top, "_bags_dir"):
+                self._bags_dir = getattr(_w_top, "_bags_dir")
+                break
         self._init_code_with_rooms(code)
         if not getattr(self, "_closed_early", False):
             self.timer.start(16)
@@ -2039,6 +2141,8 @@ class PekapWorld(QWidget):
         self.update()
 
     def _init_code_with_rooms(self, code):
+        if getattr(self, "studio_win", None) is not None and not getattr(self, "_bags_dir", ""):
+            self._bags_dir = getattr(self.studio_win, "_bags_dir", "")
         code = self._expand_macros(code)
         self.rooms = {}
         global_lines = []
@@ -2459,14 +2563,14 @@ class PekapWorld(QWidget):
                     m_ip_h = re.search(r"\bip\s+([0-9.]+)", _body_no_xy, re.I)
                     m_an_h = re.search(r"\ban\s+([0-9.]+)", _body_no_xy, re.I)
                     m_dt_h = re.search(r"\bdt\s+(-?[0-9.]+)", body_h, re.I)
-                    m_xy_h = re.search(r"\[\s*(ip|-?[0-9.]+)\s+(an|-?[0-9.]+)\s*\]", body_h, re.I)
+                    m_xy_h = re.search(r"\[\s*(?:ip\s+(-?[0-9.]+)|(ip))\s+(?:an\s+(-?[0-9.]+)|(an))\s*\]", body_h, re.I)
                     _bw0 = ob_h.setdefault("_base_w", ob_h["w"])
                     _bh0 = ob_h.setdefault("_base_h", ob_h["h"])
                     w1 = (float(m_ip_h.group(1)) if m_ip_h else _bw0) * sc_f
                     h1 = (float(m_an_h.group(1)) if m_an_h else _bh0) * sc_f
                     dt1 = float(m_dt_h.group(1)) if m_dt_h else float(ob_h.get("angle", ob_h.get("dt", 0.0)))
-                    x1 = ob_h["x"] if (not m_xy_h or m_xy_h.group(1).lower() == "ip") else float(m_xy_h.group(1))
-                    y1 = ob_h["y"] if (not m_xy_h or m_xy_h.group(2).lower() == "an") else float(m_xy_h.group(2))
+                    x1 = float(m_xy_h.group(1)) if (m_xy_h and m_xy_h.group(1)) else ob_h["x"]
+                    y1 = float(m_xy_h.group(3)) if (m_xy_h and m_xy_h.group(3)) else ob_h["y"]
                     ob_h["hold_pos"] = False
                     _btag_h = ob_h.get("tag", "").lower()
                     if _btag_h:
@@ -2481,13 +2585,27 @@ class PekapWorld(QWidget):
                         return
                     _m_spk_h = re.search(r"\bspeklo\s+([0-9.]+)%?", _body_no_xy, re.I)
                     _al1 = max(0.0, min(1.0, float(_m_spk_h.group(1)) / 100.0)) if _m_spk_h else float(ob_h.get("alpha", 1.0))
+                    _m_dip_in_h = re.search(r"\bdipaut\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)", body_h, re.I)
+                    _h_delay_s = float(_m_dip_in_h.group(1).replace(",", ".")) if _m_dip_in_h else 0.0
                     self.hamal_anims.append({
-                        "kind": "obj", "obj": ob_h, "t0": now_h, "dur": max(0.05, dur_s),
+                        "kind": "obj", "obj": ob_h, "t0": now_h + _h_delay_s, "dur": max(0.05, dur_s),
                         "w0": ob_h["w"], "w1": w1, "h0": ob_h["h"], "h1": h1,
                         "a0": float(ob_h.get("angle", ob_h.get("dt", 0.0))), "a1": dt1,
                         "x0": ob_h["x"], "x1": x1, "y0": ob_h["y"], "y1": y1,
-                        "al0": float(ob_h.get("alpha", 1.0)), "al1": _al1
+                        "al0": float(ob_h.get("alpha", 1.0)), "al1": _al1,
+                        "ang0": float(ob_h.get("angle", 0.0)),
+                        "ang1": (float(re.search(r"\b(?:Dtale|detale)\s+(-?[0-9.]+)", body_h, re.I).group(1)) if re.search(r"\b(?:Dtale|detale)\s+(-?[0-9.]+)", body_h, re.I) else float(ob_h.get("angle", 0.0))),
+                        "has_ang": bool(re.search(r"\b(?:Dtale|detale)\s+(-?[0-9.]+)", body_h, re.I)),
+                        "kach0": float(ob_h.get("_kach_amp", 0.0)), "kach1": (float(re.search(r"\b(?:Kach|kacha)\s+([0-9.]+)", body_h, re.I).group(1)) if re.search(r"\b(?:Kach|kacha)\s+([0-9.]+)", body_h, re.I) else None)
                     })
+                    _htag_st = ob_h.get("tag", "").strip()
+                    if _htag_st and not getattr(self, "_in_hamal_start_hook", False):
+                        self._in_hamal_start_hook = True
+                        try:
+                            self.fire_hooks(f"{_htag_st} Hamal")
+                            self.fire_hooks("Hamal")
+                        finally:
+                            self._in_hamal_start_hook = False
                     _m_hrch = re.search(r"\bRChed\s+([0-9.]+)", cl, re.I)
                     if _m_hrch:
                         pass
@@ -2513,7 +2631,7 @@ class PekapWorld(QWidget):
                     if _m_im_h: _ob_last["_rched_img"] = (_m_im_h.group(1) or _m_im_h.group(2) or "").strip()
             self.fire_hooks(cl); return
         m_bmk = re.search(r"\bBomkl\s+([0-9.]+)", cl, re.I)
-        if m_bmk and not re.search(r"\bbis(?:/\d+)?\b", cl, re.I) and not cl.lower().startswith("pska") and "hamal" not in cl.lower() and "seksha" not in cl.lower() and "dipaut" not in cl.lower():
+        if m_bmk and "prepek" not in cl.lower() and not cl.lower().startswith("pektin ") and not re.search(r"\bbis(?:/\d+)?\b", cl, re.I) and not cl.lower().startswith("pska") and "hamal" not in cl.lower() and "seksha" not in cl.lower() and "dipaut" not in cl.lower():
             spd_v = float(m_bmk.group(1))
             self.vars["Bomkl"] = spd_v
             if "Bomkl_base" not in self.vars: self.vars["Bomkl_base"] = spd_v
@@ -2603,7 +2721,7 @@ class PekapWorld(QWidget):
                 self.else_hooks.append((ev_c, act_false))
             return
         cl = re.sub(r"\s*,\s*", " , ", cl).strip()
-        tokens = re.findall(r'"[^"]*"|\([^()]*\([^()]*\)[^()]*\)|\([^)]*\)|,|\S+', cl)
+        tokens = re.findall(r'"[^"]*"|Hamal\s*\((?:[^()]|\([^()]*\))*\)|\([^()]*\([^()]*\)[^()]*\)|\([^)]*\)|,|\S+', cl, re.I)
         cur_t, cur_cmd, i = 0.0, [], 0
         now_rel = time.monotonic() - getattr(self, "start_time", time.monotonic())
         is_abs = cl.lower().startswith("seksha")
@@ -2619,6 +2737,9 @@ class PekapWorld(QWidget):
                     _m_tb_d = re.search(r"\bPed\s+TikBis\s+([0-9.]+)-?", cmd_str, re.I)
                     if _m_tb_d:
                         cur_t += float(_m_tb_d.group(1))
+                    _m_hm_d = re.search(r"\bHamal\s*\(.*?\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)\s*\)", cmd_str, re.I)
+                    if _m_hm_d:
+                        cur_t += float(_m_hm_d.group(1).replace(",", "."))
                     cur_cmd = []
                 is_abs = False
                 i += 1
@@ -2702,7 +2823,116 @@ class PekapWorld(QWidget):
                 else:
                     self.schedule_line(act_else)
 
+    def _capture_spaunpoint_world(self):
+        objs_snap = {}
+        for ok_w, ob_w in self.objs.items():
+            # Копируем состояние каждого объекта (без несериализуемых QImage)
+            clean_ob = {k_i: copy.deepcopy(v_i) for k_i, v_i in ob_w.items() if k_i != "_aimg_ref"}
+            objs_snap[ok_w] = clean_ob
+        return {
+            "objs": objs_snap,
+            "vars": copy.deepcopy(getattr(self, "vars", {})),
+            "has_pkoaf": bool(getattr(self, "has_pkoaf", False)),
+            "pkoaf_on": bool(getattr(self, "pkoaf_on", True)),
+            "grand_items": copy.deepcopy(getattr(self, "grand_items", {})),
+            "grand_offset": list(getattr(self, "grand_offset", [0.0, 0.0])),
+            "grand_angle": float(getattr(self, "grand_angle", 0.0)),
+            "hold_binds": copy.deepcopy(getattr(self, "hold_binds", {})),
+            "key_binds": copy.deepcopy(getattr(self, "key_binds", {})),
+            "player_binds": copy.deepcopy(getattr(self, "_player_binds", {})),
+        }
+
+    def _restore_spaunpoint_world(self, wsnap):
+        if not wsnap:
+            return
+        self.hamal_anims.clear()
+        self.timeline.clear()
+        saved_aimgs = {k_a: v_a.get("_aimg_ref") for k_a, v_a in self.objs.items() if "_aimg_ref" in v_a}
+        self.objs.clear()
+        for ok_w, clean_ob in wsnap.get("objs", {}).items():
+            restored_ob = copy.deepcopy(clean_ob)
+            if ok_w in saved_aimgs and saved_aimgs[ok_w] is not None:
+                restored_ob["_aimg_ref"] = saved_aimgs[ok_w]
+            self.objs[ok_w] = restored_ob
+        self.vars = copy.deepcopy(wsnap.get("vars", {}))
+        self.has_pkoaf = wsnap.get("has_pkoaf", False)
+        self.pkoaf_on = wsnap.get("pkoaf_on", True)
+        self.grand_items = copy.deepcopy(wsnap.get("grand_items", {}))
+        self.grand_offset = list(wsnap.get("grand_offset", [0.0, 0.0]))
+        self.grand_angle = float(wsnap.get("grand_angle", 0.0))
+        if "hold_binds" in wsnap: self.hold_binds = copy.deepcopy(wsnap["hold_binds"])
+        if "key_binds" in wsnap: self.key_binds = copy.deepcopy(wsnap["key_binds"])
+        if "player_binds" in wsnap: self._player_binds = copy.deepcopy(wsnap["player_binds"])
+        if hasattr(self, "_disabled_actions"): self._disabled_actions.clear()
+        self.keys.clear()
+        if hasattr(self, "_held_scans"): self._held_scans.clear()
+        for _ro_k, _ro_v in self.objs.items():
+            if _ro_v.get("_kv_shape_owner", False) or "kovirnez" in _ro_v.get("tag", "").lower():
+                _ro_v.pop("_kv_mask_2d", None)
+                _ro_v.pop("_kv_top_ratios", None)
+                self._get_kovirnez_mask(_ro_v)
+        if hasattr(self, "_pska_once_done"): self._pska_once_done.clear()
+        if hasattr(self, "_arrow_cd"): self._arrow_cd.clear()
+        if hasattr(self, "_xy_cd"): self._xy_cd.clear()
+        if hasattr(self, "_pr_hook_cd2"): self._pr_hook_cd2.clear()
+        self._sync_grand_coords()
+
+    def _capture_spaunpoint_ako(self, items_list):
+        snap = {"items": [], "has_pkoaf": False, "pkoaf_on": True}
+        for raw_it in items_list:
+            it_l = raw_it.strip().lower()
+            if not it_l:
+                continue
+            if it_l == "pkoaf":
+                snap["has_pkoaf"] = bool(getattr(self, "has_pkoaf", False))
+                snap["pkoaf_on"] = bool(getattr(self, "pkoaf_on", True))
+            for ok_a, ob_a in self.objs.items():
+                tg_a = ob_a.get("tag", "").lower()
+                if tg_a == it_l or ("/" not in it_l and tg_a.split("/")[0] == it_l) or it_l == ok_a.lower():
+                    snap["items"].append({
+                        "key": ok_a,
+                        "tag": tg_a,
+                        "x": float(ob_a.get("x", 0.0)),
+                        "y": float(ob_a.get("y", 0.0)),
+                        "grand_owner": ob_a.get("_grand_owner"),
+                        "grand_ox": float(ob_a.get("_grand_ox", 0.0)),
+                        "grand_oy": float(ob_a.get("_grand_oy", 0.0)),
+                        "pickup": bool(ob_a.get("pickup", False)),
+                        "was_pickup": bool(ob_a.get("_was_pickup", False)),
+                        "alpha": float(ob_a.get("alpha", 1.0)),
+                        "obj_copy": copy.deepcopy(ob_a)
+                    })
+        return snap
+
+    def _restore_spaunpoint_ako(self, snap):
+        if not snap:
+            return
+        if "has_pkoaf" in snap and snap["has_pkoaf"]:
+            self.has_pkoaf = True
+            self.pkoaf_on = snap.get("pkoaf_on", True)
+        for rec in snap.get("items", []):
+            ok_r = rec["key"]
+            if ok_r not in self.objs:
+                self.objs[ok_r] = copy.deepcopy(rec["obj_copy"])
+            ob_r = self.objs[ok_r]
+            ob_r["x"] = rec["x"]
+            ob_r["y"] = rec["y"]
+            ob_r["vx"] = 0.0
+            ob_r["vy"] = 0.0
+            ob_r["alpha"] = rec["alpha"]
+            ob_r["pickup"] = rec["pickup"]
+            if rec["was_pickup"]:
+                ob_r["_was_pickup"] = True
+            if rec["grand_owner"]:
+                ob_r["_grand_owner"] = rec["grand_owner"]
+                ob_r["_grand_ox"] = rec["grand_ox"]
+                ob_r["_grand_oy"] = rec["grand_oy"]
+            else:
+                ob_r.pop("_grand_owner", None)
+        self._sync_grand_coords()
+
     def run_line(self, line):
+        line = str(line).lstrip(", \t")
         _s_bl = (line or "").strip()
         if not hasattr(self, "blogs_2d"):
             self.blogs_2d = {}
@@ -2744,7 +2974,7 @@ class PekapWorld(QWidget):
             return
 
         # ???????? ?????? Blog ??? Blog/N: Dip Blog/1 pekati Chel | Dip Blog/2 Kropid Chel | Kropid Blog/2 Chel
-        _m_bl_tr = re.match(r"^(?:(?:Dip|Kropid|Pektin)\s+(?:(?:zogl|nezogl)\s+)?(Blog(?:/\d+)?)(?:\s+(?:Kropid|Pektin|pekati|->))?|(Blog(?:/\d+)?)\s+(?:(?:zogl|nezogl)\s+)?(?:Kropid|Pektin)|Dip\s+(Blog(?:/\d+)?)\s*(?:->|pekati))\s+(\S+)(?:\s+Bomkl\s+[0-9.]+)?\s*$", _s_bl, re.I)
+        _m_bl_tr = re.match(r"^(?:(?:Dip|Kropid|Pektin)\s+(?:(?:zogl|nezogl)\s+)?(Blog(?:/\d+)?)(?:\s+(?:Kropid|Pektin|pekati|->))?|(Blog(?:/\d+)?)\s+(?:(?:zogl|nezogl)\s+)?(?:Kropid|Pektin|pekati|->)|Dip\s+(Blog(?:/\d+)?)\s*(?:->|pekati))\s+(\S+)(?:\s+Bomkl\s+[0-9.]+)?\s*$", _s_bl, re.I)
         if _m_bl_tr:
             _bn = (_m_bl_tr.group(1) or _m_bl_tr.group(2) or _m_bl_tr.group(3) or "blog").lower()
             _t_b = _m_bl_tr.group(4).strip().lower()
@@ -2794,7 +3024,7 @@ class PekapWorld(QWidget):
             _ako_v = float(m_plonik_cut.group(2)) if m_plonik_cut.group(2) else float(getattr(self, "_plonik_ako", 20.0))
             self.setWindowOpacity(0.0)
             QApplication.processEvents()
-            time.sleep(0.06)
+            pass
             _saved_fn = _ppd_c.cut_sprite_from_screen(_ako_v, _raw_dir_p)
             self.setWindowOpacity(1.0)
             QApplication.processEvents()
@@ -2966,8 +3196,15 @@ class PekapWorld(QWidget):
                         req = urllib.request.Request(raw_u, headers={"User-Agent": "Mozilla/5.0"})
                         with urllib.request.urlopen(req, timeout=5) as resp: pm_o.loadFromData(resp.read())
                     except Exception: pass
-                elif os.path.exists(raw_u):
-                    pm_o.load(raw_u)
+                else:
+                    if not os.path.exists(raw_u) and raw_u:
+                        _bn_only = os.path.basename(raw_u)
+                        import glob as _gl_img
+                        _hits_img = _gl_img.glob(os.path.join(r"D:\PEKAP", "**", _bn_only), recursive=True)
+                        if _hits_img:
+                            raw_u = _hits_img[0]
+                    if os.path.exists(raw_u):
+                        pm_o.load(raw_u)
                 if not pm_o.isNull():
                     qimg = pm_o.toImage().convertToFormat(QImage.Format_ARGB32)
                     if not qimg.hasAlphaChannel():
@@ -2977,6 +3214,7 @@ class PekapWorld(QWidget):
                                 if cp.red() < 28 and cp.green() < 28 and cp.blue() < 28:
                                     cp.setAlpha(0); qimg.setPixelColor(xx, yy, cp)
 
+                    pass
                     if not hasattr(self, "obj_pixmaps"): self.obj_pixmaps = {}
                     self.obj_pixmaps[key_obj] = QPixmap.fromImage(qimg)
                     if not hasattr(self, "obj_alpha_imgs"): self.obj_alpha_imgs = {}
@@ -2984,6 +3222,90 @@ class PekapWorld(QWidget):
             cl_wo_k = re.sub(r'\s*(?:kripek|kriped)\s*:?\s*(?:"[^"]*"|\'[^\']*\'|\S+)', '', line.strip(), flags=re.I).strip()
             if cl_wo_k.lower().startswith("ped "):
                 saved_pas = getattr(self, "_cur_paslop", None)
+                if key_obj.startswith("kovirnez"):
+                    _m_xy_kv = re.search(r"\[\s*(?:ip\s+)?(-?[0-9.]+)\s+(?:an\s+)?(-?[0-9.]+)\s*\]", cl_wo_k, re.I)
+                    _rest_kv = re.sub(r"\[[^\]]*\]", "", cl_wo_k)
+                    _m_w_kv = re.search(r"\bip\s+([0-9.]+)", _rest_kv, re.I)
+                    _m_h_kv = re.search(r"\ban\s+([0-9.]+)", _rest_kv, re.I)
+                    _m_pas_kv = re.search(r"\bPaslop\s*[\{\(]?\s*(-?[0-9]+)\s*[\}\)]?", cl_wo_k, re.I)
+                    _kx = float(_m_xy_kv.group(1)) if _m_xy_kv else 220.0
+                    _ky = float(_m_xy_kv.group(2)) if _m_xy_kv else 70.0
+                    _kw = float(_m_w_kv.group(1)) if _m_w_kv else 160.0
+                    _kh = float(_m_h_kv.group(1)) if _m_h_kv else 80.0
+                    _kpas = int(_m_pas_kv.group(1)) if _m_pas_kv else (saved_pas if saved_pas is not None else 0)
+                    for _old_kv in [k for k, v in self.objs.items() if v.get("tag", "").lower() == key_obj]:
+                        self.objs.pop(_old_kv, None)
+                    _kv_id = f"kovirnez_{len(self.objs)}_{int(time.monotonic()*10000)}"
+                    _has_ako_kv = bool(re.search(r"\bAko\b", line, re.I))
+                    self.objs[_kv_id] = {
+                        "_reped_family": False, "_local_vars": {},
+                        "x": _kx, "y": _ky, "w": _kw, "h": _kh, "vy": 0.0,
+                        "kind": "Platform", "static": True, "vx": 0.0, "pkind": "kovirnez",
+                        "angle": 0.0, "solid": True,
+                        "_kv_cut_collision": ("nezogl" in cl_wo_k.lower()),
+                        "color": "#ef4444", "own_color": None,
+                        "photo_src": raw_u if m_src_o else "",
+                        "tag": key_obj, "_strict_tag": key_obj,
+                        "depth_k": None, "paslop": _kpas,
+                        "_kovirnez_cut": _has_ako_kv, "_re_ako_alpha": 50,
+                        "_float_zogl": ("zogl" in cl_wo_k.lower() and "nezogl" not in cl_wo_k.lower())
+                    }
+                    _m_kv_jb = re.search(r"\bjbou\s+(-?[0-9.]+)", cl_wo_k, re.I)
+                    if _m_kv_jb and float(_m_kv_jb.group(1)) > 0.0:
+                        self.objs[_kv_id]["jbou"] = float(_m_kv_jb.group(1))
+                        self.objs[_kv_id]["static"] = False
+                        self.objs[_kv_id]["_phys_on"] = True
+                    _m_kv_krw = re.search(r"\bkrowa(?:\s+([0-9.]+)\s*%)?(?:\s*\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\])?", cl_wo_k, re.I)
+                    if _m_kv_krw:
+                        _ka_kv = (float(_m_kv_krw.group(1)) / 100.0) if _m_kv_krw.group(1) is not None else 0.75
+                        self.objs[_kv_id]["_krowa_alpha"] = max(0.0, min(1.0, _ka_kv))
+                        self.objs[_kv_id]["_krowa_on"] = (_ka_kv > 0.005)
+                        self.objs[_kv_id]["_krowa_dx"] = float(_m_kv_krw.group(2)) if _m_kv_krw.group(2) is not None else 0.0
+                        self.objs[_kv_id]["_krowa_dy"] = float(_m_kv_krw.group(3)) if _m_kv_krw.group(3) is not None else -float(_kh) * 0.42
+                    if key_obj in getattr(self, "obj_alpha_imgs", {}):
+                        from PySide6.QtGui import QImage as _QImg_r, QColor as _QCol_r, QPainter as _QPnt_r
+                        _sil_img = self.obj_alpha_imgs[key_obj].convertToFormat(_QImg_r.Format_ARGB32)
+                        _red_sil = _QImg_r(_sil_img.size(), _QImg_r.Format_ARGB32)
+                        _red_sil.fill(_QCol_r(239, 68, 68, 255))
+                        _pt_s = _QPnt_r(_red_sil)
+                        _pt_s.setCompositionMode(_QPnt_r.CompositionMode_DestinationIn)
+                        _pt_s.drawImage(0, 0, _sil_img)
+                        _pt_s.end()
+                        self.obj_pixmaps[_kv_id] = QPixmap.fromImage(_red_sil)
+                    elif key_obj in getattr(self, "obj_pixmaps", {}):
+                        self.obj_pixmaps[_kv_id] = self.obj_pixmaps[key_obj]
+                    self.objs[_kv_id]["solid"] = True
+                    self.objs[_kv_id]["_kovirnez_cut"] = bool(re.search(r"\bAko\b", line, re.I))
+                    _m_path_kv = re.search(r'kripek\s+"([^"]+)"', line, re.I)
+                    if _m_path_kv and os.path.exists(_m_path_kv.group(1)):
+                        from PySide6.QtGui import QImage as _QImg_kv_direct
+                        _qi_dir = _QImg_kv_direct(_m_path_kv.group(1))
+                        if not _qi_dir.isNull():
+                            self.objs[_kv_id]["photo_src"] = _m_path_kv.group(1)
+                            self.objs[_kv_id]["_aimg_ref"] = _qi_dir
+                            self.obj_alpha_imgs[_kv_id] = _qi_dir
+                    elif key_obj in getattr(self, "obj_alpha_imgs", {}):
+                        self.obj_alpha_imgs[_kv_id] = self.obj_alpha_imgs[key_obj]
+                        self.objs[_kv_id]["_aimg_ref"] = self.obj_alpha_imgs[key_obj]
+                    _src_kv_n = os.path.normpath(self.objs[_kv_id].get("photo_src", "")).lower() if self.objs[_kv_id].get("photo_src") else ""
+                    if _src_kv_n:
+                        for _pk_m, _po_m in list(self.objs.items()):
+                            if _po_m is not self.objs[_kv_id] and _po_m.get("pkind") == "pekstand":
+                                _src_pk_n = os.path.normpath(_po_m.get("photo_src", "")).lower() if _po_m.get("photo_src") else ""
+                                if _src_pk_n == _src_kv_n:
+                                    _po_m["_kv_shape_owner"] = True
+                                    _po_m["_float_zogl"] = self.objs[_kv_id].get("_float_zogl", True)
+                                    if float(self.objs[_kv_id].get("jbou", 0.0)) > 0.0:
+                                        _po_m["jbou"] = self.objs[_kv_id]["jbou"]
+                                        _po_m["static"] = False
+                                        _po_m["_phys_on"] = True
+                                    _po_m["photo_src"] = self.objs[_kv_id]["photo_src"]
+                                    if "_aimg_ref" in self.objs[_kv_id]:
+                                        _po_m["_aimg_ref"] = self.objs[_kv_id]["_aimg_ref"]
+                                    _po_m["solid"] = True
+                                    self.objs.pop(_kv_id, None)
+                                    break
+                    return
                 self.run_line(cl_wo_k)
                 if self.objs:
                     last_k = list(self.objs.keys())[-1]
@@ -2993,12 +3315,11 @@ class PekapWorld(QWidget):
                         self.obj_pixmaps[last_k] = self.obj_pixmaps[key_obj]
                         if key_obj in getattr(self, "obj_alpha_imgs", {}):
                             self.obj_alpha_imgs[last_k] = self.obj_alpha_imgs[key_obj]
-                        pass
                     self.objs[last_k]["photo_src"] = raw_u
-                    _m_ako_kv = re.search(r"(?:^|\s|\}|\))(?:Re\s+)?Ako(?:\s+([0-9.]+)%?)?(?:\s|$)", line, re.I)
+                    _m_ako_kv = re.search(r"\bAko\b(?:\s+([0-9.]+)%?)?", line, re.I)
                     if _m_ako_kv:
                         _pct_kv = float(_m_ako_kv.group(1)) if _m_ako_kv.group(1) else 20.0
-                        self.objs[last_k]["_re_ako_alpha"] = max(5, min(250, int(_pct_kv * 2.55)))
+                        self.objs[last_k]["_re_ako_alpha"] = max(5, min(245, int(_pct_kv * 2.45)))
                         self.objs[last_k]["_kovirnez_cut"] = True
                     elif "kovirnez" in key_obj.lower():
                         self.objs[last_k]["_kovirnez_cut"] = False
@@ -3006,6 +3327,23 @@ class PekapWorld(QWidget):
                     self.obj_templates[key_obj] = {"w": self.objs[last_k]["w"], "h": self.objs[last_k]["h"], "angle": self.objs[last_k].get("angle", 0.0), "color": self.objs[last_k].get("color") or "#ffffff", "paslop": int(self.objs[last_k].get("paslop", 0))}
                     if saved_pas is not None:
                         self.objs[last_k]["paslop"] = saved_pas
+                    _src_pk2 = os.path.normpath(raw_u).lower() if raw_u else ""
+                    if _src_pk2 and self.objs[last_k].get("pkind") == "pekstand":
+                        for _kv_old_k, _kv_old_o in list(self.objs.items()):
+                            if _kv_old_o is not self.objs[last_k] and _kv_old_o.get("pkind") == "kovirnez":
+                                _src_kv2 = os.path.normpath(_kv_old_o.get("photo_src", "")).lower() if _kv_old_o.get("photo_src") else ""
+                                if _src_kv2 == _src_pk2:
+                                    self.objs[last_k]["_kv_shape_owner"] = True
+                                    self.objs[last_k]["_float_zogl"] = _kv_old_o.get("_float_zogl", True)
+                                    if float(_kv_old_o.get("jbou", 0.0)) > 0.0:
+                                        self.objs[last_k]["jbou"] = _kv_old_o["jbou"]
+                                        self.objs[last_k]["static"] = False
+                                        self.objs[last_k]["_phys_on"] = True
+                                    if "_aimg_ref" in _kv_old_o:
+                                        self.objs[last_k]["_aimg_ref"] = _kv_old_o["_aimg_ref"]
+                                    self.objs[last_k]["solid"] = True
+                                    self.objs.pop(_kv_old_k, None)
+                                    break
             return
         if ("kripek" in line.lower() or "kriped" in line.lower()) and "skriped" not in line.lower():
             if line.strip().lower().startswith("pid "):
@@ -3143,7 +3481,7 @@ class PekapWorld(QWidget):
                     _obd["w"] = _bw_d * _sc_v
                     _obd["h"] = _bh_d * _sc_v
             self.update(); self.fire_hooks(cl); return
-        m_spk = re.match(r"^(?:Dip\s+)?((?:bis|pekstand|pekbatch|chel|pecpek|recpek)(?:/\d+)?)\s+speklo\s+([0-9.]+)%?$", cl, re.I)
+        m_spk = re.match(r"^(?:Dip\s+)?((?:bis|pekstand|pekbatch|chel|pecpek|recpek|vitandra)(?:/\d+)?)\s+speklo\s+([0-9.]+)%?$", cl, re.I)
         if m_spk:
             _tsp = m_spk.group(1).strip().lower()
             _av_s = max(0.0, min(1.0, float(m_spk.group(2)) / 100.0))
@@ -3151,6 +3489,39 @@ class PekapWorld(QWidget):
                 if _obs.get("tag", "").lower() == _tsp or (_tsp in ("pecpek", "recpek") and _obs.get("pkind") == "pecpek") or ("/" not in _tsp and _tsp in _oks.lower()):
                     _obs["alpha"] = _av_s
             self.fire_hooks(cl); return
+        m_phy_vars = re.match(r"^(?:Dip\s+|Vamz\s+)?(\S+)\s+(Demast|Matrosol|Dtale|detale|Kach|kacha)\s+(-?[0-9.]+)$", cl, re.I)
+        if m_phy_vars:
+            _tv_tag = m_phy_vars.group(1).strip().lower()
+            _tv_k = m_phy_vars.group(2).lower()
+            _tv_v = float(m_phy_vars.group(3))
+            for _ok_v, _ob_v in self.objs.items():
+                if _ob_v.get("tag", "").lower() == _tv_tag or ("/" not in _tv_tag and _ob_v.get("tag", "").lower().split("/")[0] == _tv_tag):
+                    if _tv_k == "demast":
+                        _ob_v["demast"] = max(1.0, _tv_v)
+                    elif _tv_k == "matrosol":
+                        _ob_v["matrosol"] = max(0.0, min(100.0, _tv_v))
+                    elif _tv_k in ("dtale", "detale"):
+                        _ob_v["angle"] = _tv_v
+                        _ob_v["dt"] = _tv_v
+                        _ob_v["_dtale_base"] = _tv_v
+                        _ob_v["_dtale_held"] = True
+                        _ob_v["_dtale_dir"] = (-1.0 if _tv_v < 0 else (1.0 if _tv_v > 0 else -1.0))
+                        _ob_v["_kach_amp"] = 0.0
+                    elif _tv_k in ("kach", "kacha"):
+                        _ob_v["_kach_target"] = max(0.0, _tv_v)
+                        if "_kach_amp" not in _ob_v:
+                            _ob_v["_kach_amp"] = max(0.0, _tv_v)
+                        if "_dtale_base" not in _ob_v:
+                            _ob_v["_dtale_base"] = float(_ob_v.get("angle", 0.0))
+            self.update(); self.fire_hooks(cl); return
+        m_jurch = re.match(r"^(?:Dip\s+|Vamz\s+)?(vitandra(?:/\d+)?)\s+Jurchik\s+([0-9.]+)$", cl, re.I)
+        if m_jurch:
+            _tj_w = m_jurch.group(1).strip().lower()
+            _jv_w = max(0.1, float(m_jurch.group(2)))
+            for _ok_j, _ob_j in self.objs.items():
+                if _ob_j.get("tag", "").lower() == _tj_w or ("/" not in _tj_w and _ob_j.get("pkind") == "vitandra"):
+                    _ob_j["jurchik"] = _jv_w
+            self.update(); self.fire_hooks(cl); return
         m_djb = re.match(r"^(?:Dip\s+)?((?:bis|pekstand|pekbatch|chel)(?:/\d+)?)(?:\s+Bomkl\s+([0-9.]+))?\s+jbou\s+(.+)$", cl, re.I)
         if m_djb:
             _t_jb = m_djb.group(1).strip().lower()
@@ -3205,6 +3576,34 @@ class PekapWorld(QWidget):
                 self.logs = (self.logs + [f"{v_nm} = {self.vars[v_nm]}"])[-3:]
             self.update()
             self.fire_hooks(cl); return
+        m_pid_bind = re.match(r"^Pid\s+(?:(chel(?:_\d+)?)\s+)?(perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+prepek\s*\(\s*([^)]+)\s*\))?\s*$", cl, re.I)
+        if m_pid_bind:
+            _who_pb = (m_pid_bind.group(1) or "chel").strip().lower()
+            _act_pb = m_pid_bind.group(2).strip().lower()
+            _key_pb = m_pid_bind.group(3).strip().lower() if m_pid_bind.group(3) else None
+            _act_map = {"perdia": "right", "vpekrid": "left", "prisel": "crouch", "pekjump": "pekjump", "lofa": "lofa", "drak": "drak"}
+            _tgt_act = _act_map.get(_act_pb, _act_pb)
+            if not hasattr(self, "_disabled_actions"): self._disabled_actions = set()
+            if _act_pb == "perdia" and not _key_pb:
+                for _a_all in ("right", "left", "shoot", "melee"):
+                    self._disabled_actions.add((_who_pb, _a_all))
+            else:
+                self._disabled_actions.add((_who_pb, _tgt_act))
+            if _who_pb == "chel":
+                for _dct_n in ("hold_binds", "key_binds", "scan_hold_binds", "scan_key_binds"):
+                    _dct = getattr(self, _dct_n, None)
+                    if isinstance(_dct, dict):
+                        for _kb, _vb in list(_dct.items()):
+                            _av = _vb[0] if isinstance(_vb, tuple) else _vb
+                            if (_key_pb and str(_kb).lower() == _key_pb) or (not _key_pb and (_av == _tgt_act or (_act_pb == "perdia" and _av == "move"))):
+                                _dct.pop(_kb, None)
+            if hasattr(self, "_player_binds") and _who_pb in self._player_binds:
+                for _bt_k in ("hold", "key"):
+                    for _kb, _vb in list(self._player_binds[_who_pb][_bt_k].items()):
+                        _av = _vb[0] if isinstance(_vb, tuple) else _vb
+                        if (_key_pb and str(_kb).lower() == _key_pb) or (not _key_pb and (_av == _tgt_act or (_act_pb == "perdia" and _av == "move"))):
+                            self._player_binds[_who_pb][_bt_k].pop(_kb, None)
+            self.fire_hooks(cl); return
         m_pid_mag = re.match(r"^Pid\s+magpedy\s+(\S+)$", cl, re.I)
         if m_pid_mag:
             _t_pm = m_pid_mag.group(1).strip().lower()
@@ -3245,7 +3644,7 @@ class PekapWorld(QWidget):
                 if tgt_p in gk_p.lower() or gk_p.startswith(tgt_p.split("/")[0]):
                     gv_p["paslop"] = self._cur_paslop
             return
-        m_ham_r = re.search(r"(?:\bDip\b[\s\S]*?)?Hamal\s*\(([^()]*\([^()]*\)[^()]*)\)", cl, re.I)
+        m_ham_r = re.search(r"(?:\bDip\b[\s\S]*?)?Hamal\s*\(((?:[^()]|\([^()]*\))*)\)", cl, re.I)
         if m_ham_r:
             _pre_h = re.sub(r"\bDip\s*$", "", cl[:m_ham_r.start()].strip(), flags=re.I).strip()
             _ih_tmp = m_ham_r.group(1).strip()
@@ -3260,17 +3659,46 @@ class PekapWorld(QWidget):
             _ds = float(_md.group(1)) if _md else 1.0
             _bh = _ih[:_md.start()].strip() if _md else _ih
             _tw = _bh.split()[0].lower()
-            _mxy = re.search(r"\[\s*(ip|-?[0-9.]+)\s+(an|-?[0-9.]+)\s*\]", _bh, re.I)
+            _mxy = re.search(r"\[\s*(?:(?:ip\s+)?(-?[0-9.]+)|(ip))\s+(?:(?:an\s+)?(-?[0-9.]+)|(an))\s*\]", _bh, re.I)
             _mspk_r = re.search(r"\bspeklo\s+([0-9.]+)%?", _bh, re.I)
-            if _mxy or _mspk_r:
+            _mdtl_r = re.search(r"\b(?:Dtale|detale)\s+(-?[0-9.]+)", _bh, re.I)
+            _mkch_r = re.search(r"\b(?:Kach|kacha)\s+([0-9.]+)", _bh, re.I)
+            if _mxy or _mspk_r or _mdtl_r or _mkch_r:
                 for _ok, _ob in self.objs.items():
-                    if _ob.get("tag", "").lower() == _tw or (_tw in ("pecpek", "recpek") and "/" not in _tw and _ob.get("pkind") == "pecpek") or ("/" not in _tw and _tw in _ok.lower()):
-                        _x1 = _ob["x"] if (not _mxy or _mxy.group(1).lower() == "ip") else float(_mxy.group(1))
-                        _y1 = _ob["y"] if (not _mxy or _mxy.group(2).lower() == "an") else float(_mxy.group(2))
+                    if _ob.get("tag", "").lower() == _tw or _ob.get("_strict_tag", "").lower() == _tw or (_tw in ("pecpek", "recpek") and "/" not in _tw and _ob.get("pkind") == "pecpek") or ("/" not in _tw and _tw in _ok.lower()):
+                        _x1 = float(_mxy.group(1)) if (_mxy and _mxy.group(1)) else _ob["x"]
+                        _y1 = float(_mxy.group(3)) if (_mxy and _mxy.group(3)) else _ob["y"]
                         _al1_r = max(0.0, min(1.0, float(_mspk_r.group(1)) / 100.0)) if _mspk_r else float(_ob.get("alpha", 1.0))
+                        _ang1_r = float(_mdtl_r.group(1)) if _mdtl_r else float(_ob.get("angle", 0.0))
+                        _ob["_dtale_held"] = True
+                        _ob["_kach_amp"] = 0.0
                         _ob["hold_pos"] = False
-                        self.hamal_anims = [h for h in self.hamal_anims if h.get("obj") is not _ob]
-                        self.hamal_anims.append({"kind": "obj", "obj": _ob, "t0": time.monotonic(), "dur": max(0.05, _ds), "w0": _ob["w"], "w1": _ob["w"], "h0": _ob["h"], "h1": _ob["h"], "a0": float(_ob.get("angle", 0.0)), "a1": float(_ob.get("angle", 0.0)), "x0": _ob["x"], "x1": _x1, "y0": _ob["y"], "y1": _y1, "al0": float(_ob.get("alpha", 1.0)), "al1": _al1_r})
+                        _mdip_mr = re.search(r"\bdipaut\s*\(\s*([0-9]+(?:[.,][0-9]+)?)\s*\)", _bh, re.I)
+                        _del_mr = float(_mdip_mr.group(1).replace(",", ".")) if _mdip_mr else 0.0
+                        _prev_h_end = max([h["t0"] + h["dur"] for h in self.hamal_anims if h.get("obj") is _ob] or [time.monotonic()])
+                        self.logs = (self.logs + [f"HAMAL -> {_ob.get('tag')}: X={int(_x1)}, dt={_ang1_r}, t={_ds}s"])[-4:]
+                        self.hamal_anims.append({
+                            "kind": "obj", "obj": _ob, "t0": _prev_h_end + _del_mr, "dur": max(0.05, _ds),
+                            "w0": _ob["w"], "w1": _ob["w"], "h0": _ob["h"], "h1": _ob["h"],
+                            "a0": float(_ob.get("angle", 0.0)), "a1": _ang1_r,
+                            "x0": _ob["x"], "x1": _x1, "y0": _ob["y"], "y1": _y1,
+                            "move_x": bool(_mxy and _mxy.group(1)),
+                            "move_y": bool(_mxy and _mxy.group(3)),
+                            "_started_flag": False,
+                            "al0": float(_ob.get("alpha", 1.0)), "al1": _al1_r,
+                            "ang0": float(_ob.get("angle", 0.0)), "ang1": _ang1_r,
+                            "has_ang": bool(_mdtl_r),
+                            "kach0": float(_ob.get("_kach_amp", 0.0)), "kach1": (float(_mkch_r.group(1)) if _mkch_r else None)
+                        })
+                        if _mdtl_r:
+                            _ob["angle"] = float(_ob.get("angle", 0.0))
+                            _ob["dt"] = _ob["angle"]
+            self.fire_hooks(cl); return
+        m_s_chel_r = re.match(r"^(?:Dip\s+|Vamz\s+)?(chel(?:_\d+)?)\s+S\s+([0-9.]+)$", cl, re.I)
+        if m_s_chel_r:
+            _wk_s = m_s_chel_r.group(1).lower()
+            if _wk_s in self.objs:
+                self.objs[_wk_s]["push_s"] = float(m_s_chel_r.group(2))
             self.fire_hooks(cl); return
         m_bmk_r = re.search(r"\bBomkl\s+([0-9.]+)", cl, re.I)
         if m_bmk_r:
@@ -3632,7 +4060,7 @@ class PekapWorld(QWidget):
             if _wk_m in self.objs:
                 self.objs[_wk_m]["_an_min"] = min(_a0_m, _a1_m)
                 self.objs[_wk_m]["_an_max"] = max(_a0_m, _a1_m)
-                self._has_25d_depth = True
+                self._has_25d_depth = False
             self.fire_hooks(cl); return
         m_pid_pk = re.match(r"^Pid\s+Pektin\s+(chel(?:_\d+)?)\s+prepek\s*\(\s*([^)]+)\s*\)$", cl, re.I)
         if m_pid_pk:
@@ -3641,7 +4069,7 @@ class PekapWorld(QWidget):
             if not hasattr(self, "_disabled_keys_25d"): self._disabled_keys_25d = {}
             self._disabled_keys_25d.setdefault(_wk_p, set()).add(_k_dis)
             self.fire_hooks(cl); return
-        m_persp_y = re.match(r"^(?:Pektin|Dip|Vamz)\s+(chel(?:_\d+)?)\s+Dipant\s+([0-9.]+)\s*->\s*([0-9.]+)\s+pska\s+\[\s*an\s+(-?[0-9.]+)\s*->\s*(-?[0-9.]+)\s*\]$", cl, re.I)
+        m_persp_y = re.match(r"^(?:Pektin|Dip|Vamz)\s+(chel(?:_\d+)?)\s+Dipant\s+([0-9.]+)\s*(?:->|\.\.)\s*([0-9.]+)\s+pska\s+\[\s*an\s+(-?[0-9.]+)\s*(?:->|\.\.)\s*(-?[0-9.]+)\s*\]$", cl, re.I)
         if m_persp_y:
             _wk_py = m_persp_y.group(1).lower()
             if _wk_py in self.objs:
@@ -3652,6 +4080,10 @@ class PekapWorld(QWidget):
                 _ob_py["_persp_y1"] = float(m_persp_y.group(5))
                 _ob_py["_persp_bw"] = float(_ob_py["w"])
                 _ob_py["_persp_bh"] = float(_ob_py["h"])
+                _t_init = max(0.0, min(1.0, (float(_ob_py["y"]) - _ob_py["_persp_y0"]) / max(1.0, _ob_py["_persp_y1"] - _ob_py["_persp_y0"])))
+                _sc_init = _ob_py["_persp_s0"] + (_ob_py["_persp_s1"] - _ob_py["_persp_s0"]) * _t_init
+                _ob_py["w"] = _ob_py["_persp_bw"] * _sc_init
+                _ob_py["h"] = _ob_py["_persp_bh"] * _sc_init
             self.fire_hooks(cl); return
         m_ud_bind = re.match(r"^Pektin\s+(chel(?:_\d+)?)\s+(perdia|vpekrid)(?:\s+(?:Bomkl\s+)?([0-9.]+))?\s+prepek\s*\(\s*(W|S|Up|Down)\s*\)$", cl, re.I)
         if m_ud_bind:
@@ -3663,7 +4095,7 @@ class PekapWorld(QWidget):
                 self._disabled_keys_25d.get(_wk_u, set()).discard(_ku)
             if not hasattr(self, "_ud_binds_25d"): self._ud_binds_25d = {}
             self._ud_binds_25d.setdefault(_wk_u, {})[_ku] = (_dir_u, _spd_u)
-            self._has_25d_depth = True
+            self._has_25d_depth = False
             self.fire_hooks(cl); return
 
         _m_who_2d = re.match(r"^Pektin\s+(chel(?:_\d+)?)\b", cl, re.I)
@@ -3675,11 +4107,16 @@ class PekapWorld(QWidget):
                 _ku2 = _m_ud2.group(3).strip().lower()
                 if not hasattr(self, "_ud_binds_25d"): self._ud_binds_25d = {}
                 self._ud_binds_25d.setdefault(_wk_2d, {})[_ku2] = (_du2, _su2)
-                self._has_25d_depth = True
-        m_all_binds = list(re.finditer(r"\b(perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I))
+                self._has_25d_depth = False
+        m_all_binds = list(re.finditer(r"\b(perdia|vpekrid|prisel|pekjump|lofa|drak)(?:\s+(?:Bomkl\s+)?([+-]?[0-9.]+))?\s+prepek\s*\(\s*([^)]+)\s*\)", cl, re.I))
         if m_all_binds:
             m_who = re.match(r"^Pektin\s+(chel(?:_\d+)?)\b", line.strip(), re.I)
             who_k = m_who.group(1).lower() if m_who else "chel"
+            if hasattr(self, "_disabled_actions"):
+                self._disabled_actions = {it for it in self._disabled_actions if it[0] != who_k}
+            if who_k == "chel":
+                self.keys.clear()
+                if hasattr(self, "_held_scans"): self._held_scans.clear()
             if not hasattr(self, "hold_binds"): self.hold_binds = {}
             if not hasattr(self, "key_binds"): self.key_binds = {}
             if not hasattr(self, "_player_binds"): self._player_binds = {}
@@ -3790,6 +4227,108 @@ class PekapWorld(QWidget):
             for o in self.objs.values():
                 if o.get("kind") == "Flashlight": o["on"] = st_on
             self.fire_hooks(cl); return
+        m_sp_ped = re.match(r"^Ped\s+(Spaunpoint(?:/\d+)?)\s*(?:\[\s*(?:ip\s+)?(-?[0-9.]+|ip)\s+(?:an\s+)?(-?[0-9.]+|an)\s*\])?(?:\s+Ako\s+(.+))?\s*$", cl, re.I)
+        if m_sp_ped:
+            _sp_tag = m_sp_ped.group(1).strip().lower()
+            _rx_sp = (m_sp_ped.group(2) or "ip").lower()
+            _ry_sp = (m_sp_ped.group(3) or "an").lower()
+            _ako_raw = (m_sp_ped.group(4) or "").strip()
+            if not hasattr(self, "spaunpoints"): self.spaunpoints = {}
+            if not hasattr(self, "spaunpoint_ako"): self.spaunpoint_ako = {}
+            _ref_pl = self.objs.get("chel") or next((v for v in self.objs.values() if v.get("kind") == "Player"), None)
+            _spx = float(_rx_sp) if _rx_sp != "ip" else (float(_ref_pl["x"]) if _ref_pl else 150.0)
+            _spy = float(_ry_sp) if _ry_sp != "an" else (float(_ref_pl["y"]) if _ref_pl else 150.0)
+            self.spaunpoints[_sp_tag] = (_spx, _spy)
+            self.active_spaunpoint = _sp_tag
+            if not hasattr(self, "spaunpoint_worlds"): self.spaunpoint_worlds = {}
+            self.spaunpoint_worlds[_sp_tag] = self._capture_spaunpoint_world()
+            if not hasattr(self, "_deferred_sp_snaps"): self._deferred_sp_snaps = []
+            self._deferred_sp_snaps.append((_sp_tag, (_ry_sp == "an"), [x.strip() for x in re.split(r"[\s,]+", _ako_raw) if x.strip()] if _ako_raw else []))
+            if _ako_raw:
+                _ako_items = [x.strip() for x in re.split(r"[\s,]+", _ako_raw) if x.strip()]
+                self.spaunpoint_ako[_sp_tag] = self._capture_spaunpoint_ako(_ako_items)
+            # Все управляемые персонажи (Chel, Chel_1...) начинают игру отсюда
+            for _pk_s, _po_s in self.objs.items():
+                if _po_s.get("kind") == "Player" and (not _po_s.get("bot") or _pk_s in getattr(self, "_player_binds", {})):
+                    _po_s["x"], _po_s["y"] = _spx, _spy
+                    _po_s["vx"] = _po_s["vy"] = 0.0
+            self.update(); self.fire_hooks(cl); return
+
+        m_sp_act = re.match(r"^(?:Dip|Vamz)\s+(Spaunpoint(?:/\d+)?)(?:\s+Ako\s+(.+))?\s*$", cl, re.I)
+        if m_sp_act:
+            _sp_a = m_sp_act.group(1).strip().lower()
+            _ako_a_raw = (m_sp_act.group(2) or "").strip()
+            if not hasattr(self, "spaunpoints"): self.spaunpoints = {}
+            if not hasattr(self, "spaunpoint_ako"): self.spaunpoint_ako = {}
+            if _sp_a not in self.spaunpoints:
+                _ref_pl2 = self.objs.get("chel") or next((v for v in self.objs.values() if v.get("kind") == "Player"), None)
+                self.spaunpoints[_sp_a] = (float(_ref_pl2["x"]), float(_ref_pl2["y"])) if _ref_pl2 else (150.0, 150.0)
+            self.active_spaunpoint = _sp_a
+            if not hasattr(self, "spaunpoint_worlds"): self.spaunpoint_worlds = {}
+            self.spaunpoint_worlds[_sp_a] = self._capture_spaunpoint_world()
+            if _ako_a_raw:
+                _ako_items2 = [x.strip() for x in re.split(r"[\s,]+", _ako_a_raw) if x.strip()]
+                self.spaunpoint_ako[_sp_a] = self._capture_spaunpoint_ako(_ako_items2)
+            self.fire_hooks(cl); return
+
+        m_sp_del = re.match(r"^Pid\s+(Spaunpoint(?:/\d+)?)\s*$", cl, re.I)
+        if m_sp_del:
+            _sp_d = m_sp_del.group(1).strip().lower()
+            if hasattr(self, "spaunpoints"):
+                if "/" in _sp_d: self.spaunpoints.pop(_sp_d, None)
+                else: self.spaunpoints.clear()
+            if getattr(self, "active_spaunpoint", "") == _sp_d:
+                self.active_spaunpoint = None
+            self.fire_hooks(cl); return
+
+        m_sp_tp = re.match(r"^(?:Dip\s+)?(?:(chel(?:_\d+)?)\s+)?(Re\s+)?(Spaunpoint(?:/\d+)?)\s*$", cl, re.I)
+        if m_sp_tp and (m_sp_tp.group(1) or m_sp_tp.group(2)):
+            _who_sp = (m_sp_tp.group(1) or "chel").strip().lower()
+            _is_re_tp = bool(m_sp_tp.group(2))
+            _sp_t = m_sp_tp.group(3).strip().lower()
+            _sp_xy = getattr(self, "spaunpoints", {}).get(_sp_t)
+            if _sp_xy is None and "/" not in _sp_t and getattr(self, "spaunpoints", None):
+                _sp_xy = next(iter(self.spaunpoints.values()))
+            if _sp_xy is not None:
+                if not _is_re_tp:
+                    _wsnap = getattr(self, "spaunpoint_worlds", {}).get(_sp_t)
+                    if _wsnap is None and "/" not in _sp_t and getattr(self, "spaunpoint_worlds", None):
+                        _wsnap = next(iter(self.spaunpoint_worlds.values()))
+                    if _wsnap:
+                        self._restore_spaunpoint_world(_wsnap)
+                if _who_sp in self.objs:
+                    _po_t = self.objs[_who_sp]
+                    _po_t["x"], _po_t["y"] = float(_sp_xy[0]), float(_sp_xy[1])
+                    _po_t["vx"] = _po_t["vy"] = 0.0
+                    _po_t["_was_in_vitandra"] = False
+                    _po_t["_water_drag_mul"] = 1.0
+                if hasattr(self, "_arrow_cd"): self._arrow_cd.clear()
+                if hasattr(self, "_pr_hook_cd2"): self._pr_hook_cd2.clear()
+                if hasattr(self, "_xy_cd"): self._xy_cd.clear()
+                _snap_restore = getattr(self, "spaunpoint_ako", {}).get(_sp_t)
+                if _snap_restore is None and "/" not in _sp_t and getattr(self, "spaunpoint_ako", None):
+                    _snap_restore = next(iter(self.spaunpoint_ako.values()))
+                if _snap_restore:
+                    self._restore_spaunpoint_ako(_snap_restore)
+            self.update(); self.fire_hooks(cl); return
+
+        m_tp_2d = re.match(r"^(?:Dip\s+)?(\S+)\s+\[\s*(?:ip\s+)?(-?[0-9.]+|ip)\s+(?:an\s+)?(-?[0-9.]+|an)\s*\]$", cl, re.I)
+        if m_tp_2d and not cl.lower().startswith(("ped ", "pid ", "pska ", "blog")):
+            _t_tp2 = m_tp_2d.group(1).strip().lower()
+            _rx_tp2, _ry_tp2 = m_tp_2d.group(2).lower(), m_tp_2d.group(3).lower()
+            for _ok_t2, _ob_t2 in self.objs.items():
+                if _ob_t2.get("tag", "").lower() == _t_tp2 or _t_tp2 == _ok_t2.lower() or ("/" not in _t_tp2 and _ob_t2.get("tag", "").lower().split("/")[0] == _t_tp2):
+                    if _rx_tp2 != "ip": _ob_t2["x"] = float(_rx_tp2)
+                    if _ry_tp2 != "an": _ob_t2["y"] = float(_ry_tp2)
+                    _ob_t2["vx"] = 0.0
+                    _ob_t2["vy"] = 0.0
+                    _ob_t2["_was_in_vitandra"] = False
+                    _ob_t2["_water_drag_mul"] = 1.0
+                    if _ob_t2.get("kind") == "Player":
+                        if hasattr(self, "_arrow_cd"): self._arrow_cd.clear()
+                        if hasattr(self, "_pr_hook_cd2"): self._pr_hook_cd2.clear()
+                        if hasattr(self, "_xy_cd"): self._xy_cd.clear()
+            self.update(); self.fire_hooks(cl); return
         m_pid_xy = re.match(r"^Pid\s+(\S+)\s+\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]$", cl, re.I)
         if m_pid_xy:
             t_nm = m_pid_xy.group(1).strip().lower()
@@ -3872,7 +4411,7 @@ class PekapWorld(QWidget):
                 bw_v = max(4.0, bw_v); bh_v = max(4.0, bh_v)
                 _b_pas = self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 50)
                 _bk_new = f"bis_{len(self.objs)}_{int(time.monotonic()*10000)}"
-                self.objs[_bk_new] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "_rched_len": getattr(self, "_pending_rched", 0) or 0, "_rched_alpha": getattr(self, "_pending_rched_alpha", 0.85), "_rched_col": getattr(self, "_pending_rched_col", ""), "_rched_img": getattr(self, "_pending_rched_img", ""), "x": bx, "y": by, "w": bw_v, "h": bh_v, "vy": 0.0, "kind": "Ball", "hold_pos": (by is not None), "color": eff_col or getattr(self, "_vamz_bis_color", "#ffffff"), "solid": ("nezogl" not in rest_b.lower()), "pickup": can_pick, "tag": (re.search(r"\b(bis/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b(bis/\d+)\b", line, re.I) else (getattr(self, "_cur_obj_tag", "") or kind_b)), "depth_k": getattr(self, "_cur_depth_k", None), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
+                self.objs[_bk_new] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "_rched_len": getattr(self, "_pending_rched", 0) or 0, "_rched_alpha": getattr(self, "_pending_rched_alpha", 0.85), "_rched_col": getattr(self, "_pending_rched_col", ""), "_rched_img": getattr(self, "_pending_rched_img", ""), "x": bx, "y": by, "w": bw_v, "h": bh_v, "vy": 0.0, "kind": "Ball", "hold_pos": (by is not None), "color": eff_col or getattr(self, "_vamz_bis_color", "#ffffff"), "solid": ("nezogl" not in rest_b.lower()), "pickup": can_pick, "tag": (re.search(r"\b(bis/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b(bis/\d+)\b", line, re.I) else (getattr(self, "_cur_obj_tag", "") or kind_b)), "depth_k": getattr(self, "_cur_depth_k", None), "paslop": _b_pas}
                 _m_bbmk = re.search(r"\bBomkl\s+([0-9.]+)", rest_b, re.I)
                 if _m_bbmk: self.objs[_bk_new]["_bomkl"] = max(0.05, float(_m_bbmk.group(1)))
                 _m_bjb = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", rest_b, re.I)
@@ -3911,7 +4450,43 @@ class PekapWorld(QWidget):
             else:
                 self.objs["pkoaf"] = {"x": bx, "y": by, "w": 40.0 * sc, "h": 40.0 * sc, "vy": 0.0, "kind": "Flashlight", "on": True, "color": eff_col or "#fff5cc", "pickup": can_pick}
             self.fire_hooks(cl); return
-        m_plat = re.match(r"^Ped\s+(pekstand|pekbatch|kovirnez)(.*)$", cl, re.I)
+        m_vit_flow = re.match(r"^(?:Dip|Ped)\s+(VitAndra(?:/\d+)?)\s+(\[[^\]]+\])(.*)$", cl, re.I)
+        if m_vit_flow and not cl.lower().startswith("ped "):
+            _vtag = m_vit_flow.group(1).strip().lower()
+            _m_xy_v = re.search(r"\[\s*([^\s\]]+)\s+([^\s\]]+)\s*\]", m_vit_flow.group(2))
+            _vx0 = self.calc(_m_xy_v.group(1)) if _m_xy_v else 222.0
+            _vy0 = self.calc(_m_xy_v.group(2)) if _m_xy_v else 333.0
+            _rest_vf = m_vit_flow.group(3) or ""
+            _m_col_vf = re.search(r"\bsPektr\s+(#[0-9A-Fa-f]{3,8})", _rest_vf, re.I)
+            _vcol = _m_col_vf.group(1).strip() if _m_col_vf else (getattr(self, "default_colors", {}).get(_vtag) or getattr(self, "default_colors", {}).get("vitandra") or "#14b8a6")
+            if not hasattr(self, "_vitandra_emitters"):
+                self._vitandra_emitters = {}
+            self._vitandra_emitters[_vtag] = {"x": _vx0, "y": _vy0, "color": _vcol, "drops": []}
+            self.fire_hooks(cl); return
+        m_pid_dtale = re.match(r"^Pid\s+(\S+)\s+Dtale\s*$", cl, re.I)
+        if m_pid_dtale:
+            _td_tag = m_pid_dtale.group(1).strip().lower()
+            for _ok_d, _ob_d in self.objs.items():
+                if _ob_d.get("tag", "").lower() == _td_tag or ("/" not in _td_tag and _ob_d.get("tag", "").lower().split("/")[0] == _td_tag):
+                    _ob_d["_dtale_held"] = False
+                    _ob_d["_dtale_falling"] = True
+                    _ob_d["static"] = False
+                    _ob_d["_phys_on"] = True
+                    if float(_ob_d.get("jbou", 0.0)) <= 0.0:
+                        _ob_d["jbou"] = 0.25
+                    _dir_fall = float(_ob_d.get("_dtale_dir", -1.0 if float(_ob_d.get("angle", -10.0)) <= 0 else 1.0))
+                    _ob_d["vx"] = _dir_fall * 2.4
+                    _ob_d["vy"] = -1.2
+                    _ob_d["_dtale_ang_vel"] = _dir_fall * 2.6
+            self.fire_hooks(cl); return
+        m_pid_vit = re.match(r"^Pid\s+(VitAndra(?:/\d+)?)\s*$", cl, re.I)
+        if m_pid_vit and hasattr(self, "_vitandra_emitters"):
+            _vt_del = m_pid_vit.group(1).strip().lower()
+            if "/" in _vt_del:
+                self._vitandra_emitters.pop(_vt_del, None)
+            else:
+                self._vitandra_emitters.clear()
+        m_plat = re.match(r"^Ped\s+(pekstand|pekbatch|kovirnez|vitandra)(?:/\d+)?\b(.*)$", cl, re.I)
         if m_plat:
             kind_p = m_plat.group(1).lower()
             rest = m_plat.group(2)
@@ -3932,18 +4507,44 @@ class PekapWorld(QWidget):
             px = self.calc(m_xy.group(1)) if m_xy else 220.0
             py = self.calc(m_xy.group(2)) if m_xy else 70.0
             ang = float(m_dt.group(1)) if m_dt else 0.0
-            solid = ("nezogl" not in rest.lower())
-            _ex_tag_p = re.search(r"\b((?:pekstand|pekbatch|kovirnez)(?:/\d+)?)\b", line, re.I)
+            solid = False if kind_p == "vitandra" else ("nezogl" not in rest.lower())
+            _ex_tag_p = re.search(r"\b((?:pekstand|pekbatch|kovirnez|vitandra)(?:/\d+)?)\b", line, re.I)
             if _ex_tag_p:
                 _et_l = _ex_tag_p.group(1).lower()
                 for _k_old_p in [k for k, v in self.objs.items() if v.get("tag", "").lower() == _et_l]:
                     self.objs.pop(_k_old_p, None)
             pk = f"{kind_p}_{len(self.objs)}_{int(time.monotonic()*10000)}"
             _ph_u = ""
-            self.objs[pk] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "x": px, "y": py, "w": pw, "h": ph, "vy": 0.0, "kind": "Platform", "static": True, "vx": 0.0, "pkind": kind_p, "angle": ang, "solid": (eff_solid if line_solid is None else solid), "color": (eff_col or getattr(self, "default_colors", {}).get(kind_p)), "own_color": eff_col, "photo_src": _ph_u, "tag": (re.search(r"\b((?:pekstand|pekbatch|kovirnez)/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b((?:pekstand|pekbatch|kovirnez)/\d+)\b", line, re.I) else kind_p), "depth_k": getattr(self, "_cur_depth_k", None), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 0))}
+            self.objs[pk] = {"_reped_family": bool(getattr(self, "_in_reped_spawn", False)), "_local_vars": {}, "x": px, "y": py, "w": pw, "h": ph, "vy": 0.0, "kind": "Platform", "static": True, "vx": 0.0, "pkind": kind_p, "angle": ang, "solid": (eff_solid if line_solid is None else solid), "color": (eff_col or ("#14b8a6" if kind_p == "vitandra" else ("#14b8a6" if kind_p == "vitandra" else ("#ef4444" if kind_p == "kovirnez" else getattr(self, "default_colors", {}).get(kind_p))))), "own_color": eff_col, "photo_src": _ph_u, "tag": (re.search(r"\b((?:pekstand|pekbatch|kovirnez|vitandra)/\d+)\b", line, re.I).group(1).lower() if re.search(r"\b((?:pekstand|pekbatch|kovirnez|vitandra)/\d+)\b", line, re.I) else kind_p), "depth_k": getattr(self, "_cur_depth_k", None), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else (160 if kind_p == "vitandra" else 0)))}
             _m_pspk = re.search(r"\bspeklo\s+([0-9.]+)\s*%?", rest, re.I)
             if _m_pspk:
                 self.objs[pk]["alpha"] = max(0.0, min(1.0, float(_m_pspk.group(1)) / 100.0))
+            elif kind_p == "vitandra":
+                self.objs[pk]["alpha"] = 0.54
+            _m_dem = re.search(r"\bDemast\s+([0-9.]+)", rest, re.I)
+            _m_mat = re.search(r"\bMatrosol\s+([0-9.]+)", rest, re.I)
+            _m_dtl = re.search(r"\b(?:Dtale|detale)\s+(-?[0-9.]+)", rest, re.I)
+            _m_kch = re.search(r"\b(?:Kach|kacha)\s+([0-9.]+)", rest, re.I)
+            if _m_dem: self.objs[pk]["demast"] = max(1.0, float(_m_dem.group(1)))
+            if _m_mat: self.objs[pk]["matrosol"] = max(0.0, min(100.0, float(_m_mat.group(1))))
+            if _m_dtl:
+                _ang_d = float(_m_dtl.group(1))
+                self.objs[pk]["angle"] = _ang_d
+                self.objs[pk]["_dtale_base"] = _ang_d
+                self.objs[pk]["_dtale_held"] = True
+                self.objs[pk]["_dtale_dir"] = (-1.0 if _ang_d < 0 else (1.0 if _ang_d > 0 else -1.0))
+                self.objs[pk]["_kach_amp"] = 0.0
+            if _m_kch:
+                self.objs[pk]["_kach_amp"] = max(0.0, float(_m_kch.group(1)))
+            if kind_p == "vitandra":
+                if int(self.objs[pk].get("paslop", 0)) < 165:
+                    self.objs[pk]["paslop"] = 165
+                _m_jur = re.search(r"\bJurchik\s+([0-9.]+)", rest, re.I)
+                self.objs[pk]["jurchik"] = max(0.1, float(_m_jur.group(1))) if _m_jur else 1.0
+                self.objs[pk]["_vit_zogl"] = ("nezogl" not in rest.lower())
+                self.objs[pk]["_jelly_phase"] = 0.0
+                self.objs[pk]["_jelly_amp"] = 0.0
+                self.objs[pk]["_splashes"] = []
             _m_pjb = re.search(r"\bjbou\s+(\[\s*ip\s+-?[0-9.]+\s*\]|-?[0-9]+(?:\.[0-9]+)?)", rest, re.I)
             if _m_pjb: self._apply_jbou_str(self.objs[pk], _m_pjb.group(1))
             self.fire_hooks(cl); return
@@ -3993,6 +4594,23 @@ class PekapWorld(QWidget):
                 self._bass_listener = PekapBassGuitarListener(_on_bass_in)
                 self._bass_listener.start()
             self.fire_hooks(cl); return
+        m_buoy_cmd = re.match(r"^(?:Dip|Pektin)\s+(\S+)\s+(zogl|nezogl)\s*$", cl, re.I)
+        if m_buoy_cmd:
+            _tb = m_buoy_cmd.group(1).strip().lower()
+            _is_z = (m_buoy_cmd.group(2).lower() == "zogl")
+            for _ok_b, _ob_b in self.objs.items():
+                if _ob_b.get("tag", "").lower() == _tb or ("/" not in _tb and _tb in _ok_b.lower()):
+                    _ob_b["nezogl"] = (not _is_z)
+                    _ob_b["_float_zogl"] = _is_z
+            self.fire_hooks(cl); return
+        m_jbou_cmd = re.match(r"^(?:Ped|Dip|Pektin)\s+(chel(?:_\d+)?)\s+jbou(?:\s+(-?[0-9.]+))?\s*$", cl, re.I)
+        if m_jbou_cmd:
+            _wk_jb = m_jbou_cmd.group(1).lower()
+            if _wk_jb in self.objs:
+                self.objs[_wk_jb]["jbou"] = float(m_jbou_cmd.group(2)) if m_jbou_cmd.group(2) else 0.1
+                self.objs[_wk_jb]["floor_y"] = 0.0
+                self.objs[_wk_jb]["_jbou_active"] = True
+            self.fire_hooks(cl); return
         m_chel2d_b = re.match(r"^Ped\s+(chel(?:_\d+)?)\b(.*)$", cl, re.I)
         if m_chel2d_b:
             k_pl = m_chel2d_b.group(1).lower()
@@ -4002,13 +4620,17 @@ class PekapWorld(QWidget):
             cy2 = self.calc(m_xy_c2.group(2)) if m_xy_c2 else 100.0
             m_jb_c2 = re.search(r"\bjbou\s+(\[[^\]]+\]|-?[0-9]+(?:\.[0-9]+)?)", rest_c2, re.I)
             has_jb_c2 = bool(m_jb_c2 and not m_jb_c2.group(1).strip().startswith("-"))
+            if getattr(self, "active_spaunpoint", None) and self.active_spaunpoint in getattr(self, "spaunpoints", {}):
+                if k_pl == "chel" or k_pl in getattr(self, "_player_binds", {}):
+                    cx2, cy2 = self.spaunpoints[self.active_spaunpoint]
             self.objs[k_pl] = {
                 "x": cx2, "y": cy2, "w": dip_w or 24.0, "h": dip_h or 54.0, "dt": dip_dt,
                 "vy": 0.0, "kind": "Player", "bot": (k_pl in ("chel_1", "chel_3")), "tag": k_pl,
                 "_last_dir": ("a" if k_pl in ("chel_1", "chel_3") else "d"),
-                "vx": 0.0, "floor_y": (-5000.0 if has_jb_c2 else (cy2 if m_xy_c2 else -5000.0)),
+                "vx": 0.0, "floor_y": 0.0,
                 "_phys_on": (True if has_jb_c2 else True),
                 "nezogl": bool(re.search(r"\bnezogl\b", rest_c2, re.I)),
+                "push_s": (float(re.search(r"\bS\s+([0-9.]+)", rest_c2, re.I).group(1)) if re.search(r"\bS\s+([0-9.]+)", rest_c2, re.I) else 10.0),
                 "depth_k": getattr(self, "_cur_depth_k", None), "paslop": (self._cur_paslop if getattr(self, "_cur_paslop", None) is not None else (self._sched_paslop if getattr(self, "_sched_paslop", None) is not None else 100))
             }
             if m_jb_c2:
@@ -4319,33 +4941,138 @@ class PekapWorld(QWidget):
             if b.get("_jbou_land_target") is not None and abs(vel[i, 1]) < 0.05:
                 b.pop("_jbou_land_target", None)
 
+    def _get_kovirnez_mask(self, pl):
+        if "_kv_mask_2d" not in pl:
+            _aimg = pl.get("_aimg_ref") or getattr(self, "obj_alpha_imgs", {}).get(pl.get("tag", "").lower())
+            if _aimg is None and pl.get("photo_src") and os.path.exists(pl["photo_src"]):
+                from PySide6.QtGui import QImage as _QImg_disk
+                _aimg = _QImg_disk(pl["photo_src"])
+            if _aimg is None or _aimg.isNull():
+                pl["_kv_mask_2d"] = None
+                pl["_kv_top_ratios"] = None
+            else:
+                try:
+                    import numpy as _np_k
+                    from PySide6.QtGui import QImage as _QImg_k
+                    _qk = _aimg.convertToFormat(_QImg_k.Format_RGBA8888)
+                    _ak = _np_k.frombuffer(_qk.bits(), dtype=_np_k.uint8).reshape((_qk.height(), _qk.width(), 4)).copy()
+                    _solid_px = (_ak[:, :, 3] > 180)[::-1, :]
+                    pl["_kv_mask_2d"] = _solid_px
+                    _hh, _ww = _solid_px.shape
+                    _ratios = [0.0] * _ww
+                    for _cx in range(_ww):
+                        _ys = _np_k.where(_solid_px[:, _cx])[0]
+                        if _ys.size > 0:
+                            _ratios[_cx] = (int(_ys.max()) + 1) / float(_hh)
+                    pl["_kv_top_ratios"] = _ratios
+                except Exception:
+                    pl["_kv_mask_2d"] = None
+                    pl["_kv_top_ratios"] = None
+        return pl.get("_kv_mask_2d")
+
+    def _get_visual_top_y_at(self, pl, px_world, foot_half_w=0.5):
+        _real_top = float(pl["y"]) + float(pl["h"])
+        if "kovirnez" not in pl.get("tag", "").lower() and not pl.get("_kv_shape_owner", False):
+            return _real_top
+        _mask = self._get_kovirnez_mask(pl)
+        _pw = float(pl.get("w", 0.0))
+        _ph = float(pl.get("h", 0.0))
+        if _mask is None or _pw <= 1.0 or _ph <= 1.0:
+            return _real_top
+        _ang = float(pl.get("angle", 0.0))
+        if abs(_ang) <= 0.25:
+            _ratios = pl.get("_kv_top_ratios")
+            if not _ratios:
+                return _real_top
+            _ww = len(_ratios)
+            _px = float(pl["x"])
+            _rx0 = max(0.0, min(1.0, (float(px_world) - float(foot_half_w) - _px) / _pw))
+            _rx1 = max(0.0, min(1.0, (float(px_world) + float(foot_half_w) - _px) / _pw))
+            _ix0 = int(_rx0 * (_ww - 1))
+            _ix1 = max(_ix0 + 1, int(_rx1 * (_ww - 1)) + 1)
+            _max_r = max(_ratios[_ix0:_ix1])
+            return 999999.0 if _max_r <= 0.0 else (float(pl["y"]) + _ph * _max_r)
+        # Если блок наклонён (angle != 0): трассируем вертикальный луч через повёрнутую маску пикселей!
+        import numpy as _np_rt
+        _hh, _ww = _mask.shape
+        _cx, _cy = float(pl["x"]) + _pw * 0.5, float(pl["y"]) + _ph * 0.5
+        _rad = self.math.radians(_ang)
+        _cs, _sn = self.math.cos(_rad), self.math.sin(_rad)
+        _diag = self.math.hypot(_pw, _ph) * 0.5 + 4.0
+        _ys_w = _np_rt.linspace(_cy + _diag, _cy - _diag, num=max(40, int(_diag * 1.4)))
+        _dx = float(px_world) - _cx
+        _dy = _ys_w - _cy
+        _lx = _dx * _cs - _dy * _sn + _pw * 0.5
+        _ly = _dx * _sn + _dy * _cs + _ph * 0.5
+        _in_b = (_lx >= 0.0) & (_lx < _pw) & (_ly >= 0.0) & (_ly < _ph)
+        if not _np_rt.any(_in_b):
+            return 999999.0
+        _ix = _np_rt.clip((_lx[_in_b] / _pw * _ww).astype(_np_rt.int32), 0, _ww - 1)
+        _iy = _np_rt.clip((_ly[_in_b] / _ph * _hh).astype(_np_rt.int32), 0, _hh - 1)
+        _hits = _mask[_iy, _ix]
+        if not _np_rt.any(_hits):
+            return 999999.0
+        return float(_ys_w[_in_b][_hits][0])
+
+    def _get_visual_top_y(self, pl):
+        return self._get_visual_top_y_at(pl, float(pl["x"]) + float(pl["w"]) * 0.5, 1.5)
+
+    def _is_cut_by_kovirnez(self, fx, fy):
+        for _kv in self.objs.values():
+            if "kovirnez" in _kv.get("tag", "").lower() and _kv.get("_kovirnez_cut", False):
+                if not getattr(self, "obj_alpha_imgs", {}).get(_kv.get("tag", "").lower()):
+                    if _kv["x"] <= fx <= _kv["x"] + _kv["w"] and _kv["y"] <= fy <= _kv["y"] + _kv["h"]:
+                        return True
+        return False
+
     def _check_sprite_pixel_solid(self, pl, ox1, ox2, oy, oh):
-        if "kovirnez" in pl.get("tag", "").lower() and not pl.get("_kovirnez_cut", False):
-            return True
-        _aimg = getattr(self, "obj_alpha_imgs", {}).get(pl.get("tag", "").lower())
-        if _aimg is None or pl.get("w", 0) <= 1.0 or pl.get("h", 0) <= 1.0:
-            return True
-        _ath = int(pl.get("_re_ako_alpha", 50))
-        _fh = 2.0 if getattr(self, "_has_25d_depth", False) else oh
-        _fy1, _fy2 = oy, oy + _fh
-        if _fy2 < pl["y"] or _fy1 > pl["y"] + pl["h"]:
+        _mid_x, _mid_y = (ox1 + ox2) * 0.5, oy + 1.0
+        if "kovirnez" not in pl.get("tag", "").lower() and self._is_cut_by_kovirnez(_mid_x, _mid_y):
             return False
-        _y_pts = (_fy1, (_fy1 + _fy2) * 0.5, _fy2)
-        _x_pts = (ox1 + 1.0, ox1 + (ox2 - ox1) * 0.25, (ox1 + ox2) * 0.5, ox1 + (ox2 - ox1) * 0.75, ox2 - 1.0)
-        for _fy in _y_pts:
-            if not (pl["y"] <= _fy <= pl["y"] + pl["h"]):
-                continue
-            _ry_c = max(0.0, min(1.0, 1.0 - ((_fy - pl["y"]) / pl["h"])))
-            _py_i = int(_ry_c * (_aimg.height() - 1))
-            for _fx in _x_pts:
-                if pl["x"] <= _fx <= pl["x"] + pl["w"]:
-                    _rx_c = max(0.0, min(1.0, (_fx - pl["x"]) / pl["w"]))
-                    _px_i = int(_rx_c * (_aimg.width() - 1))
-                    if _aimg.pixelColor(_px_i, _py_i).alpha() > _ath:
+        _mask = self._get_kovirnez_mask(pl)
+        _pw = float(pl.get("w", 0.0))
+        _ph = float(pl.get("h", 0.0))
+        if _mask is None or _pw <= 1.0 or _ph <= 1.0:
+            return True
+        _py = float(pl["y"])
+        _px = float(pl["x"])
+        _hh, _ww = _mask.shape
+        _fy1, _fy2 = oy + max(36.0, oh * 0.45), oy + oh
+        if _fy2 < _py or _fy1 > _py + _ph:
+            return False
+        _ang_c = float(pl.get("angle", 0.0))
+        if abs(_ang_c) <= 0.25:
+            _ix1 = max(0, min(_ww - 1, int(((ox1 - _px) / _pw) * _ww)))
+            _ix2 = max(_ix1 + 1, min(_ww, int(((ox2 - _px) / _pw) * _ww) + 1))
+            _iy1 = max(0, min(_hh - 1, int(((_fy1 - _py) / _ph) * _hh)))
+            _iy2 = max(_iy1 + 1, min(_hh, int(((_fy2 - _py) / _ph) * _hh) + 1))
+            return bool(_mask[_iy1:_iy2, _ix1:_ix2].any())
+        _cx_c, _cy_c = _px + _pw * 0.5, _py + _ph * 0.5
+        _rad_c = self.math.radians(_ang_c)
+        _cs_c, _sn_c = self.math.cos(_rad_c), self.math.sin(_rad_c)
+        for _tx_c in ((ox1 + ox2) * 0.5, ox1, ox2):
+            for _ty_c in (_fy1, (_fy1 + _fy2) * 0.5, _fy2):
+                _dx_c, _dy_c = _tx_c - _cx_c, _ty_c - _cy_c
+                _lx_c = _dx_c * _cs_c - _dy_c * _sn_c + _pw * 0.5
+                _ly_c = _dx_c * _sn_c + _dy_c * _cs_c + _ph * 0.5
+                if 0.0 <= _lx_c < _pw and 0.0 <= _ly_c < _ph:
+                    if _mask[int(_ly_c / _ph * _hh), int(_lx_c / _pw * _ww)]:
                         return True
         return False
 
     def tick(self):
+        if getattr(self, "_deferred_sp_snaps", None):
+            for _ds_tag, _auto_y, _ds_ako in self._deferred_sp_snaps:
+                if _auto_y and _ds_tag in getattr(self, "spaunpoints", {}):
+                    _rpl_d = self.objs.get("chel") or next((v for v in self.objs.values() if v.get("kind") == "Player"), None)
+                    if _rpl_d is not None:
+                        _ox_d, _ = self.spaunpoints[_ds_tag]
+                        self.spaunpoints[_ds_tag] = (_ox_d, float(_rpl_d["y"]))
+                self.spaunpoint_worlds[_ds_tag] = self._capture_spaunpoint_world()
+                if _ds_ako:
+                    if not hasattr(self, "spaunpoint_ako"): self.spaunpoint_ako = {}
+                    self.spaunpoint_ako[_ds_tag] = self._capture_spaunpoint_ako(_ds_ako)
+            self._deferred_sp_snaps.clear()
         self._frame_hits = set()
         for _ob_r in self.objs.values():
             _rlen = int(_ob_r.get("_rched_len", 0))
@@ -4367,7 +5094,10 @@ class PekapWorld(QWidget):
         self._sync_grand_coords()
         _t_ham = time.monotonic()
         for ha in list(getattr(self, "hamal_anims", [])):
-            pr_h = min(1.0, max(0.0, (_t_ham - ha["t0"]) / ha["dur"]))
+            if _t_ham < ha["t0"]:
+                continue
+            _raw_pr = min(1.0, max(0.0, (_t_ham - ha["t0"]) / ha["dur"]))
+            pr_h = _raw_pr * _raw_pr * (3.0 - 2.0 * _raw_pr)
             if ha["kind"] == "bomkl":
                 cur_b = ha["v0"] + (ha["v1"] - ha["v0"]) * (pr_h ** 0.75)
                 self.vars["Bomkl"] = cur_b
@@ -4391,27 +5121,47 @@ class PekapWorld(QWidget):
                 ob_t["h"] = ha["h0"] + (ha["h1"] - ha["h0"]) * pr_h
                 ang_n = ha["a0"] + (ha["a1"] - ha["a0"]) * pr_h
                 ob_t["angle"] = ang_n; ob_t["dt"] = ang_n
-                ob_t["x"] = ha["x0"] + (ha["x1"] - ha["x0"]) * pr_h
-                ob_t["y"] = ha["y0"] + (ha["y1"] - ha["y0"]) * pr_h
+                if not ha.get("_started_flag", False):
+                    ha["_started_flag"] = True
+                    ha["x0"] = float(ob_t["x"])
+                    ha["y0"] = float(ob_t["y"])
+                if ha.get("move_x", True):
+                    ob_t["x"] = ha["x0"] + (ha["x1"] - ha["x0"]) * pr_h
+                    ob_t["vx"] = 0.0
+                if ha.get("move_y", True):
+                    ob_t["y"] = ha["y0"] + (ha["y1"] - ha["y0"]) * pr_h
                 dx_pl2 = float(ob_t["x"]) - ox_old_2d
                 dy_pl2 = float(ob_t["y"]) - oy_old_2d
                 top_new_2d = float(ob_t["y"]) + float(ob_t["h"])
                 if ob_t.get("solid", True) and (abs(dx_pl2) > 1e-4 or abs(dy_pl2) > 1e-4):
                     for _rider in self.objs.values():
-                        if _rider is ob_t or _rider.get("static"):
+                        _is_kv_r = (_rider.get("pkind") == "kovirnez")
+                        if _rider is ob_t or (_rider.get("static") and not _is_kv_r):
                             continue
                         pad_r = 14.0 if (_rider.get("kind") == "Player" and _rider["w"] > 32.0) else 2.0
                         if (_rider["x"] + _rider["w"] - pad_r > ox_old_2d + 1.0) and (_rider["x"] + pad_r < ox_old_2d + float(ob_t["w"]) - 1.0):
-                            if (top_old_2d - 16.0 <= float(_rider["y"]) <= top_old_2d + 8.0) and float(_rider.get("vy", 0.0)) <= 1.0:
-                                _rider["x"] += dx_pl2
+                            _y_tol_lo = 45.0 if _is_kv_r else 16.0
+                            if (top_old_2d - _y_tol_lo <= float(_rider["y"]) <= top_old_2d + 12.0) and float(_rider.get("vy", 0.0)) <= 1.0:
+                                if not (ob_t.get("_kv_shape_owner", False) or "kovirnez" in ob_t.get("tag", "").lower()):
+                                    _rider["x"] += dx_pl2
                                 _rider["y"] = top_new_2d
                                 _rider["vy"] = 0.0
                                 _rider["_in_air"] = False
-                                if float(_rider.get("jbou", 0.0)) <= 0.0 and _rider.get("floor_y", -5000.0) > -4999.0:
-                                    _rider["floor_y"] = top_new_2d
+                                pass
                 if "al1" in ha:
                     ob_t["alpha"] = ha["al0"] + (ha["al1"] - ha["al0"]) * pr_h
-            if pr_h >= 1.0:
+                if ha.get("has_ang"):
+                    _cur_ang_h = ha["ang0"] + (ha["ang1"] - ha["ang0"]) * pr_h
+                    ob_t["angle"] = _cur_ang_h
+                    ob_t["dt"] = _cur_ang_h
+                    ob_t["_dtale_base"] = _cur_ang_h
+                if ha.get("kach1") is not None:
+                    _k0_h = float(ha.get("kach0", ob_t.get("_kach_amp", 0.0)))
+                    _k1_h = float(ha["kach1"])
+                    _cur_kh = _k0_h + (_k1_h - _k0_h) * pr_h
+                    ob_t["_kach_amp"] = _cur_kh
+                    ob_t["_kach_target"] = _cur_kh
+            if _raw_pr >= 1.0:
                 self.hamal_anims.remove(ha)
         if not self.isVisible():
             self.timer.stop(); self.timeline = []; self.shake_t = 0
@@ -4449,7 +5199,7 @@ class PekapWorld(QWidget):
 
         # \u0423\u043d\u0438\u0432\u0435\u0440\u0441\u0430\u043b\u044c\u043d\u0430\u044f \u0443\u043f\u0440\u0443\u0433\u043e\u0441\u0442\u044c jbou (\u0441 \u0442\u043e\u0447\u043d\u044b\u043c \u043f\u043e\u0442\u043e\u043b\u043a\u043e\u043c jbou [ip Y] \u0438 \u0437\u0430\u0449\u0438\u0442\u043e\u0439 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u0441\u043a\u0432\u043e\u0437\u044c \u0441\u0442\u0435\u043d\u044b/\u043f\u043e\u043b\u044b \u043f\u0440\u0438 jbou > 1)
         for _jb_k, _jbo in list(self.objs.items()):
-            if _jbo.get("static"): continue
+            if _jbo.get("static") or _jbo.get("kind") == "Platform": continue
             _jb_val = float(_jbo.get("jbou", 0.0))
             _jb_tgt_y = _jbo.get("_jbou_target_y", None)
             _phys_active = bool(_jbo.get("_phys_on", False) or _jb_val > 0.0 or _jb_tgt_y is not None)
@@ -4458,7 +5208,7 @@ class PekapWorld(QWidget):
                 _prev_y = float(_jbo.get("y", 0.0))
                 _jw = float(_jbo.get("w", 20.0))
                 _jh = float(_jbo.get("h", 20.0))
-                if _jbo.get("kind") != "Player":
+                if _jbo.get("kind") not in ("Player", "Platform"):
                     _bm_sp = max(0.05, float(_jbo.get("_bomkl", 1.0)))
                     _jbo["vy"] = float(_jbo.get("vy", 0.0)) - 0.25 * _bm_sp
                     _jbo["x"] = _prev_x + float(_jbo.get("vx", 0.0)) * _bm_sp
@@ -4487,7 +5237,9 @@ class PekapWorld(QWidget):
                     if _pl_j is _jbo or not _pl_j.get("solid") or _pl_j.get("kind") not in ("Platform", "Shape", "Ball"):
                         continue
                     _px1, _px2 = float(_pl_j["x"]), float(_pl_j["x"]) + float(_pl_j["w"])
-                    _py1, _py2 = float(_pl_j["y"]), float(_pl_j["y"]) + float(_pl_j["h"])
+                    _py1 = float(_pl_j["y"])
+                    _py2 = self._get_visual_top_y_at(_pl_j, float(_jbo["x"]) + float(_jbo.get("w", 20.0)) * 0.5, 0.5) if ("kovirnez" in _pl_j.get("tag", "").lower() or _pl_j.get("_kv_shape_owner", False)) else (_py1 + float(_pl_j["h"]))
+                    if _py2 > 500000.0: continue
                     _eff_jb = max(_jb_val, float(_pl_j.get("jbou", 0.0)))
                     _eff_tgt = _jb_tgt_y if _jb_tgt_y is not None else _pl_j.get("_jbou_target_y", None)
 
@@ -4522,7 +5274,7 @@ class PekapWorld(QWidget):
                             continue
 
                     # 3) \u0423\u0434\u0430\u0440 \u0441\u0431\u043e\u043a\u0443 \u0432 \u0441\u0442\u0435\u043d\u0443 (pekbatch / zogl) \u2014 \u0437\u0430\u0449\u0438\u0442\u0430 \u043e\u0442 \u043f\u0440\u043e\u043b\u0451\u0442\u0430 \u043d\u0430\u0441\u043a\u0432\u043e\u0437\u044c \u043f\u0440\u0438 \u0431\u043e\u043b\u044c\u0448\u043e\u0439 \u0441\u043a\u043e\u0440\u043e\u0441\u0442\u0438!
-                    if (_jbo["y"] + _jh > _py1 + 3.0) and (_jbo["y"] < _py2 - 3.0):
+                    if "kovirnez" not in _pl_j.get("tag", "").lower() and (_jbo["y"] + _jh > _py1 + 3.0) and (_jbo["y"] < _py2 - 3.0):
                         if _jbo.get("vx", 0.0) > 0.0 and (_prev_x + _jw) <= _px1 + 8.0 and (_jbo["x"] + _jw) >= _px1:
                             _jbo["x"] = _px1 - _jw - 0.5
                             _jbo["vx"] = -abs(_jbo["vx"]) * max(0.5, min(1.25, _eff_jb or 0.85))
@@ -4584,7 +5336,7 @@ class PekapWorld(QWidget):
                             elif _pb_t[_kn_s][0] == "crouch":
                                 _cr_sub = True
                     o["move_dir"] = _md_sub; o["crouching"] = _cr_sub
-                    _sub_surf = (o.get("floor_y", -400.0) > -399.0 and abs(o["y"] - o["floor_y"]) <= 3.0 and o.get("vy", 0.0) <= 0.2) or any(ob_s is not o and ob_s.get("solid") and ob_s.get("kind") in ("Platform", "Ball", "Shape") and (o["x"] + o["w"] > ob_s["x"] + 2) and (o["x"] < ob_s["x"] + ob_s["w"] - 2) and abs(o["y"] - (ob_s["y"] + ob_s["h"])) <= 3.0 and o.get("vy", 0.0) <= 0.2 for ob_s in self.objs.values())
+                    _sub_surf = (o.get("floor_y", -400.0) > -399.0 and abs(o["y"] - o["floor_y"]) <= 3.0 and o.get("vy", 0.0) <= 0.2) or any(ob_s is not o and ob_s.get("solid") and ob_s.get("kind") in ("Platform", "Ball", "Shape") and (o["x"] + o["w"] > ob_s["x"] + 2) and (o["x"] < ob_s["x"] + ob_s["w"] - 2) and abs(o["y"] - ((self._get_visual_top_y_at(ob_s, o["x"] + o["w"] * 0.5) if "kovirnez" in ob_s.get("tag", "").lower() else (ob_s["y"] + ob_s["h"])))) <= 3.0 and o.get("vy", 0.0) <= 0.2 for ob_s in self.objs.values())
                     _sub_air = not _sub_surf
                     if o.get("_was_air") and not _sub_air: o["_land_until"] = time.monotonic() + 0.20
                     o["_was_air"] = _sub_air; o["_in_air"] = _sub_air
@@ -4599,23 +5351,48 @@ class PekapWorld(QWidget):
                         kn_h = _pekap_key_name(hk).lower()
                         hb = getattr(self, "hold_binds", {}).get(kn_h)
                         if hb:
-                            if hb[0] == "move":
-                                _sp_m = float(self.vars.get("Bomkl", abs(hb[1]))) * _dt_scale * (1.0 if hb[1] >= 0 else -1.0)
+                            if hb[0] == "move" and ("chel", "right" if hb[1] > 0 else "left") not in getattr(self, "_disabled_actions", set()):
+                                _w_drag = float(o.get("_water_drag_mul", 1.0)) if o.get("_was_in_vitandra", False) else 1.0
+                                _sp_m = float(self.vars.get("Bomkl", abs(hb[1]))) * _dt_scale * _w_drag * (1.0 if hb[1] >= 0 else -1.0)
                                 _max_wx = max(float(self.width()), float(getattr(self, "world_w", self.width()) or self.width()))
                                 _cand_x = max(4.0, min(_max_wx - float(o["w"]) - 4.0, float(o["x"]) + _sp_m))
-                                _pad_pre = 14.0 if o["w"] > 32.0 else 2.0
-                                _f_h_pre = 2.0 if getattr(self, "_has_25d_depth", False) else o["h"]
+                                _pad_pre = max(2.0, o["w"] * 0.22)
+                                _f_h_pre = 2.0 if False else o["h"]
                                 _hit_x_pre = False
                                 for _pl_x in self.objs.values():
                                     if _pl_x is o or not _pl_x.get("solid", True) or _pl_x.get("kind") != "Platform":
                                         continue
                                     if (_cand_x + o["w"] - _pad_pre > _pl_x["x"]) and (_cand_x + _pad_pre < _pl_x["x"] + _pl_x["w"]):
                                         if (o["y"] + _f_h_pre > _pl_x["y"] + 2.0) and (o["y"] < _pl_x["y"] + _pl_x["h"] - 2.0):
-                                            if self._check_sprite_pixel_solid(_pl_x, _cand_x + _pad_pre, _cand_x + o["w"] - _pad_pre, o["y"], o["h"]):
-                                                _hit_x_pre = True
-                                                break
+                                            _kv_ty_now = self._get_visual_top_y_at(_pl_x, float(o["x"]) + o["w"] * 0.5, 0.5) if ("kovirnez" in _pl_x.get("tag", "").lower() or _pl_x.get("_kv_shape_owner", False)) else -9999.0
+                                            _kv_ty_next = self._get_visual_top_y_at(_pl_x, _cand_x + o["w"] * 0.5, 0.5) if ("kovirnez" in _pl_x.get("tag", "").lower() or _pl_x.get("_kv_shape_owner", False)) else -9999.0
+                                            _on_kv_top = ("kovirnez" in _pl_x.get("tag", "").lower() and abs(float(o["y"]) - _kv_ty_now) <= 14.0 and (_kv_ty_next - float(o["y"])) <= 14.0)
+                                            if not _on_kv_top and not self._is_cut_by_kovirnez(_cand_x + o["w"] * 0.5, o["y"] + 1.0) and self._check_sprite_pixel_solid(_pl_x, _cand_x + _pad_pre, _cand_x + o["w"] - _pad_pre, o["y"], o["h"]):
+                                                _jb_push = float(_pl_x.get("jbou", 0.0))
+                                                _s_push = float(o.get("push_s", 10.0))
+                                                if _jb_push > 0.0 and _s_push > 0.0 and not any(h.get("obj") is _pl_x for h in getattr(self, "hamal_anims", [])):
+                                                    _dem_push = max(1.0, float(_pl_x.get("demast", 25.0)))
+                                                    if _s_push < _dem_push * 0.25:
+                                                        _push_k = 0.0
+                                                    else:
+                                                        _push_k = min(1.0, (_s_push / (_dem_push * 1.4)) * min(1.1, _jb_push + 0.35))
+                                                    _pl_x["x"] = float(_pl_x["x"]) + _sp_m * _push_k
+                                                    _pl_x["vx"] = 0.0
+                                                    _cand_x = float(o["x"]) + _sp_m * _push_k
+                                                    _is_pushing_log_now = True
+                                                else:
+                                                    _hit_x_pre = True
+                                                    break
                                 if not _hit_x_pre:
                                     o["x"] = _cand_x
+                                    if False and o.get("kind") == "Player":
+                                        for _kv_st in self.objs.values():
+                                            if ("kovirnez" in _kv_st.get("tag", "").lower() or _kv_st.get("_kv_shape_owner", False)) and _kv_st.get("solid", True):
+                                                if _kv_st["x"] <= (o["x"] + o["w"] * 0.5) <= _kv_st["x"] + _kv_st["w"]:
+                                                    _ny_kv = self._get_visual_top_y_at(_kv_st, o["x"] + o["w"] * 0.5, 0.5)
+                                                    if _ny_kv < 500000.0 and abs(o["y"] - _ny_kv) <= 55.0:
+                                                        o["y"] = _ny_kv
+                                                        break
                                 move_dir_tick = (1 if _sp_m > 0 else -1)
                                 o["vx"] = 0.0
                                 o["_last_dir"] = ("d" if _sp_m > 0 else "a")
@@ -4623,8 +5400,8 @@ class PekapWorld(QWidget):
                             elif hb[0] == "crouch": crouch_now = True
                     # 2.5D ???????? ?????? ????? (W = ?????? ? ??? an+, S = ????? ? ?????? an-)
                     _ud_map = getattr(self, "_ud_binds_25d", {}).get(_oname, {})
-                    if _ud_map or getattr(self, "_has_25d_depth", False):
-                        self._has_25d_depth = True
+                    if _ud_map or False:
+                        self._has_25d_depth = False
                         _z_dir = 0
                         _dis_set = getattr(self, "_disabled_keys_25d", {}).get(_oname, set())
                         if (("w" in _ud_map or "up" in _ud_map or "?????" in _ud_map) and (Qt.Key_W in self.keys or Qt.Key_Up in self.keys or 17 in getattr(self, "_held_scans", set())) and "w" not in _dis_set and "up" not in _dis_set):
@@ -4648,17 +5425,27 @@ class PekapWorld(QWidget):
                                     elif _op_l in ("<=", "<") and _z_dir < 0 and _cand_y <= _v_l:
                                         _cand_y = _v_l
                             _blocked_y = False
-                            _pad_y25 = 14.0 if o["w"] > 32.0 else 2.0
+                            _pad_y25 = max(2.0, o["w"] * 0.22)
                             for _pl_y in self.objs.values():
                                 if _pl_y is o or not _pl_y.get("solid", True) or _pl_y.get("kind") != "Platform":
                                     continue
                                 if (o["x"] + o["w"] - _pad_y25 > _pl_y["x"]) and (o["x"] + _pad_y25 < _pl_y["x"] + _pl_y["w"]):
                                     if (_cand_y + 2.0 > _pl_y["y"]) and (_cand_y < _pl_y["y"] + _pl_y["h"]):
-                                        if self._check_sprite_pixel_solid(_pl_y, o["x"] + _pad_y25, o["x"] + o["w"] - _pad_y25, _cand_y, o["h"]):
+                                        if not self._is_cut_by_kovirnez(o["x"] + o["w"] * 0.5, _cand_y + 1.0) and self._check_sprite_pixel_solid(_pl_y, o["x"] + _pad_y25, o["x"] + o["w"] - _pad_y25, _cand_y, o["h"]):
                                             _blocked_y = True; break
-                            if not _blocked_y:
+                            _on_pl = o.get("_on_platform_25d")
+                            if _on_pl is not None and not o.get("_in_air", False):
+                                _tp_s = self._get_visual_top_y(_on_pl)
+                                _on_x = (_on_pl["x"] - 6.0 <= (o["x"] + o["w"] * 0.5) <= _on_pl["x"] + _on_pl["w"] + 6.0)
+                                if _on_x and (_tp_s - 18.0 <= _cand_y <= _tp_s + 22.0):
+                                    o["y"] = _cand_y
+                                    o["floor_y"] = _cand_y
+                                    o["_ground_floor_y"] = max(4.0, _cand_y - (_tp_s - _on_pl["y"]))
+                                elif not _on_x or _cand_y < _tp_s - 18.0 or _cand_y > _tp_s + 22.0:
+                                    o["_on_platform_25d"] = None
+                                    o["floor_y"] = o.pop("_ground_floor_y", max(4.0, _cand_y - (_tp_s - _on_pl["y"])))
+                            elif not _blocked_y:
                                 o["y"] = _cand_y
-                                o["floor_y"] = _cand_y
                                 if "_persp_y0" in o:
                                     _py0, _py1 = o["_persp_y0"], o["_persp_y1"]
                                     _ps0, _ps1 = o["_persp_s0"], o["_persp_s1"]
@@ -4677,7 +5464,8 @@ class PekapWorld(QWidget):
                         for ok_s, ob_s in self.objs.items():
                             if ob_s is not o and ob_s.get("solid") and ob_s.get("kind") in ("Platform", "Ball", "Shape"):
                                 if (o["x"] + o["w"] > ob_s["x"] + 2) and (o["x"] < ob_s["x"] + ob_s["w"] - 2):
-                                    if abs(o["y"] - (ob_s["y"] + ob_s["h"])) <= 8.0 and abs(o.get("vy", 0.0)) <= 0.8:
+                                    _tp_os = self._get_visual_top_y_at(ob_s, o["x"] + o["w"] * 0.5) if ob_s.get("kind") == "Platform" else (ob_s["y"] + ob_s["h"])
+                                    if _tp_os < 500000.0 and abs(o["y"] - _tp_os) <= 10.0 and abs(o.get("vy", 0.0)) <= 0.8:
                                         on_surf = True; break
                     in_air_now = not on_surf
                     if o.get("_was_air") and not in_air_now: o["_land_until"] = time.monotonic() + 0.20
@@ -4724,17 +5512,185 @@ class PekapWorld(QWidget):
                     elif o["x"] + o["w"] >= self.width() - 4.0:
                         o["x"] = float(self.width() - o["w"] - 4.0); o["vx"] = -abs(o["vx"]) * 0.75
             prev_y_pl = float(o["y"])
-            if o.get("kind") not in ("Platform", "Ball", "HP", "Print", "PrintObj", "Timer", "ButtonObj", "CountdownObj") and o.get("_phys_on", True): o["y"] += o["vy"]; o["vy"] -= 0.7
+
+            _in_vit_blk = None
+            if o.get("kind") in ("Player", "Ball") or (o.get("kind") == "Platform" and (float(o.get("jbou", 0.0)) > 0.0 or o.get("_phys_on", False))):
+                _cx_v = float(o["x"]) + float(o["w"]) * 0.5
+                _cy_v = float(o["y"]) + 6.0
+                _in_ham_now = any(h.get("obj") is o and h.get("move_y", True) for h in getattr(self, "hamal_anims", []))
+                _on_solid_gnd_v = False
+                if o.get("kind") == "Platform" and not _in_ham_now:
+                    for _gs in self.objs.values():
+                        if _gs is not o and _gs.get("solid", True) and _gs.get("kind") == "Platform" and _gs.get("pkind") != "vitandra":
+                            _gtop = float(_gs["y"]) + float(_gs["h"])
+                            if (_gs["x"] <= float(o["x"]) + float(o["w"]) * 0.50 <= _gs["x"] + _gs["w"]) and (float(_gs["y"]) + 10.0 <= float(o["y"]) <= _gtop + 15.0):
+                                _on_solid_gnd_v = True
+                                if float(o["y"]) < _gtop:
+                                    o["y"] = _gtop
+                                if float(o.get("vy", 0.0)) < 0.0:
+                                    o["vy"] = 0.0
+                                break
+                if not _in_ham_now:
+                    for _vo in self.objs.values():
+                        if _vo.get("pkind") == "vitandra":
+                            _w_top_pad = 15.0 if o.get("kind") == "Platform" else -4.0
+                            if (_vo["x"] <= _cx_v <= _vo["x"] + _vo["w"]) and (float(o["y"]) <= float(_vo["y"]) + float(_vo["h"]) + _w_top_pad) and (float(o["y"]) + float(o["h"]) >= float(_vo["y"])):
+                                _in_vit_blk = _vo
+                                break
+                if _in_vit_blk is not None:
+                    _impact_vy = abs(float(o.get("vy", 0.0)))
+                    if not o.get("_was_in_vitandra", False) and (time.monotonic() - float(o.get("_last_splash_t", 0.0)) >= 0.65) and _impact_vy > 1.8:
+                        o["_last_splash_t"] = time.monotonic()
+                        # Вход в воду: раскачиваем желе и пускаем фонтан брызг!
+                        _in_vit_blk["_jelly_amp"] = min(18.0, max(5.0, _impact_vy * 1.35))
+                        _in_vit_blk["_jelly_phase"] = 0.0
+                        _spl_v = _in_vit_blk.setdefault("_splashes", [])
+                        if len(_spl_v) > 25: del _spl_v[:-25]
+                        _n_sp = min(22, max(8, int(_impact_vy * 1.6)))
+                        for _si in range(_n_sp):
+                            _spl_v.append({
+                                "x": _cx_v + random.uniform(-12.0, 12.0),
+                                "y": _in_vit_blk["y"] + _in_vit_blk["h"],
+                                "vx": random.uniform(-4.5, 4.5),
+                                "vy": random.uniform(3.0, max(5.5, _impact_vy * 0.85)),
+                                "r": random.uniform(2.5, 5.2),
+                                "life": 1.0
+                            })
+                    if o.get("pkind") == "kovirnez" or o.get("_kv_shape_owner", False):
+                        _obj_sinks = not bool(o.get("_float_zogl", True))
+                    elif o.get("nezogl", False):
+                        _obj_sinks = True
+                    elif o.get("_float_zogl", False):
+                        _obj_sinks = False
+                    else:
+                        _obj_sinks = not _in_vit_blk.get("_vit_zogl", True)
+                    _jur = max(0.1, float(_in_vit_blk.get("jurchik", 1.0)))
+                    _thick = max(0.0, _jur - 1.0)
+                    _is_log_v = (o.get("pkind") == "kovirnez" or o.get("_kv_shape_owner", False))
+                    _demast_v = max(1.0, float(o.get("demast", 10.0 if _is_log_v else 15.0)))
+                    _matrosol_v = float(o.get("matrosol", 68.0 if _is_log_v else 60.0))
+                    if _matrosol_v <= 5.0 or _demast_v >= 20.0:
+                        _obj_sinks = True
+                    _rider_load = 0.0
+                    _kach_v = float(o.get("_kach_amp", 2.2 if _is_log_v else 0.0))
+                    _base_dtl = float(o.get("_dtale_base", 0.0))
+                    _kach_v = float(o.get("_kach_amp", 0.0))
+                    _target_tilt = _base_dtl + (self.math.sin(time.monotonic() * 2.3 + float(o["x"]) * 0.012) * _kach_v if _kach_v > 0.01 else 0.0)
+
+                                        # Matrosol (0..100) определяет уровень ватерлинии: 100 = высоко на воде, 50 = наполовину погружён, 0 = тонет
+                    _submerge_ratio = min(0.68, 0.28 + (_demast_v / 20.0) * 0.35) if _is_log_v else max(0.05, min(0.95, 1.0 - (_matrosol_v / 100.0) * 0.85))
+                    _water_top = float(_in_vit_blk["y"]) + float(_in_vit_blk["h"])
+                    _surf_y = _water_top - float(o["h"]) * _submerge_ratio - _rider_load
+                    _sub_d = _surf_y - float(o["y"])
+                    # Чем выше Jurchik, тем гуще среда (болото/кисель): гасит прыжки и тормозит движение!
+                    _visc_x = max(0.35, min(0.92, 0.92 / (1.0 + _thick * 0.08)))
+                    _damp_y = max(0.42, min(0.91, 0.91 / (1.0 + _thick * 0.075)))
+                    if _obj_sinks:
+                        _heavy_k = max(1.0, _demast_v / 20.0)
+                        _sink_g = max(0.04, (0.28 * _heavy_k) / (1.0 + _thick * 0.15))
+                        o["vy"] = float(o.get("vy", 0.0)) * _damp_y - _sink_g
+                        if o.get("kind") == "Player" and ("chel", "pekjump") not in getattr(self, "_disabled_actions", set()) and (Qt.Key_Space in self.keys or 57 in getattr(self, "_held_scans", set())):
+                            _swim_up = max(1.6, 5.8 / (1.0 + _thick * 0.14))
+                            o["vy"] = min(_swim_up, float(o.get("vy", 0.0)) + max(0.22, 0.75 / (1.0 + _thick * 0.12)))
+                    else:
+                        # В густом болоте (Jurchik > 3) эффект мячика-батута убирается — объект вязко и плавно выравнивается без подскоков!
+                        _buoy_k = 0.24 if _is_log_v else max(0.045, 0.095 / (1.0 + _thick * 0.10))
+                        o["vy"] = float(o.get("vy", 0.0)) * _damp_y + (_sub_d * _buoy_k)
+                        if o.get("kind") == "Player" and ("chel", "pekjump") not in getattr(self, "_disabled_actions", set()) and (Qt.Key_Space in self.keys or 57 in getattr(self, "_held_scans", set())):
+                            _jump_swamp = max(2.8, 11.5 / (1.0 + _thick * 0.16))
+                            o["vy"] = max(float(o["vy"]), _jump_swamp)
+                    o["y"] += o["vy"]
+                    o["vx"] = float(o.get("vx", 0.0)) * _visc_x
+                    if o.get("kind") == "Player" and _jur > 1.05:
+                        o["_water_drag_mul"] = max(0.14, 1.0 / (1.0 + _thick * 0.16))
+                    elif o.get("kind") == "Player":
+                        o["_water_drag_mul"] = 1.0
+                    o["_in_air"] = False
+                o["_was_in_vitandra"] = (_in_vit_blk is not None)
+            if "_kach_target" in o:
+                _kt_cur = float(o.get("_kach_amp", 0.0))
+                _kt_dst = float(o["_kach_target"])
+                if abs(_kt_dst - _kt_cur) > 0.005:
+                    o["_kach_amp"] = _kt_cur + (_kt_dst - _kt_cur) * 0.045
+                else:
+                    o["_kach_amp"] = _kt_dst
+            if float(o.get("_kach_amp", 0.0)) > 0.01 or abs(float(o.get("_dtale_base", 0.0)) - float(o.get("angle", 0.0))) > 0.05:
+                _ka_air = float(o.get("_kach_amp", 0.0))
+                _bd_air = float(o.get("_dtale_base", 0.0))
+                if not any(h.get("obj") is o and h.get("has_ang") for h in getattr(self, "hamal_anims", [])):
+                    _ang_k_now = _bd_air + (self.math.sin(time.monotonic() * 2.8 + float(o.get("x", 0.0)) * 0.02) * _ka_air if _ka_air > 0.01 else 0.0)
+                    o["angle"] = _ang_k_now
+                    o["dt"] = _ang_k_now
+            if o.get("kind") == "Player" and (not o.get("nezogl", False) or float(o.get("jbou", 0.0)) > 0.0):
+                _px1_k, _px2_k = float(o["x"]), float(o["x"]) + float(o["w"])
+                _py1_k, _py2_k = float(o["y"]), float(o["y"]) + float(o["h"])
+                _pcx_k = (_px1_k + _px2_k) * 0.5
+                for _fb in self.objs.values():
+                    if _fb is o or _fb.get("kind") != "Platform" or not _fb.get("solid", True) or _fb.get("pkind") == "vitandra":
+                        continue
+                    _fvy = float(_fb.get("vy", 0.0))
+                    if _fvy < -0.6 or _fb.get("_dtale_falling", False):
+                        _fx1, _fx2 = float(_fb["x"]), float(_fb["x"]) + float(_fb["w"])
+                        _fy1, _fy2 = float(_fb["y"]), float(_fb["y"]) + float(_fb["h"])
+                        if (_px2_k > _fx1 + 4.0 and _px1_k < _fx2 - 4.0) and (_fy1 <= _py2_k + 8.0 and _fy2 > _py1_k + 12.0):
+                            _kick_dir = -1.0 if _pcx_k <= (_fx1 + _fx2) * 0.5 else 1.0
+                            o["x"] = (_fx1 - float(o["w"]) - 10.0) if _kick_dir < 0 else (_fx2 + 10.0)
+                            o["vx"] = _kick_dir * 10.5
+                            o["vy"] = max(float(o.get("vy", 0.0)), 5.5)
+                            break
+            if o.get("kind") == "Player":
+                self._player_in_air_now = bool(o.get("_in_air", False) or abs(float(o.get("vy", 0.0))) > 0.8)
+            _in_active_hamal = any(h.get("obj") is o and h.get("move_y", True) for h in getattr(self, "hamal_anims", []))
+            if o.get("kind") == "Platform" and float(o.get("jbou", 0.0)) > 0.0 and not _on_solid_gnd_v and _in_vit_blk is None and not _in_active_hamal:
+                o["vy"] = max(-16.0, float(o.get("vy", 0.0)) - 0.65)
+                o["y"] = float(o["y"]) + o["vy"]
+                if o["y"] <= 0.0:
+                    o["y"] = 0.0
+                    o["vy"] = 0.0
+            if o.get("_dtale_falling", False) and _in_vit_blk is None:
+                _dav = float(o.get("_dtale_ang_vel", -2.5))
+                _new_a = float(o.get("angle", 0.0)) + _dav
+                if abs(_new_a) >= 88.0:
+                    _new_a = 88.0 if _new_a > 0 else -88.0
+                    o["_dtale_ang_vel"] = 0.0
+                else:
+                    o["_dtale_ang_vel"] = _dav * 1.04
+                o["angle"] = _new_a
+                o["dt"] = _new_a
+            if _in_vit_blk is None and o.get("kind") not in ("Platform", "Ball", "HP", "Print", "PrintObj", "Timer", "ButtonObj", "CountdownObj") and o.get("_phys_on", True):
+                o["y"] += o["vy"]
+                o["vy"] -= 0.7
+                if o.get("kind") == "Player" and o["vy"] <= 0.0:
+                    _cx_pl = float(o["x"]) + float(o["w"]) * 0.5
+                    for _kv_af in self.objs.values():
+                        if ("kovirnez" in _kv_af.get("tag", "").lower() or _kv_af.get("_kv_shape_owner", False)) and _kv_af.get("solid", True):
+                            if _kv_af["x"] <= _cx_pl <= _kv_af["x"] + _kv_af["w"]:
+                                _ty_af = self._get_visual_top_y_at(_kv_af, _cx_pl, 0.5)
+                                if _ty_af < 500000.0 and float(_kv_af["y"]) + 4.0 <= float(o["y"]) <= _ty_af:
+                                    o["y"] = _ty_af
+                                    o["vy"] = 0.0
+                                    o["_in_air"] = False
+                                    break
             fl_lim = o.get("floor_y", -400.0)
+            if o.get("kind") == "Player" and fl_lim > 1.0: fl_lim = 0.0
             if o["y"] <= fl_lim + 0.8 and o["vy"] <= 0: o["y"], o["vy"] = fl_lim, 0.0
-            pad_p = 14.0 if (o.get("kind") == "Player" and o["w"] > 32.0) else 2.0
-            for pl in [x for x in self.objs.values() if x.get("kind") == "Platform" and x.get("solid", True)]:
+            pad_p = max(2.0, o["w"] * 0.22) if o.get("kind") == "Player" else 2.0
+            for pl in [x for x in self.objs.values() if x is not o and x.get("kind") == "Platform" and x.get("solid", True) and x.get("pkind") != "vitandra"]:
                 ox1, ox2 = o["x"] + pad_p, o["x"] + o["w"] - pad_p
                 px1, px2 = pl["x"], pl["x"] + pl["w"]
-                top_p = pl["y"] + pl["h"]
-                if ox2 > px1 + 2.0 and ox1 < px2 - 2.0:
-                    if (not getattr(self, "_has_25d_depth", False)) and o["vy"] <= 0 and (prev_y_pl >= top_p - 6.0 and o["y"] <= top_p + 4.0):
-                        _pjb = max(float(o.get("jbou", 0.0)), float(pl.get("jbou", 0.0)))
+                top_p = self._get_visual_top_y_at(pl, o["x"] + o["w"] * 0.5)
+                if top_p > 500000.0:
+                    continue
+                _center_ok_p = False
+                _rot_pad = abs(float(pl.get("h", 0.0)) * 0.5) if abs(float(pl.get("angle", 0.0))) > 0.5 else 0.0
+                if (ox2 > px1 - _rot_pad and ox1 < px2 + _rot_pad) or (px1 - _rot_pad <= (o["x"] + o["w"] * 0.5) <= px2 + _rot_pad):
+                    _center_ok_p = True
+                if o.get("kind") == "Platform" and float(o.get("jbou", 0.0)) > 0.0:
+                    _ocx_p = float(o["x"]) + float(o["w"]) * 0.08
+                    _center_ok_p = (px1 <= _ocx_p <= px2)
+                _snap_tol = 85.0 if (o.get("kind") == "Platform" and float(o.get("jbou", 0.0)) > 0.0) else 16.0
+                if _center_ok_p and o["vy"] <= 0 and (prev_y_pl >= top_p - _snap_tol and o["y"] <= top_p + 12.0):
+                        _pjb = float(o.get("jbou", 0.0)) if (pl.get("_kv_shape_owner", False) or "kovirnez" in pl.get("tag", "").lower()) else max(float(o.get("jbou", 0.0)), float(pl.get("jbou", 0.0)))
                         _ptgt = o.get("_jbou_target_y") if o.get("_jbou_target_y") is not None else pl.get("_jbou_target_y")
                         if _ptgt is not None:
                             o["y"] = top_p + 1.0; o["vy"] = min(38.0, (2.0 * 0.7 * max(4.0, float(_ptgt) - top_p)) ** 0.5); o["_last_bounce_t"] = time.monotonic()
@@ -4742,32 +5698,34 @@ class PekapWorld(QWidget):
                             o["y"] = top_p + 1.0; o["vy"] = min(38.0, abs(o["vy"]) * _pjb); o["_last_bounce_t"] = time.monotonic()
                         else:
                             o["y"], o["vy"] = top_p, 0.0
+                            pass
+                            o["_on_platform_25d"] = pl
                             if o.get("_slide_decay") == 1.0:
                                 o["vx"] = 0.0
                                 o["_slide_decay"] = 0.90
                                 o.pop("_parkour_jump", None)
                         continue
-                if o.get("kind") == "Player" and not o.get("_parkour_jump", False):
+                if False and o.get("kind") == "Player":
                     _z_ok_25d = True
                     if o.get("depth_k") is not None and pl.get("depth_k") is not None:
                         _z_ok_25d = (abs(float(o["depth_k"]) - float(pl["depth_k"])) < 8.0)
-                    _foot_h_chk = 2.0 if getattr(self, "_has_25d_depth", False) else o["h"]
+                    _foot_h_chk = 2.0 if False else o["h"]
                     if self._check_sprite_pixel_solid(pl, ox1, ox2, o["y"], o["h"]) and (_z_ok_25d and (o["y"] + _foot_h_chk > pl["y"] + 2.0) and (o["y"] < top_p - 2.0)):
                         if ox2 > px1 and ox1 < px2:
-                            if pl.get("_kovirnez_cut", False):
+                            if "kovirnez" in pl.get("tag", "").lower() and pl.get("_kv_mask_2d") is not None:
                                 _dir_out = -1.0 if ((ox1 + ox2) * 0.5 < (px1 + px2) * 0.5) else 1.0
                                 for _st_o in range(18):
                                     if not self._check_sprite_pixel_solid(pl, o["x"] + pad_p, o["x"] + o["w"] - pad_p, o["y"], o["h"]):
                                         break
                                     o["x"] += _dir_out
-                            elif not getattr(self, "_has_25d_depth", False):
+                            elif not False:
                                 if (ox1 + ox2) * 0.5 < (px1 + px2) * 0.5:
                                     o["x"] = px1 - (o["w"] - pad_p)
                                 else:
                                     o["x"] = px2 - pad_p
                             o["vx"] = 0.0
             if o.get("kind") == "Player":
-                pad_b = 14.0 if o["w"] > 32.0 else 2.0
+                pad_b = max(2.0, o["w"] * 0.22)
                 for bl in [x for x in self.objs.values() if x.get("kind") == "Ball" and x.get("solid", True)]:
                     ox1, ox2 = o["x"] + pad_b, o["x"] + o["w"] - pad_b
                     bx1, bx2 = bl["x"], bl["x"] + bl["w"]
@@ -4805,12 +5763,16 @@ class PekapWorld(QWidget):
             ll = left_s.lower()
             _rs_t_low = right_s.strip().lower()
             _req_grand_t = ("grand" in _rs_t_low)
-            tgt_tag = _rs_t_low.split()[0] if _rs_t_low else ""
+            _m_rxy = re.search(r"\[\s*(?:ip\s+(-?[0-9.]+)|(-?[0-9.]+)|ip)\s+(?:an\s+(-?[0-9.]+)|(-?[0-9.]+)|an)\s*\]", _rs_t_low, re.I)
+            _tx_combo = float(_m_rxy.group(1) or _m_rxy.group(2)) if (_m_rxy and (_m_rxy.group(1) or _m_rxy.group(2))) else None
+            _ty_combo = float(_m_rxy.group(3) or _m_rxy.group(4)) if (_m_rxy and (_m_rxy.group(3) or _m_rxy.group(4))) else None
+            _rs_no_br = re.sub(r"\[[^\]]*\]", "", _rs_t_low).strip()
+            tgt_tag = _rs_no_br.split()[0] if _rs_no_br else ""
             m_src_only = re.match(r"^((?:bis|pekstand|pekbatch|recpek)(?:/\d+)?)(?:\s|$)", ll.strip(), re.I)
             if m_src_only:
                 _s_tag_o = m_src_only.group(1).lower()
                 _s_objs = [(ks, o_s) for ks, o_s in list(self.objs.items()) if o_s.get("tag", "").lower() == _s_tag_o or ("/" not in _s_tag_o and o_s.get("tag", "").lower().split("/")[0] == _s_tag_o)]
-                _t_objs = [(kt, o_t) for kt, o_t in list(self.objs.items()) if o_t.get("tag", "").lower() == tgt_tag or ("/" not in tgt_tag and o_t.get("tag", "").lower().split("/")[0] == tgt_tag)]
+                _t_objs = [(kt, o_t) for kt, o_t in list(self.objs.items()) if o_t.get("tag", "").lower() == tgt_tag or o_t.get("tag", "").lower().split("/")[0] == tgt_tag.split("/")[0] or o_t.get("pkind", "").lower() == tgt_tag.split("/")[0]]
                 _fam_targets = [(kt, o_t) for kt, o_t in _t_objs if o_t.get("_reped_family")]
                 if _fam_targets:
                     if not hasattr(self, "_fam_inside"): self._fam_inside = set()
@@ -4918,12 +5880,22 @@ class PekapWorld(QWidget):
                 if ob_t is pl_a:
                     continue
                 ob_id_l = ob_t.get("tag", "").lower()
-                if ob_id_l == tgt_tag or (tgt_tag in ("bis", "pekstand", "pekbatch") and ob_id_l.startswith(tgt_tag)):
+                if ob_id_l == tgt_tag or ("/" not in tgt_tag and ob_id_l.split("/")[0] == tgt_tag):
                     if (_req_grand_t and not ob_t.get("_grand_owner")) or (not _req_grand_t and ob_t.get("_grand_owner")):
                         continue
                     bx1, by1 = ob_t["x"], ob_t["y"]
                     bx2, by2 = ob_t["x"] + ob_t.get("w", 20.0), ob_t["y"] + ob_t.get("h", 20.0)
-                    if px2 >= bx1 and px1 <= bx2 and py2 >= by1 and py1 <= by2:
+                    _xy_combo_ok = True
+                    if _tx_combo is not None:
+                        _xy_combo_ok = (abs((bx1 + bx2) * 0.5 - _tx_combo) <= 35.0)
+                    if _xy_combo_ok and _ty_combo is not None:
+                        _xy_combo_ok = (abs(by1 - _ty_combo) <= 35.0)
+                    if _xy_combo_ok and px2 >= bx1 and px1 <= bx2 and py2 >= by1 and py1 <= by2:
+                        if _tx_combo is not None or _ty_combo is not None:
+                            if not hasattr(self, "_pska_once_done"): self._pska_once_done = set()
+                            if (ev_c, act_c) in self._pska_once_done:
+                                break
+                            self._pska_once_done.add((ev_c, act_c))
                         if not hasattr(self, "_arrow_cd"): self._arrow_cd = {}
                         _k_cd = (ev_c, act_c)
                         if "drak" in ll:
@@ -4973,6 +5945,26 @@ class PekapWorld(QWidget):
                 pl_s["_hit_ball_ok"] = False
                 pl_s["_hook_swing_done"] = False
         for ev_c, act_c in list(getattr(self, "event_hooks", [])):
+            m_ev_pr2 = re.match(r'^(print(?:/\d+)?)\s+"([^"]*)"$', ev_c.strip(), re.I)
+            if m_ev_pr2:
+                _pt_e2 = m_ev_pr2.group(1).strip().lower()
+                _tx_e2 = m_ev_pr2.group(2).strip().lower()
+                _has_pr2 = any(
+                    _ob_p2.get("kind") == "PrintObj"
+                    and ("/" not in _pt_e2 or _ob_p2.get("tag", "").lower() == _pt_e2)
+                    and (_tx_e2 == str(_ob_p2.get("text", "")).strip().lower() or _tx_e2 == str(_ob_p2.get("raw_text", "")).strip().lower())
+                    for _ob_p2 in self.objs.values()
+                )
+                if not hasattr(self, "_pr_hook_cd2"): self._pr_hook_cd2 = {}
+                if _has_pr2 and not self._pr_hook_cd2.get((ev_c, act_c), False):
+                    self._pr_hook_cd2[(ev_c, act_c)] = True
+                    if "seksha" not in act_c.lower() and "dipaut" not in act_c.lower():
+                        self.run_line(act_c)
+                    else:
+                        self.schedule_line(act_c)
+                elif not _has_pr2:
+                    self._pr_hook_cd2[(ev_c, act_c)] = False
+                continue
             m_ev_gr = re.match(r"^(\S+)\s+Grand\s+\[\s*(-?[0-9.]+)\s+(-?[0-9.]+)\s*\]$", ev_c.strip(), re.I)
             if m_ev_gr:
                 _tg_g = m_ev_gr.group(1).lower()
@@ -5039,13 +6031,16 @@ class PekapWorld(QWidget):
                 in_zone_any = False
                 for ok_ev, ob_ev in list(self.objs.items()):
                     if ob_ev.get("tag", "").lower() == t_nm_ev or t_nm_ev in ok_ev.lower():
-                        _x_ok = True if tx_ev is None else (abs(ob_ev["x"] - tx_ev) <= 28.0 or abs(ob_ev["x"] + ob_ev.get("w", 20)*0.5 - tx_ev) <= 28.0)
+                        _x_ok = True if tx_ev is None else (abs((float(ob_ev["x"]) + float(ob_ev.get("w", 20.0)) * 0.5) - tx_ev) <= 25.0)
                         _y_ok = True if ty_ev is None else (abs(ob_ev["y"] - ty_ev) <= 15.0)
                         if (time.monotonic() - ob_ev.get("_spawn_t", 0.0) > 0.15) and _x_ok and _y_ok:
                             in_zone_any = True
                             if not self._xy_cd.get(ev_c, False):
                                 self._xy_cd[ev_c] = True
-                                self.fire_hooks(ev_c)
+                                if "seksha" not in act_c.lower() and "dipaut" not in act_c.lower():
+                                    self.run_line(act_c)
+                                else:
+                                    self.schedule_line(act_c)
                             break
                 if not in_zone_any:
                     self._xy_cd[ev_c] = False
@@ -5236,8 +6231,14 @@ class PekapWorld(QWidget):
         m_map = {Qt.LeftButton: "lmb", Qt.RightButton: "rmb", Qt.MiddleButton: "mmb"}
         mn = m_map.get(e.button())
         if mn == "lmb":
-            _m_sx_b = (float(getattr(self, "world_w", self.width())) / max(1.0, float(self.width()))) if getattr(self, "world_w", 0) > 0 and float(getattr(self, "world_w", 0)) <= 2200.0 else 1.0
-            _m_sy_b = (float(getattr(self, "world_h", self.height())) / max(1.0, float(self.height()))) if getattr(self, "world_h", 0) > 0 and float(getattr(self, "world_h", 0)) <= 1400.0 else 1.0
+            _ww_m = float(getattr(self, "world_w", self.width()) or self.width())
+            _wh_m = float(getattr(self, "world_h", self.height()) or self.height())
+            if _ww_m > 2200.0 and _wh_m > 0:
+                _m_sy_b = _wh_m / max(1.0, float(self.height()))
+                _m_sx_b = _m_sy_b
+            else:
+                _m_sx_b = (_ww_m / max(1.0, float(self.width()))) if 0 < _ww_m <= 2200.0 else 1.0
+                _m_sy_b = (_wh_m / max(1.0, float(self.height()))) if 0 < _wh_m <= 1400.0 else 1.0
             _mx_b = e.position().x() * _m_sx_b
             _my_b = (float(self.height()) * _m_sy_b) - e.position().y() * _m_sy_b
             for _bk_i, _bo_i in reversed(list(self.objs.items())):
@@ -5325,7 +6326,7 @@ class PekapWorld(QWidget):
         elif scan_code == 32: kn = "d"
         elif scan_code == 30: kn = "a"
         if not kn: return False
-        if kn in ("w", "s") and (getattr(self, "_has_25d_depth", False) or any(ob_z.get("depth_k") is not None for ob_z in self.objs.values())):
+        if kn in ("w", "s") and (False or any(ob_z.get("depth_k") is not None for ob_z in self.objs.values())):
             return True
         if kn in getattr(self, "_obj_binds", {}) or kn in getattr(self, "hold_binds", {}) or kn in getattr(self, "key_binds", {}) or any(kn in b["hold"] or kn in b["key"] for b in getattr(self, "_player_binds", {}).values()):
             return True
@@ -5531,8 +6532,13 @@ class PekapWorld(QWidget):
                 _has_b_srv = any("_ball" in v for v in getattr(self, "action_pixmaps_src", {}).values()); self._is_serving = _has_b_srv; _srv_dur = 0.85 if _has_b_srv else 0.30; self.drak_until = time.monotonic() + _srv_dur; self._drak_dur = _srv_dur; self._swing_hit_done = False; self.fire_hooks("Drak")
             elif act_b and act_b[0] == "pekjump":
                 for o in self.objs.values():
-                    if o.get("kind") == "Player" and not o.get("bot") and ((time.monotonic() - float(o.get("_last_bounce_t", 0.0)) <= 0.18) or not o.get("_phys_on", True) or any(abs(o["y"] - (pl["y"] + pl["h"])) <= 10.0 and (o["x"] + o["w"] > pl["x"] + 2) and (o["x"] < pl["x"] + pl["w"] - 2) for pl in self.objs.values() if pl.get("solid", True) and pl.get("kind") in ("Platform", "Ball", "Shape"))):
-                        o["vy"] = max(11.0, abs(act_b[1]) * 7.5) if abs(act_b[1]) < 5.0 else abs(act_b[1])
+                    if o.get("kind") == "Player" and not o.get("bot"):
+                        _on_gnd_25 = False and not o.get("_in_air", False) and abs(float(o.get("vy", 0.0))) < 0.8
+                        _standing_on_log = any((pl.get("_kv_shape_owner", False) or "kovirnez" in pl.get("tag", "").lower()) and abs(o["y"] - self._get_visual_top_y_at(pl, o["x"] + o["w"] * 0.5, 0.5)) <= 16.0 and (pl["x"] <= o["x"] + o["w"] * 0.5 <= pl["x"] + pl["w"]) for pl in self.objs.values() if pl.get("kind") == "Platform")
+                        if not _standing_on_log and (_on_gnd_25 or (time.monotonic() - float(o.get("_last_bounce_t", 0.0)) <= 0.18) or any(abs(o["y"] - (self._get_visual_top_y_at(pl, o["x"] + o["w"] * 0.5, 0.5) if pl.get("kind") == "Platform" else ((pl["y"] + pl["h"])))) <= 12.0 and (o["x"] + o["w"] > pl["x"] + 2) and (o["x"] < pl["x"] + pl["w"] - 2) for pl in self.objs.values() if pl.get("solid", True) and not pl.get("_kv_shape_owner", False) and "kovirnez" not in pl.get("tag", "").lower() and pl.get("kind") in ("Platform", "Ball", "Shape"))): 
+                            if False and not o.get("_in_air", False):
+                                o["floor_y"] = float(o["y"])
+                            o["_on_platform_25d"] = None; o["vy"] = max(11.0, abs(act_b[1]) * 7.5) if abs(act_b[1]) < 5.0 else abs(act_b[1])
             elif act_b and act_b[0] == "lofa":
                 self.hp = min(100, max(0, self.hp + act_b[1]))
                 for ho in self.objs.values():
@@ -5557,10 +6563,7 @@ class PekapWorld(QWidget):
                                 self.fire_hooks(f"{who_pick} magpedy {b_nm} [{ox_p} {oy_p}]")
                             break
 
-                if getattr(self, "_pending_pd_flip", None) is not None:
-                    _pk_k, _pk_v = self._pending_pd_flip
-                    self._pd_step_3d[_pk_k] = _pk_v
-                    self._pending_pd_flip = None
+
 
     def keyReleaseEvent(self, e):
         if getattr(self, "mirror_p2", False):
@@ -5582,14 +6585,14 @@ class PekapWorld(QWidget):
         if e.key() == Qt.Key_Space or kn_r == " " or e.nativeScanCode() == 57: kn_r = "space"
         if e.nativeScanCode() == 32: kn_r = "d"
         elif e.nativeScanCode() == 30: kn_r = "a"
-        if not self._is_bound_key(kn_r, e.nativeScanCode()):
-            return
         self.keys.discard(e.key())
         if hasattr(self, "_held_scans"): self._held_scans.discard(e.nativeScanCode())
         if e.nativeScanCode() == 17: self.keys.discard(Qt.Key_W)
         elif e.nativeScanCode() == 31: self.keys.discard(Qt.Key_S)
         elif e.nativeScanCode() == 30: self.keys.discard(Qt.Key_A)
         elif e.nativeScanCode() == 32: self.keys.discard(Qt.Key_D)
+        if not self._is_bound_key(kn_r, e.nativeScanCode()):
+            return
         if "chel" in self.objs: self.objs["chel"]["_was_dipma"] = False
         hb_rel = getattr(self, "hold_binds", {}).get(kn_r)
         if hb_rel:
@@ -5757,7 +6760,7 @@ class PekapWorld(QWidget):
                 o_tag_chk = o.get("tag", o.get("pkind", "")).lower()
                 pass
                 p.translate(sx + pw_d / 2.0, sy_d + ph_d / 2.0)
-                p.rotate(-float(o.get("angle", 0.0)))
+                p.rotate(float(o.get("angle", 0.0)))
                 o_tag = o.get("tag", "").lower()
                 pm_pl = getattr(self, "obj_pixmaps", {}).get(name)
                 if (pm_pl is None or pm_pl.isNull()) and o.get("photo_src"):
@@ -5777,11 +6780,8 @@ class PekapWorld(QWidget):
                         p.setBrush(QColor(255, 35, 35, 55))
                         p.drawEllipse(QRectF(-pw_d * 0.68, -ph_d * 0.68, pw_d * 1.36, ph_d * 1.36))
                     pm_pl.setDevicePixelRatio(1.0)
-                    p.drawPixmap(QRectF(-pw_d / 2.0, -ph_d / 2.0, pw_d, ph_d), pm_pl, QRectF(0.0, 0.0, float(pm_pl.width()), float(pm_pl.height())))
-                    if "kovirnez" in o.get("tag", "").lower() and not o.get("_kovirnez_cut", False):
-                        p.setBrush(QColor(239, 68, 68, 85))
-                        p.setPen(QPen(QColor("#ef4444"), 2.2, Qt.SolidLine))
-                        p.drawRect(QRectF(-pw_d / 2.0, -ph_d / 2.0, pw_d, ph_d))
+                    if not ("kovirnez" in o.get("tag", "").lower() and o.get("_kovirnez_cut", False)):
+                        p.drawPixmap(QRectF(-pw_d / 2.0, -ph_d / 2.0, pw_d, ph_d), pm_pl, QRectF(0.0, 0.0, float(pm_pl.width()), float(pm_pl.height())))
                     p.restore()
                     if o.get("pickup"):
                         from PySide6.QtGui import QCursor
@@ -5801,6 +6801,72 @@ class PekapWorld(QWidget):
                     p.setBrush(QColor(255, 32, 32, 60))
                     p.drawEllipse(QRectF(-pw_d / 2.0, -ph_d / 2.0, pw_d, ph_d))
                     p.restore(); p.restore(); continue
+                if o.get("pkind") == "vitandra":
+                    p.restore()
+                    _wc_base = QColor(o["own_color"]) if o.get("own_color") else QColor(o.get("color") or "#14b8a6")
+                    _al_w = max(0.15, min(0.95, float(o.get("alpha", 0.54))))
+                    _jur_v = max(0.1, float(o.get("jurchik", 1.0)))
+                    _t_w = time.monotonic() * (3.6 / (1.0 + max(0.0, _jur_v - 1.0) * 0.18))
+                    _j_amp = float(o.get("_jelly_amp", 0.0))
+                    if _j_amp > 0.05:
+                        o["_jelly_amp"] = _j_amp * 0.94
+                        o["_jelly_phase"] = float(o.get("_jelly_phase", 0.0)) + 0.38
+                    _j_ph = float(o.get("_jelly_phase", 0.0))
+                    _wave_path = QPainterPath()
+                    _step_w = max(5.0, pw_d / 44.0)
+                    _wx_cur = 0.0
+                    def _wave_y_at(wx_loc):
+                        _j_wave = self.math.sin(_j_ph + wx_loc * 0.06) * _j_amp * self.math.exp(-abs(wx_loc - pw_d * 0.5) / max(40.0, pw_d * 0.45))
+                        _wx_world = float(o["x"]) + wx_loc
+                        return sy_d + self.math.sin(_t_w + _wx_world * 0.032) * 3.8 + self.math.cos(_t_w * 0.75 - _wx_world * 0.021) * 2.1 + _j_wave
+                    _wave_path.moveTo(sx, _wave_y_at(0.0))
+                    while _wx_cur < pw_d:
+                        _wx_cur = min(pw_d, _wx_cur + _step_w)
+                        _wave_path.lineTo(sx + _wx_cur, _wave_y_at(_wx_cur))
+                    _wave_path.lineTo(sx + pw_d, sy_d + ph_d)
+                    _wave_path.lineTo(sx, sy_d + ph_d)
+                    _wave_path.closeSubpath()
+                    from PySide6.QtGui import QLinearGradient as _QLG_w
+                    _grad_w = _QLG_w(sx, sy_d, sx, sy_d + ph_d)
+                    _c_top = QColor(_wc_base.red(), _wc_base.green(), _wc_base.blue(), int(255 * _al_w * 0.78))
+                    _c_bot = QColor(max(0, _wc_base.red() - 25), max(0, _wc_base.green() - 20), max(0, _wc_base.blue() - 10), int(255 * min(0.95, _al_w * 1.25)))
+                    _grad_w.setColorAt(0.0, _c_top)
+                    _grad_w.setColorAt(1.0, _c_bot)
+                    p.setPen(Qt.NoPen)
+                    p.setBrush(_grad_w)
+                    p.drawPath(_wave_path)
+                    # Словенские солнечные блики (каустика) внутри толщи воды
+                    p.setPen(QPen(QColor(204, 251, 241, int(90 * _al_w)), 1.6))
+                    for _ci in range(max(2, int(pw_d // 65))):
+                        _cx_c = sx + ((_ci * 67.0 + time.monotonic() * 28.0) % max(10.0, pw_d - 24.0)) + 12.0
+                        _cy_c = sy_d + ph_d * (0.28 + 0.18 * self.math.sin(_t_w * 0.6 + _ci))
+                        p.drawLine(QPointF(_cx_c - 10.0, _cy_c), QPointF(_cx_c + 10.0, _cy_c + 3.0))
+                    # Пенный гребень по поверхности волны
+                    _crest = QPainterPath()
+                    _wx_c = 0.0
+                    _crest.moveTo(sx, _wave_y_at(0.0))
+                    while _wx_c < pw_d:
+                        _wx_c = min(pw_d, _wx_c + _step_w)
+                        _crest.lineTo(sx + _wx_c, _wave_y_at(_wx_c))
+                    p.setBrush(Qt.NoBrush)
+                    p.setPen(QPen(QColor(240, 253, 250, 220), 2.5))
+                    p.drawPath(_crest)
+                    # Брызги при падении и выпрыгивании
+                    for _sp_it in list(o.get("_splashes", [])):
+                        _sp_it["x"] += _sp_it["vx"]
+                        _sp_it["y"] += _sp_it["vy"]
+                        _sp_it["vy"] -= 0.36
+                        _sp_it["life"] -= 0.04
+                        if _sp_it["life"] <= 0.0:
+                            o["_splashes"].remove(_sp_it)
+                        else:
+                            _spx = _sp_it["x"] - _cx2 * _par_k
+                            _spy = gy - (_sp_it["y"] - _cy2 * _par_k)
+                            p.setPen(Qt.NoPen)
+                            p.setBrush(QColor(204, 251, 241, int(235 * _sp_it["life"])))
+                            _rr = float(_sp_it.get("r", 3.5)) * _sp_it["life"]
+                            p.drawEllipse(QPointF(_spx, _spy), _rr, _rr)
+                    continue
                 fill_c = QColor(o["own_color"]) if o.get("own_color") else (QColor(o["color"]) if o.get("color") else QColor("#0a0a0a"))
                 p.setBrush(fill_c)
                 p.setPen(QPen(QColor("#ffffff"), 2.0, Qt.SolidLine))
@@ -5891,7 +6957,7 @@ class PekapWorld(QWidget):
                                 p.setBrush(QColor(0, 0, 0, _sh_al))
                                 p.drawEllipse(QPointF(sx + w * 0.5, _sh_sy), _sh_w * 0.5, _sh_h * 0.5)
                                 p.restore()
-                            p.drawPixmap(QRectF(sx - w * 0.75, sy - h * 0.015 + _cr_shift, w * 2.5, h * 1.14), act_pm, QRectF(act_pm.rect()))
+                            p.drawPixmap(QRectF(sx - w * 0.75, sy - h * 0.06 + _cr_shift, w * 2.5, h * 1.14), act_pm, QRectF(act_pm.rect()))
                             p.restore()
                             continue
                     dir_s = -1.0 if o.get("_last_dir", "a" if o.get("bot") else getattr(self, "_last_move_key", "d")) == "a" else 1.0
@@ -5950,7 +7016,8 @@ class PekapWorld(QWidget):
                         act_pm = act_pm.transformed(QTransform().scale(-1.0, 1.0))
                 elif (o.get("_in_air", False) or abs(float(o.get("vy", 0.0))) > 0.75) and "pekjump" in ap:
                     act_pm = ap["pekjump"]
-                    if o.get("bot") and o.get("_last_dir", "a") == "d":
+                    _dir_j = o.get("_last_dir", getattr(self, "_last_move_key", "d"))
+                    if (_dir_j == "d" if o.get("bot") else _dir_j == "a"):
                         from PySide6.QtGui import QTransform
                         act_pm = act_pm.transformed(QTransform().scale(-1.0, 1.0))
                 elif o.get("crouching") and "prisel" in ap:
@@ -6031,7 +7098,7 @@ class PekapWorld(QWidget):
                             act_pm = QPixmap(_bp)
                     if o.get("move_dir", 0) < 0: o["_last_dir"] = "a"
                     elif o.get("move_dir", 0) > 0: o["_last_dir"] = "d"
-                    _has_custom_dipma = ("creepy_hero" in getattr(self, "action_pixmaps_src", {}).get("dipma", "") or ("dipma" in getattr(self, "action_pixmaps_src", {}) and "real_idle" not in getattr(self, "action_pixmaps_src", {}).get("dipma", "")))
+                    _has_custom_dipma = ("dipma" in getattr(self, "action_pixmaps", {}) or "dipma" in getattr(self, "action_media", {}))
                     if not _has_custom_dipma and o.get("_last_dir", getattr(self, "_last_move_key", "d")) != "a" and o.get("move_dir", 0) == 0 and not o.get("crouching") and abs(float(o.get("vy", 0.0))) <= 0.35 and max(0.0, getattr(self, "drak_until", 0.0) - time.monotonic()) <= 0 and time.monotonic() >= getattr(self, "_toss_until", 0.0):
                         _rp_idle_r = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PEKAP_Real_Chel", "real_idle.png")
                         if os.path.exists(_rp_idle_r):
@@ -6110,7 +7177,7 @@ class PekapWorld(QWidget):
                     p.setBrush(QColor(0, 0, 0, _sh_al))
                     p.drawEllipse(QPointF(_sh_sx, _sh_sy), _sh_w * 0.5, _sh_h * 0.5)
                     p.restore()
-                p.drawPixmap(QRectF(sx - w * 0.75, sy - h * 0.015 + _cr_shift, w * 2.5, h * 1.14), act_pm, QRectF(act_pm.rect()))
+                p.drawPixmap(QRectF(sx - w * 0.75, sy - h * 0.06 + _cr_shift, w * 2.5, h * 1.14), act_pm, QRectF(act_pm.rect()))
             elif base_k in sprites and sprites[base_k]:
                 p.save(); p.translate(sx - w*0.75, sy - h*0.18); p.scale((w*2.5)/276.0, (h*1.18)/220.0); p.setPen(QPen(QColor("#ffffff"), 3.0))
                 for st in sprites[base_k]:
@@ -6344,12 +7411,54 @@ class PekapWorld(QWidget):
             p.setPen(QPen(QColor("#38bdf8"), 1.5))
             _bx_d, _by_d = getattr(self, "_bass_hud_xy", (16, self.height() - 26))
             p.drawText(_bx_d, max(22, self.height() - _by_d), f"BASS: {_bhz_d} Hz  (S: {_bs_d})")
-        mp = getattr(self, "_mouse_pos", None)
+        if getattr(self, "_vitandra_emitters", None):
+            _cx_e = float(getattr(self, "cam_x_2d", 0.0))
+            _cy_e = float(getattr(self, "cam_y_2d", 0.0))
+            _solids_w = [ob_w for ob_w in self.objs.values() if ob_w.get("solid", True) and ob_w.get("kind") == "Platform"]
+            for _em in self._vitandra_emitters.values():
+                _ec = QColor(getattr(self, "default_colors", {}).get("vitandra") or _em.get("color") or "#14b8a6")
+                _drops = _em.setdefault("drops", [])
+                for _ in range(3):
+                    _drops.append({"x": float(_em["x"]) + random.uniform(-4.0, 4.0), "y": float(_em["y"]), "vx": random.uniform(-0.7, 0.7), "vy": random.uniform(-1.5, 0.2), "r": random.uniform(4.5, 7.5), "life": 1.0})
+                for _dr in list(_drops):
+                    _dr["vy"] -= 0.42
+                    _nx_d = _dr["x"] + _dr["vx"]
+                    _ny_d = _dr["y"] + _dr["vy"]
+                    _hit_s = False
+                    for _sw in _solids_w:
+                        if _sw["x"] <= _nx_d <= _sw["x"] + _sw["w"]:
+                            _top_w = self._get_visual_top_y_at(_sw, _nx_d, 1.0)
+                            if _top_w < 500000.0 and _dr["y"] >= _top_w - 6.0 and _ny_d <= _top_w + 4.0:
+                                _ny_d = _top_w + 1.5
+                                _dr["vy"] = random.uniform(0.6, 2.2)
+                                _dr["vx"] = (random.choice([-1.0, 1.0]) * random.uniform(1.8, 3.8)) if abs(_dr["vx"]) < 1.0 else (_dr["vx"] * 0.94)
+                                _hit_s = True
+                                break
+                    _dr["x"], _dr["y"] = _nx_d, _ny_d
+                    if _dr["y"] <= 4.0:
+                        _dr["y"] = 4.0
+                        _dr["vy"] = random.uniform(0.8, 2.5)
+                        _dr["vx"] = (random.choice([-1.0, 1.0]) * random.uniform(2.0, 4.2)) if abs(_dr["vx"]) < 1.0 else (_dr["vx"] * 0.94)
+                    _dr["life"] -= 0.014
+                    if _dr["life"] <= 0.0:
+                        _drops.remove(_dr)
+                    else:
+                        _dsx = _dr["x"] - _cx_e
+                        _dsy = gy - (_dr["y"] - _cy_e)
+                        p.setPen(Qt.NoPen)
+                        p.setBrush(QColor(_ec.red(), _ec.green(), _ec.blue(), int(185 * _dr["life"])))
+                        p.drawEllipse(QPointF(_dsx, _dsy), _dr["r"], _dr["r"] * 1.25)
+                        p.setBrush(QColor(240, 253, 250, int(130 * _dr["life"])))
+                        p.drawEllipse(QPointF(_dsx - 1.2, _dsy - 1.5), _dr["r"] * 0.38, _dr["r"] * 0.38)
+        p.resetTransform()
+        from PySide6.QtGui import QCursor as _QCur_hud
+        _gp_hud = self.mapFromGlobal(_QCur_hud.pos())
+        mp = QPointF(_gp_hud) if (0 <= _gp_hud.x() <= self.width() and 0 <= _gp_hud.y() <= self.height()) else getattr(self, "_mouse_pos", None)
         if mp is not None and not getattr(self, "_is_promt_mode", False) and "promt" not in self.windowTitle().lower():
             _m_sx = (float(getattr(self, "world_w", self.width())) / max(1.0, float(self.width()))) if getattr(self, "world_w", 0) > 0 and float(getattr(self, "world_w", 0)) <= 2200.0 else 1.0
             _m_sy = (float(getattr(self, "world_h", self.height())) / max(1.0, float(self.height()))) if getattr(self, "world_h", 0) > 0 and float(getattr(self, "world_h", 0)) <= 1400.0 else 1.0
-            mx_w = int(round(mp.x() * _m_sx))
-            my_w = int(round(gy - mp.y() * _m_sy))
+            mx_w = int(round(mp.x() * _m_sx + float(getattr(self, "cam_x_2d", 0.0))))
+            my_w = int(round(gy - mp.y() * _m_sy + float(getattr(self, "cam_y_2d", 0.0))))
             hud_txt = f"[ip {mx_w} an {my_w}]"
             pl_c = self.objs.get("chel")
             if pl_c:
@@ -6385,6 +7494,10 @@ class PekapWorld(QWidget):
             p.setBrush(QColor(10, 10, 10, 220))
             p.drawRoundedRect(hx, hy, tw_h, th_h, 4, 4)
             p.drawText(hx + 7, hy + fm_h.ascent() + 3, hud_txt)
+        if getattr(self, "logs", None):
+            p.setPen(QPen(QColor("#38bdf8"), 1.5))
+            for _li_d, _lt_d in enumerate(self.logs[-4:]):
+                p.drawText(16, 28 + _li_d * 20, _lt_d)
 
 class PekapVoyage(QWidget):
     BASES = [
@@ -9457,7 +10570,7 @@ class PekapWorld3D(QOpenGLWidget):
                 _ku2 = _m_ud_in.group(3).strip().lower()
                 if not hasattr(self, "_ud_binds_25d"): self._ud_binds_25d = {}
                 self._ud_binds_25d.setdefault(_wk_m, {})[_ku2] = (_du, _su)
-                self._has_25d_depth = True
+                self._has_25d_depth = False
         if m_pk3 and ("prepek" in (m_pk3.group(2) or "").lower() or "defolt" in (m_pk3.group(2) or "").lower() or "bomkl" in (m_pk3.group(2) or "").lower()):
             if not hasattr(self, "_chel_3d_binds"):
                 self._chel_3d_binds = {}
@@ -11893,7 +13006,7 @@ class PekapWorld3D(QOpenGLWidget):
             pcx, pcy, pcz = pl["x"], pl["y"] + ph, pl["z"]
 
             if abs(rx) < 1e-4 and abs(ry) < 1e-4 and abs(rz) < 1e-4 and pl["kind"] == "pekbatch":
-                top_y = pl["y"] + pl["h"]
+                top_y = (pl["y"] + pl["h"])
                 rad_x, rad_z = max(1.0, pw), max(1.0, pd)
                 dx_c = ob["x"] - pl["x"]
                 dz_c = ob["z"] - pl["z"]
@@ -11934,7 +13047,7 @@ class PekapWorld3D(QOpenGLWidget):
                     rhx, rhz = pl["_round_hole"]
                     if ((ob["x"] - pl["x"]) / max(1.0, rhx - hw * 0.4)) ** 2 + ((ob["z"] - pl["z"]) / max(1.0, rhz - hd * 0.4)) ** 2 < 1.0:
                         continue
-                top_y = pl["y"] + pl["h"]
+                top_y = (pl["y"] + pl["h"])
                 if abs(ob["x"] - pl["x"]) < (hw + pw - 2.0) and abs(ob["z"] - pl["z"]) < (hd + pd - 2.0) and (ob["kind"] == "chel" or (abs(prev_x - pl["x"]) < (hw + pw - 1.0) and abs(prev_z - pl["z"]) < (hd + pd - 1.0))):
                     if dy <= 0 and prev_y >= top_y - (24.5 if ob["kind"] == "chel" else 14.0) and ob["y"] <= top_y + 2.0:
                         ob["y"] = top_y
@@ -12021,7 +13134,7 @@ class PekapWorld3D(QOpenGLWidget):
                         nlx = px_pen if lx >= 0 else -px_pen
                     else:
                         nlz = pz_pen if lz >= 0 else -pz_pen
-                    top_obb = pl["y"] + pl["h"]
+                    top_obb = (pl["y"] + pl["h"])
                     if ob["kind"] == "chel" and abs(rx) < 1e-4 and abs(rz) < 1e-4 and 0.0 < (top_obb - ob["y"]) <= 26.5 and ob["vy"] <= 0.5:
                         ob["y"] = top_obb
                         ob["vy"] = 0.0
@@ -13594,12 +14707,12 @@ DEFAULT_CODE = 'Pedmir 900 600\nPed Chel [100 60] Dipant 1 Bomkl 5\nPed bis/1 [4
 
 class PekapSyntaxHighlighter(QSyntaxHighlighter):
     KNOWN_WORDS = {
-        "pedmir", "pedmirgitik", "ped", "pid", "dip", "fbx", "pektin", "kovirnez", "lusjura", "raoba", "ako", "chel", "chelhp", "blog", "nemig", "pekstand", "pekbatch",
+        "pedmir", "pedmirgitik", "ped", "pid", "dip", "fbx", "pektin", "kovirnez", "vitandra", "jurchik", "lusjura", "raoba", "ako", "chel", "chelhp", "blog", "nemig", "pekstand", "pekbatch",
         "skriped", "bass", "basshz", "basss", "bis", "bisete", "eiffel", "sfera", "pkoaf", "tikbis", "print", "pska", "top", "varysh", "seksha",
         "dipaut", "hamal", "vamz", "all", "spektr", "zogl", "nezogl", "dipant", "ip",
         "an", "k", "s", "dt", "paslop", "bomkl", "prepek", "perdia", "vpekrid",
         "prisel", "pekjump", "prizem", "dipma", "drak", "lofa", "magpedy",
-        "kripek", "kriped", "krippped", "kropid", "grand", "peregrand", "pekati", "repekati", "rekropid", "recpek", "speklo", "psianuna", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof", "redstof", "token",
+        "kripek", "kriped", "krippped", "kropid", "grand", "peregrand", "pekati", "repekati", "rekropid", "recpek", "speklo", "jurchik", "psianuna", "spaunpoint", "kojacha", "rched", "krowa", "lovilof", "jbou", "zogl", "nezogl", "reped", "koja", "kapa", "ridstof", "redstof", "token",
         "popit", "dimple", "tusa", "dekped", "cherknut", "lmb", "rmb", "mmb", "mouse", "мышь",
         "space", "shift", "ctrl", "alt", "enter", "esc", "tab"
     }
@@ -13638,6 +14751,9 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
         self.kovirnez_fmt = QTextCharFormat()
         self.kovirnez_fmt.setForeground(QColor("#ef4444"))
         self.kovirnez_fmt.setFontWeight(700)
+        self.water_fmt = QTextCharFormat()
+        self.water_fmt.setForeground(QColor("#14b8a6"))
+        self.water_fmt.setFontWeight(700)
 
     def _valid(self):
         if getattr(self, "_cached_valid_words", None) is not None:
@@ -13756,6 +14872,8 @@ class PekapSyntaxHighlighter(QSyntaxHighlighter):
                         self.setFormat(i, len(w), self.purple_fmt)
                     elif wl == "kovirnez":
                         self.setFormat(i, len(w), self.kovirnez_fmt)
+                    elif wl == "vitandra":
+                        self.setFormat(i, len(w), self.water_fmt)
                     elif wl in ("ped", "pid", "dip", "fbx", "pektin", "lusjura", "raoba", "rekropid", "pedmirgitik", "pedmirvijma", "ako", "seksha", "dipaut", "vamz", "kropid", "grand", "pekati", "re", "kripek", "kriped", "krippped", "kojacha", "psianuna", "recpek", "rched", "krowa", "lovilof", "s"):
                         self.setFormat(i, len(w), self.op_fmt)
                     elif wl in ("pekstand", "pekbatch", "bis"):

@@ -4,6 +4,18 @@ try:
     if _hwnd_c:
         _ct_h.windll.user32.ShowWindow(_hwnd_c, 0)
         _ct_h.windll.kernel32.FreeConsole()
+        import sys as _s_fc, os as _o_fc, subprocess as _sp_fc
+        _s_fc.stdout = open(_o_fc.devnull, "w", encoding="utf-8")
+        _s_fc.stderr = open(_o_fc.devnull, "w", encoding="utf-8")
+        _s_fc.stdin = open(_o_fc.devnull, "r", encoding="utf-8")
+        _orig_sp_popen = _sp_fc.Popen
+        class _SafePopen(_orig_sp_popen):
+            def __init__(self, *a, **kw):
+                kw.setdefault("stdin", _sp_fc.DEVNULL)
+                kw.setdefault("stdout", _sp_fc.PIPE)
+                kw.setdefault("stderr", _sp_fc.PIPE)
+                super().__init__(*a, **kw)
+        _sp_fc.Popen = _SafePopen
 except Exception:
     pass
 from PySide6.QtCore import qInstallMessageHandler
@@ -4314,17 +4326,23 @@ class PekapWorld(QWidget):
         if _aimg is None or pl.get("w", 0) <= 1.0 or pl.get("h", 0) <= 1.0:
             return True
         _ath = int(pl.get("_re_ako_alpha", 50))
-        _foot_y = oy + 1.0
-        if _foot_y < pl["y"] or _foot_y > pl["y"] + pl["h"]:
+        _fh = 2.0 if getattr(self, "_has_25d_depth", False) else oh
+        _fy1, _fy2 = oy, oy + _fh
+        if _fy2 < pl["y"] or _fy1 > pl["y"] + pl["h"]:
             return False
-        _ry_c = max(0.0, min(1.0, 1.0 - ((_foot_y - pl["y"]) / pl["h"])))
-        _py_i = int(_ry_c * (_aimg.height() - 1))
-        for _fx in ((ox1 + ox2) * 0.5, ox1 + (ox2 - ox1) * 0.25, ox1 + (ox2 - ox1) * 0.75):
-            if pl["x"] <= _fx <= pl["x"] + pl["w"]:
-                _rx_c = max(0.0, min(1.0, (_fx - pl["x"]) / pl["w"]))
-                _px_i = int(_rx_c * (_aimg.width() - 1))
-                if _aimg.pixelColor(_px_i, _py_i).alpha() > _ath:
-                    return True
+        _y_pts = (_fy1, (_fy1 + _fy2) * 0.5, _fy2)
+        _x_pts = (ox1 + 1.0, ox1 + (ox2 - ox1) * 0.25, (ox1 + ox2) * 0.5, ox1 + (ox2 - ox1) * 0.75, ox2 - 1.0)
+        for _fy in _y_pts:
+            if not (pl["y"] <= _fy <= pl["y"] + pl["h"]):
+                continue
+            _ry_c = max(0.0, min(1.0, 1.0 - ((_fy - pl["y"]) / pl["h"])))
+            _py_i = int(_ry_c * (_aimg.height() - 1))
+            for _fx in _x_pts:
+                if pl["x"] <= _fx <= pl["x"] + pl["w"]:
+                    _rx_c = max(0.0, min(1.0, (_fx - pl["x"]) / pl["w"]))
+                    _px_i = int(_rx_c * (_aimg.width() - 1))
+                    if _aimg.pixelColor(_px_i, _py_i).alpha() > _ath:
+                        return True
         return False
 
     def tick(self):
@@ -4586,7 +4604,7 @@ class PekapWorld(QWidget):
                                 _max_wx = max(float(self.width()), float(getattr(self, "world_w", self.width()) or self.width()))
                                 _cand_x = max(4.0, min(_max_wx - float(o["w"]) - 4.0, float(o["x"]) + _sp_m))
                                 _pad_pre = 14.0 if o["w"] > 32.0 else 2.0
-                                _f_h_pre = min(18.0, o["h"] * 0.25) if getattr(self, "_has_25d_depth", False) else o["h"]
+                                _f_h_pre = 2.0 if getattr(self, "_has_25d_depth", False) else o["h"]
                                 _hit_x_pre = False
                                 for _pl_x in self.objs.values():
                                     if _pl_x is o or not _pl_x.get("solid", True) or _pl_x.get("kind") != "Platform":
@@ -4635,7 +4653,7 @@ class PekapWorld(QWidget):
                                 if _pl_y is o or not _pl_y.get("solid", True) or _pl_y.get("kind") != "Platform":
                                     continue
                                 if (o["x"] + o["w"] - _pad_y25 > _pl_y["x"]) and (o["x"] + _pad_y25 < _pl_y["x"] + _pl_y["w"]):
-                                    if (_cand_y + min(14.0, o["h"] * 0.20) > _pl_y["y"] + 1.0) and (_cand_y < _pl_y["y"] + _pl_y["h"] - 1.0):
+                                    if (_cand_y + 2.0 > _pl_y["y"]) and (_cand_y < _pl_y["y"] + _pl_y["h"]):
                                         if self._check_sprite_pixel_solid(_pl_y, o["x"] + _pad_y25, o["x"] + o["w"] - _pad_y25, _cand_y, o["h"]):
                                             _blocked_y = True; break
                             if not _blocked_y:
@@ -4715,7 +4733,7 @@ class PekapWorld(QWidget):
                 px1, px2 = pl["x"], pl["x"] + pl["w"]
                 top_p = pl["y"] + pl["h"]
                 if ox2 > px1 + 2.0 and ox1 < px2 - 2.0:
-                    if (not getattr(self, "_has_25d_depth", False) or o.get("_in_air", False)) and o["vy"] <= 0 and (prev_y_pl >= top_p - 6.0 and o["y"] <= top_p + 4.0):
+                    if (not getattr(self, "_has_25d_depth", False)) and o["vy"] <= 0 and (prev_y_pl >= top_p - 6.0 and o["y"] <= top_p + 4.0):
                         _pjb = max(float(o.get("jbou", 0.0)), float(pl.get("jbou", 0.0)))
                         _ptgt = o.get("_jbou_target_y") if o.get("_jbou_target_y") is not None else pl.get("_jbou_target_y")
                         if _ptgt is not None:
@@ -4733,7 +4751,7 @@ class PekapWorld(QWidget):
                     _z_ok_25d = True
                     if o.get("depth_k") is not None and pl.get("depth_k") is not None:
                         _z_ok_25d = (abs(float(o["depth_k"]) - float(pl["depth_k"])) < 8.0)
-                    _foot_h_chk = min(18.0, o["h"] * 0.25) if getattr(self, "_has_25d_depth", False) else o["h"]
+                    _foot_h_chk = 2.0 if getattr(self, "_has_25d_depth", False) else o["h"]
                     if self._check_sprite_pixel_solid(pl, ox1, ox2, o["y"], o["h"]) and (_z_ok_25d and (o["y"] + _foot_h_chk > pl["y"] + 2.0) and (o["y"] < top_p - 2.0)):
                         if ox2 > px1 and ox1 < px2:
                             if pl.get("_kovirnez_cut", False):
@@ -4742,10 +4760,11 @@ class PekapWorld(QWidget):
                                     if not self._check_sprite_pixel_solid(pl, o["x"] + pad_p, o["x"] + o["w"] - pad_p, o["y"], o["h"]):
                                         break
                                     o["x"] += _dir_out
-                            elif (ox1 + ox2) * 0.5 < (px1 + px2) * 0.5:
-                                o["x"] = px1 - (o["w"] - pad_p)
-                            else:
-                                o["x"] = px2 - pad_p
+                            elif not getattr(self, "_has_25d_depth", False):
+                                if (ox1 + ox2) * 0.5 < (px1 + px2) * 0.5:
+                                    o["x"] = px1 - (o["w"] - pad_p)
+                                else:
+                                    o["x"] = px2 - pad_p
                             o["vx"] = 0.0
             if o.get("kind") == "Player":
                 pad_b = 14.0 if o["w"] > 32.0 else 2.0

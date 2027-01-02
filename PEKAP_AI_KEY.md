@@ -1,5 +1,5 @@
 # PEKAP ENGINE — ЖИВОЙ КЛЮЧ ДЛЯ НЕЙРОСЕТИ (АВТООБНОВЛЯЕМЫЙ)
-> Сгенерировано напрямую из ядра `pekap_core.py` (16910 строк).
+> Сгенерировано напрямую из ядра `pekap_core.py` (18119 строк).
 
 ## 1. ЖЁСТКИЕ ЗАКОНЫ СИНТАКСИСА PEKAP
 - **Закон приставок отмены (`pere-` vs `Re-`):** `pere-` ставится при смене смысла без `Pe-` (`Grand` -> `pereGrand` — выпустить из руки); `Re` ставится ПЕРЕД словом для прямой отмены «от-» (`ReKropid`, `Re Vamz`) и ВСЕГДА перед словами на `Pe-` (`Re pekjump`, `Re pekati`), так как в `Pe-` уже заложено действие.
@@ -16,7 +16,7 @@
 - **Управление (`Pektin`):** `prepek(КЛАВИША)` (`D`, `A`, `Space`, `Shift`, `LMB`, `mouse 3` — управление мышью после 3 сек движения мышью).
 
 ## 2. ВСЕ АКТИВНЫЕ КЛЮЧЕВЫЕ СЛОВА ЯДРА (`KNOWN_WORDS`)
-`ako`, `all`, `alt`, `an`, `bass`, `basshz`, `basss`, `bis`, `bisete`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `eiffel`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `peregrand`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `redstof`, `rekropid`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `sfera`, `shift`, `skriped`, `space`, `speklo`, `spektr`, `tab`, `tikbis`, `token`, `top`, `tusa`, `vamz`, `varysh`, `vpekrid`, `zogl`, `мышь`
+`ako`, `all`, `alt`, `an`, `bass`, `basshz`, `basss`, `bis`, `bisete`, `blog`, `bomkl`, `chel`, `chelhp`, `cherknut`, `ctrl`, `dekped`, `dimple`, `dip`, `dipant`, `dipaut`, `dipma`, `drak`, `dt`, `eiffel`, `enter`, `esc`, `fbx`, `grand`, `hamal`, `ip`, `jbou`, `jurchik`, `k`, `kapa`, `koja`, `kojacha`, `kovirnez`, `kriped`, `kripek`, `krippped`, `kropid`, `krowa`, `lmb`, `lofa`, `lovilof`, `lusjura`, `magpedy`, `mmb`, `mouse`, `nemig`, `nezogl`, `paslop`, `ped`, `pedmir`, `pedmirgitik`, `pekati`, `pekbatch`, `pekjump`, `pekstand`, `pektin`, `perdia`, `peregrand`, `pid`, `pkoaf`, `popit`, `prepek`, `print`, `prisel`, `prizem`, `psianuna`, `pska`, `raoba`, `rched`, `recpek`, `redstof`, `rekropid`, `reped`, `repekati`, `ridstof`, `rmb`, `s`, `seksha`, `sfera`, `shift`, `skriped`, `space`, `spaunpoint`, `speklo`, `spektr`, `tab`, `tikbis`, `token`, `top`, `tusa`, `vamz`, `varysh`, `vitandra`, `vpekrid`, `zogl`, `мышь`
 
 ## 3. ПОЛЬЗОВАТЕЛЬСКИЙ СЛОВАРЬ ПРАВИЛ
 - `Pedmir {w} {h}` = создать окно шириной {w} и высотой {h}
@@ -276,10 +276,12 @@
 - `chelandgo` => блок ступенек
 - `cherknut` => Написать текст
 - `dekped` => тряска экрана Windows
+- `demast` => Масса обьекта
 - `dimple` => при повторном нажатии клавиши
 - `dipant` => размер чего либо. если пишеться Dipant 5 то значит 5 размер если просто Dipant то 1 размер
 - `dipaut` => временная пауза в строке
 - `dt` => угол наклона
+- `dtale` => наклон физический
 - `grand` => рука (правая)
 - `grow` => математический счетчик. если Grow то +1 гол
 - `grow/1` => 1 Grow
@@ -288,6 +290,7 @@
 - `ii` => Искуственный интелект... или все же не искуственный?
 - `ip` => ширина
 - `jbou` => упругость предмета
+- `kach` => качание по амплитуде
 - `kapa` => выключить
 - `koja` => включить/ON
 - `kojacha` => Кнопка. кликабельный текст или блок
@@ -304,6 +307,7 @@
 - `m300c` => 300 пикселей
 - `m300k` => 300 пикселей
 - `magpedy` => дает возможность подобрать. например предмет с пола
+- `matrosol` => плавучесть. устойчивость
 - `mc` => пиксели
 - `mk` => пиксели
 - `nemig` => расстояние
@@ -338,6 +342,8 @@
 - `s` => Сейтура для указания силы действия
 - `sPektr` => добавить цвет. обязательно пишеться только так sPektr и никак иначе
 - `seksha` => Ждать (N) перед появлением
+- `spaunpoint` => точка сохранения
+- `spaunpoint/1` => первый чикпоинт
 - `speklo` => слово прозрачности Speklo (Speklo 0% — невидимый, Speklo 50% — полупрозрачный, Speklo 100% — полностью видимый)
 - `spektr` => добавить цвет. обязательно пишеться только так sPektr и никак иначе
 - `tikbis` => добавляет таймер или обратный отсчет в игровое окно.
@@ -345,6 +351,7 @@
 - `tusa` => Тряска экрана или определенного обьекта (обьектов)
 - `vamz` => накладывает параметр на ВСЁ. обьекты которые пишаться после этого слова. если пишеться в строке. тоесть 2 раз. то придает параметр только в этой строке. так же можно перебить заданным nezogl или Spektr возле обьекта. тоесть оно по дэфолту ставит допустим красный цвет. и потом его можно поменять если нужно
 - `varysh` => условие Иначе
+- `vitandra` => Создает воду
 - `vpekrid` => идти назад. если 2д то налево. если 3д то назад
 - `zogl` => коллизия (предмет становиться непроходимым)
 - `{2}` => номер слоя. всегда в таких скобочках
